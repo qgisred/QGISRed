@@ -151,10 +151,7 @@ class AnalysisSection:
         resMessage = GISRed.AnalysisOptions(self.ProjectDirectory, self.NetworkName, self.tempFolder)
         QApplication.restoreOverrideCursor()
 
-        if resMessage == "True":
-            self.processCsharpResult("commit", "")  # To copy temporal DBF file
-            self.readOptions()
-        elif resMessage == "commit":
+        if resMessage == "commit":
             self.processCsharpResult(resMessage, self.tr("Pipe's roughness converted"))
         elif resMessage == "False":
             self.pushMessage(self.tr("Some issues occurred in the process"), level=1, duration=5)

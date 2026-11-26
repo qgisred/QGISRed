@@ -640,7 +640,7 @@ class ProjectManagementSection:
         if resMessage == "False":
             self.pushMessage(self.tr("Some issues occurred in the process"), level=1, duration=5)
             return
-        self.processCsharpResult("commit" if resMessage == "True" else resMessage, "")
+        self.processCsharpResult(resMessage, "")
 
     def runMaterials(self):
         if not self.checkDependencies():
@@ -660,7 +660,7 @@ class ProjectManagementSection:
         if resMessage == "False":
             self.pushMessage(self.tr("Some issues occurred in the process"), level=1, duration=5)
             return
-        self.processCsharpResult("commit" if resMessage == "True" else resMessage, "")
+        self.processCsharpResult(resMessage, "")
 
     def runSaveActionProject(self):
         self.defineCurrentProject()
