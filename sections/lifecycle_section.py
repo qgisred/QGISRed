@@ -465,6 +465,9 @@ class LifecycleSection:
 
         removeSessionTempFolder(self.tempFolder)
 
+        with suppress(Exception):
+            GISRed.ScenarioCacheInvalidate()
+
         # Cleanup Docks
         self.cleanupDocks()
 

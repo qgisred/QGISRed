@@ -203,6 +203,9 @@ class ProjectManagementSection:
         # Invalidate the DLL instance
         self.gisredDll = None
 
+        with suppress(Exception):
+            GISRed.ScenarioCacheInvalidate()
+
         # Deactivate all map tools to prevent callbacks during cleanup
         with suppress(Exception):
             if hasattr(self, 'myMapTools'):

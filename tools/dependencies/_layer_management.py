@@ -44,6 +44,13 @@ class QGISRedLayerManagementMixin:
         return _to_string(b)
 
     @staticmethod
+    def ScenarioCacheInvalidate():
+        mydll = _load_dll()
+        mydll.ScenarioCacheInvalidate.argtypes = ()
+        mydll.ScenarioCacheInvalidate.restype = c_char_p
+        return _to_string(mydll.ScenarioCacheInvalidate())
+
+    @staticmethod
     def UpdateMetadata(projectFolder, networkName, layersNames):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)

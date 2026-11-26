@@ -138,13 +138,6 @@ class QGISRedToolsMixin:
         return _to_string(b)
 
     @staticmethod
-    def DemandSectorsRelease():
-        mydll = _load_dll()
-        mydll.DemandSectorsRelease.argtypes = ()
-        mydll.DemandSectorsRelease.restype = c_char_p
-        return _to_string(mydll.DemandSectorsRelease())
-
-    @staticmethod
     def DemandSectorsIdentify(projectFolder, networkName, options):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)

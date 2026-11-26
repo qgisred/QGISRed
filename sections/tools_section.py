@@ -364,10 +364,7 @@ class ToolsSection:
             return
 
         dialog = QGISRedDemandSectorsDialog(self._identifyDemandSectors, self.iface.mainWindow())
-        try:
-            dialog.exec()
-        finally:
-            GISRed.DemandSectorsRelease()
+        dialog.exec()
         if not dialog.ProcessDone:
             return
 
