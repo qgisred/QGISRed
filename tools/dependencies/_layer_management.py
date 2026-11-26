@@ -33,17 +33,6 @@ class QGISRedLayerManagementMixin:
         return _to_string(b)
 
     @staticmethod
-    def ReplaceTemporalFiles(projectFolder, tempFolder):
-        projectFolder = _encode(projectFolder)
-        tempFolder = _encode(tempFolder)
-
-        mydll = _load_dll()
-        mydll.ReplaceTemporalFiles.argtypes = (c_char_p, c_char_p)
-        mydll.ReplaceTemporalFiles.restype = c_char_p
-        b = mydll.ReplaceTemporalFiles(projectFolder, tempFolder)
-        return _to_string(b)
-
-    @staticmethod
     def ScenarioCacheInvalidate():
         mydll = _load_dll()
         mydll.ScenarioCacheInvalidate.argtypes = ()

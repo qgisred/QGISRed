@@ -15,7 +15,6 @@ from ..tools.utils.qgisred_filesystem_utils import (
     DIR_ISSUES, DIR_QUERIES, DIR_AUXILIARY_LAYERS, DIR_DEMAND_SECTORS,
     LAYER_TYPE_CONFIG, QGISRedFileSystemUtils,
 )
-from ..tools.qgisred_dependencies import QGISRedDependencies as GISRed
 from ..tools.utils.qgisred_stale_layer_manager import (
     KIND_RESULTS, KIND_THEMATIC, KIND_TREE, KIND_CONNECTIVITY, KIND_DEMAND_SECTORS,
     KIND_ISOLATED_SEGMENTS, KIND_HYDRAULIC_SECTORS, TOOL_RERUN_BY_KIND,
@@ -864,8 +863,6 @@ class LayerManagementSection:
 
         activeLayerId = self.iface.activeLayer().id() if self.iface.activeLayer() else None
 
-        resMessage = GISRed.ReplaceTemporalFiles(self.ProjectDirectory, self.tempFolder)
-
         if self.hasToOpenIssuesLayers:
             issuesFolder = os.path.join(self.ProjectDirectory, DIR_ISSUES)
             if not os.path.exists(issuesFolder):
@@ -976,11 +973,6 @@ class LayerManagementSection:
         QApplication.restoreOverrideCursor()
         self.layerOperationInProgress = False
         self.updateMetadata()
-
-        if resMessage == "True":
-            pass
-        else:
-            self.pushMessage(resMessage, level=2, duration=5)
 
     def getComplementaryLayersOpened(self):
         complementary = []
