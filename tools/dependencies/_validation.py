@@ -6,30 +6,28 @@ from ._base import _load_dll, _encode, _to_string
 
 class QGISRedValidationMixin:
     @staticmethod
-    def CheckAlignedVertices(projectFolder, networkName, tempFolder, linkIds):
+    def CheckAlignedVertices(projectFolder, networkName, linkIds):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)
-        tempFolder = _encode(tempFolder)
         linkIds = _encode(linkIds)
 
         mydll = _load_dll()
-        mydll.CheckAlignedVertices.argtypes = (c_char_p, c_char_p, c_char_p, c_char_p)
+        mydll.CheckAlignedVertices.argtypes = (c_char_p, c_char_p, c_char_p)
         mydll.CheckAlignedVertices.restype = c_char_p
-        b = mydll.CheckAlignedVertices(projectFolder, networkName, tempFolder, linkIds)
+        b = mydll.CheckAlignedVertices(projectFolder, networkName, linkIds)
         return _to_string(b)
 
     @staticmethod
-    def CheckConnectivity(projectFolder, networkName, linesToDelete, step, tempFolder):
+    def CheckConnectivity(projectFolder, networkName, linesToDelete, step):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)
         linesToDelete = _encode(linesToDelete)
         step = _encode(step)
-        tempFolder = _encode(tempFolder)
 
         mydll = _load_dll()
-        mydll.CheckConnectivity.argtypes = (c_char_p, c_char_p, c_char_p, c_char_p, c_char_p)
+        mydll.CheckConnectivity.argtypes = (c_char_p, c_char_p, c_char_p, c_char_p)
         mydll.CheckConnectivity.restype = c_char_p
-        b = mydll.CheckConnectivity(projectFolder, networkName, linesToDelete, step, tempFolder)
+        b = mydll.CheckConnectivity(projectFolder, networkName, linesToDelete, step)
         return _to_string(b)
 
     @staticmethod
@@ -57,29 +55,27 @@ class QGISRedValidationMixin:
         return _to_string(b)
 
     @staticmethod
-    def CheckJoinPipes(projectFolder, networkName, tempFolder):
+    def CheckJoinPipes(projectFolder, networkName):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)
-        tempFolder = _encode(tempFolder)
 
         mydll = _load_dll()
-        mydll.CheckJoinPipes.argtypes = (c_char_p, c_char_p, c_char_p)
+        mydll.CheckJoinPipes.argtypes = (c_char_p, c_char_p)
         mydll.CheckJoinPipes.restype = c_char_p
-        b = mydll.CheckJoinPipes(projectFolder, networkName, tempFolder)
+        b = mydll.CheckJoinPipes(projectFolder, networkName)
         return _to_string(b)
 
     @staticmethod
-    def CheckLengths(projectFolder, networkName, tolerance, tempFolder, linkIds):
+    def CheckLengths(projectFolder, networkName, tolerance, linkIds):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)
         tolerance = _encode(tolerance)
-        tempFolder = _encode(tempFolder)
         linkIds = _encode(linkIds)
 
         mydll = _load_dll()
-        mydll.CheckLengths.argtypes = (c_char_p, c_char_p, c_char_p, c_char_p, c_char_p)
+        mydll.CheckLengths.argtypes = (c_char_p, c_char_p, c_char_p, c_char_p)
         mydll.CheckLengths.restype = c_char_p
-        b = mydll.CheckLengths(projectFolder, networkName, tolerance, tempFolder, linkIds)
+        b = mydll.CheckLengths(projectFolder, networkName, tolerance, linkIds)
         return _to_string(b)
 
     @staticmethod
@@ -95,51 +91,47 @@ class QGISRedValidationMixin:
         return _to_string(b)
 
     @staticmethod
-    def CheckOverlappingElements(projectFolder, networkName, tempFolder, nodeIds, linkIds):
+    def CheckOverlappingElements(projectFolder, networkName, nodeIds, linkIds):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)
-        tempFolder = _encode(tempFolder)
         nodeIds = _encode(nodeIds)
         linkIds = _encode(linkIds)
 
         mydll = _load_dll()
-        mydll.CheckOverlappingElements.argtypes = (c_char_p, c_char_p, c_char_p, c_char_p, c_char_p)
+        mydll.CheckOverlappingElements.argtypes = (c_char_p, c_char_p, c_char_p, c_char_p)
         mydll.CheckOverlappingElements.restype = c_char_p
-        b = mydll.CheckOverlappingElements(projectFolder, networkName, tempFolder, nodeIds, linkIds)
+        b = mydll.CheckOverlappingElements(projectFolder, networkName, nodeIds, linkIds)
         return _to_string(b)
 
     @staticmethod
-    def CheckTConnections(projectFolder, networkName, tempFolder):
+    def CheckTConnections(projectFolder, networkName):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)
-        tempFolder = _encode(tempFolder)
 
         mydll = _load_dll()
-        mydll.CheckTConnections.argtypes = (c_char_p, c_char_p, c_char_p)
+        mydll.CheckTConnections.argtypes = (c_char_p, c_char_p)
         mydll.CheckTConnections.restype = c_char_p
-        b = mydll.CheckTConnections(projectFolder, networkName, tempFolder)
+        b = mydll.CheckTConnections(projectFolder, networkName)
         return _to_string(b)
 
     @staticmethod
-    def Commit(projectFolder, networkName, tempFolder):
+    def Commit(projectFolder, networkName):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)
-        tempFolder = _encode(tempFolder)
 
         mydll = _load_dll()
-        mydll.Commit.argtypes = (c_char_p, c_char_p, c_char_p)
+        mydll.Commit.argtypes = (c_char_p, c_char_p)
         mydll.Commit.restype = c_char_p
-        b = mydll.Commit(projectFolder, networkName, tempFolder)
+        b = mydll.Commit(projectFolder, networkName)
         return _to_string(b)
 
     @staticmethod
-    def HydraulicSectors(projectFolder, networkName, tempFolder):
+    def HydraulicSectors(projectFolder, networkName):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)
-        tempFolder = _encode(tempFolder)
 
         mydll = _load_dll()
-        mydll.HydraulicSectors.argtypes = (c_char_p, c_char_p, c_char_p)
+        mydll.HydraulicSectors.argtypes = (c_char_p, c_char_p)
         mydll.HydraulicSectors.restype = c_char_p
-        b = mydll.HydraulicSectors(projectFolder, networkName, tempFolder)
+        b = mydll.HydraulicSectors(projectFolder, networkName)
         return _to_string(b)

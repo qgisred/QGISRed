@@ -26,7 +26,7 @@ class DebugValidationSection:
         # Process
         self.especificComplementaryLayers = self.getComplementaryLayersOpened()
         QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
-        resMessage = GISRed.Commit(self.ProjectDirectory, self.NetworkName, self.tempFolder)
+        resMessage = GISRed.Commit(self.ProjectDirectory, self.NetworkName)
         QApplication.restoreOverrideCursor()
 
         self.processCsharpResult(resMessage, self.tr("Input data is valid"))
@@ -46,7 +46,7 @@ class DebugValidationSection:
             return
         QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
         resMessage = GISRed.CheckOverlappingElements(
-            self.ProjectDirectory, self.NetworkName, self.tempFolder, self.nodeIds, self.linkIds
+            self.ProjectDirectory, self.NetworkName, self.nodeIds, self.linkIds
         )
         QApplication.restoreOverrideCursor()
 
@@ -66,7 +66,7 @@ class DebugValidationSection:
         if not self.getSelectedFeaturesIds():
             return
         QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
-        resMessage = GISRed.CheckAlignedVertices(self.ProjectDirectory, self.NetworkName, self.tempFolder, self.linkIds)
+        resMessage = GISRed.CheckAlignedVertices(self.ProjectDirectory, self.NetworkName, self.linkIds)
         QApplication.restoreOverrideCursor()
 
         self.processCsharpResult(resMessage, self.tr("No aligned vertices to delete"))
@@ -83,7 +83,7 @@ class DebugValidationSection:
 
         # Process
         QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
-        resMessage = GISRed.CheckJoinPipes(self.ProjectDirectory, self.NetworkName, self.tempFolder)
+        resMessage = GISRed.CheckJoinPipes(self.ProjectDirectory, self.NetworkName)
         QApplication.restoreOverrideCursor()
 
         self.processCsharpResult(resMessage, self.tr("No pipes to join"))
@@ -100,7 +100,7 @@ class DebugValidationSection:
 
         # Process
         QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
-        resMessage = GISRed.CheckTConnections(self.ProjectDirectory, self.NetworkName, self.tempFolder)
+        resMessage = GISRed.CheckTConnections(self.ProjectDirectory, self.NetworkName)
         QApplication.restoreOverrideCursor()
 
         self.processCsharpResult(resMessage, self.tr("No T connections to create"))
@@ -138,7 +138,7 @@ class DebugValidationSection:
 
         # Process
         QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
-        resMessage = GISRed.CheckConnectivity(self.ProjectDirectory, self.NetworkName, linesToDelete, step, self.tempFolder)
+        resMessage = GISRed.CheckConnectivity(self.ProjectDirectory, self.NetworkName, linesToDelete, step)
         QApplication.restoreOverrideCursor()
 
         self.processCsharpResult(resMessage, self.tr("Only one zone"), layerType="connectivity")
@@ -161,9 +161,7 @@ class DebugValidationSection:
             if not self.getSelectedFeaturesIds():
                 return
             QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
-            resMessage = GISRed.CheckLengths(
-                self.ProjectDirectory, self.NetworkName, dlg.Tolerance, self.tempFolder, self.linkIds
-            )
+            resMessage = GISRed.CheckLengths(self.ProjectDirectory, self.NetworkName, dlg.Tolerance, self.linkIds)
             QApplication.restoreOverrideCursor()
 
             self.processCsharpResult(resMessage, self.tr("No pipe length out of tolerance"))
@@ -274,7 +272,7 @@ class DebugValidationSection:
         self.Sectors = "HydraulicSectors"
         # Process
         QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
-        resMessage = GISRed.HydraulicSectors(self.ProjectDirectory, self.NetworkName, self.tempFolder)
+        resMessage = GISRed.HydraulicSectors(self.ProjectDirectory, self.NetworkName)
         QApplication.restoreOverrideCursor()
 
         self.processCsharpResult(resMessage, "", layerType="sectors")
