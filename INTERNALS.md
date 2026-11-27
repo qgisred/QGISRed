@@ -407,7 +407,11 @@ This mechanism was **removed** because:
 
 1. DLL writes output to the work folder (`TemporalFolder` in `NativeAOT.cs`), not directly to `projectDir`.
    The export wraps its result in `CommittedToNative`, so a commit result copies it into `projectDir`
-   in-place; a regression test fails if an export that uses the folder does not.
+   in-place; a regression test fails if an export that uses the folder does not. The folder is emptied at
+   the start of each call (except `Field_Data`, the pending field-data session).
+   The Python wrapper of such a call carries `@freezesCanvases` (`tools/dependencies/_canvas_guard.py`): the
+   copy overwrites shapefiles that open layers are reading, and a render job hitting them mid-copy crashes
+   QGIS. `test_canvas_guard.py` lists which wrappers must and must not carry it; add the new one there.
 2. Python moves derived files (Issues, Queries) to their subfolder with `shutil.copy2()` + `os.remove()`.
 3. Call the appropriate `open*Layers()` method — it uses `_tryReloadExistingLayer()` internally.
 4. Do **not** call `removeLayers()` / `removeMapLayer()` before step 2.
