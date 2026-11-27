@@ -64,7 +64,6 @@ def section(tmp_path):
         def __init__(self, projectDirectory, networkName):
             self.ProjectDirectory = projectDirectory
             self.NetworkName = networkName
-            self.tempFolder = "/temp"
             self.checkDependencies = lambda: True
             self.defineCurrentProject = lambda: None
             self.isValidProject = lambda: True
@@ -236,7 +235,7 @@ class TestRunAutoTree:
             section.runAutoTree("layerId")
 
         gisRed.AutoTree.assert_called_once_with(
-            section.ProjectDirectory, section.NetworkName, section.tempFolder,
+            section.ProjectDirectory, section.NetworkName,
             treeName, "J5", "HydraulicResistance", "False",
         )
         section.runTree.assert_not_called()

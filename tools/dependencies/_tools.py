@@ -7,16 +7,15 @@ from ._digital_twin import _decode_text
 
 class QGISRedToolsMixin:
     @staticmethod
-    def CalculateLengths(projectFolder, networkName, tempFolder, linkIds):
+    def CalculateLengths(projectFolder, networkName, linkIds):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)
-        tempFolder = _encode(tempFolder)
         linkIds = _encode(linkIds)
 
         mydll = _load_dll()
-        mydll.CalculateLengths.argtypes = (c_char_p, c_char_p, c_char_p, c_char_p)
+        mydll.CalculateLengths.argtypes = (c_char_p, c_char_p, c_char_p)
         mydll.CalculateLengths.restype = c_char_p
-        b = mydll.CalculateLengths(projectFolder, networkName, tempFolder, linkIds)
+        b = mydll.CalculateLengths(projectFolder, networkName, linkIds)
         return _to_string(b)
 
     @staticmethod
@@ -33,16 +32,15 @@ class QGISRedToolsMixin:
         return _to_string(b)
 
     @staticmethod
-    def ConvertRoughness(projectFolder, networkName, tempFolder, linkIds):
+    def ConvertRoughness(projectFolder, networkName, linkIds):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)
-        tempFolder = _encode(tempFolder)
         linkIds = _encode(linkIds)
 
         mydll = _load_dll()
-        mydll.ConvertRoughness.argtypes = (c_char_p, c_char_p, c_char_p, c_char_p)
+        mydll.ConvertRoughness.argtypes = (c_char_p, c_char_p, c_char_p)
         mydll.ConvertRoughness.restype = c_char_p
-        b = mydll.ConvertRoughness(projectFolder, networkName, tempFolder, linkIds)
+        b = mydll.ConvertRoughness(projectFolder, networkName, linkIds)
         return _to_string(b)
 
     @staticmethod
@@ -88,7 +86,6 @@ class QGISRedToolsMixin:
     def DemandBuilder(
             projectFolder,
             networkName,
-            tempFolder,
             ids,
             auxiliarLayers,
             qgisredPointLayers="",
@@ -98,7 +95,6 @@ class QGISRedToolsMixin:
 
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)
-        tempFolder = _encode(tempFolder)
         ids = _encode(ids)
         auxiliarLayers = _encode(auxiliarLayers)
         qgisredPointLayers = _encode(qgisredPointLayers)
@@ -108,14 +104,13 @@ class QGISRedToolsMixin:
 
         mydll = _load_dll()
         mydll.DemandBuilder.argtypes = (
-            c_char_p, c_char_p, c_char_p, c_char_p,
+            c_char_p, c_char_p, c_char_p,
             c_char_p, c_char_p, c_char_p, c_char_p, c_char_p
         )
         mydll.DemandBuilder.restype = c_char_p
         b = mydll.DemandBuilder(
             projectFolder,
             networkName,
-            tempFolder,
             ids,
             auxiliarLayers,
             qgisredPointLayers,
@@ -126,15 +121,14 @@ class QGISRedToolsMixin:
         return _to_string(b)
 
     @staticmethod
-    def DemandSectorBuilder(projectFolder, networkName, tempFolder):
+    def DemandSectorBuilder(projectFolder, networkName):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)
-        tempFolder = _encode(tempFolder)
 
         mydll = _load_dll()
-        mydll.DemandSectorBuilder.argtypes = (c_char_p, c_char_p, c_char_p)
+        mydll.DemandSectorBuilder.argtypes = (c_char_p, c_char_p)
         mydll.DemandSectorBuilder.restype = c_char_p
-        b = mydll.DemandSectorBuilder(projectFolder, networkName, tempFolder)
+        b = mydll.DemandSectorBuilder(projectFolder, networkName)
         return _to_string(b)
 
     @staticmethod
@@ -150,29 +144,27 @@ class QGISRedToolsMixin:
         return _decode_text(b)
 
     @staticmethod
-    def DemandSectors(projectFolder, networkName, tempFolder, options):
+    def DemandSectors(projectFolder, networkName, options):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)
-        tempFolder = _encode(tempFolder)
         options = _encode(options)
 
         mydll = _load_dll()
-        mydll.DemandSectors.argtypes = (c_char_p, c_char_p, c_char_p, c_char_p)
+        mydll.DemandSectors.argtypes = (c_char_p, c_char_p, c_char_p)
         mydll.DemandSectors.restype = c_char_p
-        b = mydll.DemandSectors(projectFolder, networkName, tempFolder, options)
+        b = mydll.DemandSectors(projectFolder, networkName, options)
         return _to_string(b)
 
     @staticmethod
-    def ElevationInterpolation(projectFolder, networkName, tempFolder, elevationFiles):
+    def ElevationInterpolation(projectFolder, networkName, elevationFiles):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)
-        tempFolder = _encode(tempFolder)
         elevationFiles = _encode(elevationFiles)
 
         mydll = _load_dll()
-        mydll.ElevationInterpolation.argtypes = (c_char_p, c_char_p, c_char_p, c_char_p)
+        mydll.ElevationInterpolation.argtypes = (c_char_p, c_char_p, c_char_p)
         mydll.ElevationInterpolation.restype = c_char_p
-        b = mydll.ElevationInterpolation(projectFolder, networkName, tempFolder, elevationFiles)
+        b = mydll.ElevationInterpolation(projectFolder, networkName, elevationFiles)
         return _to_string(b)
 
     @staticmethod
@@ -188,70 +180,65 @@ class QGISRedToolsMixin:
         return _to_string(b)
 
     @staticmethod
-    def IsolatedSegments(mydll, projectFolder, networkName, tempFolder, point):
+    def IsolatedSegments(mydll, projectFolder, networkName, point):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)
-        tempFolder = _encode(tempFolder)
         point = _encode(point)
 
-        mydll.IsolatedSegments.argtypes = (c_char_p, c_char_p, c_char_p, c_char_p)
+        mydll.IsolatedSegments.argtypes = (c_char_p, c_char_p, c_char_p)
         mydll.IsolatedSegments.restype = c_char_p
-        b = mydll.IsolatedSegments(projectFolder, networkName, tempFolder, point)
+        b = mydll.IsolatedSegments(projectFolder, networkName, point)
         return _to_string(b)
 
     @staticmethod
-    def ScenarioManager(projectFolder, networkName, tempFolder, ids):
+    def ScenarioManager(projectFolder, networkName, ids):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)
-        tempFolder = _encode(tempFolder)
         ids = _encode(ids)
 
         mydll = _load_dll()
-        mydll.ScenarioManager.argtypes = (c_char_p, c_char_p, c_char_p, c_char_p)
+        mydll.ScenarioManager.argtypes = (c_char_p, c_char_p, c_char_p)
         mydll.ScenarioManager.restype = c_char_p
-        b = mydll.ScenarioManager(projectFolder, networkName, tempFolder, ids)
+        b = mydll.ScenarioManager(projectFolder, networkName, ids)
         return _to_string(b)
 
     @staticmethod
-    def SetRoughness(projectFolder, networkName, tempFolder, linkIds):
+    def SetRoughness(projectFolder, networkName, linkIds):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)
-        tempFolder = _encode(tempFolder)
         linkIds = _encode(linkIds)
 
         mydll = _load_dll()
-        mydll.SetRoughness.argtypes = (c_char_p, c_char_p, c_char_p, c_char_p)
+        mydll.SetRoughness.argtypes = (c_char_p, c_char_p, c_char_p)
         mydll.SetRoughness.restype = c_char_p
-        b = mydll.SetRoughness(projectFolder, networkName, tempFolder, linkIds)
+        b = mydll.SetRoughness(projectFolder, networkName, linkIds)
         return _to_string(b)
 
     @staticmethod
-    def Tree(projectFolder, networkName, tempFolder, point):
+    def Tree(projectFolder, networkName, point):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)
-        tempFolder = _encode(tempFolder)
         point = _encode(point)
 
         mydll = _load_dll()
-        mydll.Tree.argtypes = (c_char_p, c_char_p, c_char_p, c_char_p)
+        mydll.Tree.argtypes = (c_char_p, c_char_p, c_char_p)
         mydll.Tree.restype = c_char_p
-        b = mydll.Tree(projectFolder, networkName, tempFolder, point)
+        b = mydll.Tree(projectFolder, networkName, point)
         return _to_string(b)
 
     @staticmethod
-    def AutoTree(projectFolder, networkName, tempFolder, treeName, root, functionCostCode, ignoreClosedPipes):
+    def AutoTree(projectFolder, networkName, treeName, root, functionCostCode, ignoreClosedPipes):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)
-        tempFolder = _encode(tempFolder)
         treeName = _encode(treeName)
         root = _encode(root)
         functionCostCode = _encode(functionCostCode)
         ignoreClosedPipes = _encode(ignoreClosedPipes)
 
         mydll = _load_dll()
-        mydll.AutoTree.argtypes = (c_char_p, c_char_p, c_char_p, c_char_p, c_char_p, c_char_p, c_char_p)
+        mydll.AutoTree.argtypes = (c_char_p, c_char_p, c_char_p, c_char_p, c_char_p, c_char_p)
         mydll.AutoTree.restype = c_char_p
-        b = mydll.AutoTree(projectFolder, networkName, tempFolder, treeName, root, functionCostCode, ignoreClosedPipes)
+        b = mydll.AutoTree(projectFolder, networkName, treeName, root, functionCostCode, ignoreClosedPipes)
         return _to_string(b)
 
     @staticmethod

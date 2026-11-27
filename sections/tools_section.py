@@ -45,7 +45,7 @@ class ToolsSection:
             ids = ids + key + ":" + str(self.selectedIds[key]) + ";"
 
         QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
-        resMessage = GISRed.CalculateLengths(self.ProjectDirectory, self.NetworkName, self.tempFolder, ids)
+        resMessage = GISRed.CalculateLengths(self.ProjectDirectory, self.NetworkName, ids)
         QApplication.restoreOverrideCursor()
 
         self.processCsharpResult(resMessage, self.tr("No issues ocurred"))
@@ -71,9 +71,7 @@ class ToolsSection:
 
             # Process
             QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
-            resMessage = GISRed.ElevationInterpolation(
-                self.ProjectDirectory, self.NetworkName, self.tempFolder, self.ElevationFiles
-            )
+            resMessage = GISRed.ElevationInterpolation(self.ProjectDirectory, self.NetworkName, self.ElevationFiles)
             QApplication.restoreOverrideCursor()
 
             self.processCsharpResult(resMessage, self.tr("Any elevation has been estimated"))
@@ -92,7 +90,7 @@ class ToolsSection:
         if not self.getSelectedFeaturesIds():
             return
         QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
-        resMessage = GISRed.SetRoughness(self.ProjectDirectory, self.NetworkName, self.tempFolder, self.linkIds)
+        resMessage = GISRed.SetRoughness(self.ProjectDirectory, self.NetworkName, self.linkIds)
         QApplication.restoreOverrideCursor()
 
         self.processCsharpResult(resMessage, self.tr("No issues ocurred"))
@@ -111,7 +109,7 @@ class ToolsSection:
         if not self.getSelectedFeaturesIds():
             return
         QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
-        resMessage = GISRed.ConvertRoughness(self.ProjectDirectory, self.NetworkName, self.tempFolder, self.linkIds)
+        resMessage = GISRed.ConvertRoughness(self.ProjectDirectory, self.NetworkName, self.linkIds)
         QApplication.restoreOverrideCursor()
 
         self.processCsharpResult(resMessage, self.tr("No issues ocurred"))
@@ -312,7 +310,6 @@ class ToolsSection:
         resMessage = GISRed.DemandBuilder(
             self.ProjectDirectory,
             self.NetworkName,
-            self.tempFolder,
             ids,
             externalLayers,
             qgisredPointLayers,
@@ -343,7 +340,7 @@ class ToolsSection:
 
         # Process
         QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
-        resMessage = GISRed.ScenarioManager(self.ProjectDirectory, self.NetworkName, self.tempFolder, ids)
+        resMessage = GISRed.ScenarioManager(self.ProjectDirectory, self.NetworkName, ids)
         QApplication.restoreOverrideCursor()
 
         self.processCsharpResult(resMessage, "")
@@ -371,7 +368,7 @@ class ToolsSection:
         self.Sectors = "DemandSectors"
         # Process
         QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
-        resMessage = GISRed.DemandSectors(self.ProjectDirectory, self.NetworkName, self.tempFolder, dialog.options())
+        resMessage = GISRed.DemandSectors(self.ProjectDirectory, self.NetworkName, dialog.options())
         QApplication.restoreOverrideCursor()
 
         self.processCsharpResult(resMessage, "", layerType="sectors")
@@ -409,11 +406,7 @@ class ToolsSection:
 
         QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
 
-        resMessage = GISRed.DemandSectorBuilder(
-            self.ProjectDirectory,
-            self.NetworkName,
-            self.tempFolder
-        )
+        resMessage = GISRed.DemandSectorBuilder(self.ProjectDirectory, self.NetworkName)
 
         QApplication.restoreOverrideCursor()
 
@@ -536,7 +529,7 @@ class ToolsSection:
         if self.gisredDll is None:
             self.gisredDll = GISRed.CreateInstance()
         QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
-        resMessage = GISRed.IsolatedSegments(self.gisredDll, self.ProjectDirectory, self.NetworkName, self.tempFolder, pointCode)
+        resMessage = GISRed.IsolatedSegments(self.gisredDll, self.ProjectDirectory, self.NetworkName, pointCode)
         QApplication.restoreOverrideCursor()
         return resMessage
 
@@ -1049,7 +1042,7 @@ class ToolsSection:
 
         # Process
         QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
-        resMessage = GISRed.Tree(self.ProjectDirectory, self.NetworkName, self.tempFolder, point1)
+        resMessage = GISRed.Tree(self.ProjectDirectory, self.NetworkName, point1)
         QApplication.restoreOverrideCursor()
 
         self._handleTreeResult(resMessage)
@@ -1071,7 +1064,7 @@ class ToolsSection:
 
         QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
         resMessage = GISRed.AutoTree(
-            self.ProjectDirectory, self.NetworkName, self.tempFolder,
+            self.ProjectDirectory, self.NetworkName,
             treeName, root, functionCostCode, ignoreClosedPipes
         )
         QApplication.restoreOverrideCursor()

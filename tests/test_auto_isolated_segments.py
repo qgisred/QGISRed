@@ -87,7 +87,6 @@ def section(tmp_path):
         def __init__(self, projectDirectory, networkName):
             self.ProjectDirectory = projectDirectory
             self.NetworkName = networkName
-            self.tempFolder = "/temp"
             self.gisredDll = None
             self.checkDependencies = lambda: True
             self.defineCurrentProject = lambda: None
@@ -165,8 +164,7 @@ class TestRunAutoIsolatedSegments:
             section.runAutoIsolatedSegments()
 
         gisRed.IsolatedSegments.assert_called_once_with(
-            "dll-instance", section.ProjectDirectory, section.NetworkName,
-            section.tempFolder, "100.5:-25.25",
+            "dll-instance", section.ProjectDirectory, section.NetworkName, "100.5:-25.25",
         )
         section.runIsolatedSegments.assert_not_called()
         section._handleIsolatedSegmentsResult.assert_called_once_with("shps", "pointIsolatedSegment")
