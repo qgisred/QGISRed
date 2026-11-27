@@ -11,10 +11,9 @@ TEMP_PREFIX = "QGISRed_"
 KIND_DLL = "dll"
 # Created and removed by the DLL (SessionTempFolder.cs); only the stale cleanup below handles it here.
 KIND_WORK = "work"
-KIND_COMPUTE = "compute"
 
-# The owner file sits next to the folder, never inside it: callers copy every file of
-# the work and compute folders elsewhere (e.g. into Results/).
+# The owner file sits next to the folder, never inside it: the DLL copies every file of
+# the work folder elsewhere (e.g. into Results/).
 _OWNER_SUFFIX = ".owner"
 # A folder without an owner file is either from an older plugin version or one whose
 # owner file is still being written; a recent one is given the benefit of the doubt.

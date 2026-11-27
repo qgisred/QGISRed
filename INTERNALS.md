@@ -135,9 +135,12 @@ other network edit; Python then moves the sector files to `projectDir/Queries/`.
 
 ### Result layers — `ui/analysis/qgisred_results_dock.py`
 
-`GISRed.Compute()` is the one call that still receives a folder from Python, because Python reads it:
-- `simulationProcess()` creates a `QGISRed_compute_*` folder (see §14), calls `GISRed.Compute(projectDir, networkName, resultsFolder)`
-- Copies result files from that folder → `projectDir/Results/` with `shutil.copy2()`, with the canvases frozen
+`GISRed.Compute()` works like any other call: the DLL writes the result shapefiles to its work folder
+and copies them in-place into `projectDir/Results/` before returning `True` (not a commit result, so
+it does not go through the project-root copy). The only Python part is the canvas freeze:
+- `simulationProcess()` freezes the canvases, calls `GISRed.Compute(projectDir, networkName)` and
+  unfreezes them in a `finally`. The call blocks the Qt thread, so the freeze costs nothing visible
+  and covers the DLL's copy over shapefiles that the open result layers are reading.
 - `openLayerResults()` reloads existing layers via `_tryReloadExistingLayer()` or opens fresh
 
 `openAllResults()` calls `openAllResultsProcess()` **directly** (no remove step).
@@ -670,7 +673,6 @@ Each QGIS session creates its own folders under `%TEMP%`, all through
 |---|---|---|---|
 | `QGISRed_dll_*` | `copyDependencies()` | Copy of the DLLs that `ctypes` loads, so the originals (installed or rebuilt during development) stay free | Never by the session that loaded it; see below |
 | `QGISRed_work_*` | The DLL, on first use (`SessionTempFolder.cs`) | Scratch output the DLL writes (imports, validations, default values…) | `unload()` → `GISRed.TemporalFolderRelease()` |
-| `QGISRed_compute_*` | `simulationProcess()` | Output of one `GISRed.Compute()` run | `finally` of that run |
 
 ### Why the DLL folder outlives its session
 
@@ -684,8 +686,8 @@ deleted by a later session.
 
 `createSessionTempFolder()` (and `SessionTempFolder.Create` in the DLL, for the work folder:
 keep the `QGISRed_work_` prefix and the `.owner` format in sync; `SessionTempFolderTests` pins
-them) writes `<folder>.owner` next to the folder, holding the PID of the QGIS process. It sits beside the folder, never inside it: the work and compute folders
-are copied file by file (`os.listdir`) into the project, and a marker inside would end up in
+them) writes `<folder>.owner` next to the folder, holding the PID of the QGIS process. It sits beside the folder, never inside it: the work folder
+is copied file by file into the project, and a marker inside would end up in
 `Results/`.
 
 On every start, `removeTempFolders()` → `removeStaleTempFolders()` scans `QGISRed_*` in

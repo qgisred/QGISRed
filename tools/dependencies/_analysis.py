@@ -17,15 +17,14 @@ class QGISRedAnalysisMixin:
         return _to_string(b)
 
     @staticmethod
-    def Compute(projectFolder, networkName, resultsFolder):
+    def Compute(projectFolder, networkName):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)
-        resultsFolder = _encode(resultsFolder)
 
         mydll = _load_dll()
-        mydll.Compute.argtypes = (c_char_p, c_char_p, c_char_p)
+        mydll.Compute.argtypes = (c_char_p, c_char_p)
         mydll.Compute.restype = c_char_p
-        b = mydll.Compute(projectFolder, networkName, resultsFolder)
+        b = mydll.Compute(projectFolder, networkName)
         return _to_string(b)
 
     @staticmethod
