@@ -6,27 +6,26 @@ from ._base import _load_dll, _encode, _to_string
 
 class QGISRedAnalysisMixin:
     @staticmethod
-    def AnalysisOptions(projectFolder, networkName, tempFolder):
+    def AnalysisOptions(projectFolder, networkName):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)
-        tempFolder = _encode(tempFolder)
 
         mydll = _load_dll()
-        mydll.AnalysisOptions.argtypes = (c_char_p, c_char_p, c_char_p)
+        mydll.AnalysisOptions.argtypes = (c_char_p, c_char_p)
         mydll.AnalysisOptions.restype = c_char_p
-        b = mydll.AnalysisOptions(projectFolder, networkName, tempFolder)
+        b = mydll.AnalysisOptions(projectFolder, networkName)
         return _to_string(b)
 
     @staticmethod
-    def Compute(projectFolder, networkName, tempFolder):
+    def Compute(projectFolder, networkName, resultsFolder):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)
-        tempFolder = _encode(tempFolder)
+        resultsFolder = _encode(resultsFolder)
 
         mydll = _load_dll()
         mydll.Compute.argtypes = (c_char_p, c_char_p, c_char_p)
         mydll.Compute.restype = c_char_p
-        b = mydll.Compute(projectFolder, networkName, tempFolder)
+        b = mydll.Compute(projectFolder, networkName, resultsFolder)
         return _to_string(b)
 
     @staticmethod

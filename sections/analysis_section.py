@@ -148,7 +148,7 @@ class AnalysisSection:
             return
 
         QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
-        resMessage = GISRed.AnalysisOptions(self.ProjectDirectory, self.NetworkName, self.tempFolder)
+        resMessage = GISRed.AnalysisOptions(self.ProjectDirectory, self.NetworkName)
         QApplication.restoreOverrideCursor()
 
         if resMessage == "commit":
