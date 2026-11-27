@@ -102,8 +102,9 @@ arbitrary post-reload logic without modifying `openLayer()` itself.
 
 ### Network (input) layers — `sections/layer_management_section.py`
 
-DLL writes to `tempFolder`. Python calls `GISRed.ReplaceTemporalFiles(projectDir, tempFolder)`,
-which copies files from `tempFolder` → `projectDir` using in-place overwrite (same inode).
+The DLL writes to its own work folder (`QGISRed_work_*`, see §14) and, when the call returns a
+commit result (`commit`, `shps`, `commit^…`, `commit/shps…`), copies it into `projectDir` itself
+using in-place overwrite (same inode). Python never passes or reads that folder.
 `openElementsLayers()` detects each layer as already open and calls `_reloadOpenLayer()`.
 
 ### Issues layers — `sections/layer_management_section.py` → `runOpenTemporaryFiles()`
@@ -128,19 +129,15 @@ Python moves them to `projectDir/Queries/` using `shutil.copy2()` + `os.remove()
 
 ### Tree and Isolated Segments layers — `sections/tools_section.py`
 
-DLL writes directly to `tempFolder`, then
-`GISRed.ReplaceTemporalFiles(queriesFolder, tempFolder)` copies in-place to
-`projectDir/Queries/`.
+DLL writes to its work folder and copies in-place to `projectDir` on the commit result, like any
+other network edit; Python then moves the sector files to `projectDir/Queries/`.
 `openTreeLayers()` / `openIsolatedSegmentsLayers()` → `_tryReloadExistingLayer()`.
 
 ### Result layers — `ui/analysis/qgisred_results_dock.py`
 
-> **Pending DLL change**: `GISRed.Compute()` already takes a `tempFolder` parameter but
-> ignores it and still writes directly to `projectDir/Results/`.
-
-Current Python side is ready:
-- `simulationProcess()` creates a `QGISRed_compute_*` folder (see §14), calls `GISRed.Compute(projectDir, networkName, tempFolder)`
-- Copies result files from `tempFolder` → `projectDir/Results/` with `shutil.copy2()`
+`GISRed.Compute()` is the one call that still receives a folder from Python, because Python reads it:
+- `simulationProcess()` creates a `QGISRed_compute_*` folder (see §14), calls `GISRed.Compute(projectDir, networkName, resultsFolder)`
+- Copies result files from that folder → `projectDir/Results/` with `shutil.copy2()`, with the canvases frozen
 - `openLayerResults()` reloads existing layers via `_tryReloadExistingLayer()` or opens fresh
 
 `openAllResults()` calls `openAllResultsProcess()` **directly** (no remove step).
@@ -313,7 +310,6 @@ processCsharpResult(b, ...)
   └─ if any flag set:
        layerOperationInProgress = True
        onOpenLayers()  OR  runOpenTemporaryFiles()
-         ├─ GISRed.ReplaceTemporalFiles(projectDir, tempFolder)
          ├─ move *_Issues.* → Issues/          [if hasToOpenIssuesLayers]
          ├─ openElementLayers() + setExtent()  [if hasToOpenNewLayers]
          ├─ openIssuesLayers()                 [if hasToOpenIssuesLayers]
@@ -406,8 +402,10 @@ This mechanism was **removed** because:
 
 ## 11. Adding a new DLL operation — checklist
 
-1. DLL writes output to `tempFolder` (third parameter), not directly to `projectDir`.
-2. Python copies files from `tempFolder` → final destination with `shutil.copy2()` + `os.remove()`.
+1. DLL writes output to the work folder (`TemporalFolder` in `NativeAOT.cs`), not directly to `projectDir`.
+   The export wraps its result in `CommittedToNative`, so a commit result copies it into `projectDir`
+   in-place; a regression test fails if an export that uses the folder does not.
+2. Python moves derived files (Issues, Queries) to their subfolder with `shutil.copy2()` + `os.remove()`.
 3. Call the appropriate `open*Layers()` method — it uses `_tryReloadExistingLayer()` internally.
 4. Do **not** call `removeLayers()` / `removeMapLayer()` before step 2.
 5. Do **not** use `runTask(remove..., open...)` — call the open method directly.
@@ -671,7 +669,7 @@ Each QGIS session creates its own folders under `%TEMP%`, all through
 | Folder | Created by | Holds | Removed |
 |---|---|---|---|
 | `QGISRed_dll_*` | `copyDependencies()` | Copy of the DLLs that `ctypes` loads, so the originals (installed or rebuilt during development) stay free | Never by the session that loaded it; see below |
-| `QGISRed_work_*` | `initGui()` → `self.tempFolder` | Scratch output the DLL writes (imports, validations, default values…) | `unload()` |
+| `QGISRed_work_*` | The DLL, on first use (`SessionTempFolder.cs`) | Scratch output the DLL writes (imports, validations, default values…) | `unload()` → `GISRed.TemporalFolderRelease()` |
 | `QGISRed_compute_*` | `simulationProcess()` | Output of one `GISRed.Compute()` run | `finally` of that run |
 
 ### Why the DLL folder outlives its session
@@ -684,8 +682,9 @@ deleted by a later session.
 
 ### How the cleanup knows a folder is free
 
-`createSessionTempFolder()` writes `<folder>.owner` next to the folder, holding the PID of
-the QGIS process. It sits beside the folder, never inside it: the work and compute folders
+`createSessionTempFolder()` (and `SessionTempFolder.Create` in the DLL, for the work folder:
+keep the `QGISRed_work_` prefix and the `.owner` format in sync; `SessionTempFolderTests` pins
+them) writes `<folder>.owner` next to the folder, holding the PID of the QGIS process. It sits beside the folder, never inside it: the work and compute folders
 are copied file by file (`os.listdir`) into the project, and a marker inside would end up in
 `Results/`.
 
