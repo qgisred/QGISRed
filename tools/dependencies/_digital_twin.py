@@ -14,92 +14,85 @@ def _decode_text(binary):
 
 class QGISRedDigitalTwinMixin:
     @staticmethod
-    def AddConnection(projectFolder, networkName, tempFolder, pipePoints):
+    def AddConnection(projectFolder, networkName, pipePoints):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)
-        tempFolder = _encode(tempFolder)
         pipePoints = _encode(pipePoints)
 
         mydll = _load_dll()
-        mydll.AddConnection.argtypes = (c_char_p, c_char_p, c_char_p, c_char_p)
+        mydll.AddConnection.argtypes = (c_char_p, c_char_p, c_char_p)
         mydll.AddConnection.restype = c_char_p
-        b = mydll.AddConnection(projectFolder, networkName, tempFolder, pipePoints)
+        b = mydll.AddConnection(projectFolder, networkName, pipePoints)
         return _to_string(b)
 
     @staticmethod
-    def AddConnections(projectFolder, networkName, asNode, tempFolder):
+    def AddConnections(projectFolder, networkName, asNode):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)
         asNode = _encode(asNode)
-        tempFolder = _encode(tempFolder)
 
         mydll = _load_dll()
-        mydll.AddConnections.argtypes = (c_char_p, c_char_p, c_char_p, c_char_p)
+        mydll.AddConnections.argtypes = (c_char_p, c_char_p, c_char_p)
         mydll.AddConnections.restype = c_char_p
-        b = mydll.AddConnections(projectFolder, networkName, asNode, tempFolder)
+        b = mydll.AddConnections(projectFolder, networkName, asNode)
         return _to_string(b)
 
     @staticmethod
-    def AddIsolationValve(projectFolder, networkName, tempFolder, point):
+    def AddIsolationValve(projectFolder, networkName, point):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)
-        tempFolder = _encode(tempFolder)
         point = _encode(point)
 
         mydll = _load_dll()
-        mydll.AddIsolationValve.argtypes = (c_char_p, c_char_p, c_char_p, c_char_p)
+        mydll.AddIsolationValve.argtypes = (c_char_p, c_char_p, c_char_p)
         mydll.AddIsolationValve.restype = c_char_p
-        b = mydll.AddIsolationValve(projectFolder, networkName, tempFolder, point)
+        b = mydll.AddIsolationValve(projectFolder, networkName, point)
         return _to_string(b)
 
     @staticmethod
-    def AddMeter(projectFolder, networkName, tempFolder, point, metertype):
+    def AddMeter(projectFolder, networkName, point, metertype):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)
-        tempFolder = _encode(tempFolder)
         point = _encode(point)
         metertype = _encode(metertype)
 
         mydll = _load_dll()
-        mydll.AddMeter.argtypes = (c_char_p, c_char_p, c_char_p, c_char_p, c_char_p)
+        mydll.AddMeter.argtypes = (c_char_p, c_char_p, c_char_p, c_char_p)
         mydll.AddMeter.restype = c_char_p
-        b = mydll.AddMeter(projectFolder, networkName, tempFolder, point, metertype)
+        b = mydll.AddMeter(projectFolder, networkName, point, metertype)
         return _to_string(b)
 
     @staticmethod
-    def LoadReadings(projectFolder, networkName, tempFolder):
+    def LoadReadings(projectFolder, networkName):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)
-        tempFolder = _encode(tempFolder)
 
         mydll = _load_dll()
-        mydll.LoadReadings.argtypes = (c_char_p, c_char_p, c_char_p)
+        mydll.LoadReadings.argtypes = (c_char_p, c_char_p)
         mydll.LoadReadings.restype = c_char_p
-        b = mydll.LoadReadings(projectFolder, networkName, tempFolder)
+        b = mydll.LoadReadings(projectFolder, networkName)
         return _to_string(b)
 
     @staticmethod
-    def LoadScada(projectFolder, networkName, tempFolder):
+    def LoadScada(projectFolder, networkName):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)
-        tempFolder = _encode(tempFolder)
 
         mydll = _load_dll()
-        mydll.LoadScada.argtypes = (c_char_p, c_char_p, c_char_p)
+        mydll.LoadScada.argtypes = (c_char_p, c_char_p)
         mydll.LoadScada.restype = c_char_p
-        b = mydll.LoadScada(projectFolder, networkName, tempFolder)
+        b = mydll.LoadScada(projectFolder, networkName)
         return _to_string(b)
 
     @staticmethod
-    def ManageFieldData(projectFolder, networkName, tempFolder):
+    def ManageFieldData(projectFolder, networkName):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)
-        tempFolder = _encode(tempFolder)
 
         mydll = _load_dll()
-        mydll.ManageFieldData.argtypes = (c_char_p, c_char_p, c_char_p)
+        mydll.ManageFieldData.argtypes = (c_char_p, c_char_p)
         mydll.ManageFieldData.restype = c_char_p
-        b = mydll.ManageFieldData(projectFolder, networkName, tempFolder)
+        b = mydll.ManageFieldData(projectFolder, networkName)
         return _to_string(b)
 
     @staticmethod
@@ -142,13 +135,12 @@ class QGISRedDigitalTwinMixin:
         return _decode_text(b)
 
     @staticmethod
-    def SetInitialStatusPipes(projectFolder, networkName, tempFolder):
+    def SetInitialStatusPipes(projectFolder, networkName):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)
-        tempFolder = _encode(tempFolder)
 
         mydll = _load_dll()
-        mydll.SetInitialStatusPipes.argtypes = (c_char_p, c_char_p, c_char_p)
+        mydll.SetInitialStatusPipes.argtypes = (c_char_p, c_char_p)
         mydll.SetInitialStatusPipes.restype = c_char_p
-        b = mydll.SetInitialStatusPipes(projectFolder, networkName, tempFolder)
+        b = mydll.SetInitialStatusPipes(projectFolder, networkName)
         return _to_string(b)

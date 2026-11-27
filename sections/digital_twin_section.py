@@ -46,7 +46,7 @@ class DigitalTwinSection:
         # Process:
         self.especificComplementaryLayers = ["ServiceConnections"]
         QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
-        resMessage = GISRed.AddConnection(self.ProjectDirectory, self.NetworkName, self.tempFolder, pipePoints)
+        resMessage = GISRed.AddConnection(self.ProjectDirectory, self.NetworkName, pipePoints)
         QApplication.restoreOverrideCursor()
 
         self.processCsharpResult(resMessage, "Service Connection added")
@@ -76,7 +76,7 @@ class DigitalTwinSection:
         # Process
         self.especificComplementaryLayers = ["IsolationValves"]
         QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
-        resMessage = GISRed.AddIsolationValve(self.ProjectDirectory, self.NetworkName, self.tempFolder, point)
+        resMessage = GISRed.AddIsolationValve(self.ProjectDirectory, self.NetworkName, point)
         QApplication.restoreOverrideCursor()
 
         self.processCsharpResult(resMessage, "")
@@ -164,7 +164,7 @@ class DigitalTwinSection:
         # Process
         self.especificComplementaryLayers = ["Meters"]
         QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
-        resMessage = GISRed.AddMeter(self.ProjectDirectory, self.NetworkName, self.tempFolder, point, self.currentMeter)
+        resMessage = GISRed.AddMeter(self.ProjectDirectory, self.NetworkName, point, self.currentMeter)
         QApplication.restoreOverrideCursor()
 
         self.processCsharpResult(resMessage, "")
@@ -182,7 +182,7 @@ class DigitalTwinSection:
         # Process
         self.especificComplementaryLayers = ["ServiceConnections"]
         QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
-        resMessage = GISRed.LoadReadings(self.ProjectDirectory, self.NetworkName, self.tempFolder)
+        resMessage = GISRed.LoadReadings(self.ProjectDirectory, self.NetworkName)
         QApplication.restoreOverrideCursor()
 
         self.processCsharpResult(resMessage, "")
@@ -200,7 +200,7 @@ class DigitalTwinSection:
         # Process
         self.especificComplementaryLayers = ["Meters"]
         QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
-        resMessage = GISRed.LoadScada(self.ProjectDirectory, self.NetworkName, self.tempFolder)
+        resMessage = GISRed.LoadScada(self.ProjectDirectory, self.NetworkName)
         QApplication.restoreOverrideCursor()
 
         self.processCsharpResult(resMessage, "")
@@ -219,7 +219,7 @@ class DigitalTwinSection:
         self.especificComplementaryLayers = ["Meters"]
         while True:
             QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
-            resMessage = GISRed.ManageFieldData(self.ProjectDirectory, self.NetworkName, self.tempFolder)
+            resMessage = GISRed.ManageFieldData(self.ProjectDirectory, self.NetworkName)
             QApplication.restoreOverrideCursor()
 
             if not resMessage.startswith("["):
@@ -249,7 +249,7 @@ class DigitalTwinSection:
         # Process
         self.especificComplementaryLayers = ["IsolationValves"]
         QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
-        resMessage = GISRed.SetInitialStatusPipes(self.ProjectDirectory, self.NetworkName, self.tempFolder)
+        resMessage = GISRed.SetInitialStatusPipes(self.ProjectDirectory, self.NetworkName)
         QApplication.restoreOverrideCursor()
 
         self.processCsharpResult(resMessage, self.tr("The isolation valves do not change the initial status of any pipe"))
@@ -284,7 +284,7 @@ class DigitalTwinSection:
         # Process
         self.especificComplementaryLayers = ["ServiceConnections"]
         QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
-        resMessage = GISRed.AddConnections(self.ProjectDirectory, self.NetworkName, asNode, self.tempFolder)
+        resMessage = GISRed.AddConnections(self.ProjectDirectory, self.NetworkName, asNode)
         QApplication.restoreOverrideCursor()
 
         self.processCsharpResult(resMessage, "No Service Connections to include in the model")
