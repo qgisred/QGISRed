@@ -634,7 +634,7 @@ class ProjectManagementSection:
 
         # Process
         QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
-        resMessage = GISRed.DefaultValues(self.ProjectDirectory, self.NetworkName, self.tempFolder)
+        resMessage = GISRed.DefaultValues(self.ProjectDirectory, self.NetworkName)
         QApplication.restoreOverrideCursor()
 
         if resMessage == "False":
@@ -654,7 +654,7 @@ class ProjectManagementSection:
         # Process
         QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
         projectDir = self.ProjectDirectory if validProject else ""
-        resMessage = GISRed.Materials(projectDir, self.NetworkName, self.tempFolder)
+        resMessage = GISRed.Materials(projectDir, self.NetworkName)
         QApplication.restoreOverrideCursor()
 
         if resMessage == "False":

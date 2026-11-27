@@ -33,15 +33,14 @@ class QGISRedProjectManagementMixin:
         return _to_string(b)
 
     @staticmethod
-    def DefaultValues(projectFolder, networkName, tempFolder):
+    def DefaultValues(projectFolder, networkName):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)
-        tempFolder = _encode(tempFolder)
 
         mydll = _load_dll()
-        mydll.DefaultValues.argtypes = (c_char_p, c_char_p, c_char_p)
+        mydll.DefaultValues.argtypes = (c_char_p, c_char_p)
         mydll.DefaultValues.restype = c_char_p
-        b = mydll.DefaultValues(projectFolder, networkName, tempFolder)
+        b = mydll.DefaultValues(projectFolder, networkName)
         return _to_string(b)
 
     @staticmethod
@@ -56,27 +55,25 @@ class QGISRedProjectManagementMixin:
         return _to_string(b)
 
     @staticmethod
-    def ImportFromInp(projectFolder, networkName, tempFolder, inpFile, epsg):
+    def ImportFromInp(projectFolder, networkName, inpFile, epsg):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)
-        tempFolder = _encode(tempFolder)
         inpFile = _encode(inpFile)
         epsg = _encode(epsg)
 
         mydll = _load_dll()
-        mydll.ImportFromInp.argtypes = (c_char_p, c_char_p, c_char_p, c_char_p, c_char_p)
+        mydll.ImportFromInp.argtypes = (c_char_p, c_char_p, c_char_p, c_char_p)
         mydll.ImportFromInp.restype = c_char_p
-        b = mydll.ImportFromInp(projectFolder, networkName, tempFolder, inpFile, epsg)
+        b = mydll.ImportFromInp(projectFolder, networkName, inpFile, epsg)
         return _to_string(b)
 
     @staticmethod
     def ImportFromShps(
-        projectFolder, networkName, tempFolder, shapes, fields, epsg, tolerance, scLength,
+        projectFolder, networkName, shapes, fields, epsg, tolerance, scLength,
         scMaxDiameter="", scPipeIds=""
     ):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)
-        tempFolder = _encode(tempFolder)
         shapes = _encode(shapes)
         fields = _encode(fields)
         epsg = _encode(epsg)
@@ -87,25 +84,24 @@ class QGISRedProjectManagementMixin:
 
         mydll = _load_dll()
         mydll.ImportFromShps.argtypes = (
-            c_char_p, c_char_p, c_char_p, c_char_p, c_char_p, c_char_p, c_char_p, c_char_p, c_char_p, c_char_p
+            c_char_p, c_char_p, c_char_p, c_char_p, c_char_p, c_char_p, c_char_p, c_char_p, c_char_p
         )
         mydll.ImportFromShps.restype = c_char_p
         b = mydll.ImportFromShps(
-            projectFolder, networkName, tempFolder, shapes, fields, epsg, tolerance, scLength,
+            projectFolder, networkName, shapes, fields, epsg, tolerance, scLength,
             scMaxDiameter, scPipeIds
         )
         return _to_string(b)
 
     @staticmethod
-    def Materials(projectFolder, networkName, tempFolder):
+    def Materials(projectFolder, networkName):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)
-        tempFolder = _encode(tempFolder)
 
         mydll = _load_dll()
-        mydll.Materials.argtypes = (c_char_p, c_char_p, c_char_p)
+        mydll.Materials.argtypes = (c_char_p, c_char_p)
         mydll.Materials.restype = c_char_p
-        b = mydll.Materials(projectFolder, networkName, tempFolder)
+        b = mydll.Materials(projectFolder, networkName)
         return _to_string(b)
 
     @staticmethod

@@ -307,7 +307,7 @@ class QGISRedImportDialog(QDialog, FORM_CLASS):
             self.parent.zoomToFullExtent = True
             epsg = self.crs.authid().replace("EPSG:", "")
             QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
-            resMessage = GISRed.ImportFromInp(self.ProjectDirectory, self.NetworkName, self.parent.tempFolder, self.InpFile, epsg)
+            resMessage = GISRed.ImportFromInp(self.ProjectDirectory, self.NetworkName, self.InpFile, epsg)
             QApplication.restoreOverrideCursor()
             self.parent.ProjectDirectory = self.ProjectDirectory
             self.parent.NetworkName = self.NetworkName
@@ -1298,7 +1298,7 @@ class QGISRedImportDialog(QDialog, FORM_CLASS):
             # Process
             QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
             resMessage = GISRed.ImportFromShps(
-                self.ProjectDirectory, self.NetworkName, self.parent.tempFolder, shapes, fields, epsg, tolerance,
+                self.ProjectDirectory, self.NetworkName, shapes, fields, epsg, tolerance,
                 scLength, scMaxDiameter, scPipeIds
             )
             QApplication.restoreOverrideCursor()
