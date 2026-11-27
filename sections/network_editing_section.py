@@ -51,7 +51,7 @@ class NetworkEditingSection:
             pipePoints = pipePoints + str(p.x()) + ":" + str(p.y()) + ";"
         # Process:
         QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
-        resMessage = GISRed.AddPipe(self.ProjectDirectory, self.NetworkName, self.tempFolder, pipePoints)
+        resMessage = GISRed.AddPipe(self.ProjectDirectory, self.NetworkName, pipePoints)
         QApplication.restoreOverrideCursor()
 
         self.processCsharpResult(resMessage, "Pipe added")
@@ -80,7 +80,7 @@ class NetworkEditingSection:
 
         # Process
         QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
-        resMessage = GISRed.AddTank(self.ProjectDirectory, self.NetworkName, self.tempFolder, point)
+        resMessage = GISRed.AddTank(self.ProjectDirectory, self.NetworkName, point)
         QApplication.restoreOverrideCursor()
 
         self.processCsharpResult(resMessage, "")
@@ -109,7 +109,7 @@ class NetworkEditingSection:
 
         # Process
         QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
-        resMessage = GISRed.AddReservoir(self.ProjectDirectory, self.NetworkName, self.tempFolder, point)
+        resMessage = GISRed.AddReservoir(self.ProjectDirectory, self.NetworkName, point)
         QApplication.restoreOverrideCursor()
 
         self.processCsharpResult(resMessage, "")
@@ -138,7 +138,7 @@ class NetworkEditingSection:
 
         # Process
         QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
-        resMessage = GISRed.InsertValve(self.ProjectDirectory, self.NetworkName, self.tempFolder, point)
+        resMessage = GISRed.InsertValve(self.ProjectDirectory, self.NetworkName, point)
         QApplication.restoreOverrideCursor()
 
         self.processCsharpResult(resMessage, "")
@@ -167,7 +167,7 @@ class NetworkEditingSection:
 
         # Process
         QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
-        resMessage = GISRed.InsertPump(self.ProjectDirectory, self.NetworkName, self.tempFolder, point)
+        resMessage = GISRed.InsertPump(self.ProjectDirectory, self.NetworkName, point)
         QApplication.restoreOverrideCursor()
 
         self.processCsharpResult(resMessage, "")
@@ -282,7 +282,7 @@ class NetworkEditingSection:
         # Process
         self.especificComplementaryLayers = ["ServiceConnections"]
         QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
-        resMessage = GISRed.ReverseLink(self.ProjectDirectory, self.NetworkName, self.tempFolder, pointText, ids)
+        resMessage = GISRed.ReverseLink(self.ProjectDirectory, self.NetworkName, pointText, ids)
         QApplication.restoreOverrideCursor()
 
         self.processCsharpResult(resMessage, "")
@@ -361,7 +361,7 @@ class NetworkEditingSection:
 
         # Process
         QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
-        resMessage = GISRed.SplitPipe(self.ProjectDirectory, self.NetworkName, self.tempFolder, point)
+        resMessage = GISRed.SplitPipe(self.ProjectDirectory, self.NetworkName, point)
         QApplication.restoreOverrideCursor()
 
         self.processCsharpResult(resMessage, "")
@@ -402,7 +402,7 @@ class NetworkEditingSection:
 
         # Process
         QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
-        resMessage = GISRed.SplitMergeJunction(self.ProjectDirectory, self.NetworkName, self.tempFolder, point1, point2)
+        resMessage = GISRed.SplitMergeJunction(self.ProjectDirectory, self.NetworkName, point1, point2)
         QApplication.restoreOverrideCursor()
 
         self.processCsharpResult(resMessage, "")
@@ -443,7 +443,7 @@ class NetworkEditingSection:
 
         # Process
         QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
-        resMessage = GISRed.CreateReverseTConnection(self.ProjectDirectory, self.NetworkName, self.tempFolder, point1, point2)
+        resMessage = GISRed.CreateReverseTConnection(self.ProjectDirectory, self.NetworkName, point1, point2)
         QApplication.restoreOverrideCursor()
 
         self.processCsharpResult(resMessage, "")
@@ -497,7 +497,7 @@ class NetworkEditingSection:
 
         # Process
         QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
-        resMessage = GISRed.CreateReverseCrossings(self.ProjectDirectory, self.NetworkName, self.tempFolder, point1, tolerance)
+        resMessage = GISRed.CreateReverseCrossings(self.ProjectDirectory, self.NetworkName, point1, tolerance)
         QApplication.restoreOverrideCursor()
 
         self.processCsharpResult(resMessage, "")
@@ -529,7 +529,7 @@ class NetworkEditingSection:
 
         # Process
         QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
-        resMessage = GISRed.MoveValvePump(self.ProjectDirectory, self.NetworkName, self.tempFolder, point1, point2)
+        resMessage = GISRed.MoveValvePump(self.ProjectDirectory, self.NetworkName, point1, point2)
         QApplication.restoreOverrideCursor()
 
         self.processCsharpResult(resMessage, "")
@@ -560,7 +560,7 @@ class NetworkEditingSection:
         # Process
         self.especificComplementaryLayers = ["IsolationValves", "Meters", "ServiceConnections"]
         QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
-        resMessage = GISRed.ChangeStatus(self.ProjectDirectory, self.NetworkName, self.tempFolder, point, ctrlPressed)
+        resMessage = GISRed.ChangeStatus(self.ProjectDirectory, self.NetworkName, point, ctrlPressed)
         QApplication.restoreOverrideCursor()
 
         self.processCsharpResult(resMessage, "")
@@ -618,7 +618,7 @@ class NetworkEditingSection:
         # Process
         self.especificComplementaryLayers = self.getComplementaryLayersOpened()
         QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
-        resMessage = GISRed.RemoveElements(self.ProjectDirectory, self.NetworkName, self.tempFolder, pointText, ids)
+        resMessage = GISRed.RemoveElements(self.ProjectDirectory, self.NetworkName, pointText, ids)
         QApplication.restoreOverrideCursor()
 
         self.processCsharpResult(resMessage, "")
@@ -655,7 +655,7 @@ class NetworkEditingSection:
         if self.gisredDll is None:
             self.gisredDll = GISRed.CreateInstance()
         QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
-        resMessage = GISRed.EditElements(self.gisredDll, self.ProjectDirectory, self.NetworkName, self.tempFolder, point)
+        resMessage = GISRed.EditElements(self.gisredDll, self.ProjectDirectory, self.NetworkName, point)
         QApplication.restoreOverrideCursor()
 
         if resMessage == "Select":
@@ -685,7 +685,7 @@ class NetworkEditingSection:
 
         # Process
         QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
-        resMessage = GISRed.EditPatternsCurves(self.ProjectDirectory, self.NetworkName, self.tempFolder)
+        resMessage = GISRed.EditPatternsCurves(self.ProjectDirectory, self.NetworkName)
         QApplication.restoreOverrideCursor()
 
         self.processCsharpResult(resMessage, "")
@@ -702,7 +702,7 @@ class NetworkEditingSection:
 
         # Process
         QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
-        resMessage = GISRed.EditControls(self.ProjectDirectory, self.NetworkName, self.tempFolder)
+        resMessage = GISRed.EditControls(self.ProjectDirectory, self.NetworkName)
         QApplication.restoreOverrideCursor()
 
         self.processCsharpResult(resMessage, "")
