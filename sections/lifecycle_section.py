@@ -18,9 +18,7 @@ from ..compat import QAction, QGIS_INFO
 
 from .. import resources3x  # noqa: F401  (registers Qt resources)
 from ..tools.utils.qgisred_filesystem_utils import QGISRedFileSystemUtils
-from ..tools.utils.qgisred_temp_folders import (
-    KIND_WORK, createSessionTempFolder, removeSessionTempFolder, removeStaleTempFolders,
-)
+from ..tools.utils.qgisred_temp_folders import removeStaleTempFolders
 from ..tools.qgisred_dependencies import QGISRedDependencies as GISRed
 from ..ui.queries.qgisred_element_explorer_dock import QGISRedElementExplorerDock
 from ..ui.general.qgisred_news_dialog import QGISRedNewsDialog
@@ -219,8 +217,6 @@ class LifecycleSection:
             os.mkdir(self.gplFolder)
         self.gplFile = os.path.join(self.gplFolder, "qgisredprojectlist.gpl")
 
-        # SHPs temporal folder
-        self.tempFolder = createSessionTempFolder(KIND_WORK)
         self.KeyTemp = uuid.uuid4().hex
 
         # Issue layers
@@ -463,10 +459,10 @@ class LifecycleSection:
                 "unregisterStyleDatabaseFromProject failed during unload: %s" % error,
                 "QGISRed", Qgis.MessageLevel.Warning)
 
-        removeSessionTempFolder(self.tempFolder)
-
         with suppress(Exception):
             GISRed.ScenarioCacheInvalidate()
+        with suppress(Exception):
+            GISRed.TemporalFolderRelease()
 
         # Cleanup Docks
         self.cleanupDocks()

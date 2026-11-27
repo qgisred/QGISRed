@@ -9,6 +9,7 @@ import time
 
 TEMP_PREFIX = "QGISRed_"
 KIND_DLL = "dll"
+# Created and removed by the DLL (SessionTempFolder.cs); only the stale cleanup below handles it here.
 KIND_WORK = "work"
 KIND_COMPUTE = "compute"
 

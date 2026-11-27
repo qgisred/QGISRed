@@ -40,6 +40,13 @@ class QGISRedLayerManagementMixin:
         return _to_string(mydll.ScenarioCacheInvalidate())
 
     @staticmethod
+    def TemporalFolderRelease():
+        mydll = _load_dll()
+        mydll.TemporalFolderRelease.argtypes = ()
+        mydll.TemporalFolderRelease.restype = c_char_p
+        return _to_string(mydll.TemporalFolderRelease())
+
+    @staticmethod
     def UpdateMetadata(projectFolder, networkName, layersNames):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)
