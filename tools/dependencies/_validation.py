@@ -2,10 +2,12 @@
 
 from ctypes import c_char_p
 from ._base import _load_dll, _encode, _to_string
+from ._canvas_guard import freezesCanvases
 
 
 class QGISRedValidationMixin:
     @staticmethod
+    @freezesCanvases
     def CheckAlignedVertices(projectFolder, networkName, linkIds):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)
@@ -18,6 +20,7 @@ class QGISRedValidationMixin:
         return _to_string(b)
 
     @staticmethod
+    @freezesCanvases
     def CheckConnectivity(projectFolder, networkName, linesToDelete, step):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)
@@ -55,6 +58,7 @@ class QGISRedValidationMixin:
         return _to_string(b)
 
     @staticmethod
+    @freezesCanvases
     def CheckJoinPipes(projectFolder, networkName):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)
@@ -66,6 +70,7 @@ class QGISRedValidationMixin:
         return _to_string(b)
 
     @staticmethod
+    @freezesCanvases
     def CheckLengths(projectFolder, networkName, tolerance, linkIds):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)
@@ -91,6 +96,7 @@ class QGISRedValidationMixin:
         return _to_string(b)
 
     @staticmethod
+    @freezesCanvases
     def CheckOverlappingElements(projectFolder, networkName, nodeIds, linkIds):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)
@@ -104,6 +110,7 @@ class QGISRedValidationMixin:
         return _to_string(b)
 
     @staticmethod
+    @freezesCanvases
     def CheckTConnections(projectFolder, networkName):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)
@@ -115,6 +122,7 @@ class QGISRedValidationMixin:
         return _to_string(b)
 
     @staticmethod
+    @freezesCanvases
     def Commit(projectFolder, networkName):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)
@@ -126,6 +134,7 @@ class QGISRedValidationMixin:
         return _to_string(b)
 
     @staticmethod
+    @freezesCanvases
     def HydraulicSectors(projectFolder, networkName):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)

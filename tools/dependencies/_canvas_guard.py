@@ -8,6 +8,17 @@ _depth = 0
 _frozen = []
 
 
+def mapCanvasesOf(iface):
+    """Every open 2D map canvas: the main one plus any additional map view."""
+    canvases = []
+    with suppress(AttributeError, TypeError):
+        canvases = list(iface.mapCanvases())
+    main = iface.mapCanvas()
+    if main is not None and main not in canvases:
+        canvases.append(main)
+    return [canvas for canvas in canvases if canvas is not None]
+
+
 def installCanvasGuard(getCanvases):
     """Set the function that returns every open map canvas; None removes the guard."""
     global _getCanvases, _depth, _frozen

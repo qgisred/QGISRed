@@ -2,6 +2,7 @@
 
 from ctypes import c_char_p
 from ._base import _load_dll, _encode, _to_string
+from ._canvas_guard import freezesCanvases
 
 
 class QGISRedProjectManagementMixin:
@@ -33,6 +34,7 @@ class QGISRedProjectManagementMixin:
         return _to_string(b)
 
     @staticmethod
+    @freezesCanvases
     def DefaultValues(projectFolder, networkName):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)
@@ -55,6 +57,7 @@ class QGISRedProjectManagementMixin:
         return _to_string(b)
 
     @staticmethod
+    @freezesCanvases
     def ImportFromInp(projectFolder, networkName, inpFile, epsg):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)
@@ -68,6 +71,7 @@ class QGISRedProjectManagementMixin:
         return _to_string(b)
 
     @staticmethod
+    @freezesCanvases
     def ImportFromShps(
         projectFolder, networkName, shapes, fields, epsg, tolerance, scLength,
         scMaxDiameter="", scPipeIds=""
@@ -94,6 +98,7 @@ class QGISRedProjectManagementMixin:
         return _to_string(b)
 
     @staticmethod
+    @freezesCanvases
     def Materials(projectFolder, networkName):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)

@@ -2,11 +2,13 @@
 
 from ctypes import c_char_p
 from ._base import _load_dll, _encode, _to_string
+from ._canvas_guard import freezesCanvases
 from ._digital_twin import _decode_text
 
 
 class QGISRedToolsMixin:
     @staticmethod
+    @freezesCanvases
     def CalculateLengths(projectFolder, networkName, linkIds):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)
@@ -32,6 +34,7 @@ class QGISRedToolsMixin:
         return _to_string(b)
 
     @staticmethod
+    @freezesCanvases
     def ConvertRoughness(projectFolder, networkName, linkIds):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)
@@ -83,6 +86,7 @@ class QGISRedToolsMixin:
         return _to_string(b)
 
     @staticmethod
+    @freezesCanvases
     def DemandBuilder(
             projectFolder,
             networkName,
@@ -121,6 +125,7 @@ class QGISRedToolsMixin:
         return _to_string(b)
 
     @staticmethod
+    @freezesCanvases
     def DemandSectorBuilder(projectFolder, networkName):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)
@@ -144,6 +149,7 @@ class QGISRedToolsMixin:
         return _decode_text(b)
 
     @staticmethod
+    @freezesCanvases
     def DemandSectors(projectFolder, networkName, options):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)
@@ -156,6 +162,7 @@ class QGISRedToolsMixin:
         return _to_string(b)
 
     @staticmethod
+    @freezesCanvases
     def ElevationInterpolation(projectFolder, networkName, elevationFiles):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)
@@ -180,6 +187,7 @@ class QGISRedToolsMixin:
         return _to_string(b)
 
     @staticmethod
+    @freezesCanvases
     def IsolatedSegments(mydll, projectFolder, networkName, point):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)
@@ -191,6 +199,7 @@ class QGISRedToolsMixin:
         return _to_string(b)
 
     @staticmethod
+    @freezesCanvases
     def ScenarioManager(projectFolder, networkName, ids):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)
@@ -203,6 +212,7 @@ class QGISRedToolsMixin:
         return _to_string(b)
 
     @staticmethod
+    @freezesCanvases
     def SetRoughness(projectFolder, networkName, linkIds):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)
@@ -215,6 +225,7 @@ class QGISRedToolsMixin:
         return _to_string(b)
 
     @staticmethod
+    @freezesCanvases
     def Tree(projectFolder, networkName, point):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)
@@ -227,6 +238,7 @@ class QGISRedToolsMixin:
         return _to_string(b)
 
     @staticmethod
+    @freezesCanvases
     def AutoTree(projectFolder, networkName, treeName, root, functionCostCode, ignoreClosedPipes):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)

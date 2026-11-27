@@ -2,10 +2,12 @@
 
 from ctypes import c_char_p
 from ._base import _load_dll, _encode, _to_string
+from ._canvas_guard import freezesCanvases
 
 
 class QGISRedNetworkEditingMixin:
     @staticmethod
+    @freezesCanvases
     def AddPipe(projectFolder, networkName, pipePoints):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)
@@ -18,6 +20,7 @@ class QGISRedNetworkEditingMixin:
         return _to_string(b)
 
     @staticmethod
+    @freezesCanvases
     def AddReservoir(projectFolder, networkName, point):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)
@@ -30,6 +33,7 @@ class QGISRedNetworkEditingMixin:
         return _to_string(b)
 
     @staticmethod
+    @freezesCanvases
     def AddTank(projectFolder, networkName, point):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)
@@ -42,6 +46,7 @@ class QGISRedNetworkEditingMixin:
         return _to_string(b)
 
     @staticmethod
+    @freezesCanvases
     def ChangeStatus(projectFolder, networkName, point, ctrlPressed):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)
@@ -55,6 +60,7 @@ class QGISRedNetworkEditingMixin:
         return _to_string(b)
 
     @staticmethod
+    @freezesCanvases
     def CreateReverseCrossings(projectFolder, networkName, point1, tolerance):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)
@@ -68,6 +74,7 @@ class QGISRedNetworkEditingMixin:
         return _to_string(b)
 
     @staticmethod
+    @freezesCanvases
     def CreateReverseTConnection(projectFolder, networkName, point1, point2):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)
@@ -81,6 +88,7 @@ class QGISRedNetworkEditingMixin:
         return _to_string(b)
 
     @staticmethod
+    @freezesCanvases
     def EditControls(projectFolder, networkName):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)
@@ -92,6 +100,7 @@ class QGISRedNetworkEditingMixin:
         return _to_string(b)
 
     @staticmethod
+    @freezesCanvases
     def EditElements(mydll, projectFolder, networkName, point):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)
@@ -103,6 +112,7 @@ class QGISRedNetworkEditingMixin:
         return _to_string(b)
 
     @staticmethod
+    @freezesCanvases
     def EditPatternsCurves(projectFolder, networkName):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)
@@ -114,6 +124,7 @@ class QGISRedNetworkEditingMixin:
         return _to_string(b)
 
     @staticmethod
+    @freezesCanvases
     def InsertPump(projectFolder, networkName, point):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)
@@ -126,6 +137,7 @@ class QGISRedNetworkEditingMixin:
         return _to_string(b)
 
     @staticmethod
+    @freezesCanvases
     def InsertValve(projectFolder, networkName, point):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)
@@ -138,6 +150,7 @@ class QGISRedNetworkEditingMixin:
         return _to_string(b)
 
     @staticmethod
+    @freezesCanvases
     def MoveValvePump(projectFolder, networkName, point1, point2):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)
@@ -151,6 +164,7 @@ class QGISRedNetworkEditingMixin:
         return _to_string(b)
 
     @staticmethod
+    @freezesCanvases
     def RemoveElements(projectFolder, networkName, point, ids):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)
@@ -164,6 +178,7 @@ class QGISRedNetworkEditingMixin:
         return _to_string(b)
 
     @staticmethod
+    @freezesCanvases
     def ReverseLink(projectFolder, networkName, point, linkIds):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)
@@ -177,6 +192,7 @@ class QGISRedNetworkEditingMixin:
         return _to_string(b)
 
     @staticmethod
+    @freezesCanvases
     def SplitMergeJunction(projectFolder, networkName, point1, point2):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)
@@ -190,6 +206,7 @@ class QGISRedNetworkEditingMixin:
         return _to_string(b)
 
     @staticmethod
+    @freezesCanvases
     def SplitPipe(projectFolder, networkName, point):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)

@@ -2,10 +2,12 @@
 
 from ctypes import c_char_p
 from ._base import _load_dll, _encode, _to_string
+from ._canvas_guard import freezesCanvases
 
 
 class QGISRedAnalysisMixin:
     @staticmethod
+    @freezesCanvases
     def AnalysisOptions(projectFolder, networkName):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)

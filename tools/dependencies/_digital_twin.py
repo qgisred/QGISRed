@@ -3,6 +3,7 @@
 import locale
 from ctypes import c_char_p
 from ._base import _load_dll, _encode, _to_string
+from ._canvas_guard import freezesCanvases
 
 
 def _decode_text(binary):
@@ -14,6 +15,7 @@ def _decode_text(binary):
 
 class QGISRedDigitalTwinMixin:
     @staticmethod
+    @freezesCanvases
     def AddConnection(projectFolder, networkName, pipePoints):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)
@@ -26,6 +28,7 @@ class QGISRedDigitalTwinMixin:
         return _to_string(b)
 
     @staticmethod
+    @freezesCanvases
     def AddConnections(projectFolder, networkName, asNode):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)
@@ -38,6 +41,7 @@ class QGISRedDigitalTwinMixin:
         return _to_string(b)
 
     @staticmethod
+    @freezesCanvases
     def AddIsolationValve(projectFolder, networkName, point):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)
@@ -50,6 +54,7 @@ class QGISRedDigitalTwinMixin:
         return _to_string(b)
 
     @staticmethod
+    @freezesCanvases
     def AddMeter(projectFolder, networkName, point, metertype):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)
@@ -63,6 +68,7 @@ class QGISRedDigitalTwinMixin:
         return _to_string(b)
 
     @staticmethod
+    @freezesCanvases
     def LoadReadings(projectFolder, networkName):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)
@@ -74,6 +80,7 @@ class QGISRedDigitalTwinMixin:
         return _to_string(b)
 
     @staticmethod
+    @freezesCanvases
     def LoadScada(projectFolder, networkName):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)
@@ -85,6 +92,7 @@ class QGISRedDigitalTwinMixin:
         return _to_string(b)
 
     @staticmethod
+    @freezesCanvases
     def ManageFieldData(projectFolder, networkName):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)
@@ -135,6 +143,7 @@ class QGISRedDigitalTwinMixin:
         return _decode_text(b)
 
     @staticmethod
+    @freezesCanvases
     def SetInitialStatusPipes(projectFolder, networkName):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)

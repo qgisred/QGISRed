@@ -139,3 +139,73 @@ def test_aDeletedCanvas_doesNotStopTheRelease():
     call()
 
     assert other.frozen is False
+
+
+def test_mapCanvasesOf_listsTheAdditionalViewsAndTheMainOneOnce():
+    from unittest.mock import MagicMock
+    from QGISRed.tools.dependencies._canvas_guard import mapCanvasesOf
+
+    main, extra = object(), object()
+    iface = MagicMock()
+    iface.mapCanvases.return_value = [extra, main]
+    iface.mapCanvas.return_value = main
+
+    assert mapCanvasesOf(iface) == [extra, main]
+
+
+def test_mapCanvasesOf_withoutAdditionalViewsUsesTheMainCanvas():
+    from QGISRed.tools.dependencies._canvas_guard import mapCanvasesOf
+
+    class Iface:
+        def mapCanvas(self):
+            return "main"
+
+    assert mapCanvasesOf(Iface()) == ["main"]
+
+
+WRITING_CALLS = {
+    "_analysis": ["AnalysisOptions"],
+    "_digital_twin": ["AddConnection", "AddConnections", "AddIsolationValve", "AddMeter", "LoadReadings",
+                      "LoadScada", "ManageFieldData", "SetInitialStatusPipes"],
+    "_network_editing": ["AddPipe", "AddReservoir", "AddTank", "ChangeStatus", "CreateReverseCrossings",
+                         "CreateReverseTConnection", "EditControls", "EditElements", "EditPatternsCurves",
+                         "InsertPump", "InsertValve", "MoveValvePump", "RemoveElements", "ReverseLink",
+                         "SplitMergeJunction", "SplitPipe"],
+    "_project_management": ["DefaultValues", "ImportFromInp", "ImportFromShps", "Materials"],
+    "_tools": ["CalculateLengths", "ConvertRoughness", "DemandBuilder", "DemandSectorBuilder", "DemandSectors",
+               "ElevationInterpolation", "IsolatedSegments", "ScenarioManager", "SetRoughness", "Tree", "AutoTree"],
+    "_validation": ["CheckAlignedVertices", "CheckConnectivity", "CheckJoinPipes", "CheckLengths",
+                    "CheckOverlappingElements", "CheckTConnections", "Commit", "HydraulicSectors"],
+}
+
+READING_CALLS = {
+    "_analysis": ["Compute", "ExportToInp"],
+    "_digital_twin": ["GetFieldDataSignals", "GetFieldDataValues"],
+    "_tools": ["CheckDemandSectorTheme", "DemandSectorsIdentify", "GetDemandSectorThemes"],
+    "_validation": ["CheckDiameters", "CheckInstallationDates", "CheckMaterials"],
+}
+
+
+def _mixin(moduleName):
+    import importlib
+    module = importlib.import_module("QGISRed.tools.dependencies." + moduleName)
+    return next(value for name, value in vars(module).items()
+                if name.startswith("QGISRed") and name.endswith("Mixin") and isinstance(value, type))
+
+
+@pytest.mark.parametrize("moduleName, names", sorted(WRITING_CALLS.items()))
+def test_everyCallThatWritesTheProjectFreezesTheCanvases(moduleName, names):
+    mixin = _mixin(moduleName)
+
+    unguarded = [name for name in names if not hasattr(getattr(mixin, name), "__wrapped__")]
+
+    assert unguarded == []
+
+
+@pytest.mark.parametrize("moduleName, names", sorted(READING_CALLS.items()))
+def test_callsThatDoNotOverwriteProjectFilesAreNotGuarded(moduleName, names):
+    mixin = _mixin(moduleName)
+
+    guarded = [name for name in names if hasattr(getattr(mixin, name), "__wrapped__")]
+
+    assert guarded == []

@@ -20,6 +20,7 @@ from .. import resources3x  # noqa: F401  (registers Qt resources)
 from ..tools.utils.qgisred_filesystem_utils import QGISRedFileSystemUtils
 from ..tools.utils.qgisred_temp_folders import removeStaleTempFolders
 from ..tools.qgisred_dependencies import QGISRedDependencies as GISRed
+from ..tools.dependencies._canvas_guard import installCanvasGuard, mapCanvasesOf
 from ..ui.queries.qgisred_element_explorer_dock import QGISRedElementExplorerDock
 from ..ui.general.qgisred_news_dialog import QGISRedNewsDialog
 from ..tools.utils.qgisred_stale_layer_manager import StaleLayerManager
@@ -177,6 +178,7 @@ class LifecycleSection:
 
     def initGui(self):
         """Create the menu entries and toolbar icons inside the QGIS GUI."""
+        installCanvasGuard(lambda: mapCanvasesOf(self.iface))
         self.addGeneralMenu()
         self.addProjectMenu()
         self.addEditMenu()
@@ -459,6 +461,7 @@ class LifecycleSection:
                 "unregisterStyleDatabaseFromProject failed during unload: %s" % error,
                 "QGISRed", Qgis.MessageLevel.Warning)
 
+        installCanvasGuard(None)
         with suppress(Exception):
             GISRed.ScenarioCacheInvalidate()
         with suppress(Exception):
