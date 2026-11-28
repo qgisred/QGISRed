@@ -1022,6 +1022,7 @@ class ToolsSection:
     """Tree"""
 
     def runTree(self, point):
+        self.endPendingSelect()
         if not self.checkDependencies():
             return
         # Validations
@@ -1076,6 +1077,7 @@ class ToolsSection:
             return
         if resMessage == "Select":
             self.selectPointToTree()
+            self.beginPendingSelect("treeNode", lambda: self.runTree(False))
             return
         if resMessage.startswith("removeTree^"):
             treeName = resMessage.split("^", 1)[1]

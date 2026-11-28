@@ -637,6 +637,7 @@ class NetworkEditingSection:
         # Guard against calls during shutdown
         if self.isUnloading:
             return
+        self.endPendingSelect()
         if not self.checkDependencies():
             return
         # Validations
@@ -660,6 +661,7 @@ class NetworkEditingSection:
 
         if resMessage == "Select":
             self.blockLayers(True)
+            self.beginPendingSelect("pointElement", lambda: self.runProperties(""))
         elif resMessage.startswith("["):
             self.blockLayers(True)
             comp = resMessage.split("]")

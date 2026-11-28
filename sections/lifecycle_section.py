@@ -301,6 +301,8 @@ class LifecycleSection:
         # Drops the focusChanged / mapToolSet connections and the whole owner
         # registry in one go; the docks recreated afterwards register again.
         with suppress(Exception):
+            self.endPendingSelect()
+        with suppress(Exception):
             self.highlightManager.shutdown()
         docks_to_clean = []
         if self.ResultDockwidget is not None:

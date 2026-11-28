@@ -713,3 +713,17 @@ towards keeping a folder, never towards deleting one in use.
 Do not reintroduce a registry written in `unload()` (the old `dllTempFolders.dat`): it
 missed every session that ended without `unload()`, which is how `%TEMP%` piled up dozens of
 DLL copies (~110 MB each). A leftover `dllTempFolders.dat` is deleted on start.
+
+## 15. Picking on the map in the middle of Properties or Tree
+
+`EditElements` (Properties) and `Tree` return `"Select"` and the DLL keeps their state (working scenario,
+dialog size, view model) in statics until the call comes back with the picked point. Nothing runs in the DLL
+meanwhile, but another QGISRed tool could, and it would read or write the project under that state.
+
+`PendingSelectSection` closes that gap: `beginPendingSelect(toolKey, reopen)` disables every action in
+`self.actions` except the one of the select tool, and `endPendingSelect()` puts back only what it disabled. It is
+called when the DLL answers `"Select"` and ended at the start of `runProperties` / `runTree`, whichever
+way they are reached. If the user leaves the select tool for another map tool (`mapToolSet`), the dialog is
+reopened with an empty point (`runProperties("")`, `runTree(False)`): the DLL still has its state.
+
+A new multi-call dialog that waits for a pick must do the same.
