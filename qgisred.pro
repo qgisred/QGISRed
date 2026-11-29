@@ -13,6 +13,8 @@ SOURCES = qgisred.py \
           sections/utils_section.py \
           sections/profile_section.py \
           sections/flow_paths_section.py \
+          sections/featured_values_section.py \
+          ui/analysis/qgisred_featuredvalues_dialog.py \
           ui/analysis/qgisred_profile_dock.py \
           ui/analysis/qgisred_profile_plot.py \
           ui/analysis/qgisred_profile_chart_options_dialog.py \
