@@ -3290,7 +3290,7 @@ Deseja verificá-los novamente?</translation>
     <message>
         <location filename="../sections/menu_section.py" line="717"/>
         <source>Demand sector builder (new version)...</source>
-        <translation type="unfinished"></translation>
+        <translation>Construtor de setores de consumo (nova versão)...</translation>
     </message>
     <message>
         <location filename="../sections/menu_section.py" line="880"/>
@@ -8492,12 +8492,12 @@ Não é possível aplicar as alterações.</translation>
     <message>
         <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="2105"/>
         <source>Text files (*.txt)</source>
-        <translation type="unfinished"></translation>
+        <translation>Arquivos de texto (*.txt)</translation>
     </message>
     <message>
         <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="2249"/>
         <source>CSV Files (*.csv)</source>
-        <translation type="unfinished"></translation>
+        <translation>Arquivos CSV (*.csv)</translation>
     </message>
 </context>
 <context>
@@ -11483,6 +11483,11 @@ Não é possível aplicar as alterações.</translation>
         <source>Any elevation has been estimated</source>
         <translation>Nenhuma cota foi estimada</translation>
     </message>
+    <message>
+        <location filename="../sections/tools_section.py" line="359"/>
+        <source>The project has no flow or level meters, so the demand sectors cannot be identified.</source>
+        <translation>O projeto não tem medidores de vazão nem sensores de nível, portanto não é possível identificar os setores de consumo.</translation>
+    </message>
 </context>
 <context>
     <name>UnitAbbreviations</name>
@@ -12511,6 +12516,94 @@ Não é possível aplicar as alterações.</translation>
         <location filename="../sections/featured_values_section.py" line="1"/>
         <source>Bookmark '%1' created.</source>
         <translation>Marcador '%1' criado.</translation>
+    </message>
+</context>
+<context>
+    <name>QGISRedDemandSectorsDialog</name>
+    <message>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="22"/>
+        <source>Demand sectors</source>
+        <translation>Setores de consumo</translation>
+    </message>
+    <message>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="33"/>
+        <source>Identification</source>
+        <translation>Identificação</translation>
+    </message>
+    <message>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="34"/>
+        <source>Analysis</source>
+        <translation>Análise</translation>
+    </message>
+    <message>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="39"/>
+        <source>Create sectors</source>
+        <translation>Criar setores</translation>
+    </message>
+    <message>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="40"/>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="54"/>
+        <source>The sectors are delimited by the active flow meters, counters and level sensors.</source>
+        <translation>Os setores são delimitados pelos medidores de vazão, hidrômetros e sensores de nível ativos.</translation>
+    </message>
+    <message>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="65"/>
+        <source>Demand below which a sector is Z (l/s)</source>
+        <translation>Consumo abaixo do qual um setor é Z (l/s)</translation>
+    </message>
+    <message>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="69"/>
+        <source>Sector</source>
+        <translation>Setor</translation>
+    </message>
+    <message>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="69"/>
+        <source>Type</source>
+        <translation>Tipo</translation>
+    </message>
+    <message>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="69"/>
+        <source>Nodes</source>
+        <translation>Nós</translation>
+    </message>
+    <message>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="69"/>
+        <source>Links</source>
+        <translation>Trechos</translation>
+    </message>
+    <message>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="69"/>
+        <source>Meters</source>
+        <translation>Medidores</translation>
+    </message>
+    <message>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="69"/>
+        <source>Demand (l/s)</source>
+        <translation>Consumo (l/s)</translation>
+    </message>
+    <message>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="89"/>
+        <source>Z (no demand)</source>
+        <translation>Z (sem consumo)</translation>
+    </message>
+    <message>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="91"/>
+        <source>Uncontrolled</source>
+        <translation>Sem controle</translation>
+    </message>
+    <message>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="92"/>
+        <source>Valid</source>
+        <translation>Válido</translation>
+    </message>
+    <message>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="104"/>
+        <source>{0} valid sectors, {1} Z sectors and {2} uncontrolled sectors (these are not created). Ignored meters: {3}.</source>
+        <translation>{0} setores válidos, {1} setores Z e {2} setores sem controle (estes não são criados). Medidores ignorados: {3}.</translation>
     </message>
 </context>
 </TS>
