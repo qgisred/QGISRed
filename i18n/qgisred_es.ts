@@ -62,197 +62,197 @@
 <context>
     <name>AnalysisSection</name>
     <message>
-        <location filename="../sections/analysis_section.py" line="1836"/>
+        <location filename="../sections/analysis_section.py" line="1882"/>
         <source>Results file not found. Please run the model.</source>
         <translation>Archivo de resultados no encontrado. Por favor, ejecute el modelo.</translation>
     </message>
     <message>
-        <location filename="../sections/analysis_section.py" line="997"/>
+        <location filename="../sections/analysis_section.py" line="1043"/>
         <source>Junction</source>
         <translation>Unión</translation>
     </message>
     <message>
-        <location filename="../sections/analysis_section.py" line="998"/>
+        <location filename="../sections/analysis_section.py" line="1044"/>
         <source>Tank</source>
         <translation>Depósito</translation>
     </message>
     <message>
-        <location filename="../sections/analysis_section.py" line="999"/>
+        <location filename="../sections/analysis_section.py" line="1045"/>
         <source>Reservoir</source>
         <translation>Embalse</translation>
     </message>
     <message>
-        <location filename="../sections/analysis_section.py" line="1000"/>
+        <location filename="../sections/analysis_section.py" line="1046"/>
         <source>Pipe</source>
         <translation>Tubería</translation>
     </message>
     <message>
-        <location filename="../sections/analysis_section.py" line="1001"/>
+        <location filename="../sections/analysis_section.py" line="1047"/>
         <source>Valve</source>
         <translation>Válvula</translation>
     </message>
     <message>
-        <location filename="../sections/analysis_section.py" line="1002"/>
+        <location filename="../sections/analysis_section.py" line="1048"/>
         <source>Pump</source>
         <translation>Bomba</translation>
     </message>
     <message>
-        <location filename="../sections/analysis_section.py" line="1736"/>
+        <location filename="../sections/analysis_section.py" line="1782"/>
         <source>Closed</source>
         <translation>Cerrada</translation>
     </message>
     <message>
-        <location filename="../sections/analysis_section.py" line="1736"/>
+        <location filename="../sections/analysis_section.py" line="1782"/>
         <source>Active</source>
         <translation>Activa</translation>
     </message>
     <message>
-        <location filename="../sections/analysis_section.py" line="1736"/>
+        <location filename="../sections/analysis_section.py" line="1782"/>
         <source>Open</source>
         <translation>Abierta</translation>
     </message>
     <message>
-        <location filename="../sections/analysis_section.py" line="1940"/>
+        <location filename="../sections/analysis_section.py" line="1986"/>
         <source>Time</source>
         <translation>Instante</translation>
     </message>
     <message>
-        <location filename="../sections/analysis_section.py" line="608"/>
+        <location filename="../sections/analysis_section.py" line="609"/>
         <source>Some issues occurred in the process</source>
         <translation>Ha habido algún error en el proceso</translation>
     </message>
     <message>
-        <location filename="../sections/analysis_section.py" line="606"/>
+        <location filename="../sections/analysis_section.py" line="607"/>
         <source>INP file successfully exported</source>
         <translation>INP exportado exitósamente</translation>
     </message>
     <message>
-        <location filename="../sections/analysis_section.py" line="653"/>
+        <location filename="../sections/analysis_section.py" line="654"/>
         <source>Necessary to have a valid project and no layer on edition.</source>
         <translation>Es necesario tener un proyecto válido y ninguna capa en edición.</translation>
     </message>
     <message>
-        <location filename="../sections/analysis_section.py" line="669"/>
+        <location filename="../sections/analysis_section.py" line="670"/>
         <source>It is necessary to simulate first.</source>
         <translation>Es necesario simular antes.</translation>
     </message>
     <message>
-        <location filename="../sections/analysis_section.py" line="1677"/>
+        <location filename="../sections/analysis_section.py" line="1723"/>
         <source>No network element found at this location.</source>
         <translation>No se ha encontrado ningún elemento de la red en esta ubicación.</translation>
     </message>
     <message>
-        <location filename="../sections/analysis_section.py" line="623"/>
+        <location filename="../sections/analysis_section.py" line="624"/>
         <source>No simulation results found</source>
         <translation>No se han encontrado resultados de simulación</translation>
     </message>
     <message>
-        <location filename="../sections/analysis_section.py" line="1376"/>
+        <location filename="../sections/analysis_section.py" line="1422"/>
         <source>All selected curves will be lost. Continue?</source>
         <translation>Se perderán todas las curvas seleccionadas. ¿Continuar?</translation>
     </message>
     <message>
-        <location filename="../sections/analysis_section.py" line="1720"/>
+        <location filename="../sections/analysis_section.py" line="1766"/>
         <source>Pressure</source>
         <translation>Presión</translation>
     </message>
     <message>
-        <location filename="../sections/analysis_section.py" line="1731"/>
+        <location filename="../sections/analysis_section.py" line="1777"/>
         <source>Flow</source>
         <translation>Caudal</translation>
     </message>
     <message>
-        <location filename="../sections/analysis_section.py" line="1941"/>
+        <location filename="../sections/analysis_section.py" line="1987"/>
         <source>Value</source>
         <translation>Valor</translation>
     </message>
     <message>
-        <location filename="../sections/analysis_section.py" line="1611"/>
+        <location filename="../sections/analysis_section.py" line="1657"/>
         <source>Magnitude</source>
         <translation>Magnitud</translation>
     </message>
     <message>
-        <location filename="../sections/analysis_section.py" line="154"/>
+        <location filename="../sections/analysis_section.py" line="155"/>
         <source>Pipe&apos;s roughness converted</source>
         <translation>Conversión realizada para la rugosidad de las tuberías</translation>
     </message>
     <message>
-        <location filename="../sections/analysis_section.py" line="1376"/>
+        <location filename="../sections/analysis_section.py" line="1422"/>
         <source>Clear selection</source>
         <translation>Limpiar selección</translation>
     </message>
     <message>
-        <location filename="../sections/analysis_section.py" line="1196"/>
+        <location filename="../sections/analysis_section.py" line="1242"/>
         <source>This system variable is already on the chart.</source>
         <translation>Esta variable del sistema ya está en la gráfica.</translation>
     </message>
     <message>
-        <location filename="../sections/analysis_section.py" line="1234"/>
+        <location filename="../sections/analysis_section.py" line="1280"/>
         <source>Could not read the selected system variable.</source>
         <translation>No se pudo leer la variable del sistema seleccionada.</translation>
     </message>
     <message>
-        <location filename="../sections/analysis_section.py" line="2154"/>
+        <location filename="../sections/analysis_section.py" line="2202"/>
         <source>The chart configuration could not be exported.</source>
         <translation>No se pudo exportar la configuración de la gráfica.</translation>
     </message>
     <message>
-        <location filename="../sections/analysis_section.py" line="2156"/>
+        <location filename="../sections/analysis_section.py" line="2204"/>
         <source>Chart configuration exported.</source>
         <translation>Configuración de la gráfica exportada.</translation>
     </message>
     <message>
-        <location filename="../sections/analysis_section.py" line="2270"/>
+        <location filename="../sections/analysis_section.py" line="2318"/>
         <source>Configuration file not found.</source>
         <translation>Archivo de configuración no encontrado.</translation>
     </message>
     <message>
-        <location filename="../sections/analysis_section.py" line="2275"/>
+        <location filename="../sections/analysis_section.py" line="2323"/>
         <source>The chart configuration could not be read.</source>
         <translation>No se pudo leer la configuración de la gráfica.</translation>
     </message>
     <message>
-        <location filename="../sections/analysis_section.py" line="2310"/>
+        <location filename="../sections/analysis_section.py" line="2358"/>
         <source>Chart configuration imported.</source>
         <translation>Configuración de la gráfica importada.</translation>
     </message>
     <message>
-        <location filename="../sections/analysis_section.py" line="1003"/>
+        <location filename="../sections/analysis_section.py" line="1049"/>
         <source>Node</source>
         <translation>Nudo</translation>
     </message>
     <message>
-        <location filename="../sections/analysis_section.py" line="1004"/>
+        <location filename="../sections/analysis_section.py" line="1050"/>
         <source>Link</source>
         <translation>Línea</translation>
     </message>
     <message>
-        <location filename="../sections/analysis_section.py" line="705"/>
+        <location filename="../sections/analysis_section.py" line="707"/>
         <source>Time evolution curves</source>
         <translation>Curvas de evolución temporal</translation>
     </message>
     <message>
-        <location filename="../sections/analysis_section.py" line="1681"/>
+        <location filename="../sections/analysis_section.py" line="1727"/>
         <source>No variable selected in the Results panel.</source>
         <translation>No hay ninguna variable seleccionada en el panel de resultados.</translation>
     </message>
     <message>
-        <location filename="../sections/analysis_section.py" line="1297"/>
+        <location filename="../sections/analysis_section.py" line="1343"/>
         <source>Do you want to keep this chart to reopen it later, or delete it permanently?</source>
         <translation>¿Desea conservar esta gráfica para volver a abrirla más tarde o eliminarla definitivamente?</translation>
     </message>
     <message>
-        <location filename="../sections/analysis_section.py" line="1298"/>
+        <location filename="../sections/analysis_section.py" line="1344"/>
         <source>Keep</source>
         <translation>Conservar</translation>
     </message>
     <message>
-        <location filename="../sections/analysis_section.py" line="1299"/>
+        <location filename="../sections/analysis_section.py" line="1345"/>
         <source>Delete</source>
         <translation>Eliminar</translation>
     </message>
     <message>
-        <location filename="../sections/analysis_section.py" line="760"/>
+        <location filename="../sections/analysis_section.py" line="757"/>
         <source>There are no field data for the plotted curves.</source>
         <translation>No hay datos de campo para las curvas representadas.</translation>
     </message>
@@ -854,17 +854,17 @@
 <context>
     <name>DigitalTwinSection</name>
     <message>
-        <location filename="../sections/digital_twin_section.py" line="243"/>
+        <location filename="../sections/digital_twin_section.py" line="244"/>
         <source>The isolation valves SHP file does not exist</source>
         <translation>El archivo SHP de válvulas de seccionamiento no existe</translation>
     </message>
     <message>
-        <location filename="../sections/digital_twin_section.py" line="267"/>
+        <location filename="../sections/digital_twin_section.py" line="268"/>
         <source>The service connections SHP file does not exist</source>
         <translation>El archivo SHP de acometidas no existe</translation>
     </message>
     <message>
-        <location filename="../sections/digital_twin_section.py" line="254"/>
+        <location filename="../sections/digital_twin_section.py" line="255"/>
         <source>The isolation valves do not change the initial status of any pipe</source>
         <translation>Las válvulas de seccionamiento no modifican el estado inicial de ninguna tubería</translation>
     </message>
@@ -9073,9 +9073,6 @@ No se pueden aplicar los cambios.</translation>
     </message>
 </context>
 <context>
-    <name>QGISRedStatisticsAndPlotsDock</name>
-</context>
-<context>
     <name>QGISRedStatisticsDock</name>
     <message>
         <location filename="../ui/queries/qgisred_statisticsandgraphs_dock.py" line="320"/>
@@ -9691,7 +9688,7 @@ No se pueden aplicar los cambios.</translation>
 <context>
     <name>QGISRedTimeSeriesDock</name>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="1313"/>
+        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="1337"/>
         <source>New chart window</source>
         <translation>Nueva ventana de gráfica</translation>
     </message>
@@ -9701,232 +9698,232 @@ No se pueden aplicar los cambios.</translation>
         <translation>Selección requerida</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="1378"/>
+        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="1407"/>
         <source>Clear all curves</source>
         <translation>Borrar todas las curvas</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="1322"/>
+        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="1346"/>
         <source>Pan</source>
         <translation>Desplazar</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="1330"/>
+        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="1354"/>
         <source>Zoom in</source>
         <translation>Acercar</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="1334"/>
+        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="1358"/>
         <source>Zoom out</source>
         <translation>Alejar</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="1338"/>
+        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="1362"/>
         <source>Zoom to full extent</source>
         <translation>Encuadrar</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="1346"/>
+        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="1375"/>
         <source>Chart options</source>
         <translation>Opciones de la gráfica</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="1326"/>
+        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="1350"/>
         <source>Zoom window</source>
         <translation>Zoom de ventana</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="2298"/>
+        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="2327"/>
         <source>Export chart as image</source>
         <translation>Exportar gráfica como imagen</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="2316"/>
+        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="2345"/>
         <source>Time evolution curves</source>
         <translation>Curvas de evolución temporal</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="2379"/>
+        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="2408"/>
         <source>Export chart points to CSV</source>
         <translation>Exportar puntos de la gráfica a CSV</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="2374"/>
+        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="2403"/>
         <source>No curves to export</source>
         <translation>No hay curvas que exportar</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="1342"/>
+        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="1366"/>
         <source>Sync cursor with results panel</source>
         <translation>Sincronizar cursor con el panel de resultados</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="1350"/>
+        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="1379"/>
         <source>Show/Hide values table</source>
         <translation>Mostrar/Ocultar tabla de valores</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="1915"/>
+        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="1944"/>
         <source>Time of day</source>
         <translation>Hora del día</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="2057"/>
+        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="2086"/>
         <source>Results panel is not available</source>
         <translation>El panel de resultados no está disponible</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="2289"/>
+        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="2318"/>
         <source>PNG image (*.png)</source>
         <translation>Imagen PNG (*.png)</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="2290"/>
+        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="2319"/>
         <source>JPEG image (*.jpg *.jpeg)</source>
         <translation>Imagen JPEG (*.jpg *.jpeg)</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="2291"/>
+        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="2320"/>
         <source>BMP image (*.bmp)</source>
         <translation>Imagen BMP (*.bmp)</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="2292"/>
+        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="2321"/>
         <source>TIFF image (*.tif *.tiff)</source>
         <translation>Imagen TIFF (*.tif *.tiff)</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="2295"/>
+        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="2324"/>
         <source>SVG image (*.svg)</source>
         <translation>Imagen SVG (*.svg)</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="2310"/>
+        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="2339"/>
         <source>SVG export is not available</source>
         <translation>La exportación SVG no está disponible</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="2322"/>
+        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="2351"/>
         <source>The chart image could not be exported</source>
         <translation>No se pudo exportar la imagen de la gráfica</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="2325"/>
+        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="2354"/>
         <source>Chart image exported</source>
         <translation>Imagen de la gráfica exportada</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="1362"/>
+        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="1391"/>
         <source>Copy chart to clipboard</source>
         <translation>Copiar gráfica al portapapeles</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="2281"/>
+        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="2310"/>
         <source>Chart copied to clipboard</source>
         <translation>Gráfica copiada al portapapeles</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="2379"/>
+        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="2408"/>
         <source>CSV file (*.csv)</source>
         <translation>Fichero CSV (*.csv)</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="2395"/>
+        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="2424"/>
         <source>No chart points to export</source>
         <translation>No hay puntos de la gráfica que exportar</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="2407"/>
+        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="2436"/>
         <source>The CSV file could not be exported</source>
         <translation>No se pudo exportar el fichero CSV</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="2410"/>
+        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="2439"/>
         <source>Chart points exported to CSV</source>
         <translation>Puntos de la gráfica exportados a CSV</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="1915"/>
+        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="1944"/>
         <source>Time (h)</source>
         <translation>Instante (h)</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="1912"/>
+        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="1941"/>
         <source>Value</source>
         <translation>Valor</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="1666"/>
+        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="1695"/>
         <source>Copy selection</source>
         <translation>Copiar selección</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="1667"/>
+        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="1696"/>
         <source>Copy entire table</source>
         <translation>Copiar tabla completa</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="1763"/>
+        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="1792"/>
         <source>The values table could not be copied</source>
         <translation>No se pudo copiar la tabla de valores</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="1765"/>
+        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="1794"/>
         <source>Values table copied to clipboard</source>
         <translation>Tabla de valores copiada al portapapeles</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="1773"/>
+        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="1802"/>
         <source>No table selection to copy</source>
         <translation>No hay selección en la tabla para copiar</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="1788"/>
+        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="1817"/>
         <source>No table values to copy</source>
         <translation>No hay valores en la tabla para copiar</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="1383"/>
+        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="1412"/>
         <source>System:</source>
         <translation>Sistema:</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="1415"/>
+        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="1444"/>
         <source>— System variable —</source>
         <translation>— Variable del sistema —</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="1390"/>
+        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="1419"/>
         <source>Add a system-wide variable curve (no map selection needed)</source>
         <translation>Añadir una curva de variable del sistema (sin selección en el mapa)</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="2435"/>
+        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="2464"/>
         <source>Export chart configuration</source>
         <translation>Exportar configuración de la gráfica</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="2492"/>
+        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="2521"/>
         <source>Import chart configuration</source>
         <translation>Importar configuración de la gráfica</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="2492"/>
+        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="2521"/>
         <source>Configuration file (*.cfg)</source>
         <translation>Archivo de configuración (*.cfg)</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="1374"/>
+        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="1403"/>
         <source>Edit chart description</source>
         <translation>Editar descripción de la gráfica</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="2450"/>
+        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="2479"/>
         <source>Chart description</source>
         <translation>Descripción de la gráfica</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="2453"/>
+        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="2482"/>
         <source>Describe the chart content (up to 256 characters):</source>
         <translation>Describa el contenido de la gráfica (hasta 256 caracteres):</translation>
     </message>
@@ -9936,12 +9933,12 @@ No se pueden aplicar los cambios.</translation>
         <translation>QGISRed: Curvas de evolución temporal</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="2210"/>
+        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="2239"/>
         <source>Single period</source>
         <translation>Periodo único</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="1362"/>
+        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="1370"/>
         <source>Show field data over the curves</source>
         <translation>Mostrar los datos de campo sobre las curvas</translation>
     </message>
@@ -10096,472 +10093,472 @@ No se pueden aplicar los cambios.</translation>
 <context>
     <name>TimeSeriesAxisOptionsDialog</name>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="243"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="247"/>
         <source>QGISRed: Chart options</source>
         <translation>QGISRed: Opciones de la gráfica</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="244"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="248"/>
         <source>If you do not click Accept, all changes made will be lost. Continue?</source>
         <translation>Si no se pulsa Aceptar se perderán todos los cambios realizados. ¿Continuar?</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="247"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="251"/>
         <source>Continue</source>
         <translation>Continuar</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="90"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="91"/>
         <source>General</source>
         <translation>General</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="92"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="93"/>
         <source>Axes</source>
         <translation>Ejes</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1156"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1264"/>
         <source>Legend</source>
         <translation>Leyenda</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="96"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="97"/>
         <source>Curves</source>
         <translation>Curvas</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="450"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="454"/>
         <source>Axis X time</source>
         <translation>Eje X tiempo</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="593"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="597"/>
         <source>Axis Y left</source>
         <translation>Eje Y izquierdo</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="594"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="598"/>
         <source>Axis Y right</source>
         <translation>Eje Y derecho</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1227"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1335"/>
         <source>Title</source>
         <translation>Título</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1236"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1344"/>
         <source>Axis title color</source>
         <translation>Color del título del eje</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1231"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1339"/>
         <source>Leave empty for default label</source>
         <translation>Deja vacío para usar la etiqueta por defecto</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1246"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1354"/>
         <source>Scale</source>
         <translation>Escala</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1264"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1372"/>
         <source>Mode:</source>
         <translation>Modo:</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1259"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1367"/>
         <source>Automatic</source>
         <translation>Automática</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1260"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1368"/>
         <source>Fixed (min, max, divisions)</source>
         <translation>Fija (mín, máx, divisiones)</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1344"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1452"/>
         <source>Minimum:</source>
         <translation>Mínimo:</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1345"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1453"/>
         <source>Maximum:</source>
         <translation>Máximo:</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1346"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1454"/>
         <source>Divisions:</source>
         <translation>Divisiones:</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1349"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1457"/>
         <source>Grid</source>
         <translation>Rejilla</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1357"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1465"/>
         <source>Show grid lines for this axis</source>
         <translation>Mostrar líneas de rejilla para este eje</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1419"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1527"/>
         <source>Tick marks and labels</source>
         <translation>Marcas y etiquetas de escala</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="691"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="695"/>
         <source>Font:</source>
         <translation>Fuente:</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="688"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1189"/>
         <source>Size:</source>
         <translation>Tamaño:</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1430"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1538"/>
         <source>Show tick marks outside the axis</source>
         <translation>Mostrar marcas de graduación fuera del eje</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1421"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1529"/>
         <source>Tick color</source>
         <translation>Color de marcas</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1415"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1523"/>
         <source>Color:</source>
         <translation>Color:</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1440"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1548"/>
         <source>Numeric format</source>
         <translation>Formato numérico</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1442"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1550"/>
         <source>Decimal places for Y tick values:</source>
         <translation>Decimales en las marcas Y:</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1437"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1545"/>
         <source>Auto</source>
         <translation>Auto</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1027"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1031"/>
         <source>Plot title</source>
         <translation>Título del gráfico</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1036"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1040"/>
         <source>Plot title color</source>
         <translation>Color del título del gráfico</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1031"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1035"/>
         <source>Leave empty to use the default title</source>
         <translation>Deja vacío para usar el título por defecto</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1046"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1050"/>
         <source>Colors</source>
         <translation>Colores</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1054"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1058"/>
         <source>Widget background</source>
         <translation>Fondo del panel</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1060"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1064"/>
         <source>Widget background:</source>
         <translation>Fondo del panel:</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1062"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1066"/>
         <source>Plot background</source>
         <translation>Fondo del gráfico</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1068"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1072"/>
         <source>Plot background:</source>
         <translation>Fondo del gráfico:</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1071"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1075"/>
         <source>Frame</source>
         <translation>Marco</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1079"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1083"/>
         <source>Frame color</source>
         <translation>Color del marco</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1368"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1476"/>
         <source>Use default</source>
         <translation>Usar valor por defecto</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1412"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1520"/>
         <source>Default</source>
         <translation>Por defecto</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1416"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1524"/>
         <source>Width:</source>
         <translation>Grosor:</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1165"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1273"/>
         <source>Right (outside)</source>
         <translation>Derecha (fuera)</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1166"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1274"/>
         <source>Left (outside)</source>
         <translation>Izquierda (fuera)</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1167"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1275"/>
         <source>Top (outside)</source>
         <translation>Arriba (fuera)</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1168"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1276"/>
         <source>Bottom (outside)</source>
         <translation>Abajo (fuera)</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1174"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1282"/>
         <source>Draw frame</source>
         <translation>Dibujar marco</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1176"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1284"/>
         <source>Fill background</source>
         <translation>Rellenar fondo</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1178"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1286"/>
         <source>Legend background</source>
         <translation>Fondo de la leyenda</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1191"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1299"/>
         <source>Background color:</source>
         <translation>Color de fondo:</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1188"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1296"/>
         <source>Position:</source>
         <translation>Posición:</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1189"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1297"/>
         <source>Symbol size:</source>
         <translation>Tamaño del símbolo:</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="523"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="527"/>
         <source>No curves available.</source>
         <translation>No hay curvas disponibles.</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1593"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1707"/>
         <source>Series</source>
         <translation>Serie</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="554"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="558"/>
         <source>Select curve</source>
         <translation>Seleccionar curva</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="574"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="578"/>
         <source>Magnitude:</source>
         <translation>Magnitud:</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="576"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="580"/>
         <source>Curve:</source>
         <translation>Curva:</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="681"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="685"/>
         <source>Name:</source>
         <translation>Nombre:</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="694"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="698"/>
         <source>Line style</source>
         <translation>Estilo de línea</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="360"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="364"/>
         <source>Line:</source>
         <translation>Trazo:</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="707"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="711"/>
         <source>Markers</source>
         <translation>Marcadores</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="404"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="408"/>
         <source>Symbol:</source>
         <translation>Símbolo:</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="349"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="353"/>
         <source>Curve color</source>
         <translation>Color de la curva</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="623"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="627"/>
         <source>Solid</source>
         <translation>Sólida</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="624"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="628"/>
         <source>Dashed</source>
         <translation>Discontinua</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="625"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="629"/>
         <source>Dotted</source>
         <translation>Punteada</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="626"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="630"/>
         <source>Dash-dot</source>
         <translation>Guion-punto</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="651"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1160"/>
         <source>Circle</source>
         <translation>Círculo</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="652"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1161"/>
         <source>Square</source>
         <translation>Cuadrado</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="653"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1162"/>
         <source>Triangle</source>
         <translation>Triángulo</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="654"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1163"/>
         <source>Diamond</source>
         <translation>Rombo</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="655"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1164"/>
         <source>Cross</source>
         <translation>Cruz</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="393"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="397"/>
         <source>Marker color</source>
         <translation>Color del marcador</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="661"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="665"/>
         <source>Hollow</source>
         <translation>Hueco</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="663"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="667"/>
         <source>Show step point values as text</source>
         <translation>Mostrar valores de puntos de paso como texto</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="634"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="638"/>
         <source>Normal</source>
         <translation>Normal</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="635"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="639"/>
         <source>Dimmed</source>
         <translation>Atenuada</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="636"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="640"/>
         <source>Highlighted</source>
         <translation>Resaltada</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1449"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1557"/>
         <source>Time format</source>
         <translation>Formato de hora</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="530"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="534"/>
         <source>Magnitude</source>
         <translation>Magnitud</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="107"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="110"/>
         <source>Accept</source>
         <translation>Aceptar</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="111"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="114"/>
         <source>Live update</source>
         <translation>Actualización en directo</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="589"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="593"/>
         <source>Y axis</source>
         <translation>Eje Y</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1453"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1561"/>
         <source>Show only hours</source>
         <translation>Mostrar solo horas</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1386"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1494"/>
         <source>Grid color</source>
         <translation>Color de la cuadrícula</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="97"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="99"/>
         <source>Field data</source>
         <translation>Datos de campo</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1150"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1151"/>
         <source>Field data markers</source>
         <translation>Marcadores de datos de campo</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1174"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1173"/>
         <source>Same as the curve</source>
         <translation>Igual que la curva</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1175"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1173"/>
         <source>Field data marker color</source>
         <translation>Color de los marcadores de datos de campo</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1177"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1179"/>
         <source>Fill markers</source>
         <translation>Rellenar marcadores</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1182"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1181"/>
         <source>Soft marker color</source>
         <translation>Color del marcador suavizado</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1183"/>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1181"/>
         <source>Field data marker fill color</source>
         <translation>Color de relleno de los marcadores de datos de campo</translation>
     </message>
@@ -10637,47 +10634,47 @@ No se pueden aplicar los cambios.</translation>
 <context>
     <name>TimeSeriesPlotWidget</name>
     <message>
-        <location filename="../ui/analysis/timeseries_plot_renderer.py" line="1747"/>
+        <location filename="../ui/analysis/timeseries_plot_renderer.py" line="1817"/>
         <source>Series</source>
         <translation>Series</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="510"/>
+        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="528"/>
         <source>Magnitude</source>
         <translation>Magnitud</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/timeseries_plot_renderer.py" line="322"/>
+        <location filename="../ui/analysis/timeseries_plot_renderer.py" line="323"/>
         <source>No data to display, please select an element on the map.</source>
         <translation>No hay datos que mostrar. Selecciona una ubicación en el mapa.</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/timeseries_plot_renderer.py" line="874"/>
+        <location filename="../ui/analysis/timeseries_plot_renderer.py" line="924"/>
         <source>Time: %1</source>
         <translation>Instante: %1</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/timeseries_plot_renderer.py" line="209"/>
+        <location filename="../ui/analysis/timeseries_plot_renderer.py" line="210"/>
         <source>Time evolution curves</source>
         <translation>Curvas de evolución temporal</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/timeseries_plot_renderer.py" line="1346"/>
+        <location filename="../ui/analysis/timeseries_plot_renderer.py" line="1403"/>
         <source>+%1 more...</source>
         <translation>+%1 más...</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="530"/>
+        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="535"/>
         <source>Field data</source>
         <translation>Datos de campo</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="531"/>
+        <location filename="../ui/analysis/qgisred_timeseries_dock.py" line="534"/>
         <source>Measured values</source>
         <translation>Valores medidos</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/timeseries_plot_renderer.py" line="1848"/>
+        <location filename="../ui/analysis/timeseries_plot_renderer.py" line="1854"/>
         <source>measured</source>
         <translation>medido</translation>
     </message>
@@ -11047,9 +11044,6 @@ No se pueden aplicar los cambios.</translation>
     </message>
 </context>
 <context>
-    <name>UtilsSection</name>
-</context>
-<context>
     <name>ValveTypeAbbreviations</name>
     <message>
         <location filename="../tools/qgisred_translatable_strings.py" line="413"/>
@@ -11366,17 +11360,17 @@ No se pueden aplicar los cambios.</translation>
 <context>
     <name>dock</name>
     <message>
-        <location filename="../sections/analysis_section.py" line="1084"/>
+        <location filename="../sections/analysis_section.py" line="1130"/>
         <source>Show stored volume instead</source>
         <translation>Mostrar en su lugar el volumen almacenado</translation>
     </message>
     <message>
-        <location filename="../sections/analysis_section.py" line="1089"/>
+        <location filename="../sections/analysis_section.py" line="1135"/>
         <source>Overflow</source>
         <translation>Desbordamiento</translation>
     </message>
     <message>
-        <location filename="../sections/analysis_section.py" line="1089"/>
+        <location filename="../sections/analysis_section.py" line="1135"/>
         <source>Show overflow flow instead</source>
         <translation>Mostrar en su lugar el caudal desbordado</translation>
     </message>
