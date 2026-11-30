@@ -158,6 +158,32 @@ def _apply_qt_mock_config():
 _apply_qt_mock_config()
 
 import pytest
+from unittest.mock import NonCallableMock
+from _pytest.monkeypatch import NOTSET, MonkeyPatch
+
+
+class _MockSafeMonkeyPatch(MonkeyPatch):
+    """MonkeyPatch that restores attributes of mocks the way pytest < 9.2 did.
+
+    Since 9.2 undo() looks the old value up in the target's __dict__.  A mock
+    keeps its auto-created children elsewhere, so it finds nothing, deletes the
+    attribute on undo, and the mock then raises AttributeError for that name in
+    every later test.
+    """
+
+    def setattr(self, target, name=NOTSET, value=NOTSET, raising=True):
+        isMockAttribute = isinstance(target, NonCallableMock) and isinstance(name, str) and value is not NOTSET
+        previous = getattr(target, name, NOTSET) if isMockAttribute else NOTSET
+        super().setattr(target, name, value, raising)
+        if isMockAttribute and previous is not NOTSET:
+            self._setattr[-1] = (target, name, previous)
+
+
+@pytest.fixture
+def monkeypatch():
+    patcher = _MockSafeMonkeyPatch()
+    yield patcher
+    patcher.undo()
 
 
 @pytest.fixture(autouse=True)

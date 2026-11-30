@@ -77,7 +77,7 @@ jobs:
 
       - name: Install pytest into the bundled Python
         run: |
-          & $env:QGIS_PYTHON -m pip install "pytest<9.2"
+          & $env:QGIS_PYTHON -m pip install pytest
           if ($LASTEXITCODE -ne 0) { throw "pip install pytest failed" }
 
       - name: Show bundled Python version
