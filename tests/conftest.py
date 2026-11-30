@@ -159,7 +159,9 @@ _apply_qt_mock_config()
 
 import pytest
 from unittest.mock import NonCallableMock
-from _pytest.monkeypatch import NOTSET, MonkeyPatch
+from _pytest.monkeypatch import MonkeyPatch
+
+_NO_VALUE = object()
 
 
 class _MockSafeMonkeyPatch(MonkeyPatch):
@@ -171,11 +173,13 @@ class _MockSafeMonkeyPatch(MonkeyPatch):
     every later test.
     """
 
-    def setattr(self, target, name=NOTSET, value=NOTSET, raising=True):
-        isMockAttribute = isinstance(target, NonCallableMock) and isinstance(name, str) and value is not NOTSET
-        previous = getattr(target, name, NOTSET) if isMockAttribute else NOTSET
+    def setattr(self, target, name, value=_NO_VALUE, raising=True):
+        if value is _NO_VALUE:
+            return super().setattr(target, name, raising=raising)
+        isMockAttribute = isinstance(target, NonCallableMock) and isinstance(name, str)
+        previous = getattr(target, name, _NO_VALUE) if isMockAttribute else _NO_VALUE
         super().setattr(target, name, value, raising)
-        if isMockAttribute and previous is not NOTSET:
+        if previous is not _NO_VALUE:
             self._setattr[-1] = (target, name, previous)
 
 
