@@ -15,15 +15,15 @@ jobs:
         # Each QGIS version is installed from the official standalone MSI and the
         # tests run under its bundled Python via the bin\python-qgis*.bat launcher.
         include:
-          - qgis-version: "4.2.1"
-            installer: QGIS-OSGeo4W-4.2.1-1.msi
-            sha256: cd7ba1af6e9ca83fe2bbcfeae636bed09fa2cf77acdf530663fd10197b19aba5
+          - qgis-version: "4.4.0"
+            installer: QGIS-OSGeo4W-4.4.0-1.msi
+            sha256: 9b7bc196b1f67f82af27c6ec2592c3d71306f7fd4e2091a1642c26f01e13b8c5
             launcher: python-qgis.bat
             python-version: "3.12"
             qt: PyQt6
-          - qgis-version: "3.44.13"
-            installer: QGIS-OSGeo4W-3.44.13-1.msi
-            sha256: 42e2f1a6047a827454bc991f8e8caa069961b9cb4b877e1f5568a43d98844eb4
+          - qgis-version: "3.44.16"
+            installer: QGIS-OSGeo4W-3.44.16-1.msi
+            sha256: 6d1dc453ab537b2bba53194e6d240d9aa56e04d4a08b6194aebc2c0176562621
             launcher: python-qgis-ltr.bat
             python-version: "3.12"
             qt: PyQt5
