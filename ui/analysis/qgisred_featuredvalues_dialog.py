@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
-from qgis.PyQt.QtCore import Qt
+from qgis.PyQt.QtCore import QEvent, Qt, QTimer
 from qgis.PyQt.QtGui import QIcon
 from qgis.PyQt.QtWidgets import (
-    QAbstractItemView, QApplication, QCheckBox, QComboBox, QDialog, QDialogButtonBox, QFormLayout, QGridLayout,
+    QAbstractItemView, QCheckBox, QComboBox, QDialog, QDialogButtonBox, QFormLayout, QGridLayout,
     QGroupBox, QHBoxLayout, QHeaderView, QInputDialog, QLabel, QListWidget, QListWidgetItem, QPushButton, QSpinBox,
     QTableWidget, QTableWidgetItem, QTabWidget, QVBoxLayout, QWidget,
 )
@@ -19,7 +19,6 @@ class QGISRedFeaturedValuesDialog(QDialog):
         self.linkIds = []
         self.signals = {}
         self._loading = False
-        self._hiddenWithApplication = False
 
         self.setWindowTitle(self.tr("Featured Values Manager"))
         self.setWindowIcon(QIcon(":/images/iconFeaturedValues.svg"))
@@ -29,7 +28,6 @@ class QGISRedFeaturedValuesDialog(QDialog):
             | Qt.WindowType.WindowTitleHint
             | Qt.WindowType.WindowMinimizeButtonHint
             | Qt.WindowType.WindowCloseButtonHint
-            | Qt.WindowType.WindowStaysOnTopHint
         )
         self.setModal(False)
         self.setSizeGripEnabled(True)
@@ -59,7 +57,8 @@ class QGISRedFeaturedValuesDialog(QDialog):
         self.resize(600, 460)
 
         self.cbVisible.toggled.connect(self._onVisibleToggled)
-        QApplication.instance().applicationStateChanged.connect(self._onApplicationStateChanged)
+        if parent is not None:
+            parent.installEventFilter(self)
 
     @staticmethod
     def _compactCombo(combo):
@@ -392,16 +391,15 @@ class QGISRedFeaturedValuesDialog(QDialog):
         if not self._loading:
             self.controller.featuredValuesSetVisible(checked)
 
-    def _onApplicationStateChanged(self, state):
-        if state == Qt.ApplicationState.ApplicationActive:
-            if self._hiddenWithApplication:
-                self._hiddenWithApplication = False
-                self.show()
-        elif self.isVisible() and not self.isMinimized():
-            self._hiddenWithApplication = True
-            self.hide()
+    def eventFilter(self, watched, event):
+        if event.type() == QEvent.Type.WindowActivate and watched is self.parent():
+            QTimer.singleShot(0, self._raiseOverParent)
+        return super().eventFilter(watched, event)
+
+    def _raiseOverParent(self):
+        if self.isVisible() and not self.isMinimized():
+            self.raise_()
 
     def closeEvent(self, event):
-        self._hiddenWithApplication = False
         self.controller.featuredValuesStopPicking()
         super().closeEvent(event)
