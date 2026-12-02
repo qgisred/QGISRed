@@ -2,14 +2,15 @@
 import os
 from contextlib import suppress
 
-from qgis.PyQt.QtCore import QLocale, QTimer
+from qgis.PyQt.QtCore import QLocale, Qt, QTimer
+from qgis.PyQt.QtGui import QColor
 from qgis.core import (
     QgsBookmark, QgsFeatureRequest, QgsGeometry, QgsMessageLog, QgsPointXY, QgsProject, QgsRectangle,
-    QgsReferencedRectangle,
+    QgsReferencedRectangle, QgsVectorLayer,
 )
-from qgis.gui import QgsMapToolEmitPoint
+from qgis.gui import QgsMapTool, QgsMapToolEmitPoint, QgsRubberBand
 
-from ..compat import QGIS_WARNING
+from ..compat import QGIS_WARNING, WKB_POLYGON_GEOMETRY
 from ..tools.qgisred_dependencies import QGISRedDependencies as GISRed
 from ..tools.utils.qgisred_field_utils import QGISRedFieldUtils
 from ..tools.utils.qgisred_layer_utils import QGISRedLayerUtils
@@ -22,6 +23,11 @@ _SIGNAL_COLOR = "#555555"
 _MISSING_TEXT = "—"
 _PICK_TOLERANCE_PIXELS = 10
 _HIDDEN_ON_UNLOAD = "qgisred_featuredvalues_hidden_on_unload"
+_LARGE_ICON_FILES = {
+    "Tanks": fv_config.NODE, "Reservoirs": fv_config.NODE, "Pumps": fv_config.LINK, "Valves": fv_config.LINK,
+}
+_SMALL_ICON_GAP = 2.0
+_LARGE_ICON_GAP = 6.0
 
 
 class _FeaturedValuesPickTool(QgsMapToolEmitPoint):
@@ -33,15 +39,75 @@ class _FeaturedValuesPickTool(QgsMapToolEmitPoint):
         self._callback(self.toMapCoordinates(event.pos()))
 
 
+class _FeaturedValuesMoveTool(QgsMapTool):
+    def __init__(self, canvas, find, moved):
+        super().__init__(canvas)
+        self._find = find
+        self._moved = moved
+        self._target = None
+        self._start = None
+        self._rect = None
+        self._band = None
+        self.setCursor(Qt.CursorShape.SizeAllCursor)
+
+    def _clear(self):
+        if self._band is not None:
+            self.canvas().scene().removeItem(self._band)
+        self._band = None
+        self._target = None
+        self._start = None
+        self._rect = None
+
+    def _drawBand(self, dx, dy):
+        rect = QgsRectangle(self._rect.xMinimum() + dx, self._rect.yMinimum() + dy,
+                            self._rect.xMaximum() + dx, self._rect.yMaximum() + dy)
+        self._band.setToGeometry(QgsGeometry.fromRect(rect), None)
+
+    def canvasPressEvent(self, event):
+        self._clear()
+        point = self.toMapCoordinates(event.pos())
+        found = self._find(point)
+        if found is None:
+            return
+        self._target, self._rect = found
+        self._start = point
+        self._band = QgsRubberBand(self.canvas(), WKB_POLYGON_GEOMETRY)
+        self._band.setColor(QColor(0, 0, 0, 160))
+        self._band.setFillColor(QColor(0, 0, 0, 40))
+        self._band.setWidth(1)
+        self._drawBand(0.0, 0.0)
+
+    def canvasMoveEvent(self, event):
+        if self._start is None:
+            return
+        point = self.toMapCoordinates(event.pos())
+        self._drawBand(point.x() - self._start.x(), point.y() - self._start.y())
+
+    def canvasReleaseEvent(self, event):
+        if self._start is None:
+            return
+        point = self.toMapCoordinates(event.pos())
+        target, dx, dy = self._target, point.x() - self._start.x(), point.y() - self._start.y()
+        self._clear()
+        self._moved(target, dx, dy)
+
+    def deactivate(self):
+        self._clear()
+        super().deactivate()
+
+
 class FeaturedValuesSection:
     featuredValuesDialog = None
     _featuredValuesConfig = None
     _featuredValuesConfigPath = ""
     _featuredValuesPending = False
     _featuredValuesPickTool = None
+    _featuredValuesMoveTool = None
+    _featuredValuesRecordItems = None
     _featuredValuesStyleKey = None
     _featuredValuesPoints = None
     _featuredValuesSignals = None
+    _featuredValuesLargeIconsCache = None
 
     def runFeaturedValues(self):
         if not self.checkDependencies():
@@ -61,6 +127,7 @@ class FeaturedValuesSection:
         from ..ui.analysis.qgisred_featuredvalues_dialog import QGISRedFeaturedValuesDialog
         if self.featuredValuesDialog is None:
             self.featuredValuesDialog = QGISRedFeaturedValuesDialog(self, self.iface.mainWindow())
+            self.featuredValuesDialog.keepOver(self.iface.mapCanvas().viewport())
         self._restoreFeaturedValuesHiddenOnUnload()
         self._loadFeaturedValuesDialog()
         self.featuredValuesDialog.showNormal()
@@ -70,6 +137,7 @@ class FeaturedValuesSection:
 
     def closeFeaturedValues(self):
         self.featuredValuesStopPicking()
+        self.featuredValuesStopMoving()
         dialog, self.featuredValuesDialog = self.featuredValuesDialog, None
         if dialog is not None:
             with suppress(Exception):
@@ -83,6 +151,7 @@ class FeaturedValuesSection:
         self._featuredValuesStyleKey = None
         self._featuredValuesPoints = None
         self._featuredValuesSignals = None
+        self._featuredValuesLargeIconsCache = None
 
     def _hideFeaturedValuesOnUnload(self):
         layer = fv_layer.find_layer()
@@ -175,6 +244,25 @@ class FeaturedValuesSection:
                 data[(element, str(feature[id_field]))] = (geometry.asPoint(), values)
         return data
 
+    def _featuredValuesLargeIcons(self):
+        paths = {name: os.path.join(self.ProjectDirectory, "{}_{}.dbf".format(self.NetworkName, name))
+                 for name in _LARGE_ICON_FILES}
+        stamp = tuple((path, os.path.getmtime(path), os.path.getsize(path))
+                      for path in paths.values() if os.path.exists(path))
+        if self._featuredValuesLargeIconsCache is not None and self._featuredValuesLargeIconsCache[0] == stamp:
+            return self._featuredValuesLargeIconsCache[1]
+        large = set()
+        for name, path in paths.items():
+            if not os.path.exists(path):
+                continue
+            table = QgsVectorLayer(path, name, "ogr")
+            if not table.isValid() or "Id" not in table.fields().names():
+                continue
+            for feature in table.getFeatures():
+                large.add((_LARGE_ICON_FILES[name], str(feature["Id"])))
+        self._featuredValuesLargeIconsCache = (stamp, large)
+        return large
+
     def featuredValuesFieldName(self, element, field):
         dock = self.ResultDockwidget
         field_map = getattr(dock, "_node_field_map" if element == fv_config.NODE else "_link_field_map", {})
@@ -222,8 +310,10 @@ class FeaturedValuesSection:
         elapsed = dock._elapsedTextToSeconds(elapsed_text) if elapsed_text else 0
         var_decimals = getattr(dock, "_varDecimals", {}) or {}
         measured = {} if stats_mode else self._featuredValuesMeasured(rows, elapsed)
+        large_icons = self._featuredValuesLargeIcons()
 
         records = []
+        items = []
         points = {}
         for row in rows:
             element_data = elements.get((row["element"], row["id"]))
@@ -254,15 +344,16 @@ class FeaturedValuesSection:
                                                       display["showUnits"]) or _MISSING_TEXT
             if not sim_text and not meas_text:
                 continue
-            sim_id, meas_id = "", ""
-            if display["showId"]:
-                prefix = (row["id"] or row["signal"]) + ":"
-                if sim_text:
-                    sim_id = prefix
-                else:
-                    meas_id = prefix
+            prefix = (row["id"] or row["signal"]) + ":" if display["showId"] else ""
+            sim_id = prefix if sim_text else ""
+            meas_id = prefix if meas_text and not sim_text else ""
+            on_meter = bool(signal.get("point"))
+            large = on_meter or (row["element"], row["id"]) in large_icons
 
             color = self._featuredValuesColor(row["magnitude"])
+            sim_offset = fv_config.label_offset(row["item"], fv_config.SIMULATED_OFFSET)
+            meas_offset = fv_config.label_offset(row["item"], fv_config.MEASURED_OFFSET)
+            items.append(row["item"])
             records.append({
                 "point": point,
                 "Id": row["id"] or row["meter"],
@@ -275,12 +366,18 @@ class FeaturedValuesSection:
                 "MeasText": meas_text,
                 "SimId": sim_id,
                 "MeasId": meas_id,
+                "Gap": _LARGE_ICON_GAP if large else _SMALL_ICON_GAP,
+                "SimDX": sim_offset[0],
+                "SimDY": sim_offset[1],
+                "MeasDX": meas_offset[0],
+                "MeasDY": meas_offset[1],
                 "Level": row["level"],
                 "Row": row["slot"],
                 "Color": color,
                 "Contrast": fv_layer.contrast_color(color),
             })
         self._featuredValuesPoints = points
+        self._featuredValuesRecordItems = items
         return records
 
     def _removeFeaturedValuesLayer(self):
@@ -399,6 +496,62 @@ class FeaturedValuesSection:
             with suppress(Exception):
                 if self.iface.mapCanvas().mapTool() is tool:
                     self.iface.mapCanvas().unsetMapTool(tool)
+
+    def featuredValuesStartMoving(self):
+        canvas = self.iface.mapCanvas()
+        if self._featuredValuesMoveTool is None:
+            self._featuredValuesMoveTool = _FeaturedValuesMoveTool(
+                canvas, self._featuredValuesLabelAt, self._featuredValuesLabelMoved)
+            self._featuredValuesMoveTool.deactivated.connect(self._onFeaturedValuesMoveDeactivated)
+        canvas.setMapTool(self._featuredValuesMoveTool)
+
+    def featuredValuesStopMoving(self):
+        tool = self._featuredValuesMoveTool
+        if tool is not None:
+            with suppress(Exception):
+                if self.iface.mapCanvas().mapTool() is tool:
+                    self.iface.mapCanvas().unsetMapTool(tool)
+
+    def _onFeaturedValuesMoveDeactivated(self):
+        if self.featuredValuesDialog is not None:
+            self.featuredValuesDialog.setMoving(False)
+
+    def _featuredValuesLabelAt(self, point):
+        layer = fv_layer.find_layer()
+        results = self.iface.mapCanvas().labelingResults()
+        items = self._featuredValuesRecordItems
+        if layer is None or results is None or not items:
+            return None
+        simulated_key, measured_key = fv_layer.label_rule_keys(layer)
+        feature_ids = [feature.id() for feature in layer.dataProvider().getFeatures()]
+        for label in results.labelsAtPosition(point):
+            if label.layerID != layer.id() or label.featureId not in feature_ids:
+                continue
+            index = feature_ids.index(label.featureId)
+            if index >= len(items):
+                continue
+            if label.providerID == simulated_key:
+                return (items[index], fv_config.SIMULATED_OFFSET), label.labelRect
+            if label.providerID == measured_key:
+                return (items[index], fv_config.MEASURED_OFFSET), label.labelRect
+        return None
+
+    def _featuredValuesLabelMoved(self, target, dx, dy):
+        item, key = target
+        settings = self.iface.mapCanvas().mapSettings()
+        units_per_millimeter = settings.mapUnitsPerPixel() * settings.outputDpi() / 25.4
+        if units_per_millimeter <= 0:
+            return
+        current = fv_config.label_offset(item, key)
+        item[key] = [round(current[0] + dx / units_per_millimeter, 2),
+                     round(current[1] - dy / units_per_millimeter, 2)]
+        self.featuredValuesConfigChanged()
+
+    def featuredValuesResetOffsets(self, items):
+        for item in items:
+            for key in fv_config.OFFSET_KEYS:
+                item.pop(key, None)
+        self.featuredValuesConfigChanged()
 
     def _onFeaturedValuesPickDeactivated(self):
         if self.featuredValuesDialog is not None:

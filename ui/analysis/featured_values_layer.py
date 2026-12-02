@@ -23,7 +23,9 @@ _FIELDS = (
     ("Id", FIELD_TYPE_STRING), ("Type", FIELD_TYPE_STRING), ("Magnitude", FIELD_TYPE_STRING),
     ("Signal", FIELD_TYPE_STRING), ("SimValue", FIELD_TYPE_DOUBLE), ("MeasValue", FIELD_TYPE_DOUBLE),
     ("SimText", FIELD_TYPE_STRING), ("MeasText", FIELD_TYPE_STRING), ("SimId", FIELD_TYPE_STRING),
-    ("MeasId", FIELD_TYPE_STRING), ("Level", FIELD_TYPE_INT),
+    ("MeasId", FIELD_TYPE_STRING), ("Gap", FIELD_TYPE_DOUBLE), ("SimDX", FIELD_TYPE_DOUBLE),
+    ("SimDY", FIELD_TYPE_DOUBLE), ("MeasDX", FIELD_TYPE_DOUBLE), ("MeasDY", FIELD_TYPE_DOUBLE),
+    ("Level", FIELD_TYPE_INT),
     ("Row", FIELD_TYPE_INT), ("Color", FIELD_TYPE_STRING), ("Contrast", FIELD_TYPE_STRING),
 )
 _BACKGROUND_BUFFER = 0.8
@@ -33,7 +35,6 @@ _MARKER_SIZE = 1.8
 _MAP_MARKER_SIZE = 0.4
 _KEY_FIELDS = ("Type", "Id", "Signal", "Magnitude")
 _FIELD_SIZES = {FIELD_TYPE_STRING: (254, 0), FIELD_TYPE_DOUBLE: (20, 8), FIELD_TYPE_INT: (6, 0)}
-_LABEL_GAP = 2.0
 _ID_COLOR = "#000000"
 
 
@@ -183,7 +184,7 @@ def _row_height(font_size):
     return round(font_size * 0.3528 * 1.25 + 2 * _BACKGROUND_BUFFER + 0.6, 3)
 
 
-def _label_settings(text_field, id_field, style, quadrant, direction, display, network_size):
+def _label_settings(text_field, id_field, moved, style, quadrant, direction, display, network_size):
     text_format = _text_format(style, display["fontSize"])
     html = hasattr(text_format, "setAllowHtmlFormatting")
     if html:
@@ -199,7 +200,9 @@ def _label_settings(text_field, id_field, style, quadrant, direction, display, n
 
     properties = QgsPropertyCollection()
     properties.setProperty(PAL_PROPERTY_OFFSET_XY, QgsProperty.fromExpression(
-        "'{},' || to_string(\"Row\" * {})".format(direction * _LABEL_GAP, _row_height(display["fontSize"]))))
+        "to_string({0} * \"Gap\" + coalesce(\"{1}DX\", 0)) || ',' || "
+        "to_string(\"Row\" * {2} + coalesce(\"{1}DY\", 0))".format(
+            direction, moved, _row_height(display["fontSize"]))))
     properties.setProperty(PAL_PROPERTY_PRIORITY, QgsProperty.fromExpression('max(0, 11 - 2 * "Level")'))
     if display.get("zoomDependent") and network_size > 0:
         zoom_ratio = ("max(1, {!r} / max(bounds_width(@map_extent), bounds_height(@map_extent), 1e-9))"
@@ -221,13 +224,21 @@ def _label_settings(text_field, id_field, style, quadrant, direction, display, n
 def apply_labeling(layer, display, network_size, simulated_title, measured_title):
     root = QgsRuleBasedLabeling.Rule(None)
     simulated = _label_settings(
-        "SimText", "SimId", display["simulatedStyle"], PAL_QUADRANT_LEFT, -1, display, network_size)
+        "SimText", "SimId", "Sim", display["simulatedStyle"], PAL_QUADRANT_LEFT, -1, display, network_size)
     measured = _label_settings(
-        "MeasText", "MeasId", display["measuredStyle"], PAL_QUADRANT_RIGHT, 1, display, network_size)
+        "MeasText", "MeasId", "Meas", display["measuredStyle"], PAL_QUADRANT_RIGHT, 1, display, network_size)
     root.appendChild(QgsRuleBasedLabeling.Rule(simulated, 0, 0, "\"SimText\" <> ''", simulated_title))
     root.appendChild(QgsRuleBasedLabeling.Rule(measured, 0, 0, "\"MeasText\" <> ''", measured_title))
     layer.setLabeling(QgsRuleBasedLabeling(root))
     layer.setLabelsEnabled(True)
+
+
+def label_rule_keys(layer):
+    labeling = layer.labeling()
+    if not isinstance(labeling, QgsRuleBasedLabeling):
+        return None, None
+    rules = labeling.rootRule().children()
+    return (rules[0].ruleKey(), rules[1].ruleKey()) if len(rules) == 2 else (None, None)
 
 
 def apply_renderer(layer, magnitudes):

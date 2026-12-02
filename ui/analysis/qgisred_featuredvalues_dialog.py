@@ -126,14 +126,21 @@ class QGISRedFeaturedValuesDialog(QDialog):
         layout.addWidget(self.table)
         buttons = QHBoxLayout()
         self.btRemove = QPushButton(self.tr("Remove"))
+        self.btMove = QPushButton(self.tr("Move labels"))
+        self.btMove.setCheckable(True)
+        self.btResetPositions = QPushButton(self.tr("Reset positions"))
         self.btZoom = QPushButton(self.tr("Zoom to"))
         self.btBookmark = QPushButton(self.tr("Create bookmark..."))
         buttons.addWidget(self.btRemove)
+        buttons.addWidget(self.btMove)
+        buttons.addWidget(self.btResetPositions)
         buttons.addStretch(1)
         buttons.addWidget(self.btZoom)
         buttons.addWidget(self.btBookmark)
         layout.addLayout(buttons)
         self.btRemove.clicked.connect(self._onRemove)
+        self.btMove.toggled.connect(self._onMoveToggled)
+        self.btResetPositions.clicked.connect(self._onResetPositions)
         self.btZoom.clicked.connect(self._onZoom)
         self.btBookmark.clicked.connect(self._onBookmark)
         return group
@@ -225,6 +232,22 @@ class QGISRedFeaturedValuesDialog(QDialog):
         self.btPick.blockSignals(True)
         self.btPick.setChecked(active)
         self.btPick.blockSignals(False)
+
+    def setMoving(self, active):
+        self.btMove.blockSignals(True)
+        self.btMove.setChecked(active)
+        self.btMove.blockSignals(False)
+
+    def _onMoveToggled(self, checked):
+        if checked:
+            self.controller.featuredValuesStartMoving()
+        else:
+            self.controller.featuredValuesStopMoving()
+
+    def _onResetPositions(self):
+        selected = self._selectedItems() or list(self.config["items"])
+        if selected:
+            self.controller.featuredValuesResetOffsets(selected)
 
     def _fillElementWidgets(self):
         element = self.currentElement()
@@ -391,8 +414,15 @@ class QGISRedFeaturedValuesDialog(QDialog):
         if not self._loading:
             self.controller.featuredValuesSetVisible(checked)
 
+    def keepOver(self, widget):
+        widget.installEventFilter(self)
+
     def eventFilter(self, watched, event):
-        if event.type() == QEvent.Type.WindowActivate and watched is self.parent():
+        kind = event.type()
+        if watched is self.parent():
+            if kind == QEvent.Type.WindowActivate:
+                QTimer.singleShot(0, self._raiseOverParent)
+        elif kind in (QEvent.Type.MouseButtonPress, QEvent.Type.MouseButtonRelease):
             QTimer.singleShot(0, self._raiseOverParent)
         return super().eventFilter(watched, event)
 
@@ -402,4 +432,5 @@ class QGISRedFeaturedValuesDialog(QDialog):
 
     def closeEvent(self, event):
         self.controller.featuredValuesStopPicking()
+        self.controller.featuredValuesStopMoving()
         super().closeEvent(event)

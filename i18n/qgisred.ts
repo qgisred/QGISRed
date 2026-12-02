@@ -4729,6 +4729,16 @@ Continue?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="1"/>
+        <source>Move labels</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="1"/>
+        <source>Reset positions</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="129"/>
         <source>Create bookmark...</source>
         <translation type="unfinished"></translation>

@@ -18,6 +18,9 @@ STYLE_HALO = "halo"
 STYLE_OPAQUE = "opaque"
 STYLE_FRAME = "frame"
 STYLES = (STYLE_PLAIN, STYLE_HALO, STYLE_OPAQUE, STYLE_FRAME)
+SIMULATED_OFFSET = "simOffset"
+MEASURED_OFFSET = "measOffset"
+OFFSET_KEYS = (SIMULATED_OFFSET, MEASURED_OFFSET)
 
 _SIGNAL_COUNTERPARTS = {
     "Pressure": (NODE, "Pressure"),
@@ -57,18 +60,35 @@ def _clamp_level(value):
         return 1
 
 
+def label_offset(item, key):
+    try:
+        dx, dy = item.get(key) or (0.0, 0.0)
+        return float(dx), float(dy)
+    except (TypeError, ValueError):
+        return 0.0, 0.0
+
+
+def _with_offsets(item, raw):
+    for key in OFFSET_KEYS:
+        offset = label_offset(raw, key)
+        if offset != (0.0, 0.0):
+            item[key] = list(offset)
+    return item
+
+
 def _normalize_item(raw):
     if not isinstance(raw, dict):
         return None
     level = _clamp_level(raw.get("level", 1))
     if raw.get("kind") == KIND_SIGNAL:
         signal = str(raw.get("signal") or "")
-        return {"kind": KIND_SIGNAL, "signal": signal, "level": level} if signal else None
+        return _with_offsets({"kind": KIND_SIGNAL, "signal": signal, "level": level}, raw) if signal else None
     element, element_id, field = raw.get("element"), str(raw.get("id") or ""), raw.get("field")
     fields = NODE_FIELDS if element == NODE else LINK_FIELDS if element == LINK else ()
     if not element_id or field not in fields:
         return None
-    return {"kind": KIND_SIMULATED, "element": element, "id": element_id, "field": field, "level": level}
+    item = {"kind": KIND_SIMULATED, "element": element, "id": element_id, "field": field, "level": level}
+    return _with_offsets(item, raw)
 
 
 def normalize(raw):

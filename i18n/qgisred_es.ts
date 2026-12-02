@@ -4755,6 +4755,16 @@ La información de sectores existente podría ser reemplazada.
         <translation>Acercar</translation>
     </message>
     <message>
+        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="1"/>
+        <source>Move labels</source>
+        <translation>Mover etiquetas</translation>
+    </message>
+    <message>
+        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="1"/>
+        <source>Reset positions</source>
+        <translation>Restablecer posiciones</translation>
+    </message>
+    <message>
         <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="129"/>
         <source>Create bookmark...</source>
         <translation>Crear marcador...</translation>
