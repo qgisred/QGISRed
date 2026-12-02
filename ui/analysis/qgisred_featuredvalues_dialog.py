@@ -2,8 +2,8 @@
 from qgis.PyQt.QtCore import Qt
 from qgis.PyQt.QtGui import QIcon
 from qgis.PyQt.QtWidgets import (
-    QAbstractItemView, QCheckBox, QComboBox, QDialog, QDialogButtonBox, QFormLayout, QGridLayout, QGroupBox,
-    QHBoxLayout, QHeaderView, QInputDialog, QLabel, QListWidget, QListWidgetItem, QPushButton, QSpinBox,
+    QAbstractItemView, QApplication, QCheckBox, QComboBox, QDialog, QDialogButtonBox, QFormLayout, QGridLayout,
+    QGroupBox, QHBoxLayout, QHeaderView, QInputDialog, QLabel, QListWidget, QListWidgetItem, QPushButton, QSpinBox,
     QTableWidget, QTableWidgetItem, QTabWidget, QVBoxLayout, QWidget,
 )
 
@@ -19,6 +19,7 @@ class QGISRedFeaturedValuesDialog(QDialog):
         self.linkIds = []
         self.signals = {}
         self._loading = False
+        self._hiddenWithApplication = False
 
         self.setWindowTitle(self.tr("Featured Values Manager"))
         self.setWindowIcon(QIcon(":/images/iconFeaturedValues.svg"))
@@ -58,6 +59,7 @@ class QGISRedFeaturedValuesDialog(QDialog):
         self.resize(600, 460)
 
         self.cbVisible.toggled.connect(self._onVisibleToggled)
+        QApplication.instance().applicationStateChanged.connect(self._onApplicationStateChanged)
 
     @staticmethod
     def _compactCombo(combo):
@@ -390,6 +392,16 @@ class QGISRedFeaturedValuesDialog(QDialog):
         if not self._loading:
             self.controller.featuredValuesSetVisible(checked)
 
+    def _onApplicationStateChanged(self, state):
+        if state == Qt.ApplicationState.ApplicationActive:
+            if self._hiddenWithApplication:
+                self._hiddenWithApplication = False
+                self.show()
+        elif self.isVisible() and not self.isMinimized():
+            self._hiddenWithApplication = True
+            self.hide()
+
     def closeEvent(self, event):
+        self._hiddenWithApplication = False
         self.controller.featuredValuesStopPicking()
         super().closeEvent(event)

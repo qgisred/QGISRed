@@ -752,12 +752,14 @@ class AnalysisSection:
                 dock.setFieldDataAvailable(available)
 
     def _onTimeSeriesFieldDataToggled(self, checked, dock):
+        dock._fieldDataUndated = set()
         shown = self._updateTimeSeriesFieldData(dock)
-        if checked and not shown and dock.plot.series:
+        if checked and not shown and dock.plot.series and not dock._fieldDataUndated:
             self.pushMessage(self.tr("There are no field data for the plotted curves."), level=0, duration=5)
 
     def _updateTimeSeriesFieldData(self, dock, source=None):
         curves = {}
+        undated = set()
         if dock.fieldDataRequested() and dock.plot.series:
             if source is None:
                 with suppress(Exception):
@@ -773,6 +775,11 @@ class AnalysisSection:
                 if not answer.startswith(field_data.OK):
                     QgsMessageLog.logMessage("Field data curves: {}".format(answer), "QGISRed", QGIS_WARNING)
                 curves = field_data.parse_series(answer)
+                undated = field_data.parse_undated(answer)
+        if undated - getattr(dock, "_fieldDataUndated", set()):
+            self.pushMessage(
+                self.tr("The dated field data are ignored because the model has no dated simulation period."), level=1, duration=8)
+        dock._fieldDataUndated = undated
         dock.plot.setFieldData(curves)
         return bool(curves)
 

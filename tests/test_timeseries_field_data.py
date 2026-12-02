@@ -12,13 +12,14 @@ def test_plotted_curves_become_requests_and_the_answer_becomes_marker_series():
 
     requests = field_data.build_requests(series)
     curves = field_data.parse_series(
-        "OK\nNode:qgisred_junctions:Head:N1\t1800\t52.5\nNode:qgisred_junctions:Head:N1\t3600\t51\nbroken")
+        "OK\nNode:qgisred_junctions:Head:N1\t1800\t52.5\nNode:qgisred_junctions:Head:N1\t3600\t51\nbroken\nX\tUNDATED")
 
     assert requests == ("Node:qgisred_junctions:Head:N1\tN1\tHead\tm\n"
                         "Link:qgisred_pipes:Velocity:P:1\tP:1\tVelocity\tm/s")
     assert curves == {"Node:qgisred_junctions:Head:N1": {"x": [0.5, 1.0], "y": [52.5, 51.0]}}
     assert field_data.sampling_window([0, 3600, 7200, 10800]) == (0.0, 10800.0, 3600.0)
     assert field_data.parse_series("Error: no folder") == {}
+    assert field_data.parse_undated("OK\nX\tUNDATED\nY\t0\t1") == {"X"}
 
 
 def test_field_data_widen_the_axis_and_add_a_single_legend_entry_while_shown():

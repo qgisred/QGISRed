@@ -22,7 +22,8 @@ IDENTIFIER = "qgisred_featuredvalues"
 _FIELDS = (
     ("Id", FIELD_TYPE_STRING), ("Type", FIELD_TYPE_STRING), ("Magnitude", FIELD_TYPE_STRING),
     ("Signal", FIELD_TYPE_STRING), ("SimValue", FIELD_TYPE_DOUBLE), ("MeasValue", FIELD_TYPE_DOUBLE),
-    ("SimText", FIELD_TYPE_STRING), ("MeasText", FIELD_TYPE_STRING), ("Level", FIELD_TYPE_INT),
+    ("SimText", FIELD_TYPE_STRING), ("MeasText", FIELD_TYPE_STRING), ("SimId", FIELD_TYPE_STRING),
+    ("MeasId", FIELD_TYPE_STRING), ("Level", FIELD_TYPE_INT),
     ("Row", FIELD_TYPE_INT), ("Color", FIELD_TYPE_STRING), ("Contrast", FIELD_TYPE_STRING),
 )
 _BACKGROUND_BUFFER = 0.8
@@ -33,6 +34,7 @@ _MAP_MARKER_SIZE = 0.4
 _KEY_FIELDS = ("Type", "Id", "Signal", "Magnitude")
 _FIELD_SIZES = {FIELD_TYPE_STRING: (254, 0), FIELD_TYPE_DOUBLE: (20, 8), FIELD_TYPE_INT: (6, 0)}
 _LABEL_GAP = 2.0
+_ID_COLOR = "#000000"
 
 
 def contrast_color(hex_color):
@@ -135,6 +137,18 @@ def set_records(layer, records):
     layer.triggerRepaint()
 
 
+def _escaped(field_name):
+    return ("replace(coalesce(\"{}\", ''), array('&', '<', '>'), array('&amp;', '&lt;', '&gt;'))"
+            .format(field_name))
+
+
+def _label_expression(text_field, id_field, html):
+    if not html:
+        return "if(coalesce(\"{0}\", '') <> '', \"{0}\" || ' ', '') || \"{1}\"".format(id_field, text_field)
+    return ("if(coalesce(\"{0}\", '') <> '', '<span style=\"color:{1}\">' || {2} || '</span>&nbsp;', '') || {3}"
+            .format(id_field, _ID_COLOR, _escaped(id_field), _escaped(text_field)))
+
+
 def _text_format(style, font_size):
     text_format = QgsTextFormat()
     font = QFont("Arial")
@@ -169,15 +183,19 @@ def _row_height(font_size):
     return round(font_size * 0.3528 * 1.25 + 2 * _BACKGROUND_BUFFER + 0.6, 3)
 
 
-def _label_settings(text_field, style, quadrant, direction, display, network_size):
+def _label_settings(text_field, id_field, style, quadrant, direction, display, network_size):
+    text_format = _text_format(style, display["fontSize"])
+    html = hasattr(text_format, "setAllowHtmlFormatting")
+    if html:
+        text_format.setAllowHtmlFormatting(True)
     settings = QgsPalLayerSettings()
-    settings.fieldName = text_field
-    settings.isExpression = False
+    settings.fieldName = _label_expression(text_field, id_field, html)
+    settings.isExpression = True
     settings.enabled = True
     settings.placement = PAL_PLACEMENT_OVER_POINT
     settings.quadOffset = quadrant
     settings.offsetUnits = RENDER_UNIT_MILLIMETERS
-    settings.setFormat(_text_format(style, display["fontSize"]))
+    settings.setFormat(text_format)
 
     properties = QgsPropertyCollection()
     properties.setProperty(PAL_PROPERTY_OFFSET_XY, QgsProperty.fromExpression(
@@ -202,8 +220,10 @@ def _label_settings(text_field, style, quadrant, direction, display, network_siz
 
 def apply_labeling(layer, display, network_size, simulated_title, measured_title):
     root = QgsRuleBasedLabeling.Rule(None)
-    simulated = _label_settings("SimText", display["simulatedStyle"], PAL_QUADRANT_LEFT, -1, display, network_size)
-    measured = _label_settings("MeasText", display["measuredStyle"], PAL_QUADRANT_RIGHT, 1, display, network_size)
+    simulated = _label_settings(
+        "SimText", "SimId", display["simulatedStyle"], PAL_QUADRANT_LEFT, -1, display, network_size)
+    measured = _label_settings(
+        "MeasText", "MeasId", display["measuredStyle"], PAL_QUADRANT_RIGHT, 1, display, network_size)
     root.appendChild(QgsRuleBasedLabeling.Rule(simulated, 0, 0, "\"SimText\" <> ''", simulated_title))
     root.appendChild(QgsRuleBasedLabeling.Rule(measured, 0, 0, "\"MeasText\" <> ''", measured_title))
     layer.setLabeling(QgsRuleBasedLabeling(root))

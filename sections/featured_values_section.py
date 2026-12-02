@@ -21,6 +21,7 @@ from ..ui.analysis import featured_values_layer as fv_layer
 _SIGNAL_COLOR = "#555555"
 _MISSING_TEXT = "—"
 _PICK_TOLERANCE_PIXELS = 10
+_HIDDEN_ON_UNLOAD = "qgisred_featuredvalues_hidden_on_unload"
 
 
 class _FeaturedValuesPickTool(QgsMapToolEmitPoint):
@@ -60,6 +61,7 @@ class FeaturedValuesSection:
         from ..ui.analysis.qgisred_featuredvalues_dialog import QGISRedFeaturedValuesDialog
         if self.featuredValuesDialog is None:
             self.featuredValuesDialog = QGISRedFeaturedValuesDialog(self, self.iface.mainWindow())
+        self._restoreFeaturedValuesHiddenOnUnload()
         self._loadFeaturedValuesDialog()
         self.featuredValuesDialog.showNormal()
         self.featuredValuesDialog.raise_()
@@ -73,11 +75,26 @@ class FeaturedValuesSection:
             with suppress(Exception):
                 dialog.close()
                 dialog.deleteLater()
+        if not getattr(self, "_qgisIsQuitting", False):
+            with suppress(Exception):
+                self._hideFeaturedValuesOnUnload()
         self._featuredValuesConfig = None
         self._featuredValuesConfigPath = ""
         self._featuredValuesStyleKey = None
         self._featuredValuesPoints = None
         self._featuredValuesSignals = None
+
+    def _hideFeaturedValuesOnUnload(self):
+        layer = fv_layer.find_layer()
+        if layer is not None and self.featuredValuesLayerVisible():
+            layer.setCustomProperty(_HIDDEN_ON_UNLOAD, 1)
+            self._setFeaturedValuesLayerVisible(layer, False)
+
+    def _restoreFeaturedValuesHiddenOnUnload(self):
+        layer = fv_layer.find_layer()
+        if layer is not None and layer.customProperty(_HIDDEN_ON_UNLOAD):
+            layer.removeCustomProperty(_HIDDEN_ON_UNLOAD)
+            self._setFeaturedValuesLayerVisible(layer, True)
 
     def _connectFeaturedValuesToResultsDock(self):
         dock = self.ResultDockwidget
@@ -237,12 +254,13 @@ class FeaturedValuesSection:
                                                       display["showUnits"]) or _MISSING_TEXT
             if not sim_text and not meas_text:
                 continue
+            sim_id, meas_id = "", ""
             if display["showId"]:
-                prefix = (row["id"] or row["signal"]) + ": "
+                prefix = (row["id"] or row["signal"]) + ":"
                 if sim_text:
-                    sim_text = prefix + sim_text
+                    sim_id = prefix
                 else:
-                    meas_text = prefix + meas_text
+                    meas_id = prefix
 
             color = self._featuredValuesColor(row["magnitude"])
             records.append({
@@ -255,6 +273,8 @@ class FeaturedValuesSection:
                 "MeasValue": meas_value,
                 "SimText": sim_text,
                 "MeasText": meas_text,
+                "SimId": sim_id,
+                "MeasId": meas_id,
                 "Level": row["level"],
                 "Row": row["slot"],
                 "Color": color,

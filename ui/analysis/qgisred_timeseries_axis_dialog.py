@@ -1162,7 +1162,7 @@ class TimeSeriesAxisOptionsDialog(QDialog):
         cb_symbol.addItem(self.tr("Triangle"), "triangle")
         cb_symbol.addItem(self.tr("Diamond"), "diamond")
         cb_symbol.addItem(self.tr("Cross"), "cross")
-        idx_symbol = cb_symbol.findData((getattr(cfg, "field_marker_symbol", "") or "circle").strip())
+        idx_symbol = cb_symbol.findData((getattr(cfg, "field_marker_symbol", "") or "square").strip())
         cb_symbol.setCurrentIndex(idx_symbol if idx_symbol >= 0 else 0)
         self._limit_field_width(cb_symbol, self._FORM_FIELD_WIDTH)
 
@@ -1174,20 +1174,20 @@ class TimeSeriesAxisOptionsDialog(QDialog):
             getattr(cfg, "field_marker_color_hex", ""),
             field_data.NEUTRAL_COLOR,
             self.tr("Same as the curve"),
-            self.tr("Field data marker color"),
+            self.tr("Field data marker border color"),
         )
         chk_filled = QCheckBox(self.tr("Fill markers"))
         chk_filled.setChecked(bool(getattr(cfg, "field_marker_filled", True)))
         fill_row, fill_value = make_color_picker(
             getattr(cfg, "field_marker_fill_hex", ""),
             field_data.soft_color(field_data.NEUTRAL_COLOR),
-            self.tr("Soft marker color"),
+            self.tr("Soft curve color"),
             self.tr("Field data marker fill color"),
         )
 
         self._add_form_row(form, self.tr("Marker:"), cb_symbol)
         self._add_form_row(form, self.tr("Size:"), sp_size)
-        self._add_form_row(form, self.tr("Color:"), outline_row)
+        self._add_form_row(form, self.tr("Border color:"), outline_row)
         form.addRow("", chk_filled)
         self._add_form_row(form, self.tr("Fill color:"), fill_row)
         fill_label = form.labelForField(fill_row)
@@ -1672,7 +1672,7 @@ class TimeSeriesAxisOptionsDialog(QDialog):
         self._cfg_gen.legend_bg_hex = legend_tab._legend_bg_color_value()
         self._cfg_gen.legend_symbol_size = int(legend_tab._legend_sym.value())
         field_tab = self._tab_field
-        self._cfg_gen.field_marker_symbol = str(field_tab._field_symbol.currentData() or "circle")
+        self._cfg_gen.field_marker_symbol = str(field_tab._field_symbol.currentData() or "square")
         self._cfg_gen.field_marker_size = int(field_tab._field_size.value())
         self._cfg_gen.field_marker_filled = bool(field_tab._field_filled.isChecked())
         self._cfg_gen.field_marker_color_hex = field_tab._field_color_value()

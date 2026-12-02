@@ -4,6 +4,7 @@ import re
 from qgis.PyQt.QtGui import QColor
 
 OK = "OK"
+UNDATED = "UNDATED"
 LEGEND_INDEX = -1
 LEGEND_TYPE = "field_data"
 NEUTRAL_COLOR = QColor(90, 90, 90)
@@ -64,6 +65,18 @@ def parse_series(text):
     return curves
 
 
+def parse_undated(text):
+    lines = (text or "").split("\n")
+    if not lines or lines[0].strip() != OK:
+        return set()
+    undated = set()
+    for line in lines[1:]:
+        columns = line.rstrip("\r").split("\t")
+        if len(columns) == 2 and columns[1] == UNDATED:
+            undated.add(columns[0])
+    return undated
+
+
 def has_stored_data(signals):
     return any(signal.get("hasData") for signal in (signals or {}).values())
 
@@ -74,12 +87,13 @@ def soft_color(color):
 
 
 def marker_colors(curve_color, cfg):
+    curve = QColor(curve_color) if curve_color is not None else QColor(NEUTRAL_COLOR)
     outline = QColor(getattr(cfg, "field_marker_color_hex", "") or "")
     if not outline.isValid():
-        outline = QColor(curve_color) if curve_color is not None else QColor(NEUTRAL_COLOR)
+        outline = QColor(curve)
     fill = QColor(getattr(cfg, "field_marker_fill_hex", "") or "")
     if not fill.isValid():
-        fill = soft_color(outline)
+        fill = soft_color(curve)
     if not bool(getattr(cfg, "field_marker_filled", True)):
         fill = QColor(255, 255, 255)
     return outline, fill

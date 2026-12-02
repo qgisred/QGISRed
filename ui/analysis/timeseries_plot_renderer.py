@@ -578,7 +578,7 @@ class TimeSeriesPlotRenderer:
         outline, fill = field_data.marker_colors(curve_color, gen)
         outline.setAlpha(alpha)
         fill.setAlpha(alpha)
-        symbol = getattr(gen, "field_marker_symbol", "circle") or "circle"
+        symbol = getattr(gen, "field_marker_symbol", "square") or "square"
         self._draw_point_marker(painter, pt, size, symbol, outline, fill=fill)
 
     def _draw_field_data(self, widget, painter, plot_rect, x_state, y_state_left, y_state_right=None) -> None:

@@ -256,6 +256,10 @@
         <source>There are no field data for the plotted curves.</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>The dated field data are ignored because the model has no dated simulation period.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>AuxiliaryTypeNames</name>
@@ -10507,7 +10511,7 @@ Cannot apply changes.</source>
     </message>
     <message>
         <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1173"/>
-        <source>Field data marker color</source>
+        <source>Field data marker border color</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -10517,7 +10521,7 @@ Cannot apply changes.</source>
     </message>
     <message>
         <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1181"/>
-        <source>Soft marker color</source>
+        <source>Soft curve color</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -10533,6 +10537,10 @@ Cannot apply changes.</source>
     <message>
         <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1192"/>
         <source>Fill color:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Border color:</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

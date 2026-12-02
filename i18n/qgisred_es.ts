@@ -256,6 +256,10 @@
         <source>There are no field data for the plotted curves.</source>
         <translation>No hay datos de campo para las curvas representadas.</translation>
     </message>
+    <message>
+        <source>The dated field data are ignored because the model has no dated simulation period.</source>
+        <translation>Los datos de campo fechados se ignoran porque el modelo no tiene un periodo de simulación fechado.</translation>
+    </message>
 </context>
 <context>
     <name>AuxiliaryTypeNames</name>
@@ -10544,8 +10548,8 @@ No se pueden aplicar los cambios.</translation>
     </message>
     <message>
         <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1173"/>
-        <source>Field data marker color</source>
-        <translation>Color de los marcadores de datos de campo</translation>
+        <source>Field data marker border color</source>
+        <translation>Color del borde de los marcadores de datos de campo</translation>
     </message>
     <message>
         <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1179"/>
@@ -10554,8 +10558,8 @@ No se pueden aplicar los cambios.</translation>
     </message>
     <message>
         <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1181"/>
-        <source>Soft marker color</source>
-        <translation>Color del marcador suavizado</translation>
+        <source>Soft curve color</source>
+        <translation>Color de la curva suavizado</translation>
     </message>
     <message>
         <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1181"/>
@@ -10571,6 +10575,10 @@ No se pueden aplicar los cambios.</translation>
         <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1192"/>
         <source>Fill color:</source>
         <translation>Color de relleno:</translation>
+    </message>
+    <message>
+        <source>Border color:</source>
+        <translation>Color del borde:</translation>
     </message>
 </context>
 <context>

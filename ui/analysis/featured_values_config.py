@@ -38,7 +38,7 @@ _DEFAULT_DISPLAY = {
     "showId": False,
     "showUnits": True,
     "simulatedStyle": STYLE_OPAQUE,
-    "measuredStyle": STYLE_FRAME,
+    "measuredStyle": STYLE_PLAIN,
 }
 
 

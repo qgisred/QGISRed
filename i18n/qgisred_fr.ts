@@ -256,6 +256,10 @@
         <source>There are no field data for the plotted curves.</source>
         <translation>Il n&apos;y a pas de données de terrain pour les courbes tracées.</translation>
     </message>
+    <message>
+        <source>The dated field data are ignored because the model has no dated simulation period.</source>
+        <translation>Les données de terrain datées sont ignorées car le modèle n'a pas de période de simulation datée.</translation>
+    </message>
 </context>
 <context>
     <name>AuxiliaryTypeNames</name>
@@ -10544,8 +10548,8 @@ Impossible d&apos;appliquer les modifications.</translation>
     </message>
     <message>
         <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1173"/>
-        <source>Field data marker color</source>
-        <translation>Couleur des marqueurs des données de terrain</translation>
+        <source>Field data marker border color</source>
+        <translation>Couleur de la bordure des marqueurs de données de terrain</translation>
     </message>
     <message>
         <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1179"/>
@@ -10554,8 +10558,8 @@ Impossible d&apos;appliquer les modifications.</translation>
     </message>
     <message>
         <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1181"/>
-        <source>Soft marker color</source>
-        <translation>Couleur du marqueur adoucie</translation>
+        <source>Soft curve color</source>
+        <translation>Couleur de la courbe adoucie</translation>
     </message>
     <message>
         <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1181"/>
@@ -10571,6 +10575,10 @@ Impossible d&apos;appliquer les modifications.</translation>
         <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1192"/>
         <source>Fill color:</source>
         <translation>Couleur de remplissage :</translation>
+    </message>
+    <message>
+        <source>Border color:</source>
+        <translation>Couleur de la bordure :</translation>
     </message>
 </context>
 <context>
