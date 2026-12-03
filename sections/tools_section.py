@@ -365,13 +365,52 @@ class ToolsSection:
         if not dialog.ProcessDone:
             return
 
-        self.Sectors = "DemandSectors"
-        # Process
         QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
         resMessage = GISRed.DemandSectors(self.ProjectDirectory, self.NetworkName, dialog.options())
         QApplication.restoreOverrideCursor()
 
-        self.processCsharpResult(resMessage, "", layerType="sectors")
+        resMessage = resMessage.replace("\x00", "").strip() if resMessage else resMessage
+        if not self._openDemandSectorThemes(resMessage):
+            self.processCsharpResult(resMessage, "")
+
+    def _openDemandSectorThemes(self, resMessage):
+        if not (resMessage and resMessage.startswith("commit/demandSectorBuilder^")):
+            return False
+        payload = resMessage.split("^")[1:]
+
+        createdSectorizations = []
+        createdThemes = []
+
+        for part in payload:
+            if part.startswith("sectorizations="):
+                createdSectorizations = [
+                    s.strip()
+                    for s in part.split("=", 1)[1].split(";")
+                    if s.strip()
+                ]
+
+            elif part.startswith("themes="):
+                createdThemes = [
+                    s.strip()
+                    for s in part.split("=", 1)[1].split("|")
+                    if s.strip()
+                ]
+
+        for sectorizationName in createdSectorizations:
+            self.getDemandSectorizationGroup(sectorizationName)
+
+        for theme in createdThemes:
+            parts = theme.split(";", 1)
+
+            if len(parts) != 2:
+                continue
+
+            sectorizationName = parts[0].strip()
+            themeName = parts[1].strip()
+
+            if sectorizationName and themeName:
+                self.openDemandSectorTheme(sectorizationName, themeName)
+        return True
 
     def _hasDemandSectorMeters(self):
         for layer in self.getLayers():
@@ -413,41 +452,7 @@ class ToolsSection:
         if resMessage:
             resMessage = resMessage.replace("\x00", "").strip()
 
-        if resMessage and resMessage.startswith("commit/demandSectorBuilder^"):
-            payload = resMessage.split("^")[1:]
-
-            createdSectorizations = []
-            createdThemes = []
-
-            for part in payload:
-                if part.startswith("sectorizations="):
-                    createdSectorizations = [
-                        s.strip()
-                        for s in part.split("=", 1)[1].split(";")
-                        if s.strip()
-                    ]
-
-                elif part.startswith("themes="):
-                    createdThemes = [
-                        s.strip()
-                        for s in part.split("=", 1)[1].split("|")
-                        if s.strip()
-                    ]
-
-            for sectorizationName in createdSectorizations:
-                self.getDemandSectorizationGroup(sectorizationName)
-
-            for theme in createdThemes:
-                parts = theme.split(";", 1)
-
-                if len(parts) != 2:
-                    continue
-
-                sectorizationName = parts[0].strip()
-                themeName = parts[1].strip()
-
-                if sectorizationName and themeName:
-                    self.openDemandSectorTheme(sectorizationName, themeName)
+        if self._openDemandSectorThemes(resMessage):
             return
 
         if resMessage in ("Cancelled", "True", "commit"):
