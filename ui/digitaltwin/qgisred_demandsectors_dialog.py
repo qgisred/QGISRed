@@ -2,8 +2,8 @@
 from qgis.PyQt.QtCore import QLocale, Qt, QTimer
 from qgis.PyQt.QtGui import QIcon
 from qgis.PyQt.QtWidgets import (
-    QAbstractItemView, QDialog, QDialogButtonBox, QDoubleSpinBox, QFormLayout, QHeaderView, QLabel, QPushButton,
-    QTableWidget, QTableWidgetItem, QTabWidget, QVBoxLayout, QWidget,
+    QAbstractItemView, QCheckBox, QDialog, QDialogButtonBox, QDoubleSpinBox, QFormLayout, QGridLayout, QGroupBox,
+    QHeaderView, QLabel, QPushButton, QTableWidget, QTableWidgetItem, QTabWidget, QVBoxLayout, QWidget,
 )
 
 from . import demand_sectors_data as ds_data
@@ -12,12 +12,12 @@ _REFRESH_DELAY_MS = 300
 
 
 class QGISRedDemandSectorsDialog(QDialog):
-    ProcessDone = False
-
-    def __init__(self, identify, parent=None):
+    def __init__(self, identify, host, parent=None):
         super().__init__(parent)
         self._identify = identify
+        self._host = host
         self._identification = None
+        self._themeChecks = {}
 
         self.setWindowTitle(self.tr("Demand sectors"))
         self.setWindowIcon(QIcon(":/images/iconDemandSectors.svg"))
@@ -37,15 +37,16 @@ class QGISRedDemandSectorsDialog(QDialog):
 
         buttons = QDialogButtonBox()
         self.btCreate = QPushButton(self.tr("Create sectors"))
-        self.btCancel = QPushButton(self.tr("Cancel"))
-        buttons.addButton(self.btCreate, QDialogButtonBox.ButtonRole.AcceptRole)
-        buttons.addButton(self.btCancel, QDialogButtonBox.ButtonRole.RejectRole)
+        self.btClose = QPushButton(self.tr("Close"))
+        buttons.addButton(self.btCreate, QDialogButtonBox.ButtonRole.ActionRole)
+        buttons.addButton(self.btClose, QDialogButtonBox.ButtonRole.RejectRole)
         layout.addWidget(buttons)
-        self.btCreate.clicked.connect(self.accept)
-        self.btCancel.clicked.connect(self.reject)
+        self.btCreate.clicked.connect(self.createSectors)
+        self.btClose.clicked.connect(self.close)
 
-        self.resize(640, 480)
+        self.resize(640, 560)
         self.refresh()
+        self.refreshThemes()
 
     def _buildIdentificationTab(self):
         tab = QWidget()
@@ -79,7 +80,31 @@ class QGISRedDemandSectorsDialog(QDialog):
         self.lbSummary = QLabel()
         self.lbSummary.setWordWrap(True)
         layout.addWidget(self.lbSummary)
+        layout.addWidget(self._buildThemesBox())
         return tab
+
+    def _buildThemesBox(self):
+        box = QGroupBox(self.tr("Themes"))
+        grid = QGridLayout(box)
+        names = {
+            "Links": self.tr("Links"), "Nodes": self.tr("Nodes"), "Frontiers": self.tr("Frontiers"),
+            "Polygons": self.tr("Polygons"), "MultiLinks": self.tr("Multilinks"), "MultiNodes": self.tr("Multinodes"),
+        }
+        for index, theme in enumerate(ds_data.THEMES):
+            check = QCheckBox(names[theme])
+            check.toggled.connect(lambda checked, theme=theme: self._host.setThemeLoaded(theme, checked))
+            self._themeChecks[theme] = check
+            grid.addWidget(check, index // 3, index % 3)
+        return box
+
+    def refreshThemes(self):
+        states = self._host.themeStates()
+        for theme, check in self._themeChecks.items():
+            exists, loaded = states.get(theme, (False, False))
+            check.blockSignals(True)
+            check.setEnabled(exists)
+            check.setChecked(exists and loaded)
+            check.blockSignals(False)
 
     def options(self):
         return ds_data.build_options(self.sbZLimit.value())
@@ -120,8 +145,8 @@ class QGISRedDemandSectorsDialog(QDialog):
                     item.setTextAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
                 self.table.setItem(row, column, item)
 
-    def accept(self):
+    def createSectors(self):
         if not ds_data.can_create(self._identification):
             return
-        self.ProcessDone = True
-        super().accept()
+        self._host.createSectors(self.options())
+        self.refreshThemes()

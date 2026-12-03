@@ -3,6 +3,8 @@ OK = "OK"
 VALID = "Valid"
 Z = "Z"
 UNCONTROLLED = "Uncontrolled"
+SECTORIZATION = "DemandSectors"
+THEMES = ("Links", "Nodes", "Frontiers", "Polygons", "MultiLinks", "MultiNodes")
 SECTOR_METER_TYPES = ("flowmeter", "countermeter", "levelsensor")
 
 

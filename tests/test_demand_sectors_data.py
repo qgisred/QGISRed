@@ -44,3 +44,8 @@ def test_only_flow_counter_and_level_meters_delimit_sectors():
     assert ds_data.has_sector_meters([" levelsensor "])
     assert not ds_data.has_sector_meters(["Manometer", None, ""])
     assert not ds_data.has_sector_meters([])
+
+
+def test_the_themes_are_the_six_written_by_the_dll():
+    assert ds_data.SECTORIZATION == "DemandSectors"
+    assert sorted(ds_data.THEMES) == ["Frontiers", "Links", "MultiLinks", "MultiNodes", "Nodes", "Polygons"]

@@ -26,6 +26,20 @@ from ..ui.digitaltwin.qgisred_demandsectors_dialog import QGISRedDemandSectorsDi
 from ..ui.digitaltwin import demand_sectors_data as ds_data
 
 
+class _DemandSectorsHost:
+    def __init__(self, section):
+        self._section = section
+
+    def createSectors(self, options):
+        return self._section._createDemandSectors(options)
+
+    def themeStates(self):
+        return self._section._demandSectorThemeStates()
+
+    def setThemeLoaded(self, theme, loaded):
+        self._section._setDemandSectorThemeLoaded(theme, loaded)
+
+
 class ToolsSection:
     """Calculate lengths, set/convert roughness, interpolate elevation, demand sectors, scenario/demands manager."""
 
@@ -363,18 +377,57 @@ class ToolsSection:
             self.pushMessage(message, level=1, duration=5)
             return
 
-        dialog = QGISRedDemandSectorsDialog(self._identifyDemandSectors, self.iface.mainWindow())
-        dialog.exec()
-        if not dialog.ProcessDone:
-            return
+        dialog = getattr(self, "_demandSectorsDialog", None)
+        if dialog is None:
+            dialog = QGISRedDemandSectorsDialog(
+                self._identifyDemandSectors, _DemandSectorsHost(self), self.iface.mainWindow())
+            dialog.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
+            dialog.destroyed.connect(self._demandSectorsDialogClosed)
+            self._demandSectorsDialog = dialog
+            QgsProject.instance().layersAdded.connect(dialog.refreshThemes)
+            QgsProject.instance().layersRemoved.connect(dialog.refreshThemes)
+        dialog.refreshThemes()
+        dialog.show()
+        dialog.raise_()
+        dialog.activateWindow()
 
+    def _demandSectorsDialogClosed(self, *_args):
+        self._demandSectorsDialog = None
+
+    def _createDemandSectors(self, options):
+        if self.isLayerOnEdition():
+            return False
         QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
-        resMessage = GISRed.DemandSectors(self.ProjectDirectory, self.NetworkName, dialog.options())
+        resMessage = GISRed.DemandSectors(self.ProjectDirectory, self.NetworkName, options)
         QApplication.restoreOverrideCursor()
 
         resMessage = resMessage.replace("\x00", "").strip() if resMessage else resMessage
         if resMessage != "commit" or not self._openIdentifiedDemandSectors():
             self.processCsharpResult(resMessage, "")
+            return False
+        return True
+
+    def _demandSectorThemePath(self, theme):
+        name = ds_data.SECTORIZATION
+        return os.path.normpath(os.path.join(
+            self.ProjectDirectory, DIR_AUXILIARY_LAYERS, DIR_DEMAND_SECTORS, name, "{}_{}.shp".format(name, theme)))
+
+    def _demandSectorThemeLayer(self, theme):
+        utils = QGISRedLayerUtils(self.ProjectDirectory, self.NetworkName, self.iface)
+        return utils._findLayerByPath(self._demandSectorThemePath(theme))
+
+    def _demandSectorThemeStates(self):
+        return {
+            theme: (os.path.isfile(self._demandSectorThemePath(theme)), self._demandSectorThemeLayer(theme) is not None)
+            for theme in ds_data.THEMES
+        }
+
+    def _setDemandSectorThemeLoaded(self, theme, loaded):
+        layer = self._demandSectorThemeLayer(theme)
+        if loaded and layer is None:
+            self.openDemandSectorTheme(ds_data.SECTORIZATION, theme)
+        elif not loaded and layer is not None:
+            QgsProject.instance().removeMapLayer(layer.id())
 
     def _openDemandSectorThemes(self, resMessage):
         if not (resMessage and resMessage.startswith("commit/demandSectorBuilder^")):
