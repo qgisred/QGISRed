@@ -10,10 +10,13 @@ from qgis.core import (
 )
 import hashlib
 import os
+import shutil
 
 from ..tools.utils.qgisred_layer_utils import QGISRedLayerUtils
 from ..tools.utils.qgisred_styling_utils import QGISRedStylingUtils
-from ..tools.utils.qgisred_filesystem_utils import DIR_QUERIES, LAYER_TYPE_CONFIG
+from ..tools.utils.qgisred_filesystem_utils import (
+    DIR_AUXILIARY_LAYERS, DIR_DEMAND_SECTORS, DIR_QUERIES, LAYER_TYPE_CONFIG,
+)
 from ..tools.qgisred_dependencies import QGISRedDependencies as GISRed
 from ..tools.map_tools.qgisred_selectPoint import QGISRedSelectPointTool, SelectPointType
 from ..compat import LAYER_TYPE_VECTOR
@@ -397,6 +400,7 @@ class ToolsSection:
                 ]
 
         for sectorizationName in createdSectorizations:
+            self._moveDemandSectorFiles(sectorizationName)
             self.getDemandSectorizationGroup(sectorizationName)
 
         for theme in createdThemes:
@@ -411,6 +415,16 @@ class ToolsSection:
             if sectorizationName and themeName:
                 self.openDemandSectorTheme(sectorizationName, themeName)
         return True
+
+    def _moveDemandSectorFiles(self, sectorizationName):
+        auxFolder = os.path.join(self.ProjectDirectory, "_aux_DemandSectors")
+        if not os.path.isdir(auxFolder):
+            return
+        target = os.path.join(self.ProjectDirectory, DIR_AUXILIARY_LAYERS, DIR_DEMAND_SECTORS, sectorizationName)
+        os.makedirs(target, exist_ok=True)
+        for name in os.listdir(auxFolder):
+            shutil.copy2(os.path.join(auxFolder, name), os.path.join(target, name))
+        shutil.rmtree(auxFolder)
 
     def _hasDemandSectorMeters(self):
         for layer in self.getLayers():
