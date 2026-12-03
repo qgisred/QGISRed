@@ -373,7 +373,7 @@ class ToolsSection:
         QApplication.restoreOverrideCursor()
 
         resMessage = resMessage.replace("\x00", "").strip() if resMessage else resMessage
-        if not self._openDemandSectorThemes(resMessage):
+        if resMessage != "commit" or not self._openIdentifiedDemandSectors():
             self.processCsharpResult(resMessage, "")
 
     def _openDemandSectorThemes(self, resMessage):
@@ -400,7 +400,6 @@ class ToolsSection:
                 ]
 
         for sectorizationName in createdSectorizations:
-            self._moveDemandSectorFiles(sectorizationName)
             self.getDemandSectorizationGroup(sectorizationName)
 
         for theme in createdThemes:
@@ -416,15 +415,27 @@ class ToolsSection:
                 self.openDemandSectorTheme(sectorizationName, themeName)
         return True
 
-    def _moveDemandSectorFiles(self, sectorizationName):
+    def _openIdentifiedDemandSectors(self):
         auxFolder = os.path.join(self.ProjectDirectory, "_aux_DemandSectors")
         if not os.path.isdir(auxFolder):
-            return
-        target = os.path.join(self.ProjectDirectory, DIR_AUXILIARY_LAYERS, DIR_DEMAND_SECTORS, sectorizationName)
-        os.makedirs(target, exist_ok=True)
-        for name in os.listdir(auxFolder):
-            shutil.copy2(os.path.join(auxFolder, name), os.path.join(target, name))
+            return False
+        themes = []
+        for name in sorted(os.listdir(auxFolder)):
+            base, extension = os.path.splitext(name)
+            if extension.lower() == ".shp":
+                sectorization, _, theme = base.rpartition("_")
+                themes.append((sectorization, theme))
+        for sectorization in sorted({sectorization for sectorization, _ in themes}):
+            target = os.path.join(self.ProjectDirectory, DIR_AUXILIARY_LAYERS, DIR_DEMAND_SECTORS, sectorization)
+            os.makedirs(target, exist_ok=True)
+            for name in os.listdir(auxFolder):
+                if name.startswith(sectorization + "_"):
+                    shutil.copy2(os.path.join(auxFolder, name), os.path.join(target, name))
+            self.getDemandSectorizationGroup(sectorization)
         shutil.rmtree(auxFolder)
+        for sectorization, theme in themes:
+            self.openDemandSectorTheme(sectorization, theme)
+        return True
 
     def _hasDemandSectorMeters(self):
         for layer in self.getLayers():
