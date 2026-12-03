@@ -197,6 +197,7 @@ class ProjectManagementSection:
             self.pushMessage(self.tr("Map project saved"), level=0, duration=5)
 
     def runClearedProject(self):
+        self.closeDemandSectorsDialog()
         # Set flag to prevent DLL calls during shutdown
         self.isUnloading = False
 

@@ -9,6 +9,7 @@ from qgis.core import (
     QgsRendererCategory, Qgis, QgsVectorLayer, NULL,
 )
 import hashlib
+from contextlib import suppress
 import os
 import shutil
 
@@ -393,6 +394,13 @@ class ToolsSection:
 
     def _demandSectorsDialogClosed(self, *_args):
         self._demandSectorsDialog = None
+
+    def closeDemandSectorsDialog(self):
+        dialog = getattr(self, "_demandSectorsDialog", None)
+        self._demandSectorsDialog = None
+        if dialog is not None:
+            with suppress(Exception):
+                dialog.close()
 
     def _createDemandSectors(self, options):
         if self.isLayerOnEdition():

@@ -391,6 +391,7 @@ class LifecycleSection:
 
     def unload(self):
         """Removes the plugin menu item and icon from QGIS GUI."""
+        self.closeDemandSectorsDialog()
         if not self._qgisIsQuitting:
             # Not a real quit, so this is either a plain disable or a real uninstall (unload()
             # alone cannot tell them apart — see _offerToRemoveDependencies). Deferred so the
