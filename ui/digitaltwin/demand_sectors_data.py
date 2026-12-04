@@ -8,6 +8,7 @@ NO_SECTORS = -1
 CURRENT = 0
 OUTDATED = 1
 THEMES = ("Links", "Nodes", "Frontiers", "Polygons", "MultiLinks", "MultiNodes")
+LEGEND_ORDER = ("Frontiers", "MultiNodes", "Nodes", "MultiLinks", "Links", "Polygons")
 MAX_ID_LENGTH = 31
 FORBIDDEN_ID_CHARACTERS = "*,;^|\t\n"
 SECTOR_METER_TYPES = ("flowmeter", "countermeter", "levelsensor")

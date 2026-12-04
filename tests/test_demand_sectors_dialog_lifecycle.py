@@ -131,3 +131,19 @@ def test_deleting_a_theme_removes_its_layer_and_every_file_of_the_shapefile(sect
     stop.assert_called_once()
     assert sorted(path.name for path in folder.iterdir()) == ["DemandSectors_Nodes.shp"]
     done.assert_called_once_with()
+
+
+@pytest.mark.parametrize("theme, siblings, expected", [
+    ("Frontiers", [], 0),
+    ("Frontiers", ["DemandSectors_Polygons", "DemandSectors_Nodes"], 0),
+    ("Nodes", ["DemandSectors_Frontiers", "DemandSectors_Polygons"], 1),
+    ("Polygons", ["DemandSectors_Frontiers", "DemandSectors_Nodes", "DemandSectors_Links"], 3),
+    ("Links", ["DemandSectors_Frontiers", "DemandSectors_MultiNodes", "DemandSectors_Polygons"], 2),
+])
+def test_a_theme_goes_to_its_fixed_place_in_the_legend(theme, siblings, expected):
+    from QGISRed.sections.layer_management_section import LayerManagementSection
+
+    group = MagicMock()
+    group.children.return_value = [MagicMock(**{"name.return_value": name}) for name in siblings]
+
+    assert LayerManagementSection._demandSectorThemePosition(group, theme) == expected

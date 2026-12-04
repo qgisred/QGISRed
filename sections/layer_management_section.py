@@ -10,6 +10,7 @@ from qgis.PyQt.QtWidgets import QApplication, QMessageBox
 from qgis.PyQt.QtCore import Qt, QTimer
 
 from ..tools.utils.qgisred_layer_utils import QGISRedLayerUtils
+from ..ui.digitaltwin import demand_sectors_data as ds_data
 from ..tools.utils.qgisred_identifier_utils import QGISRedIdentifierUtils
 from ..tools.utils.qgisred_filesystem_utils import (
     DIR_ISSUES, DIR_QUERIES, DIR_AUXILIARY_LAYERS, DIR_DEMAND_SECTORS,
@@ -530,9 +531,18 @@ class LayerManagementSection:
         )
 
         sectorizationGroup.insertChildNode(
-            0,
+            self._demandSectorThemePosition(sectorizationGroup, themeName),
             QgsLayerTreeLayer(vlayer)
         )
+
+    @staticmethod
+    def _demandSectorThemePosition(group, themeName):
+        earlier = ds_data.LEGEND_ORDER[:ds_data.LEGEND_ORDER.index(themeName)]
+        position = 0
+        for index, child in enumerate(group.children()):
+            if any(child.name().endswith("_" + theme) for theme in earlier):
+                position = index + 1
+        return position
 
     def openTreeLayers(self):
         treeGroup = self.getTreeGroup()
