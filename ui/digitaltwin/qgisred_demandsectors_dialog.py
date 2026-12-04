@@ -3,7 +3,7 @@ from qgis.PyQt.QtCore import QEvent, QLocale, Qt, QTimer
 from qgis.PyQt.QtGui import QBrush, QColor, QFont, QIcon
 from qgis.PyQt.QtWidgets import (
     QAbstractItemView, QApplication, QCheckBox, QDialog, QDialogButtonBox, QDoubleSpinBox, QFormLayout, QGridLayout,
-    QGroupBox, QHeaderView, QLabel, QMessageBox, QPushButton, QStyle, QTableWidget, QTableWidgetItem, QTabWidget,
+    QGroupBox, QHBoxLayout, QHeaderView, QLabel, QMessageBox, QPushButton, QStyle, QTableWidget, QTableWidgetItem, QTabWidget,
     QToolButton, QVBoxLayout, QWidget,
 )
 
@@ -21,6 +21,7 @@ class QGISRedDemandSectorsDialog(QDialog):
         self._host = host
         self._identification = None
         self._themeChecks = {}
+        self._themeDeletes = {}
         self._originalIds = []
         self._editableRows = []
         self._filling = False
@@ -126,8 +127,18 @@ class QGISRedDemandSectorsDialog(QDialog):
         for index, theme in enumerate(ds_data.THEMES):
             check = QCheckBox(names[theme])
             check.toggled.connect(lambda checked, theme=theme: self._themeToggled(theme, checked))
+            delete = QToolButton()
+            delete.setIcon(self.style().standardIcon(QStyle.StandardPixmap.SP_TrashIcon))
+            delete.setAutoRaise(True)
+            delete.setToolTip(self.tr("Delete the theme from the disk"))
+            delete.clicked.connect(lambda _checked=False, theme=theme, name=names[theme]: self._deleteTheme(theme, name))
             self._themeChecks[theme] = check
-            grid.addWidget(check, index // 3, index % 3)
+            self._themeDeletes[theme] = delete
+            cell = QHBoxLayout()
+            cell.addWidget(check)
+            cell.addWidget(delete)
+            cell.addStretch(1)
+            grid.addLayout(cell, index // 3, index % 3)
         return box
 
     def _themeToggled(self, theme, checked):
@@ -136,6 +147,20 @@ class QGISRedDemandSectorsDialog(QDialog):
             self._host.setThemeLoaded(theme, checked)
         finally:
             QApplication.restoreOverrideCursor()
+        self.refreshThemes()
+
+    def _deleteTheme(self, theme, name):
+        answer = QMessageBox.question(
+            self, self.windowTitle(),
+            self.tr("The {0} theme will be deleted from the disk. Continue?").format(name))
+        if answer != QMessageBox.StandardButton.Yes:
+            return
+        QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
+        try:
+            self._host.deleteTheme(theme)
+        finally:
+            QApplication.restoreOverrideCursor()
+        self.refresh()
         self.refreshThemes()
 
     def scheduleThemeRefresh(self, *_args):
@@ -150,6 +175,7 @@ class QGISRedDemandSectorsDialog(QDialog):
             check.blockSignals(True)
             check.setEnabled(exists)
             check.setChecked(exists and loaded)
+            self._themeDeletes[theme].setEnabled(exists)
             check.blockSignals(False)
 
     def options(self):
@@ -182,7 +208,7 @@ class QGISRedDemandSectorsDialog(QDialog):
             self._fillTable(self._identification["sectors"], self._identification["summary"]["state"] == ds_data.CURRENT)
             summary = self._identification["summary"]
             self.lbSummary.setText(self.tr(
-                "{0} valid sectors, {1} Z sectors and {2} uncontrolled sectors (these are not created). "
+                "{0} valid sectors, {1} Z sectors and {2} uncontrolled sectors. "
                 "Ignored meters: {3}."
             ).format(summary[ds_data.VALID], summary[ds_data.Z], summary[ds_data.UNCONTROLLED],
                      summary["ignoredMeters"]))

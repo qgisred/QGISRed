@@ -40,6 +40,9 @@ class _DemandSectorsHost:
     def setThemeLoaded(self, theme, loaded):
         self._section._setDemandSectorThemeLoaded(theme, loaded)
 
+    def deleteTheme(self, theme):
+        self._section._deleteDemandSectorTheme(theme)
+
     def renameSectors(self, renames):
         return self._section._renameDemandSectors(renames)
 
@@ -455,6 +458,24 @@ class ToolsSection:
         elif not loaded and layer is not None:
             QgsProject.instance().removeMapLayer(layer.id())
 
+    def _deleteDemandSectorTheme(self, theme):
+        path = self._demandSectorThemePath(theme)
+        layer = self._demandSectorThemeLayer(theme)
+        if layer is not None:
+            QgsProject.instance().removeMapLayer(layer.id())
+        folder, fileName = os.path.split(path)
+        baseName = os.path.splitext(fileName)[0]
+        for name in os.listdir(folder) if os.path.isdir(folder) else []:
+            if os.path.splitext(name)[0] == baseName:
+                with suppress(OSError):
+                    os.remove(os.path.join(folder, name))
+        if os.path.isdir(folder) and not os.listdir(folder):
+            with suppress(OSError):
+                os.rmdir(folder)
+        for group in QgsProject.instance().layerTreeRoot().findGroups(True):
+            if group.name() == ds_data.SECTORIZATION and not group.children():
+                group.parent().removeChildNode(group)
+
     def _openDemandSectorThemes(self, resMessage):
         if not (resMessage and resMessage.startswith("commit/demandSectorBuilder^")):
             return False
@@ -510,7 +531,6 @@ class ToolsSection:
             for name in os.listdir(auxFolder):
                 if name.startswith(sectorization + "_"):
                     shutil.copy2(os.path.join(auxFolder, name), os.path.join(target, name))
-            self.getDemandSectorizationGroup(sectorization)
         shutil.rmtree(auxFolder)
         for sectorization, theme in themes:
             if onlyThemes is None or theme in onlyThemes:

@@ -67,3 +67,52 @@ def test_nothing_is_renamed_while_a_layer_is_being_edited(section, monkeypatch):
     assert section._renameDemandSectors({"SD1": "SD2"}) is False
 
     rename.assert_not_called()
+
+
+def _writtenSectors(section, tmp_path):
+    section.ProjectDirectory = str(tmp_path)
+    aux = tmp_path / "_aux_DemandSectors"
+    aux.mkdir()
+    for theme in ("Nodes", "Links"):
+        (aux / "DemandSectors_{}.shp".format(theme)).write_text("x")
+    section.getDemandSectorizationGroup = MagicMock()
+    section.openDemandSectorTheme = MagicMock()
+
+
+def test_renaming_without_loaded_layers_creates_no_legend_group_and_opens_nothing(section, tmp_path):
+    _writtenSectors(section, tmp_path)
+
+    assert section._openIdentifiedDemandSectors(set()) is True
+
+    section.getDemandSectorizationGroup.assert_not_called()
+    section.openDemandSectorTheme.assert_not_called()
+    assert (tmp_path / "Auxiliary Layers" / "DemandSectors" / "DemandSectors" / "DemandSectors_Nodes.shp").exists()
+
+
+def test_creating_the_sectors_opens_every_theme(section, tmp_path):
+    _writtenSectors(section, tmp_path)
+
+    section._openIdentifiedDemandSectors()
+
+    assert section.openDemandSectorTheme.call_count == 2
+
+
+def test_deleting_a_theme_removes_its_layer_and_every_file_of_the_shapefile(section, monkeypatch, tmp_path):
+    from QGISRed.sections import tools_section
+
+    section.ProjectDirectory = str(tmp_path)
+    folder = tmp_path / "Auxiliary Layers" / "DemandSectors" / "DemandSectors"
+    folder.mkdir(parents=True)
+    for extension in ("shp", "dbf", "shx", "prj"):
+        (folder / "DemandSectors_Links.{}".format(extension)).write_text("x")
+    (folder / "DemandSectors_Nodes.shp").write_text("x")
+    layer = MagicMock()
+    section._demandSectorThemeLayer = MagicMock(return_value=layer)
+    project = MagicMock()
+    project.layerTreeRoot.return_value.findGroups.return_value = []
+    monkeypatch.setattr(tools_section, "QgsProject", MagicMock(instance=MagicMock(return_value=project)))
+
+    section._deleteDemandSectorTheme("Links")
+
+    project.removeMapLayer.assert_called_once_with(layer.id())
+    assert sorted(path.name for path in folder.iterdir()) == ["DemandSectors_Nodes.shp"]
