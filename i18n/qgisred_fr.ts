@@ -4145,22 +4145,22 @@ Continuer ?</translation>
 <context>
     <name>QGISRedDemandSectorsDialog</name>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="23"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="28"/>
         <source>Demand sectors</source>
         <translation>Secteurs de demande</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="34"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="44"/>
         <source>Identification</source>
         <translation>Identification</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="35"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="45"/>
         <source>Analysis</source>
         <translation>Analyse</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="171"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="190"/>
         <source>Create sectors</source>
         <translation>Créer les secteurs</translation>
     </message>
@@ -4170,144 +4170,159 @@ Continuer ?</translation>
         <translation type="obsolete">Annuler</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="62"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="75"/>
         <source>The sectors are delimited by the active flow meters, counters and level sensors.</source>
         <translation>Les secteurs sont délimités par les débitmètres, compteurs et capteurs de niveau actifs.</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="73"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="86"/>
         <source>Demand below which a sector is Z (l/s)</source>
         <translation>Demande en dessous de laquelle un secteur est Z (l/s)</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="77"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="90"/>
         <source>Sector</source>
         <translation>Secteur</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="77"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="90"/>
         <source>Type</source>
         <translation>Type</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="126"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="123"/>
         <source>Nodes</source>
         <translation>Nœuds</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="126"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="123"/>
         <source>Links</source>
         <translation>Liens</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="77"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="90"/>
         <source>Meters</source>
         <translation>Compteurs</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="77"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="90"/>
         <source>Demand (l/s)</source>
         <translation>Demande (l/s)</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="150"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="160"/>
         <source>Z (no demand)</source>
         <translation>Z (sans demande)</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="152"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="162"/>
         <source>Uncontrolled</source>
         <translation>Non contrôlé</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="153"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="163"/>
         <source>Valid</source>
         <translation>Valide</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="165"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="184"/>
         <source>{0} valid sectors, {1} Z sectors and {2} uncontrolled sectors (these are not created). Ignored meters: {3}.</source>
         <translation>{0} secteurs valides, {1} secteurs Z et {2} secteurs non contrôlés (ceux-ci ne sont pas créés). Compteurs ignorés : {3}.</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="41"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="52"/>
         <source>Close</source>
         <translation>Fermer</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="99"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="113"/>
         <source>The sectors have changed since they were created. Click here to update them.</source>
         <translation>Les secteurs ont changé depuis leur création. Cliquez ici pour les mettre à jour.</translation>
     </message>
     <message>
         <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="106"/>
         <source>Rename sectors</source>
-        <translation>Renommer les secteurs</translation>
+        <translation type="obsolete">Renommer les secteurs</translation>
     </message>
     <message>
         <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="113"/>
         <source>Rename</source>
-        <translation>Renommer</translation>
+        <translation type="obsolete">Renommer</translation>
     </message>
     <message>
         <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="115"/>
         <source>Sector ID:</source>
-        <translation>ID du secteur :</translation>
+        <translation type="obsolete">ID du secteur :</translation>
     </message>
     <message>
         <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="117"/>
         <source>New ID:</source>
-        <translation>Nouvel ID :</translation>
+        <translation type="obsolete">Nouvel ID :</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="123"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="120"/>
         <source>Themes</source>
         <translation>Thèmes</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="126"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="123"/>
         <source>Frontiers</source>
         <translation>Frontières</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="127"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="124"/>
         <source>Polygons</source>
         <translation>Polygones</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="127"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="124"/>
         <source>Multilinks</source>
         <translation>Multiliens</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="127"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="124"/>
         <source>Multinodes</source>
         <translation>Multinœuds</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="171"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="190"/>
         <source>Update sectors</source>
         <translation>Mettre à jour les secteurs</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="230"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="261"/>
         <source>The new ID cannot be empty.</source>
         <translation>Le nouvel ID ne peut pas être vide.</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="231"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="262"/>
         <source>The ID cannot be longer than {0} characters.</source>
         <translation>L'ID ne peut pas dépasser {0} caractères.</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="232"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="263"/>
         <source>The ID contains characters that are not allowed.</source>
         <translation>L'ID contient des caractères non autorisés.</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="233"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="264"/>
         <source>There is already a sector with that ID.</source>
         <translation>Il existe déjà un secteur avec cet ID.</translation>
+    </message>
+    <message>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="51"/>
+        <source>Apply names</source>
+        <translation>Appliquer les noms</translation>
+    </message>
+    <message>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="212"/>
+        <source>Create or update the sectors to be able to rename them.</source>
+        <translation>Créez ou mettez à jour les secteurs pour pouvoir les renommer.</translation>
+    </message>
+    <message>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="243"/>
+        <source>The names you changed have not been applied and will be lost. Continue?</source>
+        <translation>Les noms modifiés n&apos;ont pas été appliqués et seront perdus. Continuer ?</translation>
     </message>
 </context>
 <context>
@@ -5246,7 +5261,7 @@ Continuer ?</translation>
         <translation>Constructeur de Demandes</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_layer_utils.py" line="755"/>
+        <location filename="../tools/utils/qgisred_layer_utils.py" line="769"/>
         <source>Tree_%1</source>
         <translation>Arbre_%1</translation>
     </message>
@@ -6353,12 +6368,12 @@ Continuer ?</translation>
 <context>
     <name>QGISRedLayerUtils</name>
     <message>
-        <location filename="../tools/utils/qgisred_layer_utils.py" line="879"/>
+        <location filename="../tools/utils/qgisred_layer_utils.py" line="893"/>
         <source>Pipes</source>
         <translation>Conduites</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_layer_utils.py" line="671"/>
+        <location filename="../tools/utils/qgisred_layer_utils.py" line="685"/>
         <source>%1 I</source>
         <translation>%1 I</translation>
     </message>
@@ -10780,17 +10795,17 @@ Impossible d'appliquer les modifications.</translation>
 <context>
     <name>ToolsSection</name>
     <message>
-        <location filename="../sections/tools_section.py" line="139"/>
+        <location filename="../sections/tools_section.py" line="136"/>
         <source>No issues ocurred</source>
         <translation>Aucun problème n'est survenu</translation>
     </message>
     <message>
-        <location filename="../sections/tools_section.py" line="101"/>
+        <location filename="../sections/tools_section.py" line="98"/>
         <source>Any elevation has been estimated</source>
         <translation>Aucune altitude n'a été estimée</translation>
     </message>
     <message>
-        <location filename="../sections/tools_section.py" line="383"/>
+        <location filename="../sections/tools_section.py" line="380"/>
         <source>The project has no flow or level meters, so the demand sectors cannot be identified.</source>
         <translation>Le projet n'a ni débitmètres ni capteurs de niveau : les secteurs de demande ne peuvent pas être identifiés.</translation>
     </message>

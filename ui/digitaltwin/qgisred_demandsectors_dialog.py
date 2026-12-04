@@ -1,15 +1,17 @@
 # -*- coding: utf-8 -*-
 from qgis.PyQt.QtCore import QEvent, QLocale, Qt, QTimer
-from qgis.PyQt.QtGui import QIcon
+from qgis.PyQt.QtGui import QBrush, QColor, QFont, QIcon
 from qgis.PyQt.QtWidgets import (
-    QAbstractItemView, QCheckBox, QComboBox, QDialog, QDialogButtonBox, QDoubleSpinBox, QFormLayout, QGridLayout,
-    QGroupBox, QHBoxLayout, QHeaderView, QLabel, QLineEdit, QMessageBox, QPushButton, QStyle, QTableWidget,
-    QTableWidgetItem, QTabWidget, QToolButton, QVBoxLayout, QWidget,
+    QAbstractItemView, QApplication, QCheckBox, QDialog, QDialogButtonBox, QDoubleSpinBox, QFormLayout, QGridLayout,
+    QGroupBox, QHeaderView, QLabel, QMessageBox, QPushButton, QStyle, QTableWidget, QTableWidgetItem, QTabWidget,
+    QToolButton, QVBoxLayout, QWidget,
 )
 
 from . import demand_sectors_data as ds_data
 
 _REFRESH_DELAY_MS = 300
+_THEMES_DELAY_MS = 100
+_PENDING_COLOR = QColor(255, 244, 191)
 
 
 class QGISRedDemandSectorsDialog(QDialog):
@@ -19,6 +21,9 @@ class QGISRedDemandSectorsDialog(QDialog):
         self._host = host
         self._identification = None
         self._themeChecks = {}
+        self._originalIds = []
+        self._editableRows = []
+        self._filling = False
 
         self.setWindowTitle(self.tr("Demand sectors"))
         self.setWindowIcon(QIcon(":/images/iconDemandSectors.svg"))
@@ -27,7 +32,12 @@ class QGISRedDemandSectorsDialog(QDialog):
         self._timer = QTimer(self)
         self._timer.setSingleShot(True)
         self._timer.setInterval(_REFRESH_DELAY_MS)
-        self._timer.timeout.connect(self.refresh)
+        self._timer.timeout.connect(self._refreshUnlessEditing)
+
+        self._themesTimer = QTimer(self)
+        self._themesTimer.setSingleShot(True)
+        self._themesTimer.setInterval(_THEMES_DELAY_MS)
+        self._themesTimer.timeout.connect(self.refreshThemes)
 
         layout = QVBoxLayout(self)
         tabs = QTabWidget()
@@ -38,22 +48,25 @@ class QGISRedDemandSectorsDialog(QDialog):
 
         buttons = QDialogButtonBox()
         self.btCreate = QPushButton(self.tr("Create sectors"))
+        self.btApplyNames = QPushButton(self.tr("Apply names"))
         self.btClose = QPushButton(self.tr("Close"))
         buttons.addButton(self.btCreate, QDialogButtonBox.ButtonRole.ActionRole)
+        buttons.addButton(self.btApplyNames, QDialogButtonBox.ButtonRole.ActionRole)
         buttons.addButton(self.btClose, QDialogButtonBox.ButtonRole.RejectRole)
         layout.addWidget(buttons)
+        self.btApplyNames.setEnabled(False)
         self.btCreate.clicked.connect(self.createSectors)
+        self.btApplyNames.clicked.connect(self.applyNames)
         self.btClose.clicked.connect(self.close)
 
         self.resize(640, 560)
         self.refresh()
         self.refreshThemes()
-        self.refreshSectorIds()
 
     def changeEvent(self, event):
         super().changeEvent(event)
         if event.type() == QEvent.Type.ActivationChange and self.isActiveWindow() and self.isVisible():
-            self.refresh()
+            self._timer.start()
 
     def _buildIdentificationTab(self):
         tab = QWidget()
@@ -78,10 +91,12 @@ class QGISRedDemandSectorsDialog(QDialog):
             self.tr("Sector"), self.tr("Type"), self.tr("Nodes"), self.tr("Links"), self.tr("Meters"),
             self.tr("Demand (l/s)"),
         ])
-        self.table.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
-        self.table.setSelectionMode(QAbstractItemView.SelectionMode.NoSelection)
+        self.table.setEditTriggers(
+            QAbstractItemView.EditTrigger.DoubleClicked | QAbstractItemView.EditTrigger.EditKeyPressed)
+        self.table.setSelectionMode(QAbstractItemView.SelectionMode.SingleSelection)
         self.table.verticalHeader().setVisible(False)
         self.table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
+        self.table.itemChanged.connect(self._cellEdited)
         layout.addWidget(self.table, 1)
 
         self.lbSummary = QLabel()
@@ -89,7 +104,6 @@ class QGISRedDemandSectorsDialog(QDialog):
         layout.addWidget(self.lbSummary)
         layout.addWidget(self._buildOutdatedWarning())
         layout.addWidget(self._buildThemesBox())
-        layout.addWidget(self._buildRenameBox())
         return tab
 
     def _buildOutdatedWarning(self):
@@ -102,23 +116,6 @@ class QGISRedDemandSectorsDialog(QDialog):
         self.btOutdated.clicked.connect(self.createSectors)
         return self.btOutdated
 
-    def _buildRenameBox(self):
-        box = QGroupBox(self.tr("Rename sectors"))
-        layout = QHBoxLayout(box)
-        self.cbSectorId = QComboBox()
-        self.cbSectorId.currentTextChanged.connect(self._sectorChosen)
-        self.edNewId = QLineEdit()
-        self.edNewId.setMaxLength(ds_data.MAX_ID_LENGTH)
-        self.edNewId.textChanged.connect(lambda _text: self._updateRenameButton())
-        self.btRename = QPushButton(self.tr("Rename"))
-        self.btRename.clicked.connect(self.renameSector)
-        layout.addWidget(QLabel(self.tr("Sector ID:")))
-        layout.addWidget(self.cbSectorId, 1)
-        layout.addWidget(QLabel(self.tr("New ID:")))
-        layout.addWidget(self.edNewId, 1)
-        layout.addWidget(self.btRename)
-        return box
-
     def _buildThemesBox(self):
         box = QGroupBox(self.tr("Themes"))
         grid = QGridLayout(box)
@@ -128,12 +125,25 @@ class QGISRedDemandSectorsDialog(QDialog):
         }
         for index, theme in enumerate(ds_data.THEMES):
             check = QCheckBox(names[theme])
-            check.toggled.connect(lambda checked, theme=theme: self._host.setThemeLoaded(theme, checked))
+            check.toggled.connect(lambda checked, theme=theme: self._themeToggled(theme, checked))
             self._themeChecks[theme] = check
             grid.addWidget(check, index // 3, index % 3)
         return box
 
+    def _themeToggled(self, theme, checked):
+        QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
+        try:
+            self._host.setThemeLoaded(theme, checked)
+        finally:
+            QApplication.restoreOverrideCursor()
+        self.refreshThemes()
+
+    def scheduleThemeRefresh(self, *_args):
+        # QGIS announces a new layer before it is in the legend tree, so the state is read once things settle.
+        self._themesTimer.start()
+
     def refreshThemes(self):
+        self._themesTimer.stop()
         states = self._host.themeStates()
         for theme, check in self._themeChecks.items():
             exists, loaded = states.get(theme, (False, False))
@@ -152,15 +162,24 @@ class QGISRedDemandSectorsDialog(QDialog):
             return self.tr("Uncontrolled")
         return self.tr("Valid")
 
+    def hasPendingNames(self):
+        return bool(self.pendingRenames())
+
+    def _refreshUnlessEditing(self):
+        if self.hasPendingNames():
+            self._timer.stop()
+            return
+        self.refresh()
+
     def refresh(self):
         self._timer.stop()
         answer = self._identify(self.options())
         self._identification = ds_data.parse_identification(answer)
         if self._identification is None:
-            self.table.setRowCount(0)
+            self._fillTable([], False)
             self.lbSummary.setText(ds_data.error_message(answer))
         else:
-            self._fillTable(self._identification["sectors"])
+            self._fillTable(self._identification["sectors"], self._identification["summary"]["state"] == ds_data.CURRENT)
             summary = self._identification["summary"]
             self.lbSummary.setText(self.tr(
                 "{0} valid sectors, {1} Z sectors and {2} uncontrolled sectors (these are not created). "
@@ -173,9 +192,13 @@ class QGISRedDemandSectorsDialog(QDialog):
         outdated = ds_data.is_outdated(self._identification) and ds_data.can_create(self._identification)
         self.btOutdated.setVisible(outdated)
 
-    def _fillTable(self, sectors):
+    def _fillTable(self, sectors, renamable):
         locale = QLocale()
+        self._filling = True
         self.table.setRowCount(len(sectors))
+        self._originalIds = [sector["id"] for sector in sectors]
+        self._editableRows = [row for row, sector in enumerate(sectors)
+                              if renamable and sector["kind"] != ds_data.UNCONTROLLED]
         for row, sector in enumerate(sectors):
             values = [sector["id"], self.kindText(sector["kind"]), str(sector["nodes"]), str(sector["links"]),
                       str(sector["meters"]), locale.toString(sector["demand"], "f", 3)]
@@ -183,47 +206,55 @@ class QGISRedDemandSectorsDialog(QDialog):
                 item = QTableWidgetItem(value)
                 if column >= 2:
                     item.setTextAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
+                if column != 0 or row not in self._editableRows:
+                    item.setFlags(item.flags() & ~Qt.ItemFlag.ItemIsEditable)
+                if column == 0 and row not in self._editableRows and sector["kind"] != ds_data.UNCONTROLLED:
+                    item.setToolTip(self.tr("Create or update the sectors to be able to rename them."))
                 self.table.setItem(row, column, item)
+        self._filling = False
+        self.btApplyNames.setEnabled(False)
+
+    def pendingRenames(self):
+        edited = {row: self.table.item(row, 0).text() for row in self._editableRows if self.table.item(row, 0)}
+        return ds_data.pending_renames({row: self._originalIds[row] for row in self._editableRows}, edited)
+
+    def _cellEdited(self, item):
+        if self._filling or item.column() != 0 or item.row() not in self._editableRows:
+            return
+        self._filling = True
+        changed = item.text().strip() != self._originalIds[item.row()]
+        font = QFont(item.font())
+        font.setBold(changed)
+        item.setFont(font)
+        item.setBackground(QBrush(_PENDING_COLOR) if changed else QBrush())
+        self._filling = False
+        self.btApplyNames.setEnabled(self.hasPendingNames())
 
     def createSectors(self):
         if not ds_data.can_create(self._identification):
             return
+        if self.hasPendingNames() and not self._confirmDiscardNames():
+            return
         self._host.createSectors(self.options())
         self.refresh()
         self.refreshThemes()
-        self.refreshSectorIds()
 
-    def refreshSectorIds(self):
-        chosen = self.cbSectorId.currentText()
-        self.cbSectorId.blockSignals(True)
-        self.cbSectorId.clear()
-        self.cbSectorId.addItems(self._host.sectorIds())
-        index = self.cbSectorId.findText(chosen)
-        self.cbSectorId.setCurrentIndex(max(index, 0))
-        self.cbSectorId.blockSignals(False)
-        self._sectorChosen(self.cbSectorId.currentText())
+    def _confirmDiscardNames(self):
+        answer = QMessageBox.question(
+            self, self.windowTitle(), self.tr("The names you changed have not been applied and will be lost. Continue?"))
+        return answer == QMessageBox.StandardButton.Yes
 
-    def _sectorChosen(self, sectorId):
-        self.edNewId.setText(sectorId)
-        self._updateRenameButton()
-
-    def _updateRenameButton(self):
-        oldId = self.cbSectorId.currentText()
-        newId = self.edNewId.text().strip()
-        self.btRename.setEnabled(bool(oldId) and newId != oldId and bool(newId))
-
-    def renameSector(self):
-        oldId = self.cbSectorId.currentText()
-        newId = self.edNewId.text().strip()
-        existing = [self.cbSectorId.itemText(index) for index in range(self.cbSectorId.count())]
-        problem = ds_data.rename_problem(oldId, newId, existing)
+    def applyNames(self):
+        renames = self.pendingRenames()
+        if not renames:
+            return
+        problem = ds_data.rename_problem(renames, [self._originalIds[row] for row in self._editableRows])
         if problem is not None:
             QMessageBox.warning(self, self.windowTitle(), self._renameProblemText(problem))
             return
-        if self._host.renameSector(oldId, newId):
-            self.refresh()
-            self.refreshSectorIds()
-            self.cbSectorId.setCurrentIndex(max(self.cbSectorId.findText(newId), 0))
+        self._host.renameSectors(renames)
+        self.refresh()
+        self.refreshThemes()
 
     def _renameProblemText(self, problem):
         return {

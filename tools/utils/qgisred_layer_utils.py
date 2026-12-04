@@ -479,6 +479,20 @@ class QGISRedLayerUtils:
                 return layer
         return None
 
+    def _findLayersByPaths(self, layerPaths):
+        """Return {path: layer} for the open layers whose source file is one of *layerPaths*, in a single pass."""
+        wanted = set(layerPaths)
+        fs = self._fs()
+        identifiers = self._identifiers()
+        found = {}
+        for layer in self.getLayers():
+            if identifiers.isThematicMapsLayer(layer):
+                continue
+            path = fs.getLayerPath(layer)
+            if path in wanted and path not in found:
+                found[path] = layer
+        return found
+
     def _tryReloadExistingLayer(self, layerPath):
         """If a layer at *layerPath* is already open, reload its OGR data in-place and
         return the layer. Returns None if no open layer matches, meaning the caller should

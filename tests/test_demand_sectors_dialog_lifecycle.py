@@ -44,9 +44,9 @@ def _renameSection(section, monkeypatch, answer):
 def test_a_rename_reloads_only_the_themes_that_were_loaded(section, monkeypatch):
     rename = _renameSection(section, monkeypatch, "commit")
 
-    assert section._renameDemandSector("SD1", "North") is True
+    assert section._renameDemandSectors({"SD1": "North", "SD2": "SD1"}) is True
 
-    rename.assert_called_once_with("project", "net", "SD1", "North")
+    rename.assert_called_once_with("project", "net", "SD1\tNorth\nSD2\tSD1")
     section._openIdentifiedDemandSectors.assert_called_once_with({"Nodes"})
     section.processCsharpResult.assert_not_called()
 
@@ -54,7 +54,7 @@ def test_a_rename_reloads_only_the_themes_that_were_loaded(section, monkeypatch)
 def test_a_refused_rename_is_reported_and_nothing_is_reloaded(section, monkeypatch):
     _renameSection(section, monkeypatch, "Error^The sector 'SD2' already exists.")
 
-    assert section._renameDemandSector("SD1", "SD2") is False
+    assert section._renameDemandSectors({"SD1": "SD2"}) is False
 
     section._openIdentifiedDemandSectors.assert_not_called()
     section.processCsharpResult.assert_called_once()
@@ -64,6 +64,6 @@ def test_nothing_is_renamed_while_a_layer_is_being_edited(section, monkeypatch):
     rename = _renameSection(section, monkeypatch, "commit")
     section.isLayerOnEdition.return_value = True
 
-    assert section._renameDemandSector("SD1", "North") is False
+    assert section._renameDemandSectors({"SD1": "SD2"}) is False
 
     rename.assert_not_called()

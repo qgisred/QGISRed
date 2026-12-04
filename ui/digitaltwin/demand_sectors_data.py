@@ -74,15 +74,31 @@ def has_sector_meters(meter_types):
     return any(str(meter_type or "").strip().lower() in SECTOR_METER_TYPES for meter_type in meter_types)
 
 
-def rename_problem(old_id, new_id, existing_ids):
-    """Returns why the rename is not possible, or None. The DLL repeats the checks that decide."""
-    new_id = (new_id or "").strip()
-    if not new_id:
-        return "empty"
-    if len(new_id) > MAX_ID_LENGTH:
-        return "tooLong"
-    if any(character in new_id for character in FORBIDDEN_ID_CHARACTERS):
-        return "characters"
-    if new_id.lower() != (old_id or "").lower() and new_id.lower() in {value.lower() for value in existing_ids}:
-        return "exists"
+def pending_renames(original_ids, edited_ids):
+    renames = {}
+    for key, original in original_ids.items():
+        edited = (edited_ids.get(key) or "").strip() if key in edited_ids else original
+        if edited != original:
+            renames[original] = edited
+    return renames
+
+
+def renames_text(renames):
+    return "\n".join("{}\t{}".format(old, new) for old, new in renames.items())
+
+
+def rename_problem(renames, existing_ids):
+    """Returns why the renames are not possible, or None. The DLL repeats the checks that decide."""
+    final_ids = set()
+    for old_id in existing_ids:
+        new_id = renames.get(old_id, old_id).strip()
+        if not new_id:
+            return "empty"
+        if len(new_id) > MAX_ID_LENGTH:
+            return "tooLong"
+        if any(character in new_id for character in FORBIDDEN_ID_CHARACTERS):
+            return "characters"
+        if new_id.lower() in final_ids:
+            return "exists"
+        final_ids.add(new_id.lower())
     return None

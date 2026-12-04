@@ -40,11 +40,8 @@ class _DemandSectorsHost:
     def setThemeLoaded(self, theme, loaded):
         self._section._setDemandSectorThemeLoaded(theme, loaded)
 
-    def sectorIds(self):
-        return self._section._demandSectorIds()
-
-    def renameSector(self, oldId, newId):
-        return self._section._renameDemandSector(oldId, newId)
+    def renameSectors(self, renames):
+        return self._section._renameDemandSectors(renames)
 
 
 class ToolsSection:
@@ -391,8 +388,8 @@ class ToolsSection:
             dialog.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
             dialog.destroyed.connect(self._demandSectorsDialogClosed)
             self._demandSectorsDialog = dialog
-            QgsProject.instance().layersAdded.connect(dialog.refreshThemes)
-            QgsProject.instance().layersRemoved.connect(dialog.refreshThemes)
+            QgsProject.instance().layersAdded.connect(dialog.scheduleThemeRefresh)
+            QgsProject.instance().layersRemoved.connect(dialog.scheduleThemeRefresh)
         dialog.refreshThemes()
         dialog.show()
         dialog.raise_()
@@ -421,23 +418,13 @@ class ToolsSection:
             return False
         return True
 
-    def _demandSectorIds(self):
-        path = self._demandSectorThemePath("Nodes")
-        if not os.path.isfile(path):
-            return []
-        layer = QgsVectorLayer(path, "", "ogr")
-        index = layer.fields().indexOf("SectorID") if layer.isValid() else -1
-        if index < 0:
-            return []
-        values = (str(value) for value in layer.uniqueValues(index) if value not in (None, NULL, ""))
-        return sorted(values, key=str.lower)
-
-    def _renameDemandSector(self, oldId, newId):
+    def _renameDemandSectors(self, renames):
         if self.isLayerOnEdition():
             return False
         loadedThemes = {theme for theme, (_, loaded) in self._demandSectorThemeStates().items() if loaded}
         QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
-        resMessage = GISRed.DemandSectorsRename(self.ProjectDirectory, self.NetworkName, oldId, newId)
+        resMessage = GISRed.DemandSectorsRename(
+            self.ProjectDirectory, self.NetworkName, ds_data.renames_text(renames))
         QApplication.restoreOverrideCursor()
 
         resMessage = resMessage.replace("\x00", "").strip() if resMessage else resMessage
@@ -456,10 +443,10 @@ class ToolsSection:
         return utils._findLayerByPath(self._demandSectorThemePath(theme))
 
     def _demandSectorThemeStates(self):
-        return {
-            theme: (os.path.isfile(self._demandSectorThemePath(theme)), self._demandSectorThemeLayer(theme) is not None)
-            for theme in ds_data.THEMES
-        }
+        paths = {theme: self._demandSectorThemePath(theme) for theme in ds_data.THEMES}
+        utils = QGISRedLayerUtils(self.ProjectDirectory, self.NetworkName, self.iface)
+        loaded = utils._findLayersByPaths(paths.values())
+        return {theme: (os.path.isfile(path), path in loaded) for theme, path in paths.items()}
 
     def _setDemandSectorThemeLoaded(self, theme, loaded):
         layer = self._demandSectorThemeLayer(theme)

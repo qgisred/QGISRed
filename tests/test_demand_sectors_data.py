@@ -73,12 +73,26 @@ def test_an_unknown_state_is_taken_as_no_written_sectors():
     assert result["summary"]["state"] == ds_data.NO_SECTORS
 
 
-def test_a_rename_is_refused_when_the_id_is_empty_long_repeated_or_has_forbidden_characters():
+def test_only_the_edited_ids_are_pending_renames():
+    original = {0: "SD1", 1: "SD2", 2: "SD3"}
+
+    assert ds_data.pending_renames(original, {0: "SD1", 1: " North ", 2: "SD3"}) == {"SD2": "North"}
+    assert ds_data.pending_renames(original, {}) == {}
+    assert ds_data.pending_renames(original, {0: ""}) == {"SD1": ""}
+
+
+def test_the_renames_travel_as_one_old_and_new_id_per_line():
+    assert ds_data.renames_text({"SD1": "North", "SD2": "South"}) == "SD1\tNorth\nSD2\tSouth"
+
+
+def test_renames_are_refused_when_an_id_is_empty_long_repeated_or_has_forbidden_characters():
     existing = ["SD1", "SD2"]
 
-    assert ds_data.rename_problem("SD1", "North", existing) is None
-    assert ds_data.rename_problem("SD1", "sd1", existing) is None
-    assert ds_data.rename_problem("SD1", "  ", existing) == "empty"
-    assert ds_data.rename_problem("SD1", "A" * 32, existing) == "tooLong"
-    assert ds_data.rename_problem("SD1", "A*B", existing) == "characters"
-    assert ds_data.rename_problem("SD1", "sd2", existing) == "exists"
+    assert ds_data.rename_problem({"SD1": "North"}, existing) is None
+    assert ds_data.rename_problem({"SD1": "sd1"}, existing) is None
+    assert ds_data.rename_problem({"SD1": "SD2", "SD2": "SD1"}, existing) is None
+    assert ds_data.rename_problem({"SD1": "  "}, existing) == "empty"
+    assert ds_data.rename_problem({"SD1": "A" * 32}, existing) == "tooLong"
+    assert ds_data.rename_problem({"SD1": "A*B"}, existing) == "characters"
+    assert ds_data.rename_problem({"SD1": "sd2"}, existing) == "exists"
+    assert ds_data.rename_problem({"SD1": "X", "SD2": "x"}, existing) == "exists"
