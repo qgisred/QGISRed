@@ -96,3 +96,11 @@ def test_renames_are_refused_when_an_id_is_empty_long_repeated_or_has_forbidden_
     assert ds_data.rename_problem({"SD1": "A*B"}, existing) == "characters"
     assert ds_data.rename_problem({"SD1": "sd2"}, existing) == "exists"
     assert ds_data.rename_problem({"SD1": "X", "SD2": "x"}, existing) == "exists"
+
+
+def test_every_theme_has_a_short_legend_name():
+    from QGISRed.tools.utils.qgisred_identifier_utils import QGISRedIdentifierUtils
+
+    names = QGISRedIdentifierUtils().identifierToLegendName
+
+    assert all(names["qgisred_demandsectors_" + theme.lower()].startswith("DemSec_") for theme in ds_data.THEMES)

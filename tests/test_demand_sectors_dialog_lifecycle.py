@@ -144,6 +144,7 @@ def test_a_theme_goes_to_its_fixed_place_in_the_legend(theme, siblings, expected
     from QGISRed.sections.layer_management_section import LayerManagementSection
 
     group = MagicMock()
-    group.children.return_value = [MagicMock(**{"name.return_value": name}) for name in siblings]
+    group.children.return_value = [
+        MagicMock(**{"layer.return_value.customProperty.return_value": "qgisred_" + name.lower()}) for name in siblings]
 
     assert LayerManagementSection._demandSectorThemePosition(group, theme) == expected

@@ -506,9 +506,13 @@ class LayerManagementSection:
 
             return
 
+        legendName = identifiers.getTranslatedNameForIdentifier(
+            "qgisred_demandsectors_" + themeName.lower()
+        ) or displayName
+
         vlayer = QgsVectorLayer(
             shpPath,
-            displayName,
+            legendName,
             "ogr"
         )
 
@@ -537,10 +541,12 @@ class LayerManagementSection:
 
     @staticmethod
     def _demandSectorThemePosition(group, themeName):
-        earlier = ds_data.LEGEND_ORDER[:ds_data.LEGEND_ORDER.index(themeName)]
+        earlier = {"qgisred_demandsectors_" + theme.lower()
+                   for theme in ds_data.LEGEND_ORDER[:ds_data.LEGEND_ORDER.index(themeName)]}
         position = 0
         for index, child in enumerate(group.children()):
-            if any(child.name().endswith("_" + theme) for theme in earlier):
+            layer = child.layer() if hasattr(child, "layer") else None
+            if layer is not None and layer.customProperty("qgisred_identifier") in earlier:
                 position = index + 1
         return position
 

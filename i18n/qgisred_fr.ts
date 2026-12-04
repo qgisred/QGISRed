@@ -82,62 +82,62 @@
         <translation>Il est nécessaire de simuler au préalable.</translation>
     </message>
     <message>
-        <location filename="../sections/analysis_section.py" line="1723"/>
+        <location filename="../sections/analysis_section.py" line="1730"/>
         <source>No network element found at this location.</source>
         <translation>Aucun élément du réseau trouvé à cet emplacement.</translation>
     </message>
     <message>
-        <location filename="../sections/analysis_section.py" line="1882"/>
+        <location filename="../sections/analysis_section.py" line="1889"/>
         <source>Results file not found. Please run the model.</source>
         <translation>Fichier de résultats introuvable. Veuillez exécuter le modèle.</translation>
     </message>
     <message>
-        <location filename="../sections/analysis_section.py" line="1043"/>
+        <location filename="../sections/analysis_section.py" line="1050"/>
         <source>Junction</source>
         <translation>Nœud de demande</translation>
     </message>
     <message>
-        <location filename="../sections/analysis_section.py" line="1044"/>
+        <location filename="../sections/analysis_section.py" line="1051"/>
         <source>Tank</source>
         <translation>Réservoir</translation>
     </message>
     <message>
-        <location filename="../sections/analysis_section.py" line="1045"/>
+        <location filename="../sections/analysis_section.py" line="1052"/>
         <source>Reservoir</source>
         <translation>Bâche</translation>
     </message>
     <message>
-        <location filename="../sections/analysis_section.py" line="1046"/>
+        <location filename="../sections/analysis_section.py" line="1053"/>
         <source>Pipe</source>
         <translation>Conduite</translation>
     </message>
     <message>
-        <location filename="../sections/analysis_section.py" line="1047"/>
+        <location filename="../sections/analysis_section.py" line="1054"/>
         <source>Valve</source>
         <translation>Vanne</translation>
     </message>
     <message>
-        <location filename="../sections/analysis_section.py" line="1048"/>
+        <location filename="../sections/analysis_section.py" line="1055"/>
         <source>Pump</source>
         <translation>Pompe</translation>
     </message>
     <message>
-        <location filename="../sections/analysis_section.py" line="1782"/>
+        <location filename="../sections/analysis_section.py" line="1789"/>
         <source>Closed</source>
         <translation>Fermé</translation>
     </message>
     <message>
-        <location filename="../sections/analysis_section.py" line="1782"/>
+        <location filename="../sections/analysis_section.py" line="1789"/>
         <source>Active</source>
         <translation>Actif</translation>
     </message>
     <message>
-        <location filename="../sections/analysis_section.py" line="1782"/>
+        <location filename="../sections/analysis_section.py" line="1789"/>
         <source>Open</source>
         <translation>Ouvert</translation>
     </message>
     <message>
-        <location filename="../sections/analysis_section.py" line="1986"/>
+        <location filename="../sections/analysis_section.py" line="1993"/>
         <source>Time</source>
         <translation>Temps</translation>
     </message>
@@ -147,27 +147,27 @@
         <translation>Aucun résultat de simulation trouvé</translation>
     </message>
     <message>
-        <location filename="../sections/analysis_section.py" line="1422"/>
+        <location filename="../sections/analysis_section.py" line="1429"/>
         <source>All selected curves will be lost. Continue?</source>
         <translation>Toutes les courbes sélectionnées seront perdues. Continuer ?</translation>
     </message>
     <message>
-        <location filename="../sections/analysis_section.py" line="1766"/>
+        <location filename="../sections/analysis_section.py" line="1773"/>
         <source>Pressure</source>
         <translation>Pression</translation>
     </message>
     <message>
-        <location filename="../sections/analysis_section.py" line="1777"/>
+        <location filename="../sections/analysis_section.py" line="1784"/>
         <source>Flow</source>
         <translation>Débit</translation>
     </message>
     <message>
-        <location filename="../sections/analysis_section.py" line="1987"/>
+        <location filename="../sections/analysis_section.py" line="1994"/>
         <source>Value</source>
         <translation>Valeur</translation>
     </message>
     <message>
-        <location filename="../sections/analysis_section.py" line="1657"/>
+        <location filename="../sections/analysis_section.py" line="1664"/>
         <source>Magnitude</source>
         <translation>Grandeur</translation>
     </message>
@@ -177,52 +177,52 @@
         <translation>Rugosité des conduites convertie</translation>
     </message>
     <message>
-        <location filename="../sections/analysis_section.py" line="1422"/>
+        <location filename="../sections/analysis_section.py" line="1429"/>
         <source>Clear selection</source>
         <translation>Effacer la sélection</translation>
     </message>
     <message>
-        <location filename="../sections/analysis_section.py" line="1242"/>
+        <location filename="../sections/analysis_section.py" line="1249"/>
         <source>This system variable is already on the chart.</source>
         <translation>Cette variable système est déjà sur le graphique.</translation>
     </message>
     <message>
-        <location filename="../sections/analysis_section.py" line="1280"/>
+        <location filename="../sections/analysis_section.py" line="1287"/>
         <source>Could not read the selected system variable.</source>
         <translation>Impossible de lire la variable système sélectionnée.</translation>
     </message>
     <message>
-        <location filename="../sections/analysis_section.py" line="2202"/>
+        <location filename="../sections/analysis_section.py" line="2209"/>
         <source>The chart configuration could not be exported.</source>
         <translation>Impossible d'exporter la configuration du graphique.</translation>
     </message>
     <message>
-        <location filename="../sections/analysis_section.py" line="2204"/>
+        <location filename="../sections/analysis_section.py" line="2211"/>
         <source>Chart configuration exported.</source>
         <translation>Configuration du graphique exportée.</translation>
     </message>
     <message>
-        <location filename="../sections/analysis_section.py" line="2318"/>
+        <location filename="../sections/analysis_section.py" line="2325"/>
         <source>Configuration file not found.</source>
         <translation>Fichier de configuration introuvable.</translation>
     </message>
     <message>
-        <location filename="../sections/analysis_section.py" line="2323"/>
+        <location filename="../sections/analysis_section.py" line="2330"/>
         <source>The chart configuration could not be read.</source>
         <translation>Impossible de lire la configuration du graphique.</translation>
     </message>
     <message>
-        <location filename="../sections/analysis_section.py" line="2358"/>
+        <location filename="../sections/analysis_section.py" line="2365"/>
         <source>Chart configuration imported.</source>
         <translation>Configuration du graphique importée.</translation>
     </message>
     <message>
-        <location filename="../sections/analysis_section.py" line="1049"/>
+        <location filename="../sections/analysis_section.py" line="1056"/>
         <source>Node</source>
         <translation>Nœud</translation>
     </message>
     <message>
-        <location filename="../sections/analysis_section.py" line="1050"/>
+        <location filename="../sections/analysis_section.py" line="1057"/>
         <source>Link</source>
         <translation>Lien</translation>
     </message>
@@ -232,31 +232,32 @@
         <translation>Courbes d'évolution temporelle</translation>
     </message>
     <message>
-        <location filename="../sections/analysis_section.py" line="1727"/>
+        <location filename="../sections/analysis_section.py" line="1734"/>
         <source>No variable selected in the Results panel.</source>
         <translation>Aucune variable sélectionnée dans le panneau Résultats.</translation>
     </message>
     <message>
-        <location filename="../sections/analysis_section.py" line="1343"/>
+        <location filename="../sections/analysis_section.py" line="1350"/>
         <source>Do you want to keep this chart to reopen it later, or delete it permanently?</source>
         <translation>Voulez-vous conserver ce graphique pour le rouvrir plus tard ou le supprimer définitivement ?</translation>
     </message>
     <message>
-        <location filename="../sections/analysis_section.py" line="1344"/>
+        <location filename="../sections/analysis_section.py" line="1351"/>
         <source>Keep</source>
         <translation>Conserver</translation>
     </message>
     <message>
-        <location filename="../sections/analysis_section.py" line="1345"/>
+        <location filename="../sections/analysis_section.py" line="1352"/>
         <source>Delete</source>
         <translation>Supprimer</translation>
     </message>
     <message>
-        <location filename="../sections/analysis_section.py" line="757"/>
+        <location filename="../sections/analysis_section.py" line="758"/>
         <source>There are no field data for the plotted curves.</source>
         <translation>Il n'y a pas de données de terrain pour les courbes tracées.</translation>
     </message>
     <message>
+        <location filename="../sections/analysis_section.py" line="780"/>
         <source>The dated field data are ignored because the model has no dated simulation period.</source>
         <translation>Les données de terrain datées sont ignorées car le modèle n'a pas de période de simulation datée.</translation>
     </message>
@@ -1129,47 +1130,47 @@
 <context>
     <name>FeaturedValuesSection</name>
     <message>
-        <location filename="../sections/featured_values_section.py" line="52"/>
+        <location filename="../sections/featured_values_section.py" line="119"/>
         <source>Run the model before declaring featured values.</source>
         <translation>Exécutez le modèle avant de déclarer des valeurs en vedette.</translation>
     </message>
     <message>
-        <location filename="../sections/featured_values_section.py" line="172"/>
+        <location filename="../sections/featured_values_section.py" line="277"/>
         <source>links</source>
         <translation>liens</translation>
     </message>
     <message>
-        <location filename="../sections/featured_values_section.py" line="286"/>
+        <location filename="../sections/featured_values_section.py" line="403"/>
         <source>Featured values</source>
         <translation>Valeurs en vedette</translation>
     </message>
     <message>
-        <location filename="../sections/featured_values_section.py" line="346"/>
+        <location filename="../sections/featured_values_section.py" line="463"/>
         <source>Simulated</source>
         <translation>Simulé</translation>
     </message>
     <message>
-        <location filename="../sections/featured_values_section.py" line="346"/>
+        <location filename="../sections/featured_values_section.py" line="463"/>
         <source>Measured</source>
         <translation>Mesuré</translation>
     </message>
     <message>
-        <location filename="../sections/featured_values_section.py" line="366"/>
+        <location filename="../sections/featured_values_section.py" line="483"/>
         <source>The featured values could not be saved: %1</source>
         <translation>Impossible d'enregistrer les valeurs en vedette : %1</translation>
     </message>
     <message>
-        <location filename="../sections/featured_values_section.py" line="405"/>
+        <location filename="../sections/featured_values_section.py" line="578"/>
         <source>No network element found at this location.</source>
         <translation>Aucun élément du réseau trouvé à cet emplacement.</translation>
     </message>
     <message>
-        <location filename="../sections/featured_values_section.py" line="440"/>
+        <location filename="../sections/featured_values_section.py" line="613"/>
         <source>The selected featured values have no position on the map.</source>
         <translation>Les valeurs en vedette sélectionnées n'ont pas de position sur la carte.</translation>
     </message>
     <message>
-        <location filename="../sections/featured_values_section.py" line="449"/>
+        <location filename="../sections/featured_values_section.py" line="622"/>
         <source>Bookmark &apos;%1&apos; created.</source>
         <translation>Signet '%1' créé.</translation>
     </message>
@@ -2253,22 +2254,22 @@
         <translation>Compteurs</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="354"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="358"/>
         <source>%1 I</source>
         <translation>%1 I</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="357"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="361"/>
         <source>Pipes_Diameters</source>
         <translation>Conduites_Diamètres</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="358"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="362"/>
         <source>Pipes_Lengths</source>
         <translation>Conduites_Longueurs</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="359"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="363"/>
         <source>Pipes_Materials</source>
         <translation>Conduites_Matériaux</translation>
     </message>
@@ -2303,95 +2304,115 @@
         <translation>SecDem_Noeuds</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="342"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="346"/>
         <source>IsolSeg_Links</source>
         <translation>SegIsol_Liens</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="343"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="347"/>
         <source>IsolSeg_Nodes</source>
         <translation>SegIsol_Noeuds</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="344"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="348"/>
         <source>IsolSeg_Isolated Demands</source>
         <translation>SegIsol_Demandes Isolées</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="345"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="349"/>
         <source>Tree_Links</source>
         <translation>Arbre_Liens</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="346"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="350"/>
         <source>Tree_Nodes</source>
         <translation>Arbre_Noeuds</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="350"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="354"/>
         <source>DemBuild_Links</source>
         <translation>ConstDem_Liens</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="351"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="355"/>
         <source>DemBuild_Consumptions</source>
         <translation>ConstDem_Consommations</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="352"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="356"/>
         <source>DemBuild_Isolated Demands Connections</source>
         <translation>ConstDem_Connexions de Demandes Isolées</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="353"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="357"/>
         <source>DemBuild_Sectors</source>
         <translation>ConstDem_Secteurs</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="361"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="365"/>
         <source>Pipes_Installation Year</source>
         <translation>Conduites_Année d'installation</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="362"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="366"/>
         <source>Pipes_Ages</source>
         <translation>Conduites_Âges</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="360"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="364"/>
         <source>Pipes_Roughnesses</source>
         <translation>Conduites_Rugosités</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="363"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="367"/>
         <source>Junctions_Total Base Demands</source>
         <translation>Nœuds_Demandes de base</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="364"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="368"/>
         <source>Junctions_Elevations</source>
         <translation>Nœuds_Altitudes</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="348"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="352"/>
         <source>Tree_%1_Links</source>
         <translation>Arbre_%1_Liens</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="349"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="353"/>
         <source>Tree_%1_Nodes</source>
         <translation>Arbre_%1_Noeuds</translation>
+    </message>
+    <message>
+        <location filename="../tools/qgisred_translatable_strings.py" line="342"/>
+        <source>DemSec_Frontiers</source>
+        <translation>SecDem_Frontières</translation>
+    </message>
+    <message>
+        <location filename="../tools/qgisred_translatable_strings.py" line="343"/>
+        <source>DemSec_Multinodes</source>
+        <translation>SecDem_Multinoeuds</translation>
+    </message>
+    <message>
+        <location filename="../tools/qgisred_translatable_strings.py" line="344"/>
+        <source>DemSec_Multilinks</source>
+        <translation>SecDem_Multiliens</translation>
+    </message>
+    <message>
+        <location filename="../tools/qgisred_translatable_strings.py" line="345"/>
+        <source>DemSec_Polygons</source>
+        <translation>SecDem_Polygones</translation>
     </message>
 </context>
 <context>
     <name>LayerManagementSection</name>
     <message>
-        <location filename="../sections/layer_management_section.py" line="797"/>
+        <location filename="../sections/layer_management_section.py" line="807"/>
         <source>Outdated results</source>
         <translation>Résultats obsolètes</translation>
     </message>
     <message>
-        <location filename="../sections/layer_management_section.py" line="797"/>
+        <location filename="../sections/layer_management_section.py" line="807"/>
         <source>These results no longer match the network: the inputs have changed since the simulation was run.
 
 Do you want to run the simulation again?</source>
@@ -2400,12 +2421,12 @@ Do you want to run the simulation again?</source>
 Voulez-vous relancer la simulation ?</translation>
     </message>
     <message>
-        <location filename="../sections/layer_management_section.py" line="802"/>
+        <location filename="../sections/layer_management_section.py" line="812"/>
         <source>Outdated thematic map</source>
         <translation>Carte thématique obsolète</translation>
     </message>
     <message>
-        <location filename="../sections/layer_management_section.py" line="802"/>
+        <location filename="../sections/layer_management_section.py" line="812"/>
         <source>This thematic map was built with project settings that have changed since.
 
 Do you want to rebuild it now?</source>
@@ -2414,12 +2435,12 @@ Do you want to rebuild it now?</source>
 Voulez-vous la reconstruire maintenant ?</translation>
     </message>
     <message>
-        <location filename="../sections/layer_management_section.py" line="807"/>
+        <location filename="../sections/layer_management_section.py" line="817"/>
         <source>Outdated tree</source>
         <translation>Arbre obsolète</translation>
     </message>
     <message>
-        <location filename="../sections/layer_management_section.py" line="807"/>
+        <location filename="../sections/layer_management_section.py" line="817"/>
         <source>This tree no longer matches the network: the inputs have changed since it was computed.
 
 Do you want to compute a new tree?</source>
@@ -2428,12 +2449,12 @@ Do you want to compute a new tree?</source>
 Voulez-vous calculer un nouvel arbre ?</translation>
     </message>
     <message>
-        <location filename="../sections/layer_management_section.py" line="812"/>
+        <location filename="../sections/layer_management_section.py" line="822"/>
         <source>Outdated connectivity check</source>
         <translation>Vérification de connectivité obsolète</translation>
     </message>
     <message>
-        <location filename="../sections/layer_management_section.py" line="812"/>
+        <location filename="../sections/layer_management_section.py" line="822"/>
         <source>This connectivity check no longer matches the network: the inputs have changed since it was run.
 
 Do you want to check connectivity again?</source>
@@ -2442,12 +2463,12 @@ Do you want to check connectivity again?</source>
 Voulez-vous vérifier à nouveau la connectivité ?</translation>
     </message>
     <message>
-        <location filename="../sections/layer_management_section.py" line="817"/>
+        <location filename="../sections/layer_management_section.py" line="827"/>
         <source>Outdated demand sectors</source>
         <translation>Secteurs de demande obsolètes</translation>
     </message>
     <message>
-        <location filename="../sections/layer_management_section.py" line="817"/>
+        <location filename="../sections/layer_management_section.py" line="827"/>
         <source>These demand sectors no longer match the network: the inputs have changed since they were built.
 
 Do you want to build them again?</source>
@@ -2456,12 +2477,12 @@ Do you want to build them again?</source>
 Voulez-vous les construire à nouveau ?</translation>
     </message>
     <message>
-        <location filename="../sections/layer_management_section.py" line="822"/>
+        <location filename="../sections/layer_management_section.py" line="832"/>
         <source>Outdated isolated segments</source>
         <translation>Segments isolés obsolètes</translation>
     </message>
     <message>
-        <location filename="../sections/layer_management_section.py" line="822"/>
+        <location filename="../sections/layer_management_section.py" line="832"/>
         <source>These isolated segments no longer match the network: the inputs have changed since they were computed.
 
 Do you want to compute them again?</source>
@@ -2470,12 +2491,12 @@ Do you want to compute them again?</source>
 Voulez-vous les calculer à nouveau ?</translation>
     </message>
     <message>
-        <location filename="../sections/layer_management_section.py" line="827"/>
+        <location filename="../sections/layer_management_section.py" line="837"/>
         <source>Outdated hydraulic sectors</source>
         <translation>Secteurs hydrauliques obsolètes</translation>
     </message>
     <message>
-        <location filename="../sections/layer_management_section.py" line="827"/>
+        <location filename="../sections/layer_management_section.py" line="837"/>
         <source>These hydraulic sectors no longer match the network: the inputs have changed since they were checked.
 
 Do you want to check them again?</source>
@@ -3148,52 +3169,52 @@ Voulez-vous les vérifier à nouveau ?</translation>
 <context>
     <name>MeterTypeNames</name>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="424"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="428"/>
         <source>Manometer</source>
         <translation>Manomètre</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="425"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="429"/>
         <source>Flowmeter</source>
         <translation>Débitmètre</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="426"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="430"/>
         <source>Countermeter</source>
         <translation>Compteur</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="427"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="431"/>
         <source>Level Sensor</source>
         <translation>Capteur de niveau</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="428"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="432"/>
         <source>Differential Manometer</source>
         <translation>Manomètre différentiel</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="429"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="433"/>
         <source>Quality Sensor</source>
         <translation>Capteur de qualité</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="430"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="434"/>
         <source>Energy Sensor</source>
         <translation>Capteur d’énergie</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="431"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="435"/>
         <source>Status Sensor</source>
         <translation>Capteur d’état</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="432"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="436"/>
         <source>Valve Opening</source>
         <translation>Ouverture de vanne</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="433"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="437"/>
         <source>Tachometer</source>
         <translation>Tachymètre</translation>
     </message>
@@ -4765,12 +4786,12 @@ Continuer ?</translation>
 <context>
     <name>QGISRedFeaturedValuesDialog</name>
     <message>
-        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="47"/>
+        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="46"/>
         <source>Values</source>
         <translation>Valeurs</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="53"/>
+        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="52"/>
         <source>Display</source>
         <translation>Affichage</translation>
     </message>
@@ -4780,192 +4801,192 @@ Continuer ?</translation>
         <translation>Gestionnaire des valeurs en vedette</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="37"/>
+        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="36"/>
         <source>Show featured values on the map</source>
         <translation>Afficher les valeurs en vedette sur la carte</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="68"/>
+        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="69"/>
         <source>Simulated values</source>
         <translation>Valeurs simulées</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="71"/>
+        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="72"/>
         <source>Nodes</source>
         <translation>Nœuds</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="72"/>
+        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="73"/>
         <source>Links</source>
         <translation>Liens</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="100"/>
+        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="101"/>
         <source>Add</source>
         <translation>Ajouter</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="79"/>
+        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="80"/>
         <source>Pick on map</source>
         <translation>Choisir sur la carte</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="115"/>
+        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="116"/>
         <source>Element</source>
         <translation>Élément</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="115"/>
+        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="116"/>
         <source>Magnitude</source>
         <translation>Grandeur</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="115"/>
+        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="116"/>
         <source>ID</source>
         <translation>ID</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="96"/>
+        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="97"/>
         <source>Field data</source>
         <translation>Données de terrain</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="101"/>
+        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="102"/>
         <source>Add all with data</source>
         <translation>Ajouter toutes celles avec données</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="102"/>
+        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="103"/>
         <source>The project has no signals with field data.</source>
         <translation>Le projet n'a pas de signaux avec des données de terrain.</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="112"/>
+        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="113"/>
         <source>Featured values</source>
         <translation>Valeurs en vedette</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="115"/>
+        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="116"/>
         <source>Value</source>
         <translation>Valeur</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="115"/>
+        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="116"/>
         <source>Level</source>
         <translation>Niveau</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="127"/>
+        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="128"/>
         <source>Remove</source>
         <translation>Retirer</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="128"/>
+        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="132"/>
         <source>Zoom to</source>
         <translation>Zoomer</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="1"/>
+        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="129"/>
         <source>Move labels</source>
         <translation>Déplacer les étiquettes</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="1"/>
+        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="131"/>
         <source>Reset positions</source>
         <translation>Réinitialiser les positions</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="129"/>
+        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="133"/>
         <source>Create bookmark...</source>
         <translation>Créer un signet...</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="141"/>
+        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="149"/>
         <source>Values to show</source>
         <translation>Valeurs à afficher</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="264"/>
+        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="288"/>
         <source>Simulated</source>
         <translation>Simulé</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="261"/>
+        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="285"/>
         <source>Measured</source>
         <translation>Mesuré</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="156"/>
+        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="164"/>
         <source>Show up to level</source>
         <translation>Afficher jusqu'au niveau</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="160"/>
+        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="168"/>
         <source>Reveal the lower levels when zooming in</source>
         <translation>Révéler les niveaux inférieurs en zoomant</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="170"/>
+        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="178"/>
         <source>Format</source>
         <translation>Format</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="177"/>
+        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="185"/>
         <source>Text only</source>
         <translation>Texte seul</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="178"/>
+        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="186"/>
         <source>Text with halo</source>
         <translation>Texte avec halo</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="179"/>
+        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="187"/>
         <source>Opaque background</source>
         <translation>Fond opaque</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="180"/>
+        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="188"/>
         <source>Frame</source>
         <translation>Cadre</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="181"/>
+        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="189"/>
         <source>Show the element ID</source>
         <translation>Afficher l'ID de l'élément</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="182"/>
+        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="190"/>
         <source>Show the units</source>
         <translation>Afficher les unités</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="183"/>
+        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="191"/>
         <source>Font size</source>
         <translation>Taille de police</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="262"/>
+        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="286"/>
         <source>Node</source>
         <translation>Nœud</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="262"/>
+        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="286"/>
         <source>Link</source>
         <translation>Lien</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="354"/>
+        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="378"/>
         <source>Featured values: %1</source>
         <translation>Valeurs en vedette : %1</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="355"/>
+        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="379"/>
         <source>Create bookmark</source>
         <translation>Créer un signet</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="355"/>
+        <location filename="../ui/analysis/qgisred_featuredvalues_dialog.py" line="379"/>
         <source>Bookmark name</source>
         <translation>Nom du signet</translation>
     </message>
@@ -5148,57 +5169,57 @@ Continuer ?</translation>
         <translation>Continuer ?</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="454"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="458"/>
         <source>Replace with</source>
         <translation>Remplacer par</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="455"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="459"/>
         <source>Multiply by</source>
         <translation>Multiplier par</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="456"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="460"/>
         <source>Add</source>
         <translation>Ajouter</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="457"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="461"/>
         <source>Subtract</source>
         <translation>Soustraire</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="458"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="462"/>
         <source>Divide by</source>
         <translation>Diviser par</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="459"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="463"/>
         <source>Clamp minimum to</source>
         <translation>Limiter le minimum à</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="460"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="464"/>
         <source>Clamp maximum to</source>
         <translation>Limiter le maximum à</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="461"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="465"/>
         <source>Set to</source>
         <translation>Définir à</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="462"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="466"/>
         <source>Prepend</source>
         <translation>Préfixer</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="463"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="467"/>
         <source>Append</source>
         <translation>Suffixer</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="464"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="468"/>
         <source>Find and replace</source>
         <translation>Rechercher et remplacer</translation>
     </message>
@@ -8489,32 +8510,32 @@ Impossible d'appliquer les modifications.</translation>
 <context>
     <name>QGISRedResultsDock</name>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="391"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="395"/>
         <source>Overflow</source>
         <translation>Débordement</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="392"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="396"/>
         <source>Show stored volume instead</source>
         <translation>Afficher plutôt le volume stocké</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="393"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="397"/>
         <source>Show overflow flow instead</source>
         <translation>Afficher plutôt le débit de débordement</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="394"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="398"/>
         <source>Expand chart to a floating window</source>
         <translation>Agrandir le graphique dans une fenêtre flottante</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="395"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="399"/>
         <source>Collapse chart back to the panel</source>
         <translation>Réduire le graphique dans le panneau</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="396"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="400"/>
         <source>Evolution</source>
         <translation>Évolution</translation>
     </message>
@@ -8594,47 +8615,47 @@ Impossible d'appliquer les modifications.</translation>
         <translation>Cumulée</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="377"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="381"/>
         <source>Absolute</source>
         <translation>Absolue</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="378"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="382"/>
         <source>Relative</source>
         <translation>Relative</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="379"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="383"/>
         <source>Count</source>
         <translation>Nombre</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="380"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="384"/>
         <source>Freq</source>
         <translation>Fréq.</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="381"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="385"/>
         <source>Cumul</source>
         <translation>Cum.</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="382"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="386"/>
         <source>%1 frequency%2</source>
         <translation>Fréquence de %1%2</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="383"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="387"/>
         <source>Closed</source>
         <translation>Fermé</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="384"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="388"/>
         <source>Open</source>
         <translation>Ouvert</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="385"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="389"/>
         <source>Active</source>
         <translation>Actif</translation>
     </message>
@@ -8899,17 +8920,17 @@ Impossible d'appliquer les modifications.</translation>
         <translation>Couleur de fond de la carte</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="386"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="390"/>
         <source>Expand histogram to a floating window</source>
         <translation>Agrandir l'histogramme dans une fenêtre flottante</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="387"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="391"/>
         <source>Collapse histogram back to the panel</source>
         <translation>Réduire l'histogramme dans le panneau</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="388"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="392"/>
         <source>Histogram</source>
         <translation>Histogramme</translation>
     </message>
@@ -9030,7 +9051,7 @@ Impossible d'appliquer les modifications.</translation>
         <translation>Afficher histogramme des nœuds</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="389"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="393"/>
         <source>Show node evolution</source>
         <translation>Afficher évolution des nœuds</translation>
     </message>
@@ -9050,7 +9071,7 @@ Impossible d'appliquer les modifications.</translation>
         <translation>Afficher histogramme des liens</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="390"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="394"/>
         <source>Show link evolution</source>
         <translation>Afficher évolution des liens</translation>
     </message>
@@ -9680,52 +9701,52 @@ Impossible d'appliquer les modifications.</translation>
         <translation>Cordes</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="445"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="449"/>
         <source>Junction</source>
         <translation>Nœud de demande</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="446"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="450"/>
         <source>Reservoir</source>
         <translation>Bâche</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="447"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="451"/>
         <source>Tank</source>
         <translation>Réservoir</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="448"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="452"/>
         <source>Pipe</source>
         <translation>Conduite</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="449"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="453"/>
         <source>Pump</source>
         <translation>Pompe</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="450"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="454"/>
         <source>Source</source>
         <translation>Source</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="451"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="455"/>
         <source>Multiple Demand</source>
         <translation>Demande multiple</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="452"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="456"/>
         <source>Valve</source>
         <translation>Vanne</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="443"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="447"/>
         <source>Isolation Valve</source>
         <translation>Vanne d’isolement</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="444"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="448"/>
         <source>Service Connection</source>
         <translation>Branchement</translation>
     </message>
@@ -10070,17 +10091,17 @@ Impossible d'appliquer les modifications.</translation>
 <context>
     <name>ResultsDistributionWidget</name>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="372"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="376"/>
         <source>Count</source>
         <translation>Nombre</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="373"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="377"/>
         <source>Cumulative</source>
         <translation>Cumulé</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="374"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="378"/>
         <source>Value</source>
         <translation>Valeur</translation>
     </message>
@@ -10088,22 +10109,22 @@ Impossible d'appliquer les modifications.</translation>
 <context>
     <name>SourceTypeNames</name>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="437"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="441"/>
         <source>Concentration</source>
         <translation>Concentration</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="438"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="442"/>
         <source>Mass Booster</source>
         <translation>Booster de masse fixe</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="439"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="443"/>
         <source>Flow Paced Booster</source>
         <translation>Booster proportionnel au débit</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="440"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="444"/>
         <source>Set Point Booster</source>
         <translation>Booster par consigne</translation>
     </message>
@@ -10189,27 +10210,27 @@ Impossible d'appliquer les modifications.</translation>
 <context>
     <name>StatisticsHistogramWidget</name>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="367"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="371"/>
         <source>No data</source>
         <translation>Sans données</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="368"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="372"/>
         <source>Count</source>
         <translation>Nombre</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="369"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="373"/>
         <source>Sum</source>
         <translation>Somme</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="370"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="374"/>
         <source>Avg</source>
         <translation>Moyenne</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="371"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="375"/>
         <source>Total</source>
         <translation>Total</translation>
     </message>
@@ -10697,6 +10718,7 @@ Impossible d'appliquer les modifications.</translation>
         <translation>Couleur de remplissage :</translation>
     </message>
     <message>
+        <location filename="../ui/analysis/qgisred_timeseries_axis_dialog.py" line="1190"/>
         <source>Border color:</source>
         <translation>Couleur de la bordure :</translation>
     </message>
@@ -10825,7 +10847,7 @@ Impossible d'appliquer les modifications.</translation>
         <translation>Le projet n'a ni débitmètres ni capteurs de niveau : les secteurs de demande ne peuvent pas être identifiés.</translation>
     </message>
     <message>
-        <location filename="../sections/tools_section.py" line="478"/>
+        <location filename="../sections/tools_section.py" line="472"/>
         <source>Error</source>
         <translation>Erreur</translation>
     </message>
@@ -11179,37 +11201,37 @@ Impossible d'appliquer les modifications.</translation>
 <context>
     <name>ValveTypeAbbreviations</name>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="413"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="417"/>
         <source>PRV</source>
         <translation>PRV</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="414"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="418"/>
         <source>PSV</source>
         <translation>PSV</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="415"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="419"/>
         <source>PBV</source>
         <translation>PBV</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="416"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="420"/>
         <source>FCV</source>
         <translation>FCV</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="417"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="421"/>
         <source>TCV</source>
         <translation>TCV</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="418"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="422"/>
         <source>GPV</source>
         <translation>GPV</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="419"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="423"/>
         <source>CV</source>
         <translation>CV</translation>
     </message>
@@ -11217,37 +11239,37 @@ Impossible d'appliquer les modifications.</translation>
 <context>
     <name>ValveTypeNames</name>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="406"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="410"/>
         <source>Pressure Reducing</source>
         <translation>Stabilisatrice aval</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="407"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="411"/>
         <source>Pressure Sustaining</source>
         <translation>Stabilisatrice amont</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="408"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="412"/>
         <source>Pressure Breaker</source>
         <translation>Réducteur de pression</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="409"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="413"/>
         <source>Flow Control</source>
         <translation>Régulatrice de débit</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="410"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="414"/>
         <source>Throttle Control</source>
         <translation>Diaphragme</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="411"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="415"/>
         <source>General Purpose</source>
         <translation>Usage général</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="412"/>
+        <location filename="../tools/qgisred_translatable_strings.py" line="416"/>
         <source>Check</source>
         <translation>Anti-retour</translation>
     </message>
@@ -11493,17 +11515,17 @@ Impossible d'appliquer les modifications.</translation>
 <context>
     <name>dock</name>
     <message>
-        <location filename="../sections/analysis_section.py" line="1130"/>
+        <location filename="../sections/analysis_section.py" line="1137"/>
         <source>Show stored volume instead</source>
         <translation>Afficher plutôt le volume stocké</translation>
     </message>
     <message>
-        <location filename="../sections/analysis_section.py" line="1135"/>
+        <location filename="../sections/analysis_section.py" line="1142"/>
         <source>Overflow</source>
         <translation>Débordement</translation>
     </message>
     <message>
-        <location filename="../sections/analysis_section.py" line="1135"/>
+        <location filename="../sections/analysis_section.py" line="1142"/>
         <source>Show overflow flow instead</source>
         <translation>Afficher plutôt le débit de débordement</translation>
     </message>
