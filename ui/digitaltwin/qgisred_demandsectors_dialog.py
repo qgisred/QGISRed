@@ -3,10 +3,11 @@ from qgis.PyQt.QtCore import QEvent, QLocale, Qt, QTimer
 from qgis.PyQt.QtGui import QBrush, QColor, QFont, QIcon
 from qgis.PyQt.QtWidgets import (
     QAbstractItemView, QApplication, QCheckBox, QDialog, QDialogButtonBox, QDoubleSpinBox, QFormLayout, QGridLayout,
-    QGroupBox, QHBoxLayout, QHeaderView, QLabel, QMessageBox, QPushButton, QStyle, QTableWidget, QTableWidgetItem, QTabWidget,
-    QToolButton, QVBoxLayout, QWidget,
+    QGroupBox, QHBoxLayout, QHeaderView, QLabel, QMessageBox, QPushButton, QTableWidget, QTableWidgetItem, QTabWidget,
+    QVBoxLayout, QWidget,
 )
 
+from ...tools.utils.qgisred_ui_utils import QGISRedBanner
 from . import demand_sectors_data as ds_data
 
 _REFRESH_DELAY_MS = 300
@@ -41,6 +42,7 @@ class QGISRedDemandSectorsDialog(QDialog):
         self._themesTimer.timeout.connect(self.refreshThemes)
 
         layout = QVBoxLayout(self)
+        self.outdatedBanner = QGISRedBanner.inject(self, layout)
         tabs = QTabWidget()
         tabs.addTab(self._buildIdentificationTab(), self.tr("Identification"))
         tabs.addTab(QWidget(), self.tr("Analysis"))
@@ -99,19 +101,19 @@ class QGISRedDemandSectorsDialog(QDialog):
         self.lbSummary = QLabel()
         self.lbSummary.setWordWrap(True)
         layout.addWidget(self.lbSummary)
-        layout.addWidget(self._buildOutdatedWarning())
         layout.addWidget(self._buildThemesBox())
         return tab
 
-    def _buildOutdatedWarning(self):
-        self.btOutdated = QToolButton()
-        self.btOutdated.setIcon(self.style().standardIcon(QStyle.StandardPixmap.SP_MessageBoxWarning))
-        self.btOutdated.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextBesideIcon)
-        self.btOutdated.setText(self.tr("The sectors have changed since they were created. Click here to update them."))
-        self.btOutdated.setAutoRaise(True)
-        self.btOutdated.setVisible(False)
-        self.btOutdated.clicked.connect(self.createSectors)
-        return self.btOutdated
+    def _updateOutdatedBanner(self):
+        if not ds_data.is_outdated(self._identification):
+            self.outdatedBanner.hide()
+            return
+        if ds_data.can_create(self._identification):
+            text = self.tr("The network has changed since the sectors were created. Click Update sectors to refresh them.")
+        else:
+            text = self.tr("The network has changed and no sector is delimited by meters any more, so the saved "
+                           "sectors cannot be updated. Restore the meters, or delete the themes below.")
+        self.outdatedBanner.pushMessage(self.tr("Outdated sectors"), text, level=1, duration=0)
 
     def _buildThemesBox(self):
         box = QGroupBox(self.tr("Themes"))
@@ -203,8 +205,7 @@ class QGISRedDemandSectorsDialog(QDialog):
         self.btCreate.setEnabled(ds_data.can_create(self._identification))
         self.btCreate.setText(self.tr("Update sectors") if ds_data.has_written_sectors(self._identification)
                               else self.tr("Create sectors"))
-        outdated = ds_data.is_outdated(self._identification) and ds_data.can_create(self._identification)
-        self.btOutdated.setVisible(outdated)
+        self._updateOutdatedBanner()
 
     def _fillTable(self, sectors, renamable):
         locale = QLocale()
