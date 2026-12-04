@@ -14,7 +14,8 @@ import pytest
 from QGISRed.qgisred import QGISRed
 from QGISRed.sections.layer_management_section import LayerManagementSection
 from QGISRed.tools.utils.qgisred_stale_layer_manager import (
-    KIND_RESULTS, KIND_THEMATIC, KIND_TREE, KIND_CONNECTIVITY, KIND_DERIVED, TOOL_RERUN_BY_KIND)
+    KIND_RESULTS, KIND_THEMATIC, KIND_TREE, KIND_CONNECTIVITY, KIND_DEMAND_SECTORS, KIND_DERIVED,
+    TOOL_RERUN_BY_KIND)
 
 # Patched on the module under test, never on qgis.PyQt.QtWidgets: patch() on Python 3.9
 # walks getattr from __import__("qgis"), which on the mocked qgis package hands out a
@@ -256,3 +257,14 @@ class TestEntryPointsExist:
     @pytest.mark.parametrize("method, args", PLUGIN_ENTRY_POINTS)
     def test_the_method_takes_the_arguments_the_click_passes(self, method, args):
         inspect.signature(getattr(QGISRed, method)).bind(MagicMock(), *args)
+
+
+def test_clicking_the_warning_of_the_demand_sectors_opens_their_window_without_asking():
+    section = _section()
+    section.runDemandSectors = MagicMock()
+
+    with patch(_MESSAGE_BOX) as messageBox:
+        section._runStaleIndicatorAction("planning", KIND_DEMAND_SECTORS)
+
+    section.runDemandSectors.assert_called_once_with()
+    messageBox.question.assert_not_called()

@@ -17,7 +17,7 @@ from ..tools.utils.qgisred_filesystem_utils import (
     LAYER_TYPE_CONFIG, PLANNING_DEMAND_SECTORS_SUBDIR, QGISRedFileSystemUtils,
 )
 from ..tools.utils.qgisred_stale_layer_manager import (
-    KIND_RESULTS, KIND_THEMATIC, KIND_TREE, KIND_CONNECTIVITY,
+    KIND_RESULTS, KIND_THEMATIC, KIND_TREE, KIND_CONNECTIVITY, KIND_DEMAND_SECTORS,
     KIND_ISOLATED_SEGMENTS, KIND_HYDRAULIC_SECTORS, TOOL_RERUN_BY_KIND,
 )
 
@@ -864,6 +864,9 @@ class LayerManagementSection:
                 for kind, (title, question) in prompts.items()}
 
     def _runStaleIndicatorAction(self, layerId, kind):
+        if kind == KIND_DEMAND_SECTORS:
+            self.runDemandSectors()
+            return
         action = self._staleIndicatorActions(layerId).get(kind)
         if action is None:
             return

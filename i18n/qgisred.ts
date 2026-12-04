@@ -10068,68 +10068,78 @@ Cannot apply changes.</source>
 <context>
     <name>StaleLayerManager</name>
     <message>
-        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="386"/>
+        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="396"/>
         <source>Layer may be outdated — inputs have changed since last generation</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="366"/>
+        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="373"/>
         <source>Results may be outdated — the network has changed since the last simulation</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="367"/>
+        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="374"/>
         <source>Click this icon to run the simulation again</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="369"/>
+        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="376"/>
         <source>Thematic map may be outdated — project settings have changed since it was built</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="370"/>
+        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="377"/>
         <source>Click this icon to rebuild it</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="372"/>
+        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="379"/>
         <source>Tree may be outdated — the network has changed since it was computed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="373"/>
+        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="380"/>
         <source>Click this icon to compute a new tree</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="375"/>
+        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="382"/>
         <source>Connectivity check may be outdated — the network has changed since it was run</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="376"/>
+        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="383"/>
         <source>Click this icon to check connectivity again</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="378"/>
+        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="388"/>
         <source>Isolated segments may be outdated — the network has changed since they were computed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="379"/>
+        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="389"/>
         <source>Click this icon to compute them again</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="381"/>
+        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="391"/>
         <source>Hydraulic sectors may be outdated — the network has changed since they were checked</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="382"/>
+        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="392"/>
         <source>Click this icon to check them again</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="385"/>
+        <source>Demand sectors may be outdated — the network has changed since they were created</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="386"/>
+        <source>Click this icon to open the demand sectors</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

@@ -10162,47 +10162,47 @@ No se pueden aplicar los cambios.</translation>
 <context>
     <name>StaleLayerManager</name>
     <message>
-        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="386"/>
+        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="396"/>
         <source>Layer may be outdated — inputs have changed since last generation</source>
         <translation>La capa puede estar obsoleta - los datos de entrada han cambiado desde que se generó</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="366"/>
+        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="373"/>
         <source>Results may be outdated — the network has changed since the last simulation</source>
         <translation>Los resultados pueden estar obsoletos — la red ha cambiado desde la última simulación</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="367"/>
+        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="374"/>
         <source>Click this icon to run the simulation again</source>
         <translation>Pulse este icono para volver a simular</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="369"/>
+        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="376"/>
         <source>Thematic map may be outdated — project settings have changed since it was built</source>
         <translation>El mapa temático puede estar obsoleto — las opciones del proyecto han cambiado desde que se creó</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="370"/>
+        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="377"/>
         <source>Click this icon to rebuild it</source>
         <translation>Pulse este icono para reconstruirlo</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="372"/>
+        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="379"/>
         <source>Tree may be outdated — the network has changed since it was computed</source>
         <translation>El árbol puede estar obsoleto — la red ha cambiado desde que se calculó</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="373"/>
+        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="380"/>
         <source>Click this icon to compute a new tree</source>
         <translation>Pulse este icono para calcular un nuevo árbol</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="375"/>
+        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="382"/>
         <source>Connectivity check may be outdated — the network has changed since it was run</source>
         <translation>La comprobación de conectividad puede estar obsoleta — la red ha cambiado desde que se ejecutó</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="376"/>
+        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="383"/>
         <source>Click this icon to check connectivity again</source>
         <translation>Pulse este icono para volver a comprobar la conectividad</translation>
     </message>
@@ -10217,24 +10217,34 @@ No se pueden aplicar los cambios.</translation>
         <translation type="obsolete">Pulse este icono para volver a construirlos</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="378"/>
+        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="388"/>
         <source>Isolated segments may be outdated — the network has changed since they were computed</source>
         <translation>Los polígonos de corte pueden estar obsoletos — la red ha cambiado desde que se calcularon</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="379"/>
+        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="389"/>
         <source>Click this icon to compute them again</source>
         <translation>Pulse este icono para volver a calcularlos</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="381"/>
+        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="391"/>
         <source>Hydraulic sectors may be outdated — the network has changed since they were checked</source>
         <translation>Los sectores hidráulicos pueden estar obsoletos — la red ha cambiado desde que se comprobaron</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="382"/>
+        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="392"/>
         <source>Click this icon to check them again</source>
         <translation>Pulse este icono para volver a comprobarlos</translation>
+    </message>
+    <message>
+        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="385"/>
+        <source>Demand sectors may be outdated — the network has changed since they were created</source>
+        <translation>Los sectores de demanda pueden estar desactualizados: la red ha cambiado desde que se crearon</translation>
+    </message>
+    <message>
+        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="386"/>
+        <source>Click this icon to open the demand sectors</source>
+        <translation>Haga clic en este icono para abrir los sectores de demanda</translation>
     </message>
 </context>
 <context>

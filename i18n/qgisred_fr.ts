@@ -10162,47 +10162,47 @@ Impossible d'appliquer les modifications.</translation>
 <context>
     <name>StaleLayerManager</name>
     <message>
-        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="386"/>
+        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="396"/>
         <source>Layer may be outdated — inputs have changed since last generation</source>
         <translation>La couche est peut-être obsolète — les données d'entrée ont changé depuis la dernière génération</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="366"/>
+        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="373"/>
         <source>Results may be outdated — the network has changed since the last simulation</source>
         <translation>Les résultats sont peut-être obsolètes — le réseau a changé depuis la dernière simulation</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="367"/>
+        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="374"/>
         <source>Click this icon to run the simulation again</source>
         <translation>Cliquez sur cette icône pour relancer la simulation</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="369"/>
+        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="376"/>
         <source>Thematic map may be outdated — project settings have changed since it was built</source>
         <translation>La carte thématique est peut-être obsolète — les options du projet ont changé depuis sa création</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="370"/>
+        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="377"/>
         <source>Click this icon to rebuild it</source>
         <translation>Cliquez sur cette icône pour la reconstruire</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="372"/>
+        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="379"/>
         <source>Tree may be outdated — the network has changed since it was computed</source>
         <translation>L'arbre est peut-être obsolète — le réseau a changé depuis son calcul</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="373"/>
+        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="380"/>
         <source>Click this icon to compute a new tree</source>
         <translation>Cliquez sur cette icône pour calculer un nouvel arbre</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="375"/>
+        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="382"/>
         <source>Connectivity check may be outdated — the network has changed since it was run</source>
         <translation>La vérification de connectivité est peut-être obsolète — le réseau a changé depuis son exécution</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="376"/>
+        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="383"/>
         <source>Click this icon to check connectivity again</source>
         <translation>Cliquez sur cette icône pour vérifier à nouveau la connectivité</translation>
     </message>
@@ -10217,24 +10217,34 @@ Impossible d'appliquer les modifications.</translation>
         <translation type="obsolete">Cliquez sur cette icône pour les construire à nouveau</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="378"/>
+        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="388"/>
         <source>Isolated segments may be outdated — the network has changed since they were computed</source>
         <translation>Les segments isolés sont peut-être obsolètes — le réseau a changé depuis leur calcul</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="379"/>
+        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="389"/>
         <source>Click this icon to compute them again</source>
         <translation>Cliquez sur cette icône pour les calculer à nouveau</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="381"/>
+        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="391"/>
         <source>Hydraulic sectors may be outdated — the network has changed since they were checked</source>
         <translation>Les secteurs hydrauliques sont peut-être obsolètes — le réseau a changé depuis leur vérification</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="382"/>
+        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="392"/>
         <source>Click this icon to check them again</source>
         <translation>Cliquez sur cette icône pour les vérifier à nouveau</translation>
+    </message>
+    <message>
+        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="385"/>
+        <source>Demand sectors may be outdated — the network has changed since they were created</source>
+        <translation>Les secteurs de demande peuvent être obsolètes : le réseau a changé depuis leur création</translation>
+    </message>
+    <message>
+        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="386"/>
+        <source>Click this icon to open the demand sectors</source>
+        <translation>Cliquez sur cette icône pour ouvrir les secteurs de demande</translation>
     </message>
 </context>
 <context>

@@ -23,7 +23,8 @@ from qgis.gui import QgsLayerTreeViewIndicator
 from qgis.PyQt.QtCore import Qt, QEvent, QObject, QTimer, QCoreApplication
 from qgis.PyQt.QtGui import QIcon
 
-from .qgisred_filesystem_utils import DIR_ISSUES, DIR_QUERIES, DIR_RESULTS, LAYER_TYPE_CONFIG
+from .qgisred_filesystem_utils import (
+    DIR_ISSUES, DIR_QUERIES, DIR_RESULTS, LAYER_TYPE_CONFIG, PLANNING_DEMAND_SECTORS_SUBDIR)
 from .qgisred_project_utils import QGISRedProjectUtils
 
 # Layers the DLL derives from the network: if an input has been edited since they were
@@ -32,6 +33,8 @@ MONITORED_SUBDIRS = (DIR_ISSUES, DIR_QUERIES, DIR_RESULTS)
 
 # The demand sectors that older versions wrote under Queries are left as they are: nothing
 # rebuilds them any more, so flagging them as outdated would offer a way back that does not exist.
+# The current ones live under Auxiliary Layers, which is not monitored as a whole, and are
+# picked out by their own folder (see PLANNING_DEMAND_SECTORS_SUBDIR).
 LEGACY_UNMONITORED_SUBDIRS = (LAYER_TYPE_CONFIG["DemandSectors"]["subdir"],)
 
 # The Demand Builder's themes are the user's own working data — imported consumption
@@ -53,10 +56,11 @@ KIND_RESULTS = "results"
 KIND_THEMATIC = "thematic"
 KIND_TREE = "tree"
 KIND_CONNECTIVITY = "connectivity"
+KIND_DEMAND_SECTORS = "demandSectors"
 KIND_ISOLATED_SEGMENTS = "isolatedSegments"
 KIND_HYDRAULIC_SECTORS = "hydraulicSectors"
 KIND_DERIVED = "derived"
-ACTIONABLE_KINDS = (KIND_RESULTS, KIND_THEMATIC, KIND_TREE, KIND_CONNECTIVITY,
+ACTIONABLE_KINDS = (KIND_RESULTS, KIND_THEMATIC, KIND_TREE, KIND_CONNECTIVITY, KIND_DEMAND_SECTORS,
                     KIND_ISOLATED_SEGMENTS, KIND_HYDRAULIC_SECTORS)
 
 # The tool a click re-runs, per kind: the plugin method and the arguments its menu entry
@@ -67,6 +71,8 @@ ACTIONABLE_KINDS = (KIND_RESULTS, KIND_THEMATIC, KIND_TREE, KIND_CONNECTIVITY,
 # a tool, so it needs the clicked layer id and is handled by the caller.
 # KIND_TREE is not here: unlike these, it needs the clicked layer's id (to find that
 # specific tree's Nodes shapefile) -- see _staleIndicatorRunner's special case for it.
+# KIND_DEMAND_SECTORS is not here either: a click opens the demand sectors window with no
+# question first, because updating them is a choice made in that window.
 TOOL_RERUN_BY_KIND = {
     KIND_RESULTS: ("runModel", ()),
     KIND_CONNECTIVITY: ("runCheckConnectivity", ()),
@@ -80,6 +86,7 @@ KIND_BY_SUBDIR = (
     (DIR_RESULTS, KIND_RESULTS),
     (os.path.join(DIR_QUERIES, "Trees"), KIND_TREE),
     (LAYER_TYPE_CONFIG["Connectivity"]["subdir"], KIND_CONNECTIVITY),
+    (PLANNING_DEMAND_SECTORS_SUBDIR, KIND_DEMAND_SECTORS),
     (LAYER_TYPE_CONFIG["IsolatedSegments"]["subdir"], KIND_ISOLATED_SEGMENTS),
     (LAYER_TYPE_CONFIG["HydraulicSectors"]["subdir"], KIND_HYDRAULIC_SECTORS),
 )
@@ -268,7 +275,7 @@ class StaleLayerManager:
 
             layerFile = provider.dataSourceUri().split("|")[0].strip()
             normFile = os.path.normcase(layerFile)
-            relevant = (
+            relevant = self._isUnder(normFile, projDir, PLANNING_DEMAND_SECTORS_SUBDIR) or (
                 self._isMonitoredPath(normFile, projDir)
                 and os.path.basename(layerFile).lower().startswith(net.lower() + "_")
                 and not self._isExcludedIdentifier(layer)
@@ -374,6 +381,9 @@ class StaleLayerManager:
             KIND_CONNECTIVITY:
                 self.tr("Connectivity check may be outdated — the network has changed since it was run")
                 + "\n" + self.tr("Click this icon to check connectivity again"),
+            KIND_DEMAND_SECTORS:
+                self.tr("Demand sectors may be outdated — the network has changed since they were created")
+                + "\n" + self.tr("Click this icon to open the demand sectors"),
             KIND_ISOLATED_SEGMENTS:
                 self.tr("Isolated segments may be outdated — the network has changed since they were computed")
                 + "\n" + self.tr("Click this icon to compute them again"),

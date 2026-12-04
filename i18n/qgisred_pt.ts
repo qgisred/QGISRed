@@ -10162,47 +10162,47 @@ Não é possível aplicar as alterações.</translation>
 <context>
     <name>StaleLayerManager</name>
     <message>
-        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="386"/>
+        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="396"/>
         <source>Layer may be outdated — inputs have changed since last generation</source>
         <translation>A camada pode estar desatualizada — as entradas mudaram desde a última geração</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="366"/>
+        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="373"/>
         <source>Results may be outdated — the network has changed since the last simulation</source>
         <translation>Os resultados podem estar desatualizados — a rede mudou desde a última simulação</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="367"/>
+        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="374"/>
         <source>Click this icon to run the simulation again</source>
         <translation>Clique neste ícone para simular novamente</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="369"/>
+        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="376"/>
         <source>Thematic map may be outdated — project settings have changed since it was built</source>
         <translation>O mapa temático pode estar desatualizado — as opções do projeto mudaram desde que foi criado</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="370"/>
+        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="377"/>
         <source>Click this icon to rebuild it</source>
         <translation>Clique neste ícone para reconstruí-lo</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="372"/>
+        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="379"/>
         <source>Tree may be outdated — the network has changed since it was computed</source>
         <translation>A árvore pode estar desatualizada — a rede mudou desde que foi calculada</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="373"/>
+        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="380"/>
         <source>Click this icon to compute a new tree</source>
         <translation>Clique neste ícone para calcular uma nova árvore</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="375"/>
+        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="382"/>
         <source>Connectivity check may be outdated — the network has changed since it was run</source>
         <translation>A verificação de conectividade pode estar desatualizada — a rede mudou desde que foi executada</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="376"/>
+        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="383"/>
         <source>Click this icon to check connectivity again</source>
         <translation>Clique neste ícone para verificar a conectividade novamente</translation>
     </message>
@@ -10217,24 +10217,34 @@ Não é possível aplicar as alterações.</translation>
         <translation type="obsolete">Clique neste ícone para construí-los novamente</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="378"/>
+        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="388"/>
         <source>Isolated segments may be outdated — the network has changed since they were computed</source>
         <translation>Os segmentos isolados podem estar desatualizados — a rede mudou desde que foram calculados</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="379"/>
+        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="389"/>
         <source>Click this icon to compute them again</source>
         <translation>Clique neste ícone para calculá-los novamente</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="381"/>
+        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="391"/>
         <source>Hydraulic sectors may be outdated — the network has changed since they were checked</source>
         <translation>Os setores hidráulicos podem estar desatualizados — a rede mudou desde que foram verificados</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="382"/>
+        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="392"/>
         <source>Click this icon to check them again</source>
         <translation>Clique neste ícone para verificá-los novamente</translation>
+    </message>
+    <message>
+        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="385"/>
+        <source>Demand sectors may be outdated — the network has changed since they were created</source>
+        <translation>Os setores de consumo podem estar desatualizados: a rede mudou desde que foram criados</translation>
+    </message>
+    <message>
+        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="386"/>
+        <source>Click this icon to open the demand sectors</source>
+        <translation>Clique neste ícone para abrir os setores de consumo</translation>
     </message>
 </context>
 <context>

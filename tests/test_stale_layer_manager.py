@@ -7,7 +7,7 @@ from unittest.mock import MagicMock, patch
 import pytest
 
 from QGISRed.tools.utils.qgisred_stale_layer_manager import (
-    StaleLayerManager, KIND_RESULTS, KIND_THEMATIC, KIND_TREE, KIND_CONNECTIVITY,
+    StaleLayerManager, KIND_RESULTS, KIND_THEMATIC, KIND_TREE, KIND_CONNECTIVITY, KIND_DEMAND_SECTORS,
     KIND_ISOLATED_SEGMENTS, KIND_HYDRAULIC_SECTORS, KIND_DERIVED)
 from QGISRed.tools.utils.qgisred_project_utils import QGISRedProjectUtils
 
@@ -216,6 +216,8 @@ def project(tmp_path):
                          NET + "_DemandBuilder_Sectors_sec1.shp"), old),
         "demandSectors": _write(
             os.path.join(projDir, "Queries", "DemandSectors", NET + "_DemandSectors_Nodes.shp"), old),
+        "planningSectors": _write(
+            os.path.join(projDir, "Auxiliary Layers", "Sectors", "DemandSectors", "DemandSectors_Nodes.shp"), old),
         # The demand sector builder's own sectorizations, unrelated to the quick DLL tool
         # above: they live under Auxiliary Layers, which is never monitored.
         "sectorization": _write(
@@ -312,6 +314,13 @@ class TestRelevance:
         item = harness([_FakeLayer("demSec", paths["demandSectors"])])
         item.manager._check()
         assert item.flagged() == set()
+
+    def test_the_planning_sectors_are_flagged_although_their_files_carry_no_network_prefix(self, project, harness):
+        _projDir, paths = project
+        item = harness([_FakeLayer("planning", paths["planningSectors"])])
+        item.manager._check()
+        assert item.flagged() == {"planning"}
+        assert item.manager._kindByLayerId() == {"planning": KIND_DEMAND_SECTORS}
 
     def test_a_sectorization_theme_is_never_flagged(self, project, harness):
         """The demand sector builder's sectorizations are the user's own generated groups
@@ -679,6 +688,7 @@ class TestStalenessKinds:
             assert "Click" in manager._tooltip(KIND_THEMATIC)
             assert "Click" in manager._tooltip(KIND_TREE)
             assert "Click" in manager._tooltip(KIND_CONNECTIVITY)
+            assert "Click" in manager._tooltip(KIND_DEMAND_SECTORS)
             assert "Click" in manager._tooltip(KIND_ISOLATED_SEGMENTS)
             assert "Click" in manager._tooltip(KIND_HYDRAULIC_SECTORS)
             assert "Click" not in manager._tooltip(KIND_DERIVED)
