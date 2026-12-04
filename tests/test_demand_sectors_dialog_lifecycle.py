@@ -115,7 +115,7 @@ def test_deleting_a_theme_removes_its_layer_and_every_file_of_the_shapefile(sect
     (folder / "DemandSectors_Nodes.shp").write_text("x")
     layer = MagicMock()
     section._demandSectorThemePath = MagicMock(return_value=str(folder / "DemandSectors_Links.shp"))
-    section._demandSectorThemeProjectLayers = MagicMock(return_value=[layer])
+    section._demandSectorThemeLayer = MagicMock(return_value=layer)
     project = MagicMock()
     project.layerTreeRoot.return_value.findGroups.return_value = []
     monkeypatch.setattr(tools_section, "QgsProject", MagicMock(instance=MagicMock(return_value=project)))

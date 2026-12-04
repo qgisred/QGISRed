@@ -433,11 +433,6 @@ class ToolsSection:
         utils = QGISRedLayerUtils(self.ProjectDirectory, self.NetworkName, self.iface)
         return utils._findLayerByPath(self._demandSectorThemePath(theme))
 
-    def _demandSectorThemeProjectLayers(self, theme):
-        fs = QGISRedFileSystemUtils(self.ProjectDirectory, self.NetworkName, self.iface)
-        path = self._demandSectorThemePath(theme)
-        return [layer for layer in QgsProject.instance().mapLayers().values() if fs.getLayerPath(layer) == path]
-
     def _demandSectorThemeStates(self):
         paths = {theme: self._demandSectorThemePath(theme) for theme in ds_data.THEMES}
         utils = QGISRedLayerUtils(self.ProjectDirectory, self.NetworkName, self.iface)
@@ -448,20 +443,19 @@ class ToolsSection:
         if loaded and self._demandSectorThemeLayer(theme) is None:
             self.openDemandSectorTheme(ds_data.SECTORIZATION, theme)
         elif not loaded:
-            self._removeDemandSectorLayers(theme)
+            self._removeDemandSectorLayer(theme)
 
-    def _removeDemandSectorLayers(self, theme):
-        layers = self._demandSectorThemeProjectLayers(theme)
-        if not layers:
+    def _removeDemandSectorLayer(self, theme):
+        layer = self._demandSectorThemeLayer(theme)
+        if layer is None:
             return
         QGISRedLayerUtils.stopRenderingForRemoval(self.iface)
-        for layer in layers:
-            QgsProject.instance().removeMapLayer(layer.id())
+        QgsProject.instance().removeMapLayer(layer.id())
         self.iface.mapCanvas().refreshAllLayers()
 
     def _deleteDemandSectorTheme(self, theme, done):
         path = self._demandSectorThemePath(theme)
-        self._removeDemandSectorLayers(theme)
+        self._removeDemandSectorLayer(theme)
         # The file stays open until the event loop destroys the layer.
         QTimer.singleShot(0, lambda: self._deleteDemandSectorThemeFiles(path, done))
 
