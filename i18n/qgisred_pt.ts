@@ -1171,7 +1171,7 @@
     <message>
         <location filename="../sections/featured_values_section.py" line="449"/>
         <source>Bookmark &apos;%1&apos; created.</source>
-        <translation>Marcador &apos;%1&apos; criado.</translation>
+        <translation>Marcador '%1' criado.</translation>
     </message>
 </context>
 <context>
@@ -2497,72 +2497,72 @@ Deseja verificá-los novamente?</translation>
         <translation>Carregado com sucesso</translation>
     </message>
     <message>
-        <location filename="../sections/lifecycle_section.py" line="760"/>
+        <location filename="../sections/lifecycle_section.py" line="761"/>
         <source>QGISRed dependencies</source>
         <translation>Dependências do QGISRed</translation>
     </message>
     <message>
-        <location filename="../sections/lifecycle_section.py" line="863"/>
+        <location filename="../sections/lifecycle_section.py" line="864"/>
         <source>QGISRed news</source>
         <translation>Novidades do QGISRed</translation>
     </message>
     <message>
-        <location filename="../sections/lifecycle_section.py" line="760"/>
+        <location filename="../sections/lifecycle_section.py" line="761"/>
         <source>The installation of the QGISRed dependencies failed. Please try again, and if the problem persists, report the issue in GitHub.</source>
         <translation>A instalação das dependências do QGISRed falhou. Tente novamente e, se o problema persistir, relate o problema no GitHub.</translation>
     </message>
     <message>
-        <location filename="../sections/lifecycle_section.py" line="741"/>
+        <location filename="../sections/lifecycle_section.py" line="742"/>
         <source>The QGISRed dependencies could not be downloaded. Please try again later, and if the problem persists, report the issue in GitHub.</source>
         <translation>Não foi possível baixar as dependências do QGISRed. Tente novamente mais tarde e, se o problema persistir, relate o problema no GitHub.</translation>
     </message>
     <message>
-        <location filename="../sections/lifecycle_section.py" line="684"/>
+        <location filename="../sections/lifecycle_section.py" line="685"/>
         <source>QGISRed plugin requires some dependencies (v{}). Do you want to install them now?</source>
         <translation>O plugin QGISRed requer algumas dependências (v{}). Deseja instalá-las agora?</translation>
     </message>
     <message>
-        <location filename="../sections/lifecycle_section.py" line="818"/>
+        <location filename="../sections/lifecycle_section.py" line="819"/>
         <source>Checking for QGISRed news…</source>
         <translation>Verificando as novidades do QGISRed…</translation>
     </message>
     <message>
-        <location filename="../sections/lifecycle_section.py" line="836"/>
+        <location filename="../sections/lifecycle_section.py" line="837"/>
         <source>QGISRed news are not available: the server could not be reached.</source>
         <translation>As novidades do QGISRed não estão disponíveis: não foi possível contactar o servidor.</translation>
     </message>
     <message>
-        <location filename="../sections/lifecycle_section.py" line="845"/>
+        <location filename="../sections/lifecycle_section.py" line="846"/>
         <source>There are no QGISRed news to show.</source>
         <translation>Não há novidades do QGISRed para mostrar.</translation>
     </message>
     <message>
-        <location filename="../sections/lifecycle_section.py" line="663"/>
+        <location filename="../sections/lifecycle_section.py" line="664"/>
         <source>Do you also want to remove the QGISRed dependencies?</source>
         <translation>Deseja também remover as dependências do QGISRed?</translation>
     </message>
     <message>
-        <location filename="../sections/lifecycle_section.py" line="626"/>
+        <location filename="../sections/lifecycle_section.py" line="627"/>
         <source>Removing previous dependencies…</source>
         <translation>Removendo as dependências anteriores…</translation>
     </message>
     <message>
-        <location filename="../sections/lifecycle_section.py" line="631"/>
+        <location filename="../sections/lifecycle_section.py" line="632"/>
         <source>Extracting files…</source>
         <translation>Extraindo arquivos…</translation>
     </message>
     <message>
-        <location filename="../sections/lifecycle_section.py" line="641"/>
+        <location filename="../sections/lifecycle_section.py" line="642"/>
         <source>Finishing up…</source>
         <translation>Finalizando…</translation>
     </message>
     <message>
-        <location filename="../sections/lifecycle_section.py" line="707"/>
+        <location filename="../sections/lifecycle_section.py" line="708"/>
         <source>Downloading dependencies…</source>
         <translation>Baixando dependências…</translation>
     </message>
     <message>
-        <location filename="../sections/lifecycle_section.py" line="672"/>
+        <location filename="../sections/lifecycle_section.py" line="673"/>
         <source>QGISRed is not available for Linux ARM64 yet. If you need it, please let us know in GitHub.</source>
         <translation>O QGISRed ainda não está disponível para Linux ARM64. Se precisar dele, avise-nos no GitHub.</translation>
     </message>
@@ -3462,27 +3462,27 @@ Deseja verificá-los novamente?</translation>
         <translation>Nenhum projeto válido está aberto</translation>
     </message>
     <message>
-        <location filename="../sections/project_management_section.py" line="661"/>
+        <location filename="../sections/project_management_section.py" line="662"/>
         <source>Some issues occurred in the process</source>
         <translation>Ocorreram alguns problemas no processo</translation>
     </message>
     <message>
-        <location filename="../sections/project_management_section.py" line="440"/>
+        <location filename="../sections/project_management_section.py" line="441"/>
         <source>QGISRed: Open project</source>
         <translation>QGISRed: Abrir projeto</translation>
     </message>
     <message>
-        <location filename="../sections/project_management_section.py" line="616"/>
+        <location filename="../sections/project_management_section.py" line="617"/>
         <source>Project options updated</source>
         <translation>Opções do projeto atualizadas</translation>
     </message>
     <message>
-        <location filename="../sections/project_management_section.py" line="670"/>
+        <location filename="../sections/project_management_section.py" line="671"/>
         <source>Save QGIS project</source>
         <translation>Salvar projeto do QGIS</translation>
     </message>
     <message>
-        <location filename="../sections/project_management_section.py" line="670"/>
+        <location filename="../sections/project_management_section.py" line="671"/>
         <source>QGIS projects (*.qgz *.qgs)</source>
         <translation>Projetos do QGIS (*.qgz *.qgs)</translation>
     </message>
@@ -3522,12 +3522,12 @@ Deseja verificá-los novamente?</translation>
         <translation>Projeto salvo</translation>
     </message>
     <message>
-        <location filename="../sections/project_management_section.py" line="843"/>
+        <location filename="../sections/project_management_section.py" line="844"/>
         <source>Old simulation results found</source>
         <translation>Resultados de simulação antigos encontrados</translation>
     </message>
     <message>
-        <location filename="../sections/project_management_section.py" line="843"/>
+        <location filename="../sections/project_management_section.py" line="844"/>
         <source>Result layers from a previous version of QGISRed have been detected.They will be removed from QGIS and you will need to run the simulation again.
 
 Do you also want to delete the result files from disk?</source>
@@ -3541,42 +3541,42 @@ Deseja também excluir os arquivos de resultados do disco?</translation>
         <translation>Abra o projeto a partir do gerenciador de projetos do QGISRed</translation>
     </message>
     <message>
-        <location filename="../sections/project_management_section.py" line="694"/>
+        <location filename="../sections/project_management_section.py" line="695"/>
         <source>The QGIS project file is not in the project folder nor in its parent folder (%1). Use the Move option to relocate it before exporting.</source>
         <translation>O arquivo de projeto do QGIS não está na pasta do projeto nem na pasta superior (%1). Use a opção Mover para reposicioná-lo antes de exportar.</translation>
     </message>
     <message>
-        <location filename="../sections/project_management_section.py" line="1258"/>
+        <location filename="../sections/project_management_section.py" line="1259"/>
         <source>QGISRed</source>
         <translation>QGISRed</translation>
     </message>
     <message>
-        <location filename="../sections/project_management_section.py" line="727"/>
+        <location filename="../sections/project_management_section.py" line="728"/>
         <source>The project could not be exported:</source>
         <translation>Não foi possível exportar o projeto:</translation>
     </message>
     <message>
-        <location filename="../sections/project_management_section.py" line="732"/>
+        <location filename="../sections/project_management_section.py" line="733"/>
         <source>Zip file stored in:</source>
         <translation>Arquivo ZIP salvo em:</translation>
     </message>
     <message>
-        <location filename="../sections/project_management_section.py" line="756"/>
+        <location filename="../sections/project_management_section.py" line="757"/>
         <source>The QGIS project has unsaved changes. Do you want to save it before exporting?</source>
         <translation>O projeto do QGIS tem alterações não salvas. Deseja salvá-lo antes de exportar?</translation>
     </message>
     <message>
-        <location filename="../sections/project_management_section.py" line="1261"/>
+        <location filename="../sections/project_management_section.py" line="1262"/>
         <source>Do you want to save the map of the current project?</source>
         <translation>Deseja salvar o mapa do projeto atual?</translation>
     </message>
     <message>
-        <location filename="../sections/project_management_section.py" line="1232"/>
+        <location filename="../sections/project_management_section.py" line="1233"/>
         <source>Open Project</source>
         <translation>Abrir projeto</translation>
     </message>
     <message>
-        <location filename="../sections/project_management_section.py" line="1232"/>
+        <location filename="../sections/project_management_section.py" line="1233"/>
         <source>QGIS files (*.qgz *.qgs *.QGZ *.QGS)</source>
         <translation>Ficheiros QGIS (*.qgz *.qgs *.QGZ *.QGS)</translation>
     </message>
@@ -4145,89 +4145,169 @@ Continuar?</translation>
 <context>
     <name>QGISRedDemandSectorsDialog</name>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="22"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="23"/>
         <source>Demand sectors</source>
         <translation>Setores de consumo</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="33"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="34"/>
         <source>Identification</source>
         <translation>Identificação</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="34"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="35"/>
         <source>Analysis</source>
         <translation>Análise</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="39"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="171"/>
         <source>Create sectors</source>
         <translation>Criar setores</translation>
     </message>
     <message>
         <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="40"/>
         <source>Cancel</source>
-        <translation>Cancelar</translation>
+        <translation type="obsolete">Cancelar</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="54"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="62"/>
         <source>The sectors are delimited by the active flow meters, counters and level sensors.</source>
         <translation>Os setores são delimitados pelos medidores de vazão, hidrômetros e sensores de nível ativos.</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="65"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="73"/>
         <source>Demand below which a sector is Z (l/s)</source>
         <translation>Consumo abaixo do qual um setor é Z (l/s)</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="69"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="77"/>
         <source>Sector</source>
         <translation>Setor</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="69"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="77"/>
         <source>Type</source>
         <translation>Tipo</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="69"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="126"/>
         <source>Nodes</source>
         <translation>Nós</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="69"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="126"/>
         <source>Links</source>
         <translation>Trechos</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="69"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="77"/>
         <source>Meters</source>
         <translation>Medidores</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="69"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="77"/>
         <source>Demand (l/s)</source>
         <translation>Consumo (l/s)</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="89"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="150"/>
         <source>Z (no demand)</source>
         <translation>Z (sem consumo)</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="91"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="152"/>
         <source>Uncontrolled</source>
         <translation>Sem controle</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="92"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="153"/>
         <source>Valid</source>
         <translation>Válido</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="104"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="165"/>
         <source>{0} valid sectors, {1} Z sectors and {2} uncontrolled sectors (these are not created). Ignored meters: {3}.</source>
         <translation>{0} setores válidos, {1} setores Z e {2} setores sem controle (estes não são criados). Medidores ignorados: {3}.</translation>
+    </message>
+    <message>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="41"/>
+        <source>Close</source>
+        <translation>Fechar</translation>
+    </message>
+    <message>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="99"/>
+        <source>The sectors have changed since they were created. Click here to update them.</source>
+        <translation>Os setores mudaram desde que foram criados. Clique aqui para atualizá-los.</translation>
+    </message>
+    <message>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="106"/>
+        <source>Rename sectors</source>
+        <translation>Renomear setores</translation>
+    </message>
+    <message>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="113"/>
+        <source>Rename</source>
+        <translation>Renomear</translation>
+    </message>
+    <message>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="115"/>
+        <source>Sector ID:</source>
+        <translation>ID do setor:</translation>
+    </message>
+    <message>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="117"/>
+        <source>New ID:</source>
+        <translation>Novo ID:</translation>
+    </message>
+    <message>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="123"/>
+        <source>Themes</source>
+        <translation>Temas</translation>
+    </message>
+    <message>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="126"/>
+        <source>Frontiers</source>
+        <translation>Fronteiras</translation>
+    </message>
+    <message>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="127"/>
+        <source>Polygons</source>
+        <translation>Polígonos</translation>
+    </message>
+    <message>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="127"/>
+        <source>Multilinks</source>
+        <translation>Multitrechos</translation>
+    </message>
+    <message>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="127"/>
+        <source>Multinodes</source>
+        <translation>Multinós</translation>
+    </message>
+    <message>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="171"/>
+        <source>Update sectors</source>
+        <translation>Atualizar setores</translation>
+    </message>
+    <message>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="230"/>
+        <source>The new ID cannot be empty.</source>
+        <translation>O novo ID não pode estar vazio.</translation>
+    </message>
+    <message>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="231"/>
+        <source>The ID cannot be longer than {0} characters.</source>
+        <translation>O ID não pode ter mais de {0} caracteres.</translation>
+    </message>
+    <message>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="232"/>
+        <source>The ID contains characters that are not allowed.</source>
+        <translation>O ID contém caracteres não permitidos.</translation>
+    </message>
+    <message>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="233"/>
+        <source>There is already a sector with that ID.</source>
+        <translation>Já existe um setor com esse ID.</translation>
     </message>
 </context>
 <context>
@@ -4639,7 +4719,7 @@ Continuar?</translation>
     <message>
         <location filename="../ui/general/qgisred_exportproject_dialog.py" line="292"/>
         <source>&apos;%1&apos; is used in more than one group. Leaving it out removes it from all of them.</source>
-        <translation>&apos;%1&apos; é usada em mais de um grupo. Ao deixá-la de fora, sai de todos eles.</translation>
+        <translation>'%1' é usada em mais de um grupo. Ao deixá-la de fora, sai de todos eles.</translation>
     </message>
     <message>
         <location filename="../ui/general/qgisred_exportproject_dialog.py" line="174"/>
@@ -5846,7 +5926,7 @@ Continuar?</translation>
     <message>
         <location filename="../ui/general/qgisred_import_dialog.py" line="1462"/>
         <source>A project named &apos;%1&apos; already exists in the destination folder. Do you want to overwrite it?</source>
-        <translation>Já existe um projeto chamado &apos;%1&apos; na pasta de destino. Deseja substituí-lo?</translation>
+        <translation>Já existe um projeto chamado '%1' na pasta de destino. Deseja substituí-lo?</translation>
     </message>
     <message>
         <location filename="../ui/general/qgisred_import_dialog.py" line="1466"/>
@@ -6884,7 +6964,7 @@ Descartá-las?</translation>
         <source>The field &apos;%1&apos; has %2 unique values.
 The maximum allowed is %3.
 Please filter the data or choose a different field.</source>
-        <translation>O campo &apos;%1&apos; tem %2 valores únicos.
+        <translation>O campo '%1' tem %2 valores únicos.
 O máximo permitido é %3.
 Filtre os dados ou escolha um campo diferente.</translation>
     </message>
@@ -6894,7 +6974,7 @@ Filtre os dados ou escolha um campo diferente.</translation>
 Creating a categorized legend with more than %3 classes may affect performance and readability.
 
 Do you want to proceed?</source>
-        <translation>O campo &apos;%1&apos; tem %2 valores únicos.
+        <translation>O campo '%1' tem %2 valores únicos.
 Criar uma legenda categorizada com mais de %3 classes pode afetar o desempenho e a legibilidade.
 
 Deseja prosseguir?</translation>
@@ -6983,7 +7063,7 @@ Não é possível aplicar as alterações.</translation>
     <message>
         <location filename="../ui/project/qgisred_legends_dialog.py" line="5987"/>
         <source>Color ramp &apos;%1&apos; not found; keeping the previous color mode</source>
-        <translation>Rampa de cores &apos;%1&apos; não encontrada; o modo de cor anterior foi mantido</translation>
+        <translation>Rampa de cores '%1' não encontrada; o modo de cor anterior foi mantido</translation>
     </message>
     <message>
         <location filename="../ui/project/qgisred_legends_dialog.py" line="6098"/>
@@ -7533,7 +7613,7 @@ Não é possível aplicar as alterações.</translation>
     <message>
         <location filename="../ui/analysis/qgisred_profile_dock.py" line="307"/>
         <source>Turn on &apos;Edit paths&apos; and click nodes on the map</source>
-        <translation>Ative &apos;Editar trajetos&apos; e clique nos nós no mapa</translation>
+        <translation>Ative 'Editar trajetos' e clique nos nós no mapa</translation>
     </message>
     <message>
         <location filename="../ui/analysis/qgisred_profile_dock.py" line="632"/>
@@ -8069,7 +8149,7 @@ Não é possível aplicar as alterações.</translation>
     <message>
         <location filename="../ui/general/qgisred_projectmanager_dialog.py" line="289"/>
         <source>&apos;%1&apos; project is not found in selected folder</source>
-        <translation>O projeto &apos;%1&apos; não foi encontrado na pasta selecionada</translation>
+        <translation>O projeto '%1' não foi encontrado na pasta selecionada</translation>
     </message>
     <message>
         <location filename="../ui/general/qgisred_projectmanager_dialog.py" line="749"/>
@@ -9206,17 +9286,17 @@ Não é possível aplicar as alterações.</translation>
     <message>
         <location filename="../ui/queries/qgisred_statisticsandgraphs_dock.py" line="2625"/>
         <source>Both &apos;From&apos; and &apos;To&apos; values are required for a Range filter.</source>
-        <translation>Os valores &apos;De&apos; e &apos;Até&apos; são obrigatórios para um filtro de faixa.</translation>
+        <translation>Os valores 'De' e 'Até' são obrigatórios para um filtro de faixa.</translation>
     </message>
     <message>
         <location filename="../ui/queries/qgisred_statisticsandgraphs_dock.py" line="2632"/>
         <source>&apos;From&apos; and &apos;To&apos; must be numeric.</source>
-        <translation>&apos;De&apos; e &apos;Até&apos; devem ser numéricos.</translation>
+        <translation>'De' e 'Até' devem ser numéricos.</translation>
     </message>
     <message>
         <location filename="../ui/queries/qgisred_statisticsandgraphs_dock.py" line="2638"/>
         <source>&apos;From&apos; must be less than or equal to &apos;To&apos;.</source>
-        <translation>&apos;De&apos; deve ser menor ou igual a &apos;Até&apos;.</translation>
+        <translation>'De' deve ser menor ou igual a 'Até'.</translation>
     </message>
     <message>
         <location filename="../ui/queries/qgisred_statisticsandgraphs_dock.py" line="2657"/>
@@ -9391,7 +9471,7 @@ Não é possível aplicar as alterações.</translation>
     <message>
         <location filename="../ui/queries/qgisred_statisticsandgraphs_dock.py" line="1958"/>
         <source>Result field &apos;{0}&apos; was not found on the results layer.</source>
-        <translation>O campo de resultado &apos;{0}&apos; não foi encontrado na camada de resultados.</translation>
+        <translation>O campo de resultado '{0}' não foi encontrado na camada de resultados.</translation>
     </message>
     <message>
         <location filename="../ui/queries/qgisred_statisticsandgraphs_dock.py" line="2488"/>
@@ -9461,7 +9541,7 @@ Não é possível aplicar as alterações.</translation>
     <message>
         <location filename="../ui/queries/qgisred_statisticsandgraphs_dock.py" line="2586"/>
         <source>&apos;Only selected elements&apos; is checked but no matching features are selected on the Inputs or Results layers.</source>
-        <translation>A opção &apos;Apenas elementos selecionados&apos; está marcada, mas nenhum elemento correspondente está selecionado nas camadas de Entrada ou de Resultados.</translation>
+        <translation>A opção 'Apenas elementos selecionados' está marcada, mas nenhum elemento correspondente está selecionado nas camadas de Entrada ou de Resultados.</translation>
     </message>
     <message>
         <location filename="../ui/queries/qgisred_statisticsandgraphs_dock.py" line="2806"/>
@@ -9542,12 +9622,12 @@ Não é possível aplicar as alterações.</translation>
     <message>
         <location filename="../tools/utils/qgisred_styling_utils.py" line="540"/>
         <source>Legend strategy field &apos;%1&apos; not found on layer &apos;%2&apos;</source>
-        <translation>Campo da estratégia de legenda &apos;%1&apos; não encontrado na camada &apos;%2&apos;</translation>
+        <translation>Campo da estratégia de legenda '%1' não encontrado na camada '%2'</translation>
     </message>
     <message>
         <location filename="../tools/utils/qgisred_styling_utils.py" line="913"/>
         <source>Color ramp &apos;%1&apos; not found; falling back to random colors</source>
-        <translation>Rampa de cores &apos;%1&apos; não encontrada; usando cores aleatórias</translation>
+        <translation>Rampa de cores '%1' não encontrada; usando cores aleatórias</translation>
     </message>
     <message>
         <location filename="../tools/utils/qgisred_styling_utils.py" line="626"/>
@@ -9557,7 +9637,7 @@ Não é possível aplicar as alterações.</translation>
     <message>
         <location filename="../tools/utils/qgisred_styling_utils.py" line="950"/>
         <source>Color ramp &apos;%1&apos; not found; colors strategy skipped</source>
-        <translation>Rampa de cores &apos;%1&apos; não encontrada; estratégia de cores ignorada</translation>
+        <translation>Rampa de cores '%1' não encontrada; estratégia de cores ignorada</translation>
     </message>
     <message>
         <location filename="../tools/utils/qgisred_styling_utils.py" line="1546"/>
@@ -10700,17 +10780,17 @@ Não é possível aplicar as alterações.</translation>
 <context>
     <name>ToolsSection</name>
     <message>
-        <location filename="../sections/tools_section.py" line="115"/>
+        <location filename="../sections/tools_section.py" line="139"/>
         <source>No issues ocurred</source>
         <translation>Nenhum problema ocorreu</translation>
     </message>
     <message>
-        <location filename="../sections/tools_section.py" line="77"/>
+        <location filename="../sections/tools_section.py" line="101"/>
         <source>Any elevation has been estimated</source>
         <translation>Nenhuma cota foi estimada</translation>
     </message>
     <message>
-        <location filename="../sections/tools_section.py" line="359"/>
+        <location filename="../sections/tools_section.py" line="383"/>
         <source>The project has no flow or level meters, so the demand sectors cannot be identified.</source>
         <translation>O projeto não tem medidores de vazão nem sensores de nível, portanto não é possível identificar os setores de consumo.</translation>
     </message>
@@ -11359,7 +11439,7 @@ Não é possível aplicar as alterações.</translation>
     <message>
         <location filename="../ui/analysis/qgisred_results_rendering.py" line="1325"/>
         <source>No values to classify in field &apos;%1&apos; of layer %2: the legend was left empty</source>
-        <translation>Não há valores a classificar no campo &apos;%1&apos; da camada %2: a legenda foi deixada vazia</translation>
+        <translation>Não há valores a classificar no campo '%1' da camada %2: a legenda foi deixada vazia</translation>
     </message>
     <message>
         <location filename="../ui/analysis/qgisred_results_rendering.py" line="1306"/>
