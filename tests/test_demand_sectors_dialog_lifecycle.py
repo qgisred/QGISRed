@@ -112,10 +112,14 @@ def test_deleting_a_theme_removes_its_layer_and_every_file_of_the_shapefile(sect
     project.layerTreeRoot.return_value.findGroups.return_value = []
     monkeypatch.setattr(tools_section, "QgsProject", MagicMock(instance=MagicMock(return_value=project)))
     monkeypatch.setattr(tools_section.QTimer, "singleShot", lambda _delay, action: action())
+    stop = MagicMock()
+    monkeypatch.setattr(tools_section.QGISRedLayerUtils, "stopRenderingForRemoval", stop)
+    section.iface = MagicMock()
     done = MagicMock()
 
     section._deleteDemandSectorTheme("Links", done)
 
     project.removeMapLayer.assert_called_once_with(layer.id())
+    stop.assert_called_once()
     assert sorted(path.name for path in folder.iterdir()) == ["DemandSectors_Nodes.shp"]
     done.assert_called_once_with()

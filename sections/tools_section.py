@@ -459,13 +459,18 @@ class ToolsSection:
         if loaded and layer is None:
             self.openDemandSectorTheme(ds_data.SECTORIZATION, theme)
         elif not loaded and layer is not None:
-            QgsProject.instance().removeMapLayer(layer.id())
+            self._removeDemandSectorLayer(layer)
+
+    def _removeDemandSectorLayer(self, layer):
+        QGISRedLayerUtils.stopRenderingForRemoval(self.iface)
+        QgsProject.instance().removeMapLayer(layer.id())
+        self.iface.mapCanvas().refresh()
 
     def _deleteDemandSectorTheme(self, theme, done):
         path = self._demandSectorThemePath(theme)
         layer = self._demandSectorThemeLayer(theme)
         if layer is not None:
-            QgsProject.instance().removeMapLayer(layer.id())
+            self._removeDemandSectorLayer(layer)
         # The file stays open until the event loop destroys the layer.
         QTimer.singleShot(0, lambda: self._deleteDemandSectorThemeFiles(path, done))
 
