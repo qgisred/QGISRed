@@ -2,7 +2,7 @@
 """Tools section for QGISRed (lengths, roughness, elevation, demands, scenarios, isolated segments, tree)."""
 
 from qgis.PyQt.QtWidgets import QApplication, QFileDialog, QMessageBox
-from qgis.PyQt.QtCore import Qt
+from qgis.PyQt.QtCore import Qt, QTimer
 from qgis.PyQt.QtGui import QColor
 from qgis.core import (
     QgsProject, QgsLayerTreeGroup, QgsSymbol, QgsCategorizedSymbolRenderer,
@@ -16,8 +16,9 @@ import shutil
 from ..tools.utils.qgisred_layer_utils import QGISRedLayerUtils
 from ..tools.utils.qgisred_styling_utils import QGISRedStylingUtils
 from ..tools.utils.qgisred_filesystem_utils import (
-    DIR_AUXILIARY_LAYERS, DIR_DEMAND_SECTORS, DIR_QUERIES, LAYER_TYPE_CONFIG,
+    DIR_AUXILIARY_LAYERS, DIR_DEMAND_SECTORS, DIR_QUERIES, LAYER_TYPE_CONFIG, QGISRedFileSystemUtils,
 )
+from ..tools.utils.qgisred_auxiliary_layers import deleteTheme
 from ..tools.qgisred_dependencies import QGISRedDependencies as GISRed
 from ..tools.map_tools.qgisred_selectPoint import QGISRedSelectPointTool, SelectPointType
 from ..compat import LAYER_TYPE_VECTOR
@@ -40,8 +41,8 @@ class _DemandSectorsHost:
     def setThemeLoaded(self, theme, loaded):
         self._section._setDemandSectorThemeLoaded(theme, loaded)
 
-    def deleteTheme(self, theme):
-        self._section._deleteDemandSectorTheme(theme)
+    def deleteTheme(self, theme, done):
+        self._section._deleteDemandSectorTheme(theme, done)
 
     def renameSectors(self, renames):
         return self._section._renameDemandSectors(renames)
@@ -438,8 +439,10 @@ class ToolsSection:
 
     def _demandSectorThemePath(self, theme):
         name = ds_data.SECTORIZATION
-        return os.path.normpath(os.path.join(
-            self.ProjectDirectory, DIR_AUXILIARY_LAYERS, DIR_DEMAND_SECTORS, name, "{}_{}.shp".format(name, theme)))
+        path = os.path.join(
+            self.ProjectDirectory, DIR_AUXILIARY_LAYERS, DIR_DEMAND_SECTORS, name, "{}_{}.shp".format(name, theme))
+        # Open layers are matched against the resolved path, which a plain join never equals on Windows.
+        return QGISRedFileSystemUtils(self.ProjectDirectory, self.NetworkName, self.iface).getUniformedPath(path)
 
     def _demandSectorThemeLayer(self, theme):
         utils = QGISRedLayerUtils(self.ProjectDirectory, self.NetworkName, self.iface)
@@ -458,23 +461,26 @@ class ToolsSection:
         elif not loaded and layer is not None:
             QgsProject.instance().removeMapLayer(layer.id())
 
-    def _deleteDemandSectorTheme(self, theme):
+    def _deleteDemandSectorTheme(self, theme, done):
         path = self._demandSectorThemePath(theme)
         layer = self._demandSectorThemeLayer(theme)
         if layer is not None:
             QgsProject.instance().removeMapLayer(layer.id())
-        folder, fileName = os.path.split(path)
-        baseName = os.path.splitext(fileName)[0]
-        for name in os.listdir(folder) if os.path.isdir(folder) else []:
-            if os.path.splitext(name)[0] == baseName:
-                with suppress(OSError):
-                    os.remove(os.path.join(folder, name))
+        # The file stays open until the event loop destroys the layer.
+        QTimer.singleShot(0, lambda: self._deleteDemandSectorThemeFiles(path, done))
+
+    def _deleteDemandSectorThemeFiles(self, path, done):
+        error = deleteTheme(path)
+        folder = os.path.dirname(path)
         if os.path.isdir(folder) and not os.listdir(folder):
             with suppress(OSError):
                 os.rmdir(folder)
         for group in QgsProject.instance().layerTreeRoot().findGroups(True):
             if group.name() == ds_data.SECTORIZATION and not group.children():
                 group.parent().removeChildNode(group)
+        if error:
+            self.pushMessage(self.tr("Error"), error, level=2)
+        done()
 
     def _openDemandSectorThemes(self, resMessage):
         if not (resMessage and resMessage.startswith("commit/demandSectorBuilder^")):

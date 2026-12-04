@@ -100,19 +100,22 @@ def test_creating_the_sectors_opens_every_theme(section, tmp_path):
 def test_deleting_a_theme_removes_its_layer_and_every_file_of_the_shapefile(section, monkeypatch, tmp_path):
     from QGISRed.sections import tools_section
 
-    section.ProjectDirectory = str(tmp_path)
     folder = tmp_path / "Auxiliary Layers" / "DemandSectors" / "DemandSectors"
     folder.mkdir(parents=True)
     for extension in ("shp", "dbf", "shx", "prj"):
         (folder / "DemandSectors_Links.{}".format(extension)).write_text("x")
     (folder / "DemandSectors_Nodes.shp").write_text("x")
     layer = MagicMock()
+    section._demandSectorThemePath = MagicMock(return_value=str(folder / "DemandSectors_Links.shp"))
     section._demandSectorThemeLayer = MagicMock(return_value=layer)
     project = MagicMock()
     project.layerTreeRoot.return_value.findGroups.return_value = []
     monkeypatch.setattr(tools_section, "QgsProject", MagicMock(instance=MagicMock(return_value=project)))
+    monkeypatch.setattr(tools_section.QTimer, "singleShot", lambda _delay, action: action())
+    done = MagicMock()
 
-    section._deleteDemandSectorTheme("Links")
+    section._deleteDemandSectorTheme("Links", done)
 
     project.removeMapLayer.assert_called_once_with(layer.id())
     assert sorted(path.name for path in folder.iterdir()) == ["DemandSectors_Nodes.shp"]
+    done.assert_called_once_with()

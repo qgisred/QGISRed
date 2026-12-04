@@ -127,9 +127,8 @@ class QGISRedDemandSectorsDialog(QDialog):
         for index, theme in enumerate(ds_data.THEMES):
             check = QCheckBox(names[theme])
             check.toggled.connect(lambda checked, theme=theme: self._themeToggled(theme, checked))
-            delete = QToolButton()
-            delete.setIcon(self.style().standardIcon(QStyle.StandardPixmap.SP_TrashIcon))
-            delete.setAutoRaise(True)
+            delete = QPushButton("-")
+            delete.setMaximumWidth(20)
             delete.setToolTip(self.tr("Delete the theme from the disk"))
             delete.clicked.connect(lambda _checked=False, theme=theme, name=names[theme]: self._deleteTheme(theme, name))
             self._themeChecks[theme] = check
@@ -156,10 +155,10 @@ class QGISRedDemandSectorsDialog(QDialog):
         if answer != QMessageBox.StandardButton.Yes:
             return
         QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
-        try:
-            self._host.deleteTheme(theme)
-        finally:
-            QApplication.restoreOverrideCursor()
+        self._host.deleteTheme(theme, self._themeDeleted)
+
+    def _themeDeleted(self):
+        QApplication.restoreOverrideCursor()
         self.refresh()
         self.refreshThemes()
 
