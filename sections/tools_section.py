@@ -9,14 +9,14 @@ from qgis.core import (
     QgsRendererCategory, Qgis, QgsVectorLayer, NULL,
 )
 import hashlib
-from contextlib import suppress
+from contextlib import contextmanager, suppress
 import os
 import shutil
 
 from ..tools.utils.qgisred_layer_utils import QGISRedLayerUtils
 from ..tools.utils.qgisred_styling_utils import QGISRedStylingUtils
 from ..tools.utils.qgisred_filesystem_utils import (
-    DIR_QUERIES, LAYER_TYPE_CONFIG, PLANNING_DEMAND_SECTORS_SUBDIR, QGISRedFileSystemUtils,
+    DIR_QUERIES, DIR_RESULTS, LAYER_TYPE_CONFIG, PLANNING_DEMAND_SECTORS_SUBDIR, QGISRedFileSystemUtils,
 )
 from ..tools.utils.qgisred_auxiliary_layers import deleteTheme
 from ..tools.qgisred_dependencies import QGISRedDependencies as GISRed
@@ -26,6 +26,7 @@ from ..compat import LAYER_TYPE_VECTOR
 from ..ui.tools.qgisred_demandsectorbuilder_dialog import (QGISRedDemandSectorBuilderDialog)
 from ..ui.digitaltwin.qgisred_demandsectors_dialog import QGISRedDemandSectorsDialog
 from ..ui.digitaltwin import demand_sectors_data as ds_data
+from ..ui.digitaltwin.demand_sectors_flows import flows_option
 
 
 class _DemandSectorsHost:
@@ -43,6 +44,9 @@ class _DemandSectorsHost:
 
     def deleteTheme(self, theme, done):
         self._section._deleteDemandSectorTheme(theme, done)
+
+    def simulationResultsAvailable(self):
+        return self._section._demandSectorFlowsAvailable()
 
 
 class ToolsSection:
@@ -413,8 +417,12 @@ class ToolsSection:
         written = any(exists for exists, _ in states.values())
         reopen = {theme for theme, (_, loaded) in states.items() if loaded} if written else None
         QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
-        resMessage = GISRed.DemandSectors(self.ProjectDirectory, self.NetworkName, options, ds_data.renames_text(renames))
-        QApplication.restoreOverrideCursor()
+        try:
+            with self._demandSectorOptions(options) as complete:
+                resMessage = GISRed.DemandSectors(
+                    self.ProjectDirectory, self.NetworkName, complete, ds_data.renames_text(renames))
+        finally:
+            QApplication.restoreOverrideCursor()
 
         resMessage = resMessage.replace("\x00", "").strip() if resMessage else resMessage
         if resMessage != "commit" or not self._openIdentifiedDemandSectors(reopen):
@@ -541,10 +549,25 @@ class ToolsSection:
             return ds_data.has_sector_meters(feature.attribute(index) for feature in layer.getFeatures())
         return False
 
+    def _demandSectorBaseResults(self):
+        return os.path.join(self.ProjectDirectory, DIR_RESULTS, "{}_Base.out".format(self.NetworkName))
+
+    def _demandSectorFlowsAvailable(self):
+        return os.path.isfile(self._demandSectorBaseResults())
+
+    @contextmanager
+    def _demandSectorOptions(self, options):
+        if not ds_data.needs_flow_directions(options) or not self._demandSectorFlowsAvailable():
+            yield options
+            return
+        with flows_option(options, self._demandSectorBaseResults()) as complete:
+            yield complete
+
     def _identifyDemandSectors(self, options):
         QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
         try:
-            return GISRed.DemandSectorsIdentify(self.ProjectDirectory, self.NetworkName, options)
+            with self._demandSectorOptions(options) as complete:
+                return GISRed.DemandSectorsIdentify(self.ProjectDirectory, self.NetworkName, complete)
         except Exception as exc:
             return "Error: {}".format(exc)
         finally:

@@ -6,8 +6,8 @@ from qgis.PyQt.QtGui import QBrush, QColor, QFont, QIcon
 from qgis.PyQt.QtWidgets import (
     QAbstractItemView, QApplication, QCheckBox, QComboBox, QDialog, QDialogButtonBox, QDoubleSpinBox, QFormLayout,
     QGridLayout,
-    QGroupBox, QHBoxLayout, QHeaderView, QLabel, QMessageBox, QPushButton, QTableWidget, QTableWidgetItem, QTabWidget,
-    QTextBrowser, QVBoxLayout, QWidget,
+    QGroupBox, QHBoxLayout, QHeaderView, QLabel, QMessageBox, QPushButton, QRadioButton, QTableWidget,
+    QTableWidgetItem, QTabWidget, QTextBrowser, QVBoxLayout, QWidget,
 )
 
 from ...tools.utils.qgisred_maptip import setDiscardedMeterNotes
@@ -26,6 +26,7 @@ class QGISRedDemandSectorsDialog(QDialog):
         self._host = host
         self._identification = None
         self._themeChecks = {}
+        self._strategyRadios = {}
         self._themeDeletes = {}
         self._originalIds = []
         self._editableRows = []
@@ -109,9 +110,50 @@ class QGISRedDemandSectorsDialog(QDialog):
         self.lbSummary = QLabel()
         self.lbSummary.setWordWrap(True)
         layout.addWidget(self.lbSummary)
+        layout.addWidget(self._buildStrategiesBox())
         layout.addWidget(self._buildReportBox())
         layout.addWidget(self._buildThemesBox())
         return tab
+
+    def _buildStrategiesBox(self):
+        box = QGroupBox(self.tr("Sectors without demand"))
+        layout = QVBoxLayout(box)
+        texts = {
+            ds_data.Z_ADJUST_OUTPUTS: self.tr("Adjust the measurements of the downstream flow meters"),
+            ds_data.Z_DISCARD_LEAST_RELEVANT: self.tr("Ignore the least relevant or least reliable meter"),
+            ds_data.Z_IGNORE_DOWNSTREAM: self.tr("Ignore all the downstream flow meters"),
+            ds_data.Z_IGNORE_UPSTREAM: self.tr("Ignore all the upstream flow meters"),
+        }
+        for strategy in ds_data.Z_STRATEGIES:
+            radio = QRadioButton(texts[strategy])
+            radio.setChecked(strategy == ds_data.Z_ADJUST_OUTPUTS)
+            radio.toggled.connect(lambda checked: self._timer.start() if checked else None)
+            layout.addWidget(radio)
+            self._strategyRadios[strategy] = radio
+        return box
+
+    def zStrategy(self):
+        for strategy, radio in self._strategyRadios.items():
+            if radio.isChecked():
+                return strategy
+        return ds_data.Z_ADJUST_OUTPUTS
+
+    def _strategyReasonText(self, reason):
+        return {
+            "noSignal": self.tr("Some meter of the sectors without demand has no signal with precision and full scale."),
+            "noResults": self.tr("Run the model first: the direction of the flows is needed to tell the inflow "
+                                 "meters from the outflow ones."),
+        }.get(reason, "")
+
+    def _updateStrategyAvailability(self):
+        capabilities = self._identification["capabilities"] if self._identification else {}
+        availability = ds_data.strategy_availability(capabilities, self._host.simulationResultsAvailable())
+        for strategy, radio in self._strategyRadios.items():
+            reason = availability[strategy]
+            radio.setEnabled(reason is None)
+            radio.setToolTip(self._strategyReasonText(reason))
+        if availability[self.zStrategy()] is not None:
+            self._strategyRadios[ds_data.Z_ADJUST_OUTPUTS].setChecked(True)
 
     def _buildReportBox(self):
         box = QGroupBox(self.tr("Report"))
@@ -271,7 +313,7 @@ class QGISRedDemandSectorsDialog(QDialog):
             check.blockSignals(False)
 
     def options(self):
-        return ds_data.build_options(self.sbZLimit.value())
+        return ds_data.build_options(self.sbZLimit.value(), self.zStrategy())
 
     def kindText(self, kind):
         if kind == ds_data.Z:
@@ -300,6 +342,7 @@ class QGISRedDemandSectorsDialog(QDialog):
         self.btCreate.setEnabled(ds_data.can_create(self._identification))
         self.btCreate.setText(self.tr("Update sectors") if ds_data.has_written_sectors(self._identification)
                               else self.tr("Create sectors"))
+        self._updateStrategyAvailability()
         self._updateOutdatedBanner()
         self._updateDiscardedMeters()
         self._fillReportSectors()

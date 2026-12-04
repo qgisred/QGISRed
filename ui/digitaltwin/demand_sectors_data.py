@@ -14,8 +14,33 @@ FORBIDDEN_ID_CHARACTERS = "*,;^|\t\n"
 SECTOR_METER_TYPES = ("flowmeter", "countermeter", "levelsensor")
 
 
-def build_options(z_limit):
-    return "zLimit={}".format(repr(float(z_limit)))
+Z_ADJUST_OUTPUTS = "AdjustOutputs"
+Z_DISCARD_LEAST_RELEVANT = "DiscardLeastRelevant"
+Z_IGNORE_DOWNSTREAM = "IgnoreDownstream"
+Z_IGNORE_UPSTREAM = "IgnoreUpstream"
+Z_STRATEGIES = (Z_ADJUST_OUTPUTS, Z_DISCARD_LEAST_RELEVANT, Z_IGNORE_DOWNSTREAM, Z_IGNORE_UPSTREAM)
+FLOW_DIRECTION_STRATEGIES = (Z_IGNORE_DOWNSTREAM, Z_IGNORE_UPSTREAM)
+
+
+def build_options(z_limit, z_strategy=Z_ADJUST_OUTPUTS):
+    options = "zLimit={}".format(repr(float(z_limit)))
+    if z_strategy in Z_STRATEGIES and z_strategy != Z_ADJUST_OUTPUTS:
+        options += ";zStrategy={}".format(z_strategy)
+    return options
+
+
+def needs_flow_directions(options):
+    return any("zStrategy={}".format(strategy) in (options or "") for strategy in FLOW_DIRECTION_STRATEGIES)
+
+
+def strategy_availability(capabilities, results_available):
+    """Why each strategy cannot be chosen: a reason key, or None when it can."""
+    return {
+        Z_ADJUST_OUTPUTS: None,
+        Z_DISCARD_LEAST_RELEVANT: None if capabilities.get("leastRelevant", True) else "noSignal",
+        Z_IGNORE_DOWNSTREAM: None if results_available else "noResults",
+        Z_IGNORE_UPSTREAM: None if results_available else "noResults",
+    }
 
 
 def _integer(text):
@@ -40,6 +65,7 @@ def parse_identification(text):
     summary = {VALID: 0, Z: 0, UNCONTROLLED: 0, "ignoredMeters": 0, "state": NO_SECTORS}
     sectors = []
     discarded_meters = []
+    capabilities = {}
     for columns in lines[1:]:
         if columns[0] == "summary" and len(columns) >= 5:
             counts = [_integer(value) for value in columns[1:5]]
@@ -55,7 +81,10 @@ def parse_identification(text):
                                 "meters": meters, "demand": demand, **_sector_details(columns[7:], demand)})
         elif columns[0] == "meter" and len(columns) >= 3 and columns[1]:
             discarded_meters.append({"id": columns[1], "reason": columns[2]})
-    return {"summary": summary, "sectors": sectors, "discardedMeters": discarded_meters}
+        elif columns[0] == "capability" and len(columns) >= 3:
+            capabilities[columns[1]] = columns[2] == "1"
+    return {"summary": summary, "sectors": sectors, "discardedMeters": discarded_meters,
+            "capabilities": capabilities}
 
 
 def _id_list(text):
