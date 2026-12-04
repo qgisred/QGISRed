@@ -4,7 +4,12 @@ VALID = "Valid"
 Z = "Z"
 UNCONTROLLED = "Uncontrolled"
 SECTORIZATION = "DemandSectors"
+NO_SECTORS = -1
+CURRENT = 0
+OUTDATED = 1
 THEMES = ("Links", "Nodes", "Frontiers", "Polygons", "MultiLinks", "MultiNodes")
+MAX_ID_LENGTH = 31
+FORBIDDEN_ID_CHARACTERS = "*,;^|\t\n"
 SECTOR_METER_TYPES = ("flowmeter", "countermeter", "levelsensor")
 
 
@@ -31,13 +36,15 @@ def parse_identification(text):
     if not lines or lines[0][0].strip() != OK:
         return None
 
-    summary = {VALID: 0, Z: 0, UNCONTROLLED: 0, "ignoredMeters": 0}
+    summary = {VALID: 0, Z: 0, UNCONTROLLED: 0, "ignoredMeters": 0, "state": NO_SECTORS}
     sectors = []
     for columns in lines[1:]:
         if columns[0] == "summary" and len(columns) >= 5:
             counts = [_integer(value) for value in columns[1:5]]
             if None not in counts:
                 summary = dict(zip((VALID, Z, UNCONTROLLED, "ignoredMeters"), counts))
+                state = _integer(columns[5]) if len(columns) > 5 else None
+                summary["state"] = state if state in (NO_SECTORS, CURRENT, OUTDATED) else NO_SECTORS
         elif columns[0] == "sector" and len(columns) >= 7:
             nodes, links, meters = _integer(columns[3]), _integer(columns[4]), _integer(columns[5])
             demand = _number(columns[6])
@@ -51,9 +58,31 @@ def error_message(text):
     return (text or "").replace("Error:", "", 1).strip()
 
 
+def is_outdated(identification):
+    return identification is not None and identification["summary"]["state"] == OUTDATED
+
+
+def has_written_sectors(identification):
+    return identification is not None and identification["summary"]["state"] != NO_SECTORS
+
+
 def can_create(identification):
     return identification is not None and any(sector["kind"] != UNCONTROLLED for sector in identification["sectors"])
 
 
 def has_sector_meters(meter_types):
     return any(str(meter_type or "").strip().lower() in SECTOR_METER_TYPES for meter_type in meter_types)
+
+
+def rename_problem(old_id, new_id, existing_ids):
+    """Returns why the rename is not possible, or None. The DLL repeats the checks that decide."""
+    new_id = (new_id or "").strip()
+    if not new_id:
+        return "empty"
+    if len(new_id) > MAX_ID_LENGTH:
+        return "tooLong"
+    if any(character in new_id for character in FORBIDDEN_ID_CHARACTERS):
+        return "characters"
+    if new_id.lower() != (old_id or "").lower() and new_id.lower() in {value.lower() for value in existing_ids}:
+        return "exists"
+    return None

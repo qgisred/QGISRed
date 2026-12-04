@@ -173,7 +173,7 @@ WRITING_CALLS = {
                          "SplitMergeJunction", "SplitPipe"],
     "_project_management": ["DefaultValues", "ImportFromInp", "ImportFromShps", "Materials"],
     "_tools": ["CalculateLengths", "ConvertRoughness", "DemandBuilder", "DemandSectorBuilder", "DemandSectors",
-               "ElevationInterpolation", "IsolatedSegments", "ScenarioManager", "SetRoughness", "Tree", "AutoTree"],
+               "DemandSectorsRename", "ElevationInterpolation", "IsolatedSegments", "ScenarioManager", "SetRoughness", "Tree", "AutoTree"],
     "_validation": ["CheckAlignedVertices", "CheckConnectivity", "CheckJoinPipes", "CheckLengths",
                     "CheckOverlappingElements", "CheckTConnections", "Commit", "HydraulicSectors"],
 }

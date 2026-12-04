@@ -40,6 +40,12 @@ class _DemandSectorsHost:
     def setThemeLoaded(self, theme, loaded):
         self._section._setDemandSectorThemeLoaded(theme, loaded)
 
+    def sectorIds(self):
+        return self._section._demandSectorIds()
+
+    def renameSector(self, oldId, newId):
+        return self._section._renameDemandSector(oldId, newId)
+
 
 class ToolsSection:
     """Calculate lengths, set/convert roughness, interpolate elevation, demand sectors, scenario/demands manager."""
@@ -415,6 +421,31 @@ class ToolsSection:
             return False
         return True
 
+    def _demandSectorIds(self):
+        path = self._demandSectorThemePath("Nodes")
+        if not os.path.isfile(path):
+            return []
+        layer = QgsVectorLayer(path, "", "ogr")
+        index = layer.fields().indexOf("SectorID") if layer.isValid() else -1
+        if index < 0:
+            return []
+        values = (str(value) for value in layer.uniqueValues(index) if value not in (None, NULL, ""))
+        return sorted(values, key=str.lower)
+
+    def _renameDemandSector(self, oldId, newId):
+        if self.isLayerOnEdition():
+            return False
+        loadedThemes = {theme for theme, (_, loaded) in self._demandSectorThemeStates().items() if loaded}
+        QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
+        resMessage = GISRed.DemandSectorsRename(self.ProjectDirectory, self.NetworkName, oldId, newId)
+        QApplication.restoreOverrideCursor()
+
+        resMessage = resMessage.replace("\x00", "").strip() if resMessage else resMessage
+        if resMessage != "commit" or not self._openIdentifiedDemandSectors(loadedThemes):
+            self.processCsharpResult(resMessage, "")
+            return False
+        return True
+
     def _demandSectorThemePath(self, theme):
         name = ds_data.SECTORIZATION
         return os.path.normpath(os.path.join(
@@ -476,7 +507,7 @@ class ToolsSection:
                 self.openDemandSectorTheme(sectorizationName, themeName)
         return True
 
-    def _openIdentifiedDemandSectors(self):
+    def _openIdentifiedDemandSectors(self, onlyThemes=None):
         auxFolder = os.path.join(self.ProjectDirectory, "_aux_DemandSectors")
         if not os.path.isdir(auxFolder):
             return False
@@ -495,7 +526,8 @@ class ToolsSection:
             self.getDemandSectorizationGroup(sectorization)
         shutil.rmtree(auxFolder)
         for sectorization, theme in themes:
-            self.openDemandSectorTheme(sectorization, theme)
+            if onlyThemes is None or theme in onlyThemes:
+                self.openDemandSectorTheme(sectorization, theme)
         return True
 
     def _hasDemandSectorMeters(self):

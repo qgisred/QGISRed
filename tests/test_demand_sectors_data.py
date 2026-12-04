@@ -12,7 +12,8 @@ def test_the_options_carry_the_z_limit_with_a_dot_decimal():
 def test_an_answer_becomes_a_summary_and_one_row_per_sector():
     result = ds_data.parse_identification(ANSWER)
 
-    assert result["summary"] == {ds_data.VALID: 1, ds_data.Z: 1, ds_data.UNCONTROLLED: 0, "ignoredMeters": 2}
+    assert result["summary"] == {
+        ds_data.VALID: 1, ds_data.Z: 1, ds_data.UNCONTROLLED: 0, "ignoredMeters": 2, "state": ds_data.NO_SECTORS}
     assert result["sectors"] == [
         {"id": "S1", "kind": "Valid", "nodes": 10, "links": 9, "meters": 1, "demand": 12.5},
         {"id": "Z1", "kind": "Z", "nodes": 4, "links": 3, "meters": 1, "demand": 0.05},
@@ -49,3 +50,35 @@ def test_only_flow_counter_and_level_meters_delimit_sectors():
 def test_the_themes_are_the_six_written_by_the_dll():
     assert ds_data.SECTORIZATION == "DemandSectors"
     assert sorted(ds_data.THEMES) == ["Frontiers", "Links", "MultiLinks", "MultiNodes", "Nodes", "Polygons"]
+
+
+def _answer_with_state(state):
+    return "\n".join(["OK", "\t".join(["summary", "1", "0", "0", "0", str(state)]),
+                      "\t".join(["sector", "S1", "Valid", "10", "9", "1", "12.5"])])
+
+
+def test_the_state_of_the_written_sectors_comes_in_the_summary():
+    current = ds_data.parse_identification(_answer_with_state(0))
+    outdated = ds_data.parse_identification(_answer_with_state(1))
+
+    assert not ds_data.is_outdated(current) and ds_data.has_written_sectors(current)
+    assert ds_data.is_outdated(outdated) and ds_data.has_written_sectors(outdated)
+    assert not ds_data.has_written_sectors(ds_data.parse_identification(ANSWER))
+    assert not ds_data.is_outdated(None)
+
+
+def test_an_unknown_state_is_taken_as_no_written_sectors():
+    result = ds_data.parse_identification(_answer_with_state(7))
+
+    assert result["summary"]["state"] == ds_data.NO_SECTORS
+
+
+def test_a_rename_is_refused_when_the_id_is_empty_long_repeated_or_has_forbidden_characters():
+    existing = ["SD1", "SD2"]
+
+    assert ds_data.rename_problem("SD1", "North", existing) is None
+    assert ds_data.rename_problem("SD1", "sd1", existing) is None
+    assert ds_data.rename_problem("SD1", "  ", existing) == "empty"
+    assert ds_data.rename_problem("SD1", "A" * 32, existing) == "tooLong"
+    assert ds_data.rename_problem("SD1", "A*B", existing) == "characters"
+    assert ds_data.rename_problem("SD1", "sd2", existing) == "exists"

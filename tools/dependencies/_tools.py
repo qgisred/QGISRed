@@ -163,6 +163,20 @@ class QGISRedToolsMixin:
 
     @staticmethod
     @freezesCanvases
+    def DemandSectorsRename(projectFolder, networkName, oldId, newId):
+        projectFolder = _encode(projectFolder)
+        networkName = _encode(networkName)
+        oldId = _encode(oldId)
+        newId = _encode(newId)
+
+        mydll = _load_dll()
+        mydll.DemandSectorsRename.argtypes = (c_char_p, c_char_p, c_char_p, c_char_p)
+        mydll.DemandSectorsRename.restype = c_char_p
+        b = mydll.DemandSectorsRename(projectFolder, networkName, oldId, newId)
+        return _to_string(b)
+
+    @staticmethod
+    @freezesCanvases
     def ElevationInterpolation(projectFolder, networkName, elevationFiles):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)

@@ -1,9 +1,10 @@
 # -*- coding: utf-8 -*-
-from qgis.PyQt.QtCore import QLocale, Qt, QTimer
+from qgis.PyQt.QtCore import QEvent, QLocale, Qt, QTimer
 from qgis.PyQt.QtGui import QIcon
 from qgis.PyQt.QtWidgets import (
-    QAbstractItemView, QCheckBox, QDialog, QDialogButtonBox, QDoubleSpinBox, QFormLayout, QGridLayout, QGroupBox,
-    QHeaderView, QLabel, QPushButton, QTableWidget, QTableWidgetItem, QTabWidget, QVBoxLayout, QWidget,
+    QAbstractItemView, QCheckBox, QComboBox, QDialog, QDialogButtonBox, QDoubleSpinBox, QFormLayout, QGridLayout,
+    QGroupBox, QHBoxLayout, QHeaderView, QLabel, QLineEdit, QMessageBox, QPushButton, QStyle, QTableWidget,
+    QTableWidgetItem, QTabWidget, QToolButton, QVBoxLayout, QWidget,
 )
 
 from . import demand_sectors_data as ds_data
@@ -47,6 +48,12 @@ class QGISRedDemandSectorsDialog(QDialog):
         self.resize(640, 560)
         self.refresh()
         self.refreshThemes()
+        self.refreshSectorIds()
+
+    def changeEvent(self, event):
+        super().changeEvent(event)
+        if event.type() == QEvent.Type.ActivationChange and self.isActiveWindow() and self.isVisible():
+            self.refresh()
 
     def _buildIdentificationTab(self):
         tab = QWidget()
@@ -80,8 +87,37 @@ class QGISRedDemandSectorsDialog(QDialog):
         self.lbSummary = QLabel()
         self.lbSummary.setWordWrap(True)
         layout.addWidget(self.lbSummary)
+        layout.addWidget(self._buildOutdatedWarning())
         layout.addWidget(self._buildThemesBox())
+        layout.addWidget(self._buildRenameBox())
         return tab
+
+    def _buildOutdatedWarning(self):
+        self.btOutdated = QToolButton()
+        self.btOutdated.setIcon(self.style().standardIcon(QStyle.StandardPixmap.SP_MessageBoxWarning))
+        self.btOutdated.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextBesideIcon)
+        self.btOutdated.setText(self.tr("The sectors have changed since they were created. Click here to update them."))
+        self.btOutdated.setAutoRaise(True)
+        self.btOutdated.setVisible(False)
+        self.btOutdated.clicked.connect(self.createSectors)
+        return self.btOutdated
+
+    def _buildRenameBox(self):
+        box = QGroupBox(self.tr("Rename sectors"))
+        layout = QHBoxLayout(box)
+        self.cbSectorId = QComboBox()
+        self.cbSectorId.currentTextChanged.connect(self._sectorChosen)
+        self.edNewId = QLineEdit()
+        self.edNewId.setMaxLength(ds_data.MAX_ID_LENGTH)
+        self.edNewId.textChanged.connect(lambda _text: self._updateRenameButton())
+        self.btRename = QPushButton(self.tr("Rename"))
+        self.btRename.clicked.connect(self.renameSector)
+        layout.addWidget(QLabel(self.tr("Sector ID:")))
+        layout.addWidget(self.cbSectorId, 1)
+        layout.addWidget(QLabel(self.tr("New ID:")))
+        layout.addWidget(self.edNewId, 1)
+        layout.addWidget(self.btRename)
+        return box
 
     def _buildThemesBox(self):
         box = QGroupBox(self.tr("Themes"))
@@ -132,6 +168,10 @@ class QGISRedDemandSectorsDialog(QDialog):
             ).format(summary[ds_data.VALID], summary[ds_data.Z], summary[ds_data.UNCONTROLLED],
                      summary["ignoredMeters"]))
         self.btCreate.setEnabled(ds_data.can_create(self._identification))
+        self.btCreate.setText(self.tr("Update sectors") if ds_data.has_written_sectors(self._identification)
+                              else self.tr("Create sectors"))
+        outdated = ds_data.is_outdated(self._identification) and ds_data.can_create(self._identification)
+        self.btOutdated.setVisible(outdated)
 
     def _fillTable(self, sectors):
         locale = QLocale()
@@ -149,4 +189,46 @@ class QGISRedDemandSectorsDialog(QDialog):
         if not ds_data.can_create(self._identification):
             return
         self._host.createSectors(self.options())
+        self.refresh()
         self.refreshThemes()
+        self.refreshSectorIds()
+
+    def refreshSectorIds(self):
+        chosen = self.cbSectorId.currentText()
+        self.cbSectorId.blockSignals(True)
+        self.cbSectorId.clear()
+        self.cbSectorId.addItems(self._host.sectorIds())
+        index = self.cbSectorId.findText(chosen)
+        self.cbSectorId.setCurrentIndex(max(index, 0))
+        self.cbSectorId.blockSignals(False)
+        self._sectorChosen(self.cbSectorId.currentText())
+
+    def _sectorChosen(self, sectorId):
+        self.edNewId.setText(sectorId)
+        self._updateRenameButton()
+
+    def _updateRenameButton(self):
+        oldId = self.cbSectorId.currentText()
+        newId = self.edNewId.text().strip()
+        self.btRename.setEnabled(bool(oldId) and newId != oldId and bool(newId))
+
+    def renameSector(self):
+        oldId = self.cbSectorId.currentText()
+        newId = self.edNewId.text().strip()
+        existing = [self.cbSectorId.itemText(index) for index in range(self.cbSectorId.count())]
+        problem = ds_data.rename_problem(oldId, newId, existing)
+        if problem is not None:
+            QMessageBox.warning(self, self.windowTitle(), self._renameProblemText(problem))
+            return
+        if self._host.renameSector(oldId, newId):
+            self.refresh()
+            self.refreshSectorIds()
+            self.cbSectorId.setCurrentIndex(max(self.cbSectorId.findText(newId), 0))
+
+    def _renameProblemText(self, problem):
+        return {
+            "empty": self.tr("The new ID cannot be empty."),
+            "tooLong": self.tr("The ID cannot be longer than {0} characters.").format(ds_data.MAX_ID_LENGTH),
+            "characters": self.tr("The ID contains characters that are not allowed."),
+            "exists": self.tr("There is already a sector with that ID."),
+        }[problem]
