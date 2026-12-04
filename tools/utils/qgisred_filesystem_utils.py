@@ -17,10 +17,13 @@ DIR_RESULTS           = "Results"
 DIR_CONNECTIVITY      = "Connectivity"
 DIR_HYDRAULIC_SECTORS = "HydraulicSectors"
 DIR_DEMAND_SECTORS    = "DemandSectors"
+DIR_SECTORS           = "Sectors"
 DIR_ISOLATED_SEGMENTS = "IsolatedSegments"
 DIR_AUXILIARY_LAYERS  = "Auxiliary Layers"
 DIR_DEMAND_BUILDER     = "DemandBuilder"
 DIR_BACKUPS           = "backups"
+
+PLANNING_DEMAND_SECTORS_SUBDIR = os.path.join(DIR_AUXILIARY_LAYERS, DIR_SECTORS, DIR_DEMAND_SECTORS)
 
 INSTALL_DEFAULTS_FOLDER   = "defaults"
 APP_DATA_MATERIALS_FOLDER = "materials"

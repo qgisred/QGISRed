@@ -7,7 +7,7 @@ from unittest.mock import MagicMock, patch
 import pytest
 
 from QGISRed.tools.utils.qgisred_stale_layer_manager import (
-    StaleLayerManager, KIND_RESULTS, KIND_THEMATIC, KIND_TREE, KIND_CONNECTIVITY, KIND_DEMAND_SECTORS,
+    StaleLayerManager, KIND_RESULTS, KIND_THEMATIC, KIND_TREE, KIND_CONNECTIVITY,
     KIND_ISOLATED_SEGMENTS, KIND_HYDRAULIC_SECTORS, KIND_DERIVED)
 from QGISRed.tools.utils.qgisred_project_utils import QGISRedProjectUtils
 
@@ -306,11 +306,12 @@ class TestRelevance:
         item.manager._check()
         assert item.flagged() == set()
 
-    def test_demand_sectors_are_flagged(self, project, harness):
+    def test_the_old_demand_sectors_are_never_flagged(self, project, harness):
+        """Nothing rebuilds them any more, so a warning would offer a way back that does not exist."""
         _projDir, paths = project
         item = harness([_FakeLayer("demSec", paths["demandSectors"])])
         item.manager._check()
-        assert item.flagged() == {"demSec"}
+        assert item.flagged() == set()
 
     def test_a_sectorization_theme_is_never_flagged(self, project, harness):
         """The demand sector builder's sectorizations are the user's own generated groups
@@ -646,7 +647,6 @@ class TestStalenessKinds:
         item = harness([
             _FakeLayer("tree", paths["queries"]),
             _FakeLayer("connectivity", paths["connectivity"]),
-            _FakeLayer("demandSectors", paths["demandSectors"]),
             _FakeLayer("isolatedSegments", paths["isolatedSegments"]),
             _FakeLayer("hydraulicSectors", paths["hydraulicSectors"]),
         ])
@@ -654,7 +654,6 @@ class TestStalenessKinds:
         assert item.manager._kindByLayerId() == {
             "tree": KIND_TREE,
             "connectivity": KIND_CONNECTIVITY,
-            "demandSectors": KIND_DEMAND_SECTORS,
             "isolatedSegments": KIND_ISOLATED_SEGMENTS,
             "hydraulicSectors": KIND_HYDRAULIC_SECTORS,
         }
@@ -680,7 +679,6 @@ class TestStalenessKinds:
             assert "Click" in manager._tooltip(KIND_THEMATIC)
             assert "Click" in manager._tooltip(KIND_TREE)
             assert "Click" in manager._tooltip(KIND_CONNECTIVITY)
-            assert "Click" in manager._tooltip(KIND_DEMAND_SECTORS)
             assert "Click" in manager._tooltip(KIND_ISOLATED_SEGMENTS)
             assert "Click" in manager._tooltip(KIND_HYDRAULIC_SECTORS)
             assert "Click" not in manager._tooltip(KIND_DERIVED)

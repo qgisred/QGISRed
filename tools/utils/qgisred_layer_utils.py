@@ -30,6 +30,8 @@ class QGISRedLayerUtils:
         'IsolatedSegments': 'qgisred_isolatedsegments',
         'DemandBuilder': 'qgisred_demandbuilder',
         'DemandSectors': 'qgisred_demandsectors',
+        'Sectors': 'qgisred_sectors',
+        'Planning Demand Sectors': 'qgisred_planningdemandsectors',
         'Trees': 'qgisred_trees',
     }
 
@@ -45,6 +47,8 @@ class QGISRedLayerUtils:
         'qgisred_isolatedsegments': 'IsolatedSegments',
         'qgisred_demandbuilder': 'DemandBuilder',
         'qgisred_demandsectors': 'DemandSectors',
+        'qgisred_sectors': 'Sectors',
+        'qgisred_planningdemandsectors': 'Planning Demand Sectors',
         'qgisred_trees': 'Trees',
     }
 
@@ -59,6 +63,8 @@ class QGISRedLayerUtils:
         'qgisred_connectivity':     'Connectivity',
         'qgisred_hydraulicsectors': 'Hydraulic Sectors',
         'qgisred_demandsectors':    'Demand Sectors',
+        'qgisred_sectors':          'Sectors',
+        'qgisred_planningdemandsectors': 'Planning Demand Sectors',
         'qgisred_isolatedsegments': 'Isolated Segments',
         'qgisred_demandbuilder':    'Demand Builder',
         'qgisred_trees':            'Trees',
@@ -103,6 +109,8 @@ class QGISRedLayerUtils:
             'qgisred_connectivity': 'Connectivity',
             'qgisred_hydraulicsectors': 'HydraulicSectors',
             'qgisred_demandsectors': 'DemandSectors',
+            'qgisred_sectors': 'Sectors',
+            'qgisred_planningdemandsectors': 'Planning Demand Sectors',
             'qgisred_isolatedsegments': 'IsolatedSegments',
             'qgisred_demandbuilder': 'DemandBuilder',
             'qgisred_trees': 'Trees',
@@ -124,6 +132,8 @@ class QGISRedLayerUtils:
             "Connectivity":      QCoreApplication.translate("QGISRedGroups", "Connectivity"),
             "Hydraulic Sectors": QCoreApplication.translate("QGISRedGroups", "Hydraulic Sectors"),
             "Demand Sectors":    QCoreApplication.translate("QGISRedGroups", "Demand Sectors"),
+            "Planning Demand Sectors": QCoreApplication.translate("QGISRedGroups", "Demand Sectors"),
+            "Sectors":           QCoreApplication.translate("QGISRedGroups", "Sectors"),
             "Isolated Segments": QCoreApplication.translate("QGISRedGroups", "Isolated Segments"),
             "Trees":             QCoreApplication.translate("QGISRedGroups", "Trees"),
             "DemandBuilder":     QCoreApplication.translate("QGISRedGroups", "DemandBuilder"),

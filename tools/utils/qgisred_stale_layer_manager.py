@@ -30,6 +30,10 @@ from .qgisred_project_utils import QGISRedProjectUtils
 # written, what they show no longer describes the current network.
 MONITORED_SUBDIRS = (DIR_ISSUES, DIR_QUERIES, DIR_RESULTS)
 
+# The demand sectors that older versions wrote under Queries are left as they are: nothing
+# rebuilds them any more, so flagging them as outdated would offer a way back that does not exist.
+LEGACY_UNMONITORED_SUBDIRS = (LAYER_TYPE_CONFIG["DemandSectors"]["subdir"],)
+
 # The Demand Builder's themes are the user's own working data — imported consumption
 # points, billing sectors — not something the plugin recomputes from the network, so an
 # input edited afterwards says nothing about whether they are still valid. Excluded by
@@ -49,11 +53,10 @@ KIND_RESULTS = "results"
 KIND_THEMATIC = "thematic"
 KIND_TREE = "tree"
 KIND_CONNECTIVITY = "connectivity"
-KIND_DEMAND_SECTORS = "demandSectors"
 KIND_ISOLATED_SEGMENTS = "isolatedSegments"
 KIND_HYDRAULIC_SECTORS = "hydraulicSectors"
 KIND_DERIVED = "derived"
-ACTIONABLE_KINDS = (KIND_RESULTS, KIND_THEMATIC, KIND_TREE, KIND_CONNECTIVITY, KIND_DEMAND_SECTORS,
+ACTIONABLE_KINDS = (KIND_RESULTS, KIND_THEMATIC, KIND_TREE, KIND_CONNECTIVITY,
                     KIND_ISOLATED_SEGMENTS, KIND_HYDRAULIC_SECTORS)
 
 # The tool a click re-runs, per kind: the plugin method and the arguments its menu entry
@@ -67,7 +70,6 @@ ACTIONABLE_KINDS = (KIND_RESULTS, KIND_THEMATIC, KIND_TREE, KIND_CONNECTIVITY, K
 TOOL_RERUN_BY_KIND = {
     KIND_RESULTS: ("runModel", ()),
     KIND_CONNECTIVITY: ("runCheckConnectivity", ()),
-    KIND_DEMAND_SECTORS: ("runDemandSectors", ()),
     KIND_ISOLATED_SEGMENTS: ("runAutoIsolatedSegments", ()),
     KIND_HYDRAULIC_SECTORS: ("runHydraulicSectors", ()),
 }
@@ -78,7 +80,6 @@ KIND_BY_SUBDIR = (
     (DIR_RESULTS, KIND_RESULTS),
     (os.path.join(DIR_QUERIES, "Trees"), KIND_TREE),
     (LAYER_TYPE_CONFIG["Connectivity"]["subdir"], KIND_CONNECTIVITY),
-    (LAYER_TYPE_CONFIG["DemandSectors"]["subdir"], KIND_DEMAND_SECTORS),
     (LAYER_TYPE_CONFIG["IsolatedSegments"]["subdir"], KIND_ISOLATED_SEGMENTS),
     (LAYER_TYPE_CONFIG["HydraulicSectors"]["subdir"], KIND_HYDRAULIC_SECTORS),
 )
@@ -225,6 +226,8 @@ class StaleLayerManager:
 
     @classmethod
     def _isMonitoredPath(cls, normFile, projDir):
+        if any(cls._isUnder(normFile, projDir, legacy) for legacy in LEGACY_UNMONITORED_SUBDIRS):
+            return False
         return any(cls._isUnder(normFile, projDir, monitored) for monitored in MONITORED_SUBDIRS)
 
     @classmethod
@@ -371,9 +374,6 @@ class StaleLayerManager:
             KIND_CONNECTIVITY:
                 self.tr("Connectivity check may be outdated — the network has changed since it was run")
                 + "\n" + self.tr("Click this icon to check connectivity again"),
-            KIND_DEMAND_SECTORS:
-                self.tr("Demand sectors may be outdated — the network has changed since they were built")
-                + "\n" + self.tr("Click this icon to build them again"),
             KIND_ISOLATED_SEGMENTS:
                 self.tr("Isolated segments may be outdated — the network has changed since they were computed")
                 + "\n" + self.tr("Click this icon to compute them again"),

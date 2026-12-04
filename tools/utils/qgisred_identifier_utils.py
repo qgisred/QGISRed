@@ -27,6 +27,8 @@ class QGISRedIdentifierUtils:
             'qgisred_connectivity': 'Connectivity',
             'qgisred_hydraulicsectors': 'HydraulicSectors',
             'qgisred_demandsectors': 'Demand Sectors',
+            'qgisred_sectors': 'Sectors',
+            'qgisred_planningdemandsectors': 'Planning Demand Sectors',
             'qgisred_isolatedsegments': 'IsolatedSegments'
         }
 

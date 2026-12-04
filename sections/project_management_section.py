@@ -17,7 +17,7 @@ from ..tools.utils.qgisred_filesystem_utils import (
     DIR_ISSUES, DIR_QUERIES, DIR_RESULTS,
     DIR_CONNECTIVITY, DIR_HYDRAULIC_SECTORS,
     DIR_DEMAND_SECTORS, DIR_ISOLATED_SEGMENTS,
-    DIR_AUXILIARY_LAYERS, DIR_DEMAND_BUILDER,
+    DIR_AUXILIARY_LAYERS, DIR_DEMAND_BUILDER, PLANNING_DEMAND_SECTORS_SUBDIR,
     QGISRedFileSystemUtils,
 )
 from ..tools.utils.qgisred_identifier_utils import QGISRedIdentifierUtils
@@ -1110,6 +1110,13 @@ class ProjectManagementSection:
         if self.iface:
             self.iface.mapCanvas().refresh()
 
+    @staticmethod
+    def _isUnderFolder(normalizedPath, normalizedFolder):
+        try:
+            return os.path.commonpath([normalizedPath, normalizedFolder]) == normalizedFolder
+        except ValueError:
+            return False
+
     def _restyle_demand_sector_layers_after_project_load(self):
         """Reapply styles only to Demand Sectors layers already loaded in QGIS."""
         if self.isUnloading:
@@ -1121,15 +1128,10 @@ class ProjectManagementSection:
         ):
             return
 
-        demand_sectors_folder = os.path.normcase(
-            os.path.normpath(
-                os.path.join(
-                    self.ProjectDirectory,
-                    "Auxiliary Layers",
-                    "DemandSectors"
-                )
-            )
-        )
+        demand_sectors_folders = [
+            os.path.normcase(os.path.normpath(os.path.join(self.ProjectDirectory, subdir)))
+            for subdir in (os.path.join(DIR_AUXILIARY_LAYERS, DIR_DEMAND_SECTORS), PLANNING_DEMAND_SECTORS_SUBDIR)
+        ]
 
         for layer in QgsProject.instance().mapLayers().values():
             if not isinstance(layer, QgsVectorLayer):
@@ -1144,14 +1146,7 @@ class ProjectManagementSection:
                 os.path.normpath(source_path)
             )
 
-            try:
-                common_path = os.path.commonpath(
-                    [normalized_source, demand_sectors_folder]
-                )
-            except ValueError:
-                continue
-
-            if common_path != demand_sectors_folder:
+            if not any(self._isUnderFolder(normalized_source, folder) for folder in demand_sectors_folders):
                 continue
 
             filename = os.path.splitext(

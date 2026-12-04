@@ -2407,12 +2407,12 @@
 <context>
     <name>LayerManagementSection</name>
     <message>
-        <location filename="../sections/layer_management_section.py" line="813"/>
+        <location filename="../sections/layer_management_section.py" line="832"/>
         <source>Outdated results</source>
         <translation>Resultados desatualizados</translation>
     </message>
     <message>
-        <location filename="../sections/layer_management_section.py" line="813"/>
+        <location filename="../sections/layer_management_section.py" line="832"/>
         <source>These results no longer match the network: the inputs have changed since the simulation was run.
 
 Do you want to run the simulation again?</source>
@@ -2421,12 +2421,12 @@ Do you want to run the simulation again?</source>
 Deseja simular novamente?</translation>
     </message>
     <message>
-        <location filename="../sections/layer_management_section.py" line="818"/>
+        <location filename="../sections/layer_management_section.py" line="837"/>
         <source>Outdated thematic map</source>
         <translation>Mapa temático desatualizado</translation>
     </message>
     <message>
-        <location filename="../sections/layer_management_section.py" line="818"/>
+        <location filename="../sections/layer_management_section.py" line="837"/>
         <source>This thematic map was built with project settings that have changed since.
 
 Do you want to rebuild it now?</source>
@@ -2435,12 +2435,12 @@ Do you want to rebuild it now?</source>
 Deseja reconstruí-lo agora?</translation>
     </message>
     <message>
-        <location filename="../sections/layer_management_section.py" line="823"/>
+        <location filename="../sections/layer_management_section.py" line="842"/>
         <source>Outdated tree</source>
         <translation>Árvore desatualizada</translation>
     </message>
     <message>
-        <location filename="../sections/layer_management_section.py" line="823"/>
+        <location filename="../sections/layer_management_section.py" line="842"/>
         <source>This tree no longer matches the network: the inputs have changed since it was computed.
 
 Do you want to compute a new tree?</source>
@@ -2449,12 +2449,12 @@ Do you want to compute a new tree?</source>
 Deseja calcular uma nova árvore?</translation>
     </message>
     <message>
-        <location filename="../sections/layer_management_section.py" line="828"/>
+        <location filename="../sections/layer_management_section.py" line="847"/>
         <source>Outdated connectivity check</source>
         <translation>Verificação de conectividade desatualizada</translation>
     </message>
     <message>
-        <location filename="../sections/layer_management_section.py" line="828"/>
+        <location filename="../sections/layer_management_section.py" line="847"/>
         <source>This connectivity check no longer matches the network: the inputs have changed since it was run.
 
 Do you want to check connectivity again?</source>
@@ -2465,24 +2465,24 @@ Deseja verificar a conectividade novamente?</translation>
     <message>
         <location filename="../sections/layer_management_section.py" line="833"/>
         <source>Outdated demand sectors</source>
-        <translation>Setores de consumo desatualizados</translation>
+        <translation type="obsolete">Setores de consumo desatualizados</translation>
     </message>
     <message>
         <location filename="../sections/layer_management_section.py" line="833"/>
         <source>These demand sectors no longer match the network: the inputs have changed since they were built.
 
 Do you want to build them again?</source>
-        <translation>Estes setores de consumo já não correspondem à rede: as entradas mudaram desde que foram construídos.
+        <translation type="obsolete">Estes setores de consumo já não correspondem à rede: as entradas mudaram desde que foram construídos.
 
 Deseja construí-los novamente?</translation>
     </message>
     <message>
-        <location filename="../sections/layer_management_section.py" line="838"/>
+        <location filename="../sections/layer_management_section.py" line="852"/>
         <source>Outdated isolated segments</source>
         <translation>Segmentos isolados desatualizados</translation>
     </message>
     <message>
-        <location filename="../sections/layer_management_section.py" line="838"/>
+        <location filename="../sections/layer_management_section.py" line="852"/>
         <source>These isolated segments no longer match the network: the inputs have changed since they were computed.
 
 Do you want to compute them again?</source>
@@ -2491,12 +2491,12 @@ Do you want to compute them again?</source>
 Deseja calculá-los novamente?</translation>
     </message>
     <message>
-        <location filename="../sections/layer_management_section.py" line="843"/>
+        <location filename="../sections/layer_management_section.py" line="857"/>
         <source>Outdated hydraulic sectors</source>
         <translation>Setores hidráulicos desatualizados</translation>
     </message>
     <message>
-        <location filename="../sections/layer_management_section.py" line="843"/>
+        <location filename="../sections/layer_management_section.py" line="857"/>
         <source>These hydraulic sectors no longer match the network: the inputs have changed since they were checked.
 
 Do you want to check them again?</source>
@@ -3567,7 +3567,7 @@ Deseja também excluir os arquivos de resultados do disco?</translation>
         <translation>O arquivo de projeto do QGIS não está na pasta do projeto nem na pasta superior (%1). Use a opção Mover para reposicioná-lo antes de exportar.</translation>
     </message>
     <message>
-        <location filename="../sections/project_management_section.py" line="1259"/>
+        <location filename="../sections/project_management_section.py" line="1254"/>
         <source>QGISRed</source>
         <translation>QGISRed</translation>
     </message>
@@ -3587,17 +3587,17 @@ Deseja também excluir os arquivos de resultados do disco?</translation>
         <translation>O projeto do QGIS tem alterações não salvas. Deseja salvá-lo antes de exportar?</translation>
     </message>
     <message>
-        <location filename="../sections/project_management_section.py" line="1262"/>
+        <location filename="../sections/project_management_section.py" line="1257"/>
         <source>Do you want to save the map of the current project?</source>
         <translation>Deseja salvar o mapa do projeto atual?</translation>
     </message>
     <message>
-        <location filename="../sections/project_management_section.py" line="1233"/>
+        <location filename="../sections/project_management_section.py" line="1228"/>
         <source>Open Project</source>
         <translation>Abrir projeto</translation>
     </message>
     <message>
-        <location filename="../sections/project_management_section.py" line="1233"/>
+        <location filename="../sections/project_management_section.py" line="1228"/>
         <source>QGIS files (*.qgz *.qgs *.QGZ *.QGS)</source>
         <translation>Ficheiros QGIS (*.qgz *.qgs *.QGZ *.QGS)</translation>
     </message>
@@ -5232,79 +5232,84 @@ Continuar?</translation>
         <translation>Árvore</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_layer_utils.py" line="128"/>
+        <location filename="../tools/utils/qgisred_layer_utils.py" line="138"/>
         <source>Trees</source>
         <translation>Árvores</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_layer_utils.py" line="119"/>
+        <location filename="../tools/utils/qgisred_layer_utils.py" line="127"/>
         <source>Inputs</source>
         <translation>Entradas</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_layer_utils.py" line="120"/>
+        <location filename="../tools/utils/qgisred_layer_utils.py" line="128"/>
         <source>Issues</source>
         <translation>Problemas</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_layer_utils.py" line="121"/>
+        <location filename="../tools/utils/qgisred_layer_utils.py" line="129"/>
         <source>Results</source>
         <translation>Resultados</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_layer_utils.py" line="122"/>
+        <location filename="../tools/utils/qgisred_layer_utils.py" line="130"/>
         <source>Queries</source>
         <translation>Consultas</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_layer_utils.py" line="123"/>
+        <location filename="../tools/utils/qgisred_layer_utils.py" line="131"/>
         <source>Thematic Maps</source>
         <translation>Mapas Temáticos</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_layer_utils.py" line="124"/>
+        <location filename="../tools/utils/qgisred_layer_utils.py" line="132"/>
         <source>Connectivity</source>
         <translation>Conectividade</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_layer_utils.py" line="125"/>
+        <location filename="../tools/utils/qgisred_layer_utils.py" line="133"/>
         <source>Hydraulic Sectors</source>
         <translation>Setores Hidráulicos</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_layer_utils.py" line="126"/>
+        <location filename="../tools/utils/qgisred_layer_utils.py" line="135"/>
         <source>Demand Sectors</source>
         <translation>Setores de Consumo</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_layer_utils.py" line="127"/>
+        <location filename="../tools/utils/qgisred_layer_utils.py" line="137"/>
         <source>Isolated Segments</source>
         <translation>Segmentos Isolados</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_layer_utils.py" line="132"/>
+        <location filename="../tools/utils/qgisred_layer_utils.py" line="142"/>
         <source>Auxiliary Layers</source>
         <translation>Camadas Auxiliares</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_layer_utils.py" line="131"/>
+        <location filename="../tools/utils/qgisred_layer_utils.py" line="141"/>
         <source>DemandSectors</source>
         <translation>Setores de Demanda</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_layer_utils.py" line="129"/>
+        <location filename="../tools/utils/qgisred_layer_utils.py" line="139"/>
         <source>DemandBuilder</source>
         <translation>Construtor de Consumos</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_layer_utils.py" line="769"/>
+        <location filename="../tools/utils/qgisred_layer_utils.py" line="779"/>
         <source>Tree_%1</source>
         <translation>Árvore_%1</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_layer_utils.py" line="130"/>
+        <location filename="../tools/utils/qgisred_layer_utils.py" line="140"/>
         <source>Demand Builder</source>
         <translation>Construtor de Consumos</translation>
+    </message>
+    <message>
+        <location filename="../tools/utils/qgisred_layer_utils.py" line="136"/>
+        <source>Sectors</source>
+        <translation>Setores</translation>
     </message>
 </context>
 <context>
@@ -6404,12 +6409,12 @@ Continuar?</translation>
 <context>
     <name>QGISRedLayerUtils</name>
     <message>
-        <location filename="../tools/utils/qgisred_layer_utils.py" line="893"/>
+        <location filename="../tools/utils/qgisred_layer_utils.py" line="903"/>
         <source>Pipes</source>
         <translation>Tubulações</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_layer_utils.py" line="685"/>
+        <location filename="../tools/utils/qgisred_layer_utils.py" line="695"/>
         <source>%1 I</source>
         <translation>%1 I</translation>
     </message>
@@ -10162,54 +10167,54 @@ Não é possível aplicar as alterações.</translation>
         <translation>A camada pode estar desatualizada — as entradas mudaram desde a última geração</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="363"/>
+        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="366"/>
         <source>Results may be outdated — the network has changed since the last simulation</source>
         <translation>Os resultados podem estar desatualizados — a rede mudou desde a última simulação</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="364"/>
+        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="367"/>
         <source>Click this icon to run the simulation again</source>
         <translation>Clique neste ícone para simular novamente</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="366"/>
+        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="369"/>
         <source>Thematic map may be outdated — project settings have changed since it was built</source>
         <translation>O mapa temático pode estar desatualizado — as opções do projeto mudaram desde que foi criado</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="367"/>
+        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="370"/>
         <source>Click this icon to rebuild it</source>
         <translation>Clique neste ícone para reconstruí-lo</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="369"/>
+        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="372"/>
         <source>Tree may be outdated — the network has changed since it was computed</source>
         <translation>A árvore pode estar desatualizada — a rede mudou desde que foi calculada</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="370"/>
+        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="373"/>
         <source>Click this icon to compute a new tree</source>
         <translation>Clique neste ícone para calcular uma nova árvore</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="372"/>
+        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="375"/>
         <source>Connectivity check may be outdated — the network has changed since it was run</source>
         <translation>A verificação de conectividade pode estar desatualizada — a rede mudou desde que foi executada</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="373"/>
+        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="376"/>
         <source>Click this icon to check connectivity again</source>
         <translation>Clique neste ícone para verificar a conectividade novamente</translation>
     </message>
     <message>
         <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="375"/>
         <source>Demand sectors may be outdated — the network has changed since they were built</source>
-        <translation>Os setores de consumo podem estar desatualizados — a rede mudou desde que foram construídos</translation>
+        <translation type="obsolete">Os setores de consumo podem estar desatualizados — a rede mudou desde que foram construídos</translation>
     </message>
     <message>
         <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="376"/>
         <source>Click this icon to build them again</source>
-        <translation>Clique neste ícone para construí-los novamente</translation>
+        <translation type="obsolete">Clique neste ícone para construí-los novamente</translation>
     </message>
     <message>
         <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="378"/>
@@ -10872,7 +10877,7 @@ Não é possível aplicar as alterações.</translation>
         <translation>O projeto não tem medidores de vazão nem sensores de nível, portanto não é possível identificar os setores de consumo.</translation>
     </message>
     <message>
-        <location filename="../sections/tools_section.py" line="472"/>
+        <location filename="../sections/tools_section.py" line="473"/>
         <source>Error</source>
         <translation>Erro</translation>
     </message>

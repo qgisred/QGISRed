@@ -16,7 +16,7 @@ import shutil
 from ..tools.utils.qgisred_layer_utils import QGISRedLayerUtils
 from ..tools.utils.qgisred_styling_utils import QGISRedStylingUtils
 from ..tools.utils.qgisred_filesystem_utils import (
-    DIR_AUXILIARY_LAYERS, DIR_DEMAND_SECTORS, DIR_QUERIES, LAYER_TYPE_CONFIG, QGISRedFileSystemUtils,
+    DIR_QUERIES, LAYER_TYPE_CONFIG, PLANNING_DEMAND_SECTORS_SUBDIR, QGISRedFileSystemUtils,
 )
 from ..tools.utils.qgisred_auxiliary_layers import deleteTheme
 from ..tools.qgisred_dependencies import QGISRedDependencies as GISRed
@@ -424,8 +424,7 @@ class ToolsSection:
 
     def _demandSectorThemePath(self, theme):
         name = ds_data.SECTORIZATION
-        path = os.path.join(
-            self.ProjectDirectory, DIR_AUXILIARY_LAYERS, DIR_DEMAND_SECTORS, name, "{}_{}.shp".format(name, theme))
+        path = os.path.join(self.ProjectDirectory, PLANNING_DEMAND_SECTORS_SUBDIR, "{}_{}.shp".format(name, theme))
         # Open layers are matched against the resolved path, which a plain join never equals on Windows.
         return QGISRedFileSystemUtils(self.ProjectDirectory, self.NetworkName, self.iface).getUniformedPath(path)
 
@@ -441,7 +440,7 @@ class ToolsSection:
 
     def _setDemandSectorThemeLoaded(self, theme, loaded):
         if loaded and self._demandSectorThemeLayer(theme) is None:
-            self.openDemandSectorTheme(ds_data.SECTORIZATION, theme)
+            self.openPlanningDemandSectorTheme(theme)
         elif not loaded:
             self._removeDemandSectorLayer(theme)
 
@@ -462,12 +461,14 @@ class ToolsSection:
     def _deleteDemandSectorThemeFiles(self, path, done):
         error = deleteTheme(path)
         folder = os.path.dirname(path)
-        if os.path.isdir(folder) and not os.listdir(folder):
-            with suppress(OSError):
-                os.rmdir(folder)
-        for group in QgsProject.instance().layerTreeRoot().findGroups(True):
-            if group.name() == ds_data.SECTORIZATION and not group.children():
-                group.parent().removeChildNode(group)
+        for emptyFolder in (folder, os.path.dirname(folder)):
+            if os.path.isdir(emptyFolder) and not os.listdir(emptyFolder):
+                with suppress(OSError):
+                    os.rmdir(emptyFolder)
+        for identifier in ("qgisred_planningdemandsectors", "qgisred_sectors"):
+            for group in QgsProject.instance().layerTreeRoot().findGroups(True):
+                if group.customProperty("qgisred_identifier") == identifier and not group.children():
+                    group.parent().removeChildNode(group)
         if error:
             self.pushMessage(self.tr("Error"), error, level=2)
         done()
@@ -519,18 +520,15 @@ class ToolsSection:
         for name in sorted(os.listdir(auxFolder)):
             base, extension = os.path.splitext(name)
             if extension.lower() == ".shp":
-                sectorization, _, theme = base.rpartition("_")
-                themes.append((sectorization, theme))
-        for sectorization in sorted({sectorization for sectorization, _ in themes}):
-            target = os.path.join(self.ProjectDirectory, DIR_AUXILIARY_LAYERS, DIR_DEMAND_SECTORS, sectorization)
-            os.makedirs(target, exist_ok=True)
-            for name in os.listdir(auxFolder):
-                if name.startswith(sectorization + "_"):
-                    shutil.copy2(os.path.join(auxFolder, name), os.path.join(target, name))
+                themes.append(base.rpartition("_")[2])
+        target = os.path.join(self.ProjectDirectory, PLANNING_DEMAND_SECTORS_SUBDIR)
+        os.makedirs(target, exist_ok=True)
+        for name in os.listdir(auxFolder):
+            shutil.copy2(os.path.join(auxFolder, name), os.path.join(target, name))
         shutil.rmtree(auxFolder)
-        for sectorization, theme in themes:
+        for theme in themes:
             if onlyThemes is None or theme in onlyThemes:
-                self.openDemandSectorTheme(sectorization, theme)
+                self.openPlanningDemandSectorTheme(theme)
         return True
 
     def _hasDemandSectorMeters(self):

@@ -83,8 +83,7 @@ def _writtenSectors(section, tmp_path):
     aux.mkdir()
     for theme in ("Nodes", "Links"):
         (aux / "DemandSectors_{}.shp".format(theme)).write_text("x")
-    section.getDemandSectorizationGroup = MagicMock()
-    section.openDemandSectorTheme = MagicMock()
+    section.openPlanningDemandSectorTheme = MagicMock()
 
 
 def test_renaming_without_loaded_layers_creates_no_legend_group_and_opens_nothing(section, tmp_path):
@@ -92,9 +91,8 @@ def test_renaming_without_loaded_layers_creates_no_legend_group_and_opens_nothin
 
     assert section._openIdentifiedDemandSectors(set()) is True
 
-    section.getDemandSectorizationGroup.assert_not_called()
-    section.openDemandSectorTheme.assert_not_called()
-    assert (tmp_path / "Auxiliary Layers" / "DemandSectors" / "DemandSectors" / "DemandSectors_Nodes.shp").exists()
+    section.openPlanningDemandSectorTheme.assert_not_called()
+    assert (tmp_path / "Auxiliary Layers" / "Sectors" / "DemandSectors" / "DemandSectors_Nodes.shp").exists()
 
 
 def test_creating_the_sectors_opens_every_theme(section, tmp_path):
@@ -102,13 +100,13 @@ def test_creating_the_sectors_opens_every_theme(section, tmp_path):
 
     section._openIdentifiedDemandSectors()
 
-    assert section.openDemandSectorTheme.call_count == 2
+    assert section.openPlanningDemandSectorTheme.call_count == 2
 
 
 def test_deleting_a_theme_removes_its_layer_and_every_file_of_the_shapefile(section, monkeypatch, tmp_path):
     from QGISRed.sections import tools_section
 
-    folder = tmp_path / "Auxiliary Layers" / "DemandSectors" / "DemandSectors"
+    folder = tmp_path / "Auxiliary Layers" / "Sectors" / "DemandSectors"
     folder.mkdir(parents=True)
     for extension in ("shp", "dbf", "shx", "prj"):
         (folder / "DemandSectors_Links.{}".format(extension)).write_text("x")

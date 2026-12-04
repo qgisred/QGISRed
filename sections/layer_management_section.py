@@ -14,10 +14,10 @@ from ..ui.digitaltwin import demand_sectors_data as ds_data
 from ..tools.utils.qgisred_identifier_utils import QGISRedIdentifierUtils
 from ..tools.utils.qgisred_filesystem_utils import (
     DIR_ISSUES, DIR_QUERIES, DIR_AUXILIARY_LAYERS, DIR_DEMAND_SECTORS,
-    LAYER_TYPE_CONFIG, QGISRedFileSystemUtils,
+    LAYER_TYPE_CONFIG, PLANNING_DEMAND_SECTORS_SUBDIR, QGISRedFileSystemUtils,
 )
 from ..tools.utils.qgisred_stale_layer_manager import (
-    KIND_RESULTS, KIND_THEMATIC, KIND_TREE, KIND_CONNECTIVITY, KIND_DEMAND_SECTORS,
+    KIND_RESULTS, KIND_THEMATIC, KIND_TREE, KIND_CONNECTIVITY,
     KIND_ISOLATED_SEGMENTS, KIND_HYDRAULIC_SECTORS, TOOL_RERUN_BY_KIND,
 )
 
@@ -442,6 +442,12 @@ class LayerManagementSection:
             [self.NetworkName, "Auxiliary Layers", "DemandSectors"]
         )
 
+    def getPlanningDemandSectorsGroup(self):
+        utils = QGISRedLayerUtils(self.ProjectDirectory, self.NetworkName, self.iface)
+        return utils.getOrCreateNestedGroup(
+            [self.NetworkName, "Auxiliary Layers", "Sectors", "Planning Demand Sectors"]
+        )
+
     def getDemandSectorizationGroup(self, sectorizationName):
         demandSectorsGroup = self.getDemandSectorsGroup()
 
@@ -452,28 +458,41 @@ class LayerManagementSection:
         return sectorizationGroup
 
     def openDemandSectorTheme(self, sectorizationName, themeName):
-        sectorizationGroup = self.getDemandSectorizationGroup(
-            sectorizationName
-        )
-
-        shpPath = QGISRedFileSystemUtils(self.ProjectDirectory, self.NetworkName, self.iface).getUniformedPath(
+        self._openSectorTheme(
             os.path.join(
                 self.ProjectDirectory,
                 "Auxiliary Layers",
                 "DemandSectors",
                 sectorizationName,
                 f"{sectorizationName}_{themeName}.shp"
-            )
+            ),
+            os.path.join(DIR_AUXILIARY_LAYERS, DIR_DEMAND_SECTORS, sectorizationName),
+            themeName,
+            lambda: self.getDemandSectorizationGroup(sectorizationName)
         )
+
+    def openPlanningDemandSectorTheme(self, themeName):
+        sectorization = ds_data.SECTORIZATION
+        self._openSectorTheme(
+            os.path.join(self.ProjectDirectory, PLANNING_DEMAND_SECTORS_SUBDIR, f"{sectorization}_{themeName}.shp"),
+            PLANNING_DEMAND_SECTORS_SUBDIR,
+            themeName,
+            self.getPlanningDemandSectorsGroup
+        )
+
+    def _openSectorTheme(self, shpFile, subdir, themeName, findGroup):
+        shpPath = QGISRedFileSystemUtils(self.ProjectDirectory, self.NetworkName, self.iface).getUniformedPath(shpFile)
 
         if not os.path.exists(shpPath):
             return
+
+        sectorizationGroup = findGroup()
 
         utils = QGISRedLayerUtils(
             self.ProjectDirectory,
             self.NetworkName,
             self.iface,
-            subdir=os.path.join(DIR_AUXILIARY_LAYERS, DIR_DEMAND_SECTORS, sectorizationName)
+            subdir=subdir
         )
 
         identifiers = QGISRedIdentifierUtils(
@@ -830,11 +849,6 @@ class LayerManagementSection:
                 self.tr(
                     "This connectivity check no longer matches the network: the inputs have "
                     "changed since it was run.\n\nDo you want to check connectivity again?")),
-            KIND_DEMAND_SECTORS: (
-                self.tr("Outdated demand sectors"),
-                self.tr(
-                    "These demand sectors no longer match the network: the inputs have "
-                    "changed since they were built.\n\nDo you want to build them again?")),
             KIND_ISOLATED_SEGMENTS: (
                 self.tr("Outdated isolated segments"),
                 self.tr(
