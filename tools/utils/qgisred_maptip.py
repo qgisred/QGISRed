@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 from contextlib import suppress
+from html import escape
 from qgis.core import (QgsProject, QgsVectorLayer, QgsFeatureRequest,
                        QgsRectangle, QgsExpression,
                        QgsExpressionContext, QgsExpressionContextUtils)
@@ -13,6 +14,24 @@ from ...compat import sip, WKB_POINT_GEOMETRY
 # without WebKit). That descendant is what tells it apart from the canvas' other child
 # widgets — the scroll bars and the viewport, which must never be hidden.
 _NATIVE_VIEW_CLASSES = ("QgsWebView", "QWebView", "QWebEngineView", "QTextBrowser")
+
+
+METERS_IDENTIFIER = "qgisred_meters"
+_discardedMeterNotes = {}
+
+
+def setDiscardedMeterNotes(notes):
+    """Cause shown over each meter id the demand sectors left out, until it is replaced or cleared."""
+    _discardedMeterNotes.clear()
+    _discardedMeterNotes.update(notes)
+
+
+def _discardedMeterNote(layer, feature):
+    if not _discardedMeterNotes or layer.customProperty("qgisred_identifier") != METERS_IDENTIFIER:
+        return ""
+    with suppress(Exception):
+        return escape(_discardedMeterNotes.get(str(feature["MeterID"]), ""))
+    return ""
 
 
 def isNativeMapTip(widget, canvas=None):
@@ -258,6 +277,9 @@ class QGISRedMapTip(QObject):
         ctx.appendScopes(QgsExpressionContextUtils.globalProjectLayerScopes(layer))
         ctx.setFeature(feats[0])
         rendered = QgsExpression.replaceExpressionText(layer.mapTipTemplate(), ctx).strip()
+        note = _discardedMeterNote(layer, feats[0])
+        if note:
+            rendered = (rendered + "<hr/>" if rendered else "") + "<i>" + note + "</i>"
         return rendered or None
 
     @staticmethod
@@ -267,5 +289,8 @@ class QGISRedMapTip(QObject):
             if not node.isVisible():
                 continue
             layer = node.layer()
-            if isinstance(layer, QgsVectorLayer) and layer.mapTipTemplate().strip():
+            if not isinstance(layer, QgsVectorLayer):
+                continue
+            hasNote = bool(_discardedMeterNotes) and layer.customProperty("qgisred_identifier") == METERS_IDENTIFIER
+            if layer.mapTipTemplate().strip() or hasNote:
                 yield layer

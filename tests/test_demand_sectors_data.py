@@ -16,9 +16,30 @@ def test_an_answer_becomes_a_summary_and_one_row_per_sector():
     assert result["summary"] == {
         ds_data.VALID: 1, ds_data.Z: 1, ds_data.UNCONTROLLED: 0, "ignoredMeters": 2, "state": ds_data.NO_SECTORS}
     assert result["sectors"] == [
-        {"id": "S1", "kind": "Valid", "nodes": 10, "links": 9, "meters": 1, "demand": 12.5},
-        {"id": "Z1", "kind": "Z", "nodes": 4, "links": 3, "meters": 1, "demand": 0.05},
+        {"id": "S1", "kind": "Valid", "nodes": 10, "links": 9, "meters": 1, "demand": 12.5, "averageDemand": 12.5,
+         "connections": 0, "frontierMeters": [], "levelMeters": [], "supplies": []},
+        {"id": "Z1", "kind": "Z", "nodes": 4, "links": 3, "meters": 1, "demand": 0.05, "averageDemand": 0.05,
+         "connections": 0, "frontierMeters": [], "levelMeters": [], "supplies": []},
     ]
+
+
+def test_the_properties_of_a_sector_are_read_when_the_answer_carries_them():
+    answer = "OK\nsector\tS1\tValid\t10\t9\t2\t12.5\t10.25\t7\tM1,M2\tL1\tT1,R1"
+
+    [sector] = ds_data.parse_identification(answer)["sectors"]
+
+    assert sector["averageDemand"] == 10.25
+    assert sector["connections"] == 7
+    assert sector["frontierMeters"] == ["M1", "M2"]
+    assert sector["levelMeters"] == ["L1"]
+    assert sector["supplies"] == ["T1", "R1"]
+
+
+def test_the_discarded_meters_are_read_with_their_cause():
+    answer = "OK\nmeter\tM5\tNotOverElement\nmeter\tM2\tInactive\nmeter\t\tInactive\nmeter\tM9"
+
+    assert ds_data.parse_identification(answer)["discardedMeters"] == [
+        {"id": "M5", "reason": "NotOverElement"}, {"id": "M2", "reason": "Inactive"}]
 
 
 def test_an_error_answer_is_not_an_identification():

@@ -1,12 +1,16 @@
 # -*- coding: utf-8 -*-
+from html import escape
+
 from qgis.PyQt.QtCore import QEvent, QLocale, Qt, QTimer
 from qgis.PyQt.QtGui import QBrush, QColor, QFont, QIcon
 from qgis.PyQt.QtWidgets import (
-    QAbstractItemView, QApplication, QCheckBox, QDialog, QDialogButtonBox, QDoubleSpinBox, QFormLayout, QGridLayout,
+    QAbstractItemView, QApplication, QCheckBox, QComboBox, QDialog, QDialogButtonBox, QDoubleSpinBox, QFormLayout,
+    QGridLayout,
     QGroupBox, QHBoxLayout, QHeaderView, QLabel, QMessageBox, QPushButton, QTableWidget, QTableWidgetItem, QTabWidget,
-    QVBoxLayout, QWidget,
+    QTextBrowser, QVBoxLayout, QWidget,
 )
 
+from ...tools.utils.qgisred_maptip import setDiscardedMeterNotes
 from ...tools.utils.qgisred_ui_utils import QGISRedBanner
 from . import demand_sectors_data as ds_data
 
@@ -62,6 +66,10 @@ class QGISRedDemandSectorsDialog(QDialog):
         self.refresh()
         self.refreshThemes()
 
+    def closeEvent(self, event):
+        setDiscardedMeterNotes({})
+        super().closeEvent(event)
+
     def changeEvent(self, event):
         super().changeEvent(event)
         if event.type() == QEvent.Type.ActivationChange and self.isActiveWindow() and self.isVisible():
@@ -101,8 +109,95 @@ class QGISRedDemandSectorsDialog(QDialog):
         self.lbSummary = QLabel()
         self.lbSummary.setWordWrap(True)
         layout.addWidget(self.lbSummary)
+        layout.addWidget(self._buildReportBox())
         layout.addWidget(self._buildThemesBox())
         return tab
+
+    def _buildReportBox(self):
+        box = QGroupBox(self.tr("Report"))
+        layout = QVBoxLayout(box)
+        header = QHBoxLayout()
+        header.addWidget(QLabel(self.tr("Sector ID")))
+        self.cbReportSector = QComboBox()
+        self.cbReportSector.currentIndexChanged.connect(lambda _index: self._showReport())
+        header.addWidget(self.cbReportSector, 1)
+        self.chTableBySectors = QCheckBox(self.tr("Table by sectors"))
+        self.chTableBySectors.toggled.connect(lambda _checked: self._showReport())
+        header.addWidget(self.chTableBySectors)
+        layout.addLayout(header)
+        self.reportView = QTextBrowser()
+        self.reportView.setMaximumHeight(130)
+        layout.addWidget(self.reportView)
+        return box
+
+    def meterIssueText(self, issue):
+        return {
+            "Inactive": self.tr("Discarded: the meter is not active."),
+            "LowFrequency": self.tr("Discarded: its signals are not frequent enough for the modulation interval."),
+            "NotOverElement": self.tr("Discarded: it is not over a pipe (or over a tank, for a level sensor)."),
+            "ClosedLink": self.tr("Discarded: it is on a closed pipe."),
+            "Internal": self.tr("Discarded: it is inside a sector and does not delimit any boundary."),
+        }.get(issue, self.tr("Discarded."))
+
+    def _updateDiscardedMeters(self):
+        meters = self._identification["discardedMeters"] if self._identification else []
+        notes = {meter["id"]: self.meterIssueText(meter["reason"]) for meter in meters}
+        setDiscardedMeterNotes(notes)
+        self.lbSummary.setToolTip("\n".join("{0}: {1}".format(meter_id, note) for meter_id, note in notes.items()))
+
+    def _reportRows(self, sector):
+        locale = QLocale()
+        return [
+            (self.tr("Type"), self.kindText(sector["kind"])),
+            (self.tr("Nodes"), str(sector["nodes"])),
+            (self.tr("Links"), str(sector["links"])),
+            (self.tr("Connections"), str(sector["connections"])),
+            (self.tr("Base demand (l/s)"), locale.toString(sector["demand"], "f", 3)),
+            (self.tr("Average demand (l/s)"), locale.toString(sector["averageDemand"], "f", 3)),
+            (self.tr("Frontier meters"), ", ".join(sector["frontierMeters"]) or "-"),
+            (self.tr("Level meters"), ", ".join(sector["levelMeters"]) or "-"),
+            (self.tr("Reservoirs and tanks"), ", ".join(sector["supplies"]) or "-"),
+        ]
+
+    def _reportHtml(self, sector):
+        rows = "".join("<tr><td><b>{0}</b></td><td>{1}</td></tr>".format(escape(label), escape(value))
+                       for label, value in self._reportRows(sector))
+        return "<table cellspacing='2'>{0}</table>".format(rows)
+
+    def _reportTableHtml(self, sectors):
+        if not sectors:
+            return ""
+        labels = [label for label, _value in self._reportRows(sectors[0])]
+        head = "".join("<th>{0}</th>".format(escape(label)) for label in [self.tr("Sector")] + labels)
+        body = "".join(self._reportTableRow(sector) for sector in sectors)
+        return "<table border='1' cellspacing='0' cellpadding='3'><tr>{0}</tr>{1}</table>".format(head, body)
+
+    def _reportTableRow(self, sector):
+        cells = "".join("<td>{0}</td>".format(escape(value)) for _label, value in self._reportRows(sector))
+        return "<tr><td>{0}</td>{1}</tr>".format(escape(sector["id"]), cells)
+
+    def _reportSectors(self):
+        return self._identification["sectors"] if self._identification else []
+
+    def _fillReportSectors(self):
+        selected = self.cbReportSector.currentText()
+        sectors = self._reportSectors()
+        self.cbReportSector.blockSignals(True)
+        self.cbReportSector.clear()
+        self.cbReportSector.addItems([sector["id"] for sector in sectors])
+        index = self.cbReportSector.findText(selected)
+        self.cbReportSector.setCurrentIndex(max(index, 0))
+        self.cbReportSector.blockSignals(False)
+        self._showReport()
+
+    def _showReport(self):
+        sectors = self._reportSectors()
+        self.cbReportSector.setEnabled(not self.chTableBySectors.isChecked() and bool(sectors))
+        if self.chTableBySectors.isChecked():
+            self.reportView.setHtml(self._reportTableHtml(sectors))
+            return
+        index = self.cbReportSector.currentIndex()
+        self.reportView.setHtml(self._reportHtml(sectors[index]) if 0 <= index < len(sectors) else "")
 
     def _updateOutdatedBanner(self):
         if not ds_data.is_outdated(self._identification):
@@ -206,6 +301,8 @@ class QGISRedDemandSectorsDialog(QDialog):
         self.btCreate.setText(self.tr("Update sectors") if ds_data.has_written_sectors(self._identification)
                               else self.tr("Create sectors"))
         self._updateOutdatedBanner()
+        self._updateDiscardedMeters()
+        self._fillReportSectors()
 
     def _fillTable(self, sectors, renamable):
         locale = QLocale()

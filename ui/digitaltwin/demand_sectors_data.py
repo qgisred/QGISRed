@@ -39,6 +39,7 @@ def parse_identification(text):
 
     summary = {VALID: 0, Z: 0, UNCONTROLLED: 0, "ignoredMeters": 0, "state": NO_SECTORS}
     sectors = []
+    discarded_meters = []
     for columns in lines[1:]:
         if columns[0] == "summary" and len(columns) >= 5:
             counts = [_integer(value) for value in columns[1:5]]
@@ -51,8 +52,24 @@ def parse_identification(text):
             demand = _number(columns[6])
             if columns[1] and None not in (nodes, links, meters, demand):
                 sectors.append({"id": columns[1], "kind": columns[2], "nodes": nodes, "links": links,
-                                "meters": meters, "demand": demand})
-    return {"summary": summary, "sectors": sectors}
+                                "meters": meters, "demand": demand, **_sector_details(columns[7:], demand)})
+        elif columns[0] == "meter" and len(columns) >= 3 and columns[1]:
+            discarded_meters.append({"id": columns[1], "reason": columns[2]})
+    return {"summary": summary, "sectors": sectors, "discardedMeters": discarded_meters}
+
+
+def _id_list(text):
+    return [value for value in text.split(",") if value]
+
+
+def _sector_details(columns, demand):
+    columns = columns + [""] * (5 - len(columns))
+    average = _number(columns[0])
+    connections = _integer(columns[1])
+    return {"averageDemand": demand if average is None else average,
+            "connections": 0 if connections is None else connections,
+            "frontierMeters": _id_list(columns[2]), "levelMeters": _id_list(columns[3]),
+            "supplies": _id_list(columns[4])}
 
 
 def error_message(text):
