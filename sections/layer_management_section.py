@@ -455,7 +455,7 @@ class LayerManagementSection:
             sectorizationName
         )
 
-        shpPath = os.path.normpath(
+        shpPath = QGISRedFileSystemUtils(self.ProjectDirectory, self.NetworkName, self.iface).getUniformedPath(
             os.path.join(
                 self.ProjectDirectory,
                 "Auxiliary Layers",

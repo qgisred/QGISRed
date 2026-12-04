@@ -28,45 +28,53 @@ def test_closing_without_a_dialog_does_nothing(section):
     assert getattr(section, "_demandSectorsDialog", None) is None
 
 
-def _renameSection(section, monkeypatch, answer):
+def _createSection(section, monkeypatch, answer, states):
     from QGISRed.sections import tools_section
 
-    monkeypatch.setattr(tools_section.GISRed, "DemandSectorsRename", MagicMock(return_value=answer), raising=False)
+    monkeypatch.setattr(tools_section.GISRed, "DemandSectors", MagicMock(return_value=answer), raising=False)
     section.isLayerOnEdition = MagicMock(return_value=False)
-    section._demandSectorThemeStates = MagicMock(return_value={"Nodes": (True, True), "Links": (True, False)})
+    section._demandSectorThemeStates = MagicMock(return_value=states)
     section._openIdentifiedDemandSectors = MagicMock(return_value=True)
     section.processCsharpResult = MagicMock()
     section.ProjectDirectory = "project"
     section.NetworkName = "net"
-    return tools_section.GISRed.DemandSectorsRename
+    return tools_section.GISRed.DemandSectors
 
 
-def test_a_rename_reloads_only_the_themes_that_were_loaded(section, monkeypatch):
-    rename = _renameSection(section, monkeypatch, "commit")
+def test_updating_sectors_sends_the_renames_and_reloads_only_the_loaded_themes(section, monkeypatch):
+    create = _createSection(section, monkeypatch, "commit", {"Nodes": (True, True), "Links": (True, False)})
 
-    assert section._renameDemandSectors({"SD1": "North", "SD2": "SD1"}) is True
+    assert section._createDemandSectors("zLimit=0.1", {"SD1": "North", "SD2": "SD1"}) is True
 
-    rename.assert_called_once_with("project", "net", "SD1\tNorth\nSD2\tSD1")
+    create.assert_called_once_with("project", "net", "zLimit=0.1", "SD1\tNorth\nSD2\tSD1")
     section._openIdentifiedDemandSectors.assert_called_once_with({"Nodes"})
     section.processCsharpResult.assert_not_called()
 
 
-def test_a_refused_rename_is_reported_and_nothing_is_reloaded(section, monkeypatch):
-    _renameSection(section, monkeypatch, "Error^The sector 'SD2' already exists.")
+def test_the_first_creation_opens_every_theme(section, monkeypatch):
+    _createSection(section, monkeypatch, "commit", {"Nodes": (False, False), "Links": (False, False)})
 
-    assert section._renameDemandSectors({"SD1": "SD2"}) is False
+    section._createDemandSectors("zLimit=0.1", {})
+
+    section._openIdentifiedDemandSectors.assert_called_once_with(None)
+
+
+def test_refused_names_are_reported_and_nothing_is_reloaded(section, monkeypatch):
+    _createSection(section, monkeypatch, "Error^The sector 'SD2' already exists.", {"Nodes": (True, True)})
+
+    assert section._createDemandSectors("zLimit=0.1", {"SD1": "SD2"}) is False
 
     section._openIdentifiedDemandSectors.assert_not_called()
     section.processCsharpResult.assert_called_once()
 
 
-def test_nothing_is_renamed_while_a_layer_is_being_edited(section, monkeypatch):
-    rename = _renameSection(section, monkeypatch, "commit")
+def test_nothing_is_created_while_a_layer_is_being_edited(section, monkeypatch):
+    create = _createSection(section, monkeypatch, "commit", {})
     section.isLayerOnEdition.return_value = True
 
-    assert section._renameDemandSectors({"SD1": "SD2"}) is False
+    assert section._createDemandSectors("zLimit=0.1", {}) is False
 
-    rename.assert_not_called()
+    create.assert_not_called()
 
 
 def _writtenSectors(section, tmp_path):
@@ -107,7 +115,7 @@ def test_deleting_a_theme_removes_its_layer_and_every_file_of_the_shapefile(sect
     (folder / "DemandSectors_Nodes.shp").write_text("x")
     layer = MagicMock()
     section._demandSectorThemePath = MagicMock(return_value=str(folder / "DemandSectors_Links.shp"))
-    section._demandSectorThemeLayer = MagicMock(return_value=layer)
+    section._demandSectorThemeProjectLayers = MagicMock(return_value=[layer])
     project = MagicMock()
     project.layerTreeRoot.return_value.findGroups.return_value = []
     monkeypatch.setattr(tools_section, "QgsProject", MagicMock(instance=MagicMock(return_value=project)))

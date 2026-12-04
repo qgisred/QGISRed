@@ -33,7 +33,7 @@ class QGISRedDemandSectorsDialog(QDialog):
         self._timer = QTimer(self)
         self._timer.setSingleShot(True)
         self._timer.setInterval(_REFRESH_DELAY_MS)
-        self._timer.timeout.connect(self._refreshUnlessEditing)
+        self._timer.timeout.connect(self.refresh)
 
         self._themesTimer = QTimer(self)
         self._themesTimer.setSingleShot(True)
@@ -49,15 +49,11 @@ class QGISRedDemandSectorsDialog(QDialog):
 
         buttons = QDialogButtonBox()
         self.btCreate = QPushButton(self.tr("Create sectors"))
-        self.btApplyNames = QPushButton(self.tr("Apply names"))
         self.btClose = QPushButton(self.tr("Close"))
         buttons.addButton(self.btCreate, QDialogButtonBox.ButtonRole.ActionRole)
-        buttons.addButton(self.btApplyNames, QDialogButtonBox.ButtonRole.ActionRole)
         buttons.addButton(self.btClose, QDialogButtonBox.ButtonRole.RejectRole)
         layout.addWidget(buttons)
-        self.btApplyNames.setEnabled(False)
         self.btCreate.clicked.connect(self.createSectors)
-        self.btApplyNames.clicked.connect(self.applyNames)
         self.btClose.clicked.connect(self.close)
 
         self.resize(640, 560)
@@ -187,24 +183,17 @@ class QGISRedDemandSectorsDialog(QDialog):
             return self.tr("Uncontrolled")
         return self.tr("Valid")
 
-    def hasPendingNames(self):
-        return bool(self.pendingRenames())
-
-    def _refreshUnlessEditing(self):
-        if self.hasPendingNames():
-            self._timer.stop()
-            return
-        self.refresh()
-
     def refresh(self):
         self._timer.stop()
+        pending = self.pendingRenames() if self._originalIds else {}
         answer = self._identify(self.options())
         self._identification = ds_data.parse_identification(answer)
         if self._identification is None:
             self._fillTable([], False)
             self.lbSummary.setText(ds_data.error_message(answer))
         else:
-            self._fillTable(self._identification["sectors"], self._identification["summary"]["state"] == ds_data.CURRENT)
+            self._fillTable(self._identification["sectors"], True)
+            self._restorePendingNames(pending)
             summary = self._identification["summary"]
             self.lbSummary.setText(self.tr(
                 "{0} valid sectors, {1} Z sectors and {2} uncontrolled sectors. "
@@ -233,11 +222,14 @@ class QGISRedDemandSectorsDialog(QDialog):
                     item.setTextAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
                 if column != 0 or row not in self._editableRows:
                     item.setFlags(item.flags() & ~Qt.ItemFlag.ItemIsEditable)
-                if column == 0 and row not in self._editableRows and sector["kind"] != ds_data.UNCONTROLLED:
-                    item.setToolTip(self.tr("Create or update the sectors to be able to rename them."))
                 self.table.setItem(row, column, item)
         self._filling = False
-        self.btApplyNames.setEnabled(False)
+
+    def _restorePendingNames(self, pending):
+        for row in self._editableRows:
+            newId = pending.get(self._originalIds[row])
+            if newId is not None:
+                self.table.item(row, 0).setText(newId)
 
     def pendingRenames(self):
         edited = {row: self.table.item(row, 0).text() for row in self._editableRows if self.table.item(row, 0)}
@@ -253,31 +245,16 @@ class QGISRedDemandSectorsDialog(QDialog):
         item.setFont(font)
         item.setBackground(QBrush(_PENDING_COLOR) if changed else QBrush())
         self._filling = False
-        self.btApplyNames.setEnabled(self.hasPendingNames())
 
     def createSectors(self):
         if not ds_data.can_create(self._identification):
             return
-        if self.hasPendingNames() and not self._confirmDiscardNames():
-            return
-        self._host.createSectors(self.options())
-        self.refresh()
-        self.refreshThemes()
-
-    def _confirmDiscardNames(self):
-        answer = QMessageBox.question(
-            self, self.windowTitle(), self.tr("The names you changed have not been applied and will be lost. Continue?"))
-        return answer == QMessageBox.StandardButton.Yes
-
-    def applyNames(self):
         renames = self.pendingRenames()
-        if not renames:
-            return
         problem = ds_data.rename_problem(renames, [self._originalIds[row] for row in self._editableRows])
         if problem is not None:
             QMessageBox.warning(self, self.windowTitle(), self._renameProblemText(problem))
             return
-        self._host.renameSectors(renames)
+        self._host.createSectors(self.options(), renames)
         self.refresh()
         self.refreshThemes()
 

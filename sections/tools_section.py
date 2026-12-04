@@ -32,8 +32,8 @@ class _DemandSectorsHost:
     def __init__(self, section):
         self._section = section
 
-    def createSectors(self, options):
-        return self._section._createDemandSectors(options)
+    def createSectors(self, options, renames):
+        return self._section._createDemandSectors(options, renames)
 
     def themeStates(self):
         return self._section._demandSectorThemeStates()
@@ -43,9 +43,6 @@ class _DemandSectorsHost:
 
     def deleteTheme(self, theme, done):
         self._section._deleteDemandSectorTheme(theme, done)
-
-    def renameSectors(self, renames):
-        return self._section._renameDemandSectors(renames)
 
 
 class ToolsSection:
@@ -409,30 +406,18 @@ class ToolsSection:
             with suppress(Exception):
                 dialog.close()
 
-    def _createDemandSectors(self, options):
+    def _createDemandSectors(self, options, renames):
         if self.isLayerOnEdition():
             return False
+        states = self._demandSectorThemeStates()
+        written = any(exists for exists, _ in states.values())
+        reopen = {theme for theme, (_, loaded) in states.items() if loaded} if written else None
         QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
-        resMessage = GISRed.DemandSectors(self.ProjectDirectory, self.NetworkName, options)
+        resMessage = GISRed.DemandSectors(self.ProjectDirectory, self.NetworkName, options, ds_data.renames_text(renames))
         QApplication.restoreOverrideCursor()
 
         resMessage = resMessage.replace("\x00", "").strip() if resMessage else resMessage
-        if resMessage != "commit" or not self._openIdentifiedDemandSectors():
-            self.processCsharpResult(resMessage, "")
-            return False
-        return True
-
-    def _renameDemandSectors(self, renames):
-        if self.isLayerOnEdition():
-            return False
-        loadedThemes = {theme for theme, (_, loaded) in self._demandSectorThemeStates().items() if loaded}
-        QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
-        resMessage = GISRed.DemandSectorsRename(
-            self.ProjectDirectory, self.NetworkName, ds_data.renames_text(renames))
-        QApplication.restoreOverrideCursor()
-
-        resMessage = resMessage.replace("\x00", "").strip() if resMessage else resMessage
-        if resMessage != "commit" or not self._openIdentifiedDemandSectors(loadedThemes):
+        if resMessage != "commit" or not self._openIdentifiedDemandSectors(reopen):
             self.processCsharpResult(resMessage, "")
             return False
         return True
@@ -448,6 +433,11 @@ class ToolsSection:
         utils = QGISRedLayerUtils(self.ProjectDirectory, self.NetworkName, self.iface)
         return utils._findLayerByPath(self._demandSectorThemePath(theme))
 
+    def _demandSectorThemeProjectLayers(self, theme):
+        fs = QGISRedFileSystemUtils(self.ProjectDirectory, self.NetworkName, self.iface)
+        path = self._demandSectorThemePath(theme)
+        return [layer for layer in QgsProject.instance().mapLayers().values() if fs.getLayerPath(layer) == path]
+
     def _demandSectorThemeStates(self):
         paths = {theme: self._demandSectorThemePath(theme) for theme in ds_data.THEMES}
         utils = QGISRedLayerUtils(self.ProjectDirectory, self.NetworkName, self.iface)
@@ -455,22 +445,23 @@ class ToolsSection:
         return {theme: (os.path.isfile(path), path in loaded) for theme, path in paths.items()}
 
     def _setDemandSectorThemeLoaded(self, theme, loaded):
-        layer = self._demandSectorThemeLayer(theme)
-        if loaded and layer is None:
+        if loaded and self._demandSectorThemeLayer(theme) is None:
             self.openDemandSectorTheme(ds_data.SECTORIZATION, theme)
-        elif not loaded and layer is not None:
-            self._removeDemandSectorLayer(layer)
+        elif not loaded:
+            self._removeDemandSectorLayers(theme)
 
-    def _removeDemandSectorLayer(self, layer):
+    def _removeDemandSectorLayers(self, theme):
+        layers = self._demandSectorThemeProjectLayers(theme)
+        if not layers:
+            return
         QGISRedLayerUtils.stopRenderingForRemoval(self.iface)
-        QgsProject.instance().removeMapLayer(layer.id())
-        self.iface.mapCanvas().refresh()
+        for layer in layers:
+            QgsProject.instance().removeMapLayer(layer.id())
+        self.iface.mapCanvas().refreshAllLayers()
 
     def _deleteDemandSectorTheme(self, theme, done):
         path = self._demandSectorThemePath(theme)
-        layer = self._demandSectorThemeLayer(theme)
-        if layer is not None:
-            self._removeDemandSectorLayer(layer)
+        self._removeDemandSectorLayers(theme)
         # The file stays open until the event loop destroys the layer.
         QTimer.singleShot(0, lambda: self._deleteDemandSectorThemeFiles(path, done))
 

@@ -150,28 +150,16 @@ class QGISRedToolsMixin:
 
     @staticmethod
     @freezesCanvases
-    def DemandSectors(projectFolder, networkName, options):
+    def DemandSectors(projectFolder, networkName, options, renames):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)
         options = _encode(options)
-
-        mydll = _load_dll()
-        mydll.DemandSectors.argtypes = (c_char_p, c_char_p, c_char_p)
-        mydll.DemandSectors.restype = c_char_p
-        b = mydll.DemandSectors(projectFolder, networkName, options)
-        return _to_string(b)
-
-    @staticmethod
-    @freezesCanvases
-    def DemandSectorsRename(projectFolder, networkName, renames):
-        projectFolder = _encode(projectFolder)
-        networkName = _encode(networkName)
         renames = _encode(renames)
 
         mydll = _load_dll()
-        mydll.DemandSectorsRename.argtypes = (c_char_p, c_char_p, c_char_p)
-        mydll.DemandSectorsRename.restype = c_char_p
-        b = mydll.DemandSectorsRename(projectFolder, networkName, renames)
+        mydll.DemandSectors.argtypes = (c_char_p, c_char_p, c_char_p, c_char_p)
+        mydll.DemandSectors.restype = c_char_p
+        b = mydll.DemandSectors(projectFolder, networkName, options, renames)
         return _to_string(b)
 
     @staticmethod
