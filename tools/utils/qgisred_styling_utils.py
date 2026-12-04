@@ -134,6 +134,7 @@ PALETTE_KINDS = (PALETTE_KIND_SPAN, PALETTE_KIND_SEQUENTIAL, PALETTE_KIND_LABELE
 DEMAND_BUILDER_CLASS_FIELD = "Category"
 DEMAND_BUILDER_SECTOR_CLASS_FIELDS = ("SectorID", "Category")
 DEMAND_BUILDER_UNCATEGORIZED = "Uncategorized"
+DEMAND_SECTOR_FRONTIER_STATUS_FIELD = 'upper(trim("Status"))'
 DEMAND_BUILDER_PALETTE_NAME = "QGISRed Qualitative 10"
 # Demand sectors without demand (Z) are drawn in this colour; no other sector takes one close to it
 Z_SECTOR_COLOR = "#e8451e"
@@ -1373,6 +1374,9 @@ class QGISRedStylingUtils:
                 return self.tr("Closed links")
             if self.isIsolatedStatusAttribute(field) and value in self.isolatedStatusClassNames():
                 return self.isolatedStatusClassNames()[value]
+            sectorLabel = self._demandSectorClassLabel(value, field)
+            if sectorLabel:
+                return sectorLabel
             if field == "ElemType" and value in self.isolatedDemandClassNames():
                 return self.isolatedDemandClassNames()[value]
             if field == ISSUE_CLASS_FIELD and value in self.issueClassNames():
@@ -1385,6 +1389,14 @@ class QGISRedStylingUtils:
                 if value == "Chord":
                     return self.tr("Chords")
         return str(value)
+
+    def _demandSectorClassLabel(self, value, field):
+        if field == DEMAND_SECTOR_FRONTIER_STATUS_FIELD:
+            return {"OPEN": self.tr("Open"), "CLOSED": self.tr("Closed"),
+                    "IGNORE": self.tr("Ignored")}.get(value)
+        if field and '"SectorID"' in field:
+            return {"Undeclared": self.tr("Undeclared"), "FRONTIER": self.tr("Frontier")}.get(value)
+        return None
 
     def translateRendererLabels(self, layer):
         renderer = layer.renderer()

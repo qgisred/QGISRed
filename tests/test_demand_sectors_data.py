@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+import pytest
 from QGISRed.ui.digitaltwin import demand_sectors_data as ds_data
 
 ANSWER = "OK\nsummary\t1\t1\t0\t2\nsector\tS1\tValid\t10\t9\t1\t12.5\nsector\tZ1\tZ\t4\t3\t1\t0.05"
@@ -104,3 +105,28 @@ def test_every_theme_has_a_short_legend_name():
     names = QGISRedIdentifierUtils().identifierToLegendName
 
     assert all(names["qgisred_demandsectors_" + theme.lower()].startswith("DemSec_") for theme in ds_data.THEMES)
+
+
+@pytest.mark.parametrize("value, field, expected", [
+    ("Undeclared", 'CASE WHEN "SectorID" IS NULL THEN \'Undeclared\' END', "Undeclared"),
+    ("FRONTIER", 'CASE WHEN "SectorID" IS NULL THEN \'Undeclared\' END', "Frontier"),
+    ("OPEN", 'upper(trim("Status"))', "Open"),
+    ("CLOSED", 'upper(trim("Status"))', "Closed"),
+    ("IGNORE", 'upper(trim("Status"))', "Ignored"),
+])
+def test_the_special_classes_of_the_sector_themes_have_a_label(monkeypatch, value, field, expected):
+    from QGISRed.tools.utils import qgisred_styling_utils as styling
+
+    monkeypatch.setattr(styling.QCoreApplication, "translate", lambda context, message: message)
+
+    assert styling.QGISRedStylingUtils()._translateCategoryLabel(value, field) == expected
+
+
+def test_a_value_named_like_a_special_class_is_left_alone_on_other_layers(monkeypatch):
+    from QGISRed.tools.utils import qgisred_styling_utils as styling
+
+    monkeypatch.setattr(styling.QCoreApplication, "translate", lambda context, message: "X" + message)
+    utils = styling.QGISRedStylingUtils()
+
+    assert utils._translateCategoryLabel("OPEN", "Status") == "OPEN"
+    assert utils._translateCategoryLabel("Undeclared", "Material") == "Undeclared"

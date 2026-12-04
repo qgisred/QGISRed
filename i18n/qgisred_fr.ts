@@ -2407,12 +2407,12 @@
 <context>
     <name>LayerManagementSection</name>
     <message>
-        <location filename="../sections/layer_management_section.py" line="807"/>
+        <location filename="../sections/layer_management_section.py" line="813"/>
         <source>Outdated results</source>
         <translation>Résultats obsolètes</translation>
     </message>
     <message>
-        <location filename="../sections/layer_management_section.py" line="807"/>
+        <location filename="../sections/layer_management_section.py" line="813"/>
         <source>These results no longer match the network: the inputs have changed since the simulation was run.
 
 Do you want to run the simulation again?</source>
@@ -2421,12 +2421,12 @@ Do you want to run the simulation again?</source>
 Voulez-vous relancer la simulation ?</translation>
     </message>
     <message>
-        <location filename="../sections/layer_management_section.py" line="812"/>
+        <location filename="../sections/layer_management_section.py" line="818"/>
         <source>Outdated thematic map</source>
         <translation>Carte thématique obsolète</translation>
     </message>
     <message>
-        <location filename="../sections/layer_management_section.py" line="812"/>
+        <location filename="../sections/layer_management_section.py" line="818"/>
         <source>This thematic map was built with project settings that have changed since.
 
 Do you want to rebuild it now?</source>
@@ -2435,12 +2435,12 @@ Do you want to rebuild it now?</source>
 Voulez-vous la reconstruire maintenant ?</translation>
     </message>
     <message>
-        <location filename="../sections/layer_management_section.py" line="817"/>
+        <location filename="../sections/layer_management_section.py" line="823"/>
         <source>Outdated tree</source>
         <translation>Arbre obsolète</translation>
     </message>
     <message>
-        <location filename="../sections/layer_management_section.py" line="817"/>
+        <location filename="../sections/layer_management_section.py" line="823"/>
         <source>This tree no longer matches the network: the inputs have changed since it was computed.
 
 Do you want to compute a new tree?</source>
@@ -2449,12 +2449,12 @@ Do you want to compute a new tree?</source>
 Voulez-vous calculer un nouvel arbre ?</translation>
     </message>
     <message>
-        <location filename="../sections/layer_management_section.py" line="822"/>
+        <location filename="../sections/layer_management_section.py" line="828"/>
         <source>Outdated connectivity check</source>
         <translation>Vérification de connectivité obsolète</translation>
     </message>
     <message>
-        <location filename="../sections/layer_management_section.py" line="822"/>
+        <location filename="../sections/layer_management_section.py" line="828"/>
         <source>This connectivity check no longer matches the network: the inputs have changed since it was run.
 
 Do you want to check connectivity again?</source>
@@ -2463,12 +2463,12 @@ Do you want to check connectivity again?</source>
 Voulez-vous vérifier à nouveau la connectivité ?</translation>
     </message>
     <message>
-        <location filename="../sections/layer_management_section.py" line="827"/>
+        <location filename="../sections/layer_management_section.py" line="833"/>
         <source>Outdated demand sectors</source>
         <translation>Secteurs de demande obsolètes</translation>
     </message>
     <message>
-        <location filename="../sections/layer_management_section.py" line="827"/>
+        <location filename="../sections/layer_management_section.py" line="833"/>
         <source>These demand sectors no longer match the network: the inputs have changed since they were built.
 
 Do you want to build them again?</source>
@@ -2477,12 +2477,12 @@ Do you want to build them again?</source>
 Voulez-vous les construire à nouveau ?</translation>
     </message>
     <message>
-        <location filename="../sections/layer_management_section.py" line="832"/>
+        <location filename="../sections/layer_management_section.py" line="838"/>
         <source>Outdated isolated segments</source>
         <translation>Segments isolés obsolètes</translation>
     </message>
     <message>
-        <location filename="../sections/layer_management_section.py" line="832"/>
+        <location filename="../sections/layer_management_section.py" line="838"/>
         <source>These isolated segments no longer match the network: the inputs have changed since they were computed.
 
 Do you want to compute them again?</source>
@@ -2491,12 +2491,12 @@ Do you want to compute them again?</source>
 Voulez-vous les calculer à nouveau ?</translation>
     </message>
     <message>
-        <location filename="../sections/layer_management_section.py" line="837"/>
+        <location filename="../sections/layer_management_section.py" line="843"/>
         <source>Outdated hydraulic sectors</source>
         <translation>Secteurs hydrauliques obsolètes</translation>
     </message>
     <message>
-        <location filename="../sections/layer_management_section.py" line="837"/>
+        <location filename="../sections/layer_management_section.py" line="843"/>
         <source>These hydraulic sectors no longer match the network: the inputs have changed since they were checked.
 
 Do you want to check them again?</source>
@@ -9631,72 +9631,72 @@ Impossible d'appliquer les modifications.</translation>
 <context>
     <name>QGISRedStylingUtils</name>
     <message>
-        <location filename="../tools/utils/qgisred_styling_utils.py" line="1357"/>
+        <location filename="../tools/utils/qgisred_styling_utils.py" line="1358"/>
         <source>Errors</source>
         <translation>Erreurs</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_styling_utils.py" line="1358"/>
+        <location filename="../tools/utils/qgisred_styling_utils.py" line="1359"/>
         <source>Warnings</source>
         <translation>Avertissements</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_styling_utils.py" line="1359"/>
+        <location filename="../tools/utils/qgisred_styling_utils.py" line="1360"/>
         <source>Information</source>
         <translation>Informations</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_styling_utils.py" line="2220"/>
+        <location filename="../tools/utils/qgisred_styling_utils.py" line="2232"/>
         <source>%1 field not found in layer %2</source>
         <translation>Champ %1 introuvable dans la couche %2</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_styling_utils.py" line="495"/>
+        <location filename="../tools/utils/qgisred_styling_utils.py" line="496"/>
         <source>Failed to apply legend strategy for layer %1: %2</source>
         <translation>Échec de l'application de la stratégie de légende pour la couche %1 : %2</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_styling_utils.py" line="527"/>
+        <location filename="../tools/utils/qgisred_styling_utils.py" line="528"/>
         <source>Unsupported legend strategy schema: %1</source>
         <translation>Schéma de stratégie de légende non pris en charge : %1</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_styling_utils.py" line="540"/>
+        <location filename="../tools/utils/qgisred_styling_utils.py" line="541"/>
         <source>Legend strategy field &apos;%1&apos; not found on layer &apos;%2&apos;</source>
         <translation>Champ de stratégie de légende '%1' introuvable sur la couche '%2'</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_styling_utils.py" line="913"/>
+        <location filename="../tools/utils/qgisred_styling_utils.py" line="914"/>
         <source>Color ramp &apos;%1&apos; not found; falling back to random colors</source>
         <translation>Rampe de couleurs '%1' introuvable ; utilisation de couleurs aléatoires par défaut</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_styling_utils.py" line="626"/>
+        <location filename="../tools/utils/qgisred_styling_utils.py" line="627"/>
         <source>Unsupported classification mode: %1</source>
         <translation>Mode de classification non pris en charge : %1</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_styling_utils.py" line="950"/>
+        <location filename="../tools/utils/qgisred_styling_utils.py" line="951"/>
         <source>Color ramp &apos;%1&apos; not found; colors strategy skipped</source>
         <translation>Rampe de couleurs '%1' introuvable ; stratégie de couleurs ignorée</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_styling_utils.py" line="1546"/>
+        <location filename="../tools/utils/qgisred_styling_utils.py" line="1558"/>
         <source>Closed links</source>
         <translation>Liens fermés</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_styling_utils.py" line="1371"/>
+        <location filename="../tools/utils/qgisred_styling_utils.py" line="1372"/>
         <source>Uncategorized</source>
         <translation>Non classé</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_styling_utils.py" line="1384"/>
+        <location filename="../tools/utils/qgisred_styling_utils.py" line="1388"/>
         <source>Branches</source>
         <translation>Branches</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_styling_utils.py" line="1386"/>
+        <location filename="../tools/utils/qgisred_styling_utils.py" line="1390"/>
         <source>Chords</source>
         <translation>Cordes</translation>
     </message>
@@ -9751,49 +9751,74 @@ Impossible d'appliquer les modifications.</translation>
         <translation>Branchement</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_styling_utils.py" line="1339"/>
+        <location filename="../tools/utils/qgisred_styling_utils.py" line="1340"/>
         <source>Now closed</source>
         <translation>Déjà fermé</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_styling_utils.py" line="1340"/>
+        <location filename="../tools/utils/qgisred_styling_utils.py" line="1341"/>
         <source>To close</source>
         <translation>À fermer</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_styling_utils.py" line="1341"/>
+        <location filename="../tools/utils/qgisred_styling_utils.py" line="1342"/>
         <source>To open</source>
         <translation>À ouvrir</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_styling_utils.py" line="1342"/>
+        <location filename="../tools/utils/qgisred_styling_utils.py" line="1343"/>
         <source>Isolated</source>
         <translation>Isolé</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_styling_utils.py" line="1343"/>
+        <location filename="../tools/utils/qgisred_styling_utils.py" line="1344"/>
         <source>To recover</source>
         <translation>À récupérer</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_styling_utils.py" line="1344"/>
+        <location filename="../tools/utils/qgisred_styling_utils.py" line="1345"/>
         <source>Incidence point</source>
         <translation>Point d'incidence</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_styling_utils.py" line="1350"/>
+        <location filename="../tools/utils/qgisred_styling_utils.py" line="1351"/>
         <source>Junctions</source>
         <translation>Nœuds de demande</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_styling_utils.py" line="1351"/>
+        <location filename="../tools/utils/qgisred_styling_utils.py" line="1352"/>
         <source>Service Connections</source>
         <translation>Branchements</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_styling_utils.py" line="1550"/>
+        <location filename="../tools/utils/qgisred_styling_utils.py" line="1562"/>
         <source>Unknown</source>
         <translation>Inconnu</translation>
+    </message>
+    <message>
+        <location filename="../tools/utils/qgisred_styling_utils.py" line="1395"/>
+        <source>Open</source>
+        <translation>Ouverte</translation>
+    </message>
+    <message>
+        <location filename="../tools/utils/qgisred_styling_utils.py" line="1395"/>
+        <source>Closed</source>
+        <translation>Fermée</translation>
+    </message>
+    <message>
+        <location filename="../tools/utils/qgisred_styling_utils.py" line="1396"/>
+        <source>Ignored</source>
+        <translation>Ignorée</translation>
+    </message>
+    <message>
+        <location filename="../tools/utils/qgisred_styling_utils.py" line="1398"/>
+        <source>Undeclared</source>
+        <translation>Non déclaré</translation>
+    </message>
+    <message>
+        <location filename="../tools/utils/qgisred_styling_utils.py" line="1398"/>
+        <source>Frontier</source>
+        <translation>Frontière</translation>
     </message>
 </context>
 <context>
