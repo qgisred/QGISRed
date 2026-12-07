@@ -5264,11 +5264,6 @@ Continuer ?</translation>
         <translation>Modification de %d éléments.</translation>
     </message>
     <message>
-        <location filename="../ui/edition/qgisred_groupedit_dialog.py" line="1479"/>
-        <source>All provisional changes will be applied permanently. Continue?</source>
-        <translation>Toutes les modifications provisoires seront appliquées définitivement. Continuer ?</translation>
-    </message>
-    <message>
         <location filename="../ui/edition/qgisred_groupedit_dialog.py" line="1535"/>
         <source>Accept</source>
         <translation>Accepter</translation>
