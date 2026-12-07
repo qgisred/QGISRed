@@ -1476,14 +1476,8 @@ class QGISRedGroupEditDialog(QGISRedHighlightOwnerMixin, QDialog, FORM_CLASS):
 
     def _onAccept(self):
         if self._hasPendingChanges():
-            reply = QMessageBox.question(
-                self,
-                self.tr("Edit properties by group"),
-                self.tr("All provisional changes will be applied permanently. Continue?"),
-                QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
-                QMessageBox.StandardButton.Yes,
-            )
-            if reply != QMessageBox.StandardButton.Yes:
+            if not self._confirmChanges(self.tr("The following changes will be applied permanently:"),
+                                        self._pendingSummaryLines()):
                 return
         elif not self._applyBeforeAccept():
             return
@@ -1512,6 +1506,21 @@ class QGISRedGroupEditDialog(QGISRedHighlightOwnerMixin, QDialog, FORM_CLASS):
             if layer.isEditable() and layer.editBuffer() and layer.editBuffer().changedAttributeValues():
                 return True
         return False
+
+    def _pendingSummaryLines(self):
+        """One line per layer and property with provisional changes (what Accept will make permanent)."""
+        lines = []
+        for layer in self.editedLayers:
+            if not (layer.isEditable() and layer.editBuffer()):
+                continue
+            countByField = {}
+            for fieldChanges in layer.editBuffer().changedAttributeValues().values():
+                for fieldIdx in fieldChanges:
+                    countByField[fieldIdx] = countByField.get(fieldIdx, 0) + 1
+            identifier = layer.customProperty("qgisred_identifier")
+            for fieldIdx, count in sorted(countByField.items()):
+                lines.append(self._changeSummaryLine(identifier, layer.fields().at(fieldIdx).name(), count))
+        return lines
 
     def _applyBeforeAccept(self):
         layer = self._currentLayer()
