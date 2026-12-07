@@ -1133,17 +1133,8 @@ class MenuSection:
 
         action = self._make_action(
             ":/images/iconLoadMeterReadings.svg",
-            self.tr("Load meter readings..."),
+            self.tr("Load readings..."),
             self.runLoadReadings,
-            parent=self.iface.mainWindow(),
-        )
-        self.add_to_group(action, self.dtMenu, self.dtToolbar)
-        self.add_to_dropdown(action, dtDropButton)
-
-        action = self._make_action(
-            ":/images/iconLoadFieldData.svg",
-            self.tr("Load field data..."),
-            self.runLoadScada,
             parent=self.iface.mainWindow(),
         )
         self.add_to_group(action, self.dtMenu, self.dtToolbar)

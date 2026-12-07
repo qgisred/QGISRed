@@ -2591,12 +2591,12 @@ Do you want to check them again?</source>
 <context>
     <name>MenuSection</name>
     <message>
-        <location filename="../sections/menu_section.py" line="911"/>
+        <location filename="../sections/menu_section.py" line="910"/>
         <source>Featured values...</source>
         <translation>Valores destacados...</translation>
     </message>
     <message>
-        <location filename="../sections/menu_section.py" line="891"/>
+        <location filename="../sections/menu_section.py" line="890"/>
         <source>Upstream/downstream...</source>
         <translation>Aguas arriba/abajo...</translation>
     </message>
@@ -2856,152 +2856,152 @@ Do you want to check them again?</source>
         <translation>Interpolar cotas desde archivos .asc</translation>
     </message>
     <message>
-        <location filename="../sections/menu_section.py" line="1187"/>
+        <location filename="../sections/menu_section.py" line="1177"/>
         <source>Obtain demand sectors</source>
         <translation>Obtener sectores de demanda</translation>
     </message>
     <message>
-        <location filename="../sections/menu_section.py" line="814"/>
+        <location filename="../sections/menu_section.py" line="813"/>
         <source>Analysis</source>
         <translation>Análisis</translation>
     </message>
     <message>
-        <location filename="../sections/menu_section.py" line="809"/>
+        <location filename="../sections/menu_section.py" line="808"/>
         <source>QGISRed Analysis</source>
         <translation>Análisis de QGISRed</translation>
     </message>
     <message>
-        <location filename="../sections/menu_section.py" line="827"/>
+        <location filename="../sections/menu_section.py" line="826"/>
         <source>Run model</source>
         <translation>Ejecutar modelo</translation>
     </message>
     <message>
-        <location filename="../sections/menu_section.py" line="838"/>
+        <location filename="../sections/menu_section.py" line="837"/>
         <source>Results browser</source>
         <translation>Explorador de resultados</translation>
     </message>
     <message>
-        <location filename="../sections/menu_section.py" line="848"/>
+        <location filename="../sections/menu_section.py" line="847"/>
         <source>Status report</source>
         <translation>Informe de estado</translation>
     </message>
     <message>
-        <location filename="../sections/menu_section.py" line="858"/>
+        <location filename="../sections/menu_section.py" line="857"/>
         <source>Analysis options...</source>
         <translation>Opciones de análisis...</translation>
     </message>
     <message>
-        <location filename="../sections/menu_section.py" line="952"/>
+        <location filename="../sections/menu_section.py" line="951"/>
         <source>Digital twin</source>
         <translation>Gemelo digital</translation>
     </message>
     <message>
-        <location filename="../sections/menu_section.py" line="947"/>
+        <location filename="../sections/menu_section.py" line="946"/>
         <source>QGISRed Digital Twin</source>
         <translation>Gemelo digital de QGISRed</translation>
     </message>
     <message>
-        <location filename="../sections/menu_section.py" line="963"/>
+        <location filename="../sections/menu_section.py" line="962"/>
         <source>Add service connection</source>
         <translation>Añadir acometida</translation>
     </message>
     <message>
-        <location filename="../sections/menu_section.py" line="973"/>
+        <location filename="../sections/menu_section.py" line="972"/>
         <source>Add isolation valve</source>
         <translation>Añadir válvula de seccionamiento</translation>
     </message>
     <message>
-        <location filename="../sections/menu_section.py" line="994"/>
+        <location filename="../sections/menu_section.py" line="993"/>
         <source>Add meter</source>
         <translation>Añadir medidor</translation>
     </message>
     <message>
-        <location filename="../sections/menu_section.py" line="1003"/>
+        <location filename="../sections/menu_section.py" line="1002"/>
         <source>Add automatic meter</source>
         <translation>Añadir medidor automático</translation>
     </message>
     <message>
-        <location filename="../sections/menu_section.py" line="1014"/>
+        <location filename="../sections/menu_section.py" line="1013"/>
         <source>Add manometer</source>
         <translation>Añadir manómetro</translation>
     </message>
     <message>
-        <location filename="../sections/menu_section.py" line="1024"/>
+        <location filename="../sections/menu_section.py" line="1023"/>
         <source>Add flowmeter</source>
         <translation>Añadir caudalímetro</translation>
     </message>
     <message>
-        <location filename="../sections/menu_section.py" line="1034"/>
+        <location filename="../sections/menu_section.py" line="1033"/>
         <source>Add countermeter</source>
         <translation>Añadir contador</translation>
     </message>
     <message>
-        <location filename="../sections/menu_section.py" line="1044"/>
+        <location filename="../sections/menu_section.py" line="1043"/>
         <source>Add level sensor</source>
         <translation>Añadir sensor de nivel</translation>
     </message>
     <message>
-        <location filename="../sections/menu_section.py" line="1054"/>
+        <location filename="../sections/menu_section.py" line="1053"/>
         <source>Add differential manometer</source>
         <translation>Añadir manómetro diferencial</translation>
     </message>
     <message>
-        <location filename="../sections/menu_section.py" line="1064"/>
+        <location filename="../sections/menu_section.py" line="1063"/>
         <source>Add quality sensor</source>
         <translation>Añadir sensor de calidad</translation>
     </message>
     <message>
-        <location filename="../sections/menu_section.py" line="1074"/>
+        <location filename="../sections/menu_section.py" line="1073"/>
         <source>Add energy sensor</source>
         <translation>Añadir sensor de energía</translation>
     </message>
     <message>
-        <location filename="../sections/menu_section.py" line="1084"/>
+        <location filename="../sections/menu_section.py" line="1083"/>
         <source>Add status sensor</source>
         <translation>Añadir sensor de estado</translation>
     </message>
     <message>
-        <location filename="../sections/menu_section.py" line="1094"/>
+        <location filename="../sections/menu_section.py" line="1093"/>
         <source>Add valve opening</source>
         <translation>Añadir abridor de válvula</translation>
     </message>
     <message>
-        <location filename="../sections/menu_section.py" line="1104"/>
+        <location filename="../sections/menu_section.py" line="1103"/>
         <source>Add tachometer</source>
         <translation>Añadir tacómetro</translation>
     </message>
     <message>
         <location filename="../sections/menu_section.py" line="1134"/>
         <source>Load meter readings...</source>
-        <translation>Cargar lecturas de medidor...</translation>
+        <translation type="obsolete">Cargar lecturas de medidor...</translation>
     </message>
     <message>
-        <location filename="../sections/menu_section.py" line="1161"/>
+        <location filename="../sections/menu_section.py" line="1151"/>
         <source>Set pipe&apos;s initial status from isolation valves</source>
         <translation>Establecer estado inicial de tuberías desde válvulas de seccionamiento</translation>
     </message>
     <message>
         <location filename="../sections/menu_section.py" line="1143"/>
         <source>Load field data...</source>
-        <translation>Cargar datos de campo...</translation>
+        <translation type="obsolete">Cargar datos de campo...</translation>
     </message>
     <message>
-        <location filename="../sections/menu_section.py" line="1152"/>
+        <location filename="../sections/menu_section.py" line="1142"/>
         <source>Field data manager</source>
         <translation>Gestor de datos de campo</translation>
     </message>
     <message>
-        <location filename="../sections/menu_section.py" line="1174"/>
+        <location filename="../sections/menu_section.py" line="1164"/>
         <source>Convert service connections into pipes/nodes</source>
         <translation>Convertir acometidas en tuberías/nudos</translation>
     </message>
     <message>
-        <location filename="../sections/menu_section.py" line="746"/>
+        <location filename="../sections/menu_section.py" line="745"/>
         <source>Queries</source>
         <translation>Consultas</translation>
     </message>
     <message>
-        <location filename="../sections/menu_section.py" line="741"/>
+        <location filename="../sections/menu_section.py" line="740"/>
         <source>QGISRed Queries</source>
         <translation>Consultas de QGISRed</translation>
     </message>
@@ -3041,27 +3041,27 @@ Do you want to check them again?</source>
         <translation>Constructor de escenarios...</translation>
     </message>
     <message>
-        <location filename="../sections/menu_section.py" line="933"/>
+        <location filename="../sections/menu_section.py" line="932"/>
         <source>Export model to INP...</source>
         <translation>Exportar modelo a INP...</translation>
     </message>
     <message>
-        <location filename="../sections/menu_section.py" line="924"/>
+        <location filename="../sections/menu_section.py" line="923"/>
         <source>Export results to CSV...</source>
         <translation>Exportar resultados a CSV...</translation>
     </message>
     <message>
-        <location filename="../sections/menu_section.py" line="766"/>
+        <location filename="../sections/menu_section.py" line="765"/>
         <source>Find elements by ID...</source>
         <translation>Encontrar elementos por Id...</translation>
     </message>
     <message>
-        <location filename="../sections/menu_section.py" line="757"/>
+        <location filename="../sections/menu_section.py" line="756"/>
         <source>Thematic maps...</source>
         <translation>Mapas temáticos...</translation>
     </message>
     <message>
-        <location filename="../sections/menu_section.py" line="786"/>
+        <location filename="../sections/menu_section.py" line="785"/>
         <source>Queries by properties...</source>
         <translation>Consultas por propiedades...</translation>
     </message>
@@ -3081,12 +3081,12 @@ Do you want to check them again?</source>
         <translation>Convertir coeficientes de rugosidad</translation>
     </message>
     <message>
-        <location filename="../sections/menu_section.py" line="776"/>
+        <location filename="../sections/menu_section.py" line="775"/>
         <source>Element properties...</source>
         <translation>Propiedades de los elementos...</translation>
     </message>
     <message>
-        <location filename="../sections/menu_section.py" line="727"/>
+        <location filename="../sections/menu_section.py" line="726"/>
         <source>Minimum Cost Tree...</source>
         <translation>Árbol Mínimo Coste...</translation>
     </message>
@@ -3141,29 +3141,34 @@ Do you want to check them again?</source>
         <translation>Editar propiedades por grupo...</translation>
     </message>
     <message>
-        <location filename="../sections/menu_section.py" line="881"/>
+        <location filename="../sections/menu_section.py" line="880"/>
         <source>Longitudinal profile...</source>
         <translation>Perfil longitudinal...</translation>
     </message>
     <message>
-        <location filename="../sections/menu_section.py" line="795"/>
+        <location filename="../sections/menu_section.py" line="794"/>
         <source>Statistics on properties...</source>
         <translation>Estadísticas sobre propiedades...</translation>
     </message>
     <message>
         <location filename="../sections/menu_section.py" line="708"/>
         <source>Demand sector builder (new version)...</source>
-        <translation>Constructor de sectores de demanda (nueva versión)...</translation>
+        <translation type="obsolete">Constructor de sectores de demanda (nueva versión)...</translation>
     </message>
     <message>
-        <location filename="../sections/menu_section.py" line="871"/>
+        <location filename="../sections/menu_section.py" line="870"/>
         <source>Time evolution curves...</source>
         <translation>Curvas de evolución temporal...</translation>
     </message>
     <message>
-        <location filename="../sections/menu_section.py" line="901"/>
+        <location filename="../sections/menu_section.py" line="900"/>
         <source>Routes between two nodes...</source>
         <translation>Rutas entre dos nudos...</translation>
+    </message>
+    <message>
+        <location filename="../sections/menu_section.py" line="1133"/>
+        <source>Load readings...</source>
+        <translation>Cargar telelectura...</translation>
     </message>
 </context>
 <context>
@@ -4181,7 +4186,7 @@ La información de sectores existente podría ser reemplazada.
         <translation>Análisis</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="343"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="347"/>
         <source>Create sectors</source>
         <translation>Crear sectores</translation>
     </message>
@@ -4201,22 +4206,22 @@ La información de sectores existente podría ser reemplazada.
         <translation>Demanda por debajo de la cual un sector es Z (l/s)</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="213"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="214"/>
         <source>Sector</source>
         <translation>Sector</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="193"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="194"/>
         <source>Type</source>
         <translation>Tipo</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="259"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="263"/>
         <source>Nodes</source>
         <translation>Nudos</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="259"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="263"/>
         <source>Links</source>
         <translation>Líneas</translation>
     </message>
@@ -4231,17 +4236,17 @@ La información de sectores existente podría ser reemplazada.
         <translation>Demanda (l/s)</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="320"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="324"/>
         <source>Z (no demand)</source>
         <translation>Z (sin demanda)</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="322"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="326"/>
         <source>Uncontrolled</source>
         <translation>Sin control</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="323"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="327"/>
         <source>Valid</source>
         <translation>Válido</translation>
     </message>
@@ -4281,52 +4286,52 @@ La información de sectores existente podría ser reemplazada.
         <translation type="obsolete">Nuevo ID:</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="256"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="260"/>
         <source>Themes</source>
         <translation>Temas</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="259"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="263"/>
         <source>Frontiers</source>
         <translation>Fronteras</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="260"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="264"/>
         <source>Polygons</source>
         <translation>Polígonos</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="260"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="264"/>
         <source>Multilinks</source>
         <translation>Multilíneas</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="260"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="264"/>
         <source>Multinodes</source>
         <translation>Multinudos</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="343"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="347"/>
         <source>Update sectors</source>
         <translation>Actualizar sectores</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="404"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="408"/>
         <source>The new ID cannot be empty.</source>
         <translation>El nuevo ID no puede estar vacío.</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="405"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="409"/>
         <source>The ID cannot be longer than {0} characters.</source>
         <translation>El ID no puede tener más de {0} caracteres.</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="406"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="410"/>
         <source>The ID contains characters that are not allowed.</source>
         <translation>El ID contiene caracteres no permitidos.</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="407"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="411"/>
         <source>There is already a sector with that ID.</source>
         <translation>Ya existe un sector con ese ID.</translation>
     </message>
@@ -4346,32 +4351,32 @@ La información de sectores existente podría ser reemplazada.
         <translation type="obsolete">Los nombres que ha cambiado no se han aplicado y se perderán. ¿Continuar?</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="267"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="271"/>
         <source>Delete the theme from the disk</source>
         <translation>Borrar el tema del disco</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="287"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="291"/>
         <source>The {0} theme will be deleted from the disk. Continue?</source>
         <translation>El tema {0} se borrará del disco. ¿Continuar?</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="337"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="341"/>
         <source>{0} valid sectors, {1} Z sectors and {2} uncontrolled sectors. Ignored meters: {3}.</source>
         <translation>{0} sectores válidos, {1} sectores Z y {2} sectores sin control. Medidores ignorados: {3}.</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="249"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="253"/>
         <source>The network has changed since the sectors were created. Click Update sectors to refresh them.</source>
         <translation>La red ha cambiado desde que se crearon los sectores. Pulse Actualizar sectores para refrescarlos.</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="251"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="255"/>
         <source>The network has changed and no sector is delimited by meters any more, so the saved sectors cannot be updated. Restore the meters, or delete the themes below.</source>
         <translation>La red ha cambiado y ya no hay ningún sector delimitado por medidores, así que los sectores guardados no se pueden actualizar. Restablezca los medidores o elimine los temas de abajo.</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="253"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="257"/>
         <source>Outdated sectors</source>
         <translation>Sectores desactualizados</translation>
     </message>
@@ -4381,72 +4386,72 @@ La información de sectores existente podría ser reemplazada.
         <translation>Informe</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="162"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="165"/>
         <source>Sector ID</source>
         <translation>ID del sector</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="166"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="162"/>
         <source>Individual sector</source>
         <translation>Sector individual</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="177"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="178"/>
         <source>Discarded: the meter is not active.</source>
         <translation>Descartado: el medidor no está activo.</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="178"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="179"/>
         <source>Discarded: its signals are not frequent enough for the modulation interval.</source>
         <translation>Descartado: sus señales no son lo bastante frecuentes para el intervalo de modulación.</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="179"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="180"/>
         <source>Discarded: it is not over a pipe (or over a tank, for a level sensor).</source>
         <translation>Descartado: no está sobre una tubería (o sobre un depósito, si es un sensor de nivel).</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="180"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="181"/>
         <source>Discarded: it is on a closed pipe.</source>
         <translation>Descartado: está sobre una tubería cerrada.</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="181"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="182"/>
         <source>Discarded: it is inside a sector and does not delimit any boundary.</source>
         <translation>Descartado: está dentro de un sector y no delimita ninguna frontera.</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="182"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="183"/>
         <source>Discarded.</source>
         <translation>Descartado.</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="196"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="197"/>
         <source>Connections</source>
         <translation>Acometidas</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="197"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="198"/>
         <source>Base demand (l/s)</source>
         <translation>Demanda base (l/s)</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="198"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="199"/>
         <source>Average demand (l/s)</source>
         <translation>Demanda media (l/s)</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="199"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="200"/>
         <source>Frontier meters</source>
         <translation>Medidores frontera</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="200"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="201"/>
         <source>Level meters</source>
         <translation>Medidores de nivel</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="201"/>
+        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="202"/>
         <source>Reservoirs and tanks</source>
         <translation>Embalses y depósitos</translation>
     </message>
@@ -5119,7 +5124,7 @@ La información de sectores existente podría ser reemplazada.
 <context>
     <name>QGISRedGroupEditDialog</name>
     <message>
-        <location filename="../ui/edition/qgisred_groupedit_dialog.py" line="1557"/>
+        <location filename="../ui/edition/qgisred_groupedit_dialog.py" line="1566"/>
         <source>Edit properties by group</source>
         <translation>Editar propiedades por grupo</translation>
     </message>
@@ -5264,27 +5269,27 @@ La información de sectores existente podría ser reemplazada.
         <translation>Cambiando %d elementos.</translation>
     </message>
     <message>
-        <location filename="../ui/edition/qgisred_groupedit_dialog.py" line="1535"/>
+        <location filename="../ui/edition/qgisred_groupedit_dialog.py" line="1544"/>
         <source>Accept</source>
         <translation>Aceptar</translation>
     </message>
     <message>
-        <location filename="../ui/edition/qgisred_groupedit_dialog.py" line="1492"/>
+        <location filename="../ui/edition/qgisred_groupedit_dialog.py" line="1486"/>
         <source>Failed to commit changes: %s</source>
         <translation>No se han podido guardar los cambios: %s</translation>
     </message>
     <message>
-        <location filename="../ui/edition/qgisred_groupedit_dialog.py" line="1539"/>
+        <location filename="../ui/edition/qgisred_groupedit_dialog.py" line="1548"/>
         <source>The following changes will be applied permanently:</source>
         <translation>Los siguientes cambios se aplicarán de forma permanente:</translation>
     </message>
     <message>
-        <location filename="../ui/edition/qgisred_groupedit_dialog.py" line="1549"/>
+        <location filename="../ui/edition/qgisred_groupedit_dialog.py" line="1558"/>
         <source>elements</source>
         <translation>elementos</translation>
     </message>
     <message>
-        <location filename="../ui/edition/qgisred_groupedit_dialog.py" line="1556"/>
+        <location filename="../ui/edition/qgisred_groupedit_dialog.py" line="1565"/>
         <source>Continue?</source>
         <translation>¿Continuar?</translation>
     </message>
