@@ -63,7 +63,7 @@ class QGISRedDemandSectorsDialog(QDialog):
         self.btCreate.clicked.connect(self.createSectors)
         self.btClose.clicked.connect(self.close)
 
-        self.resize(640, 560)
+        self.resize(960, 700)
         self.refresh()
         self.refreshThemes()
 
@@ -159,13 +159,14 @@ class QGISRedDemandSectorsDialog(QDialog):
         box = QGroupBox(self.tr("Report"))
         layout = QVBoxLayout(box)
         header = QHBoxLayout()
-        header.addWidget(QLabel(self.tr("Sector ID")))
+        self.chSingleSector = QCheckBox(self.tr("Individual sector"))
+        self.chSingleSector.toggled.connect(lambda _checked: self._showReport())
+        header.addWidget(self.chSingleSector)
+        self.lbReportSector = QLabel(self.tr("Sector ID"))
+        header.addWidget(self.lbReportSector)
         self.cbReportSector = QComboBox()
         self.cbReportSector.currentIndexChanged.connect(lambda _index: self._showReport())
         header.addWidget(self.cbReportSector, 1)
-        self.chTableBySectors = QCheckBox(self.tr("Table by sectors"))
-        self.chTableBySectors.toggled.connect(lambda _checked: self._showReport())
-        header.addWidget(self.chTableBySectors)
         layout.addLayout(header)
         self.reportView = QTextBrowser()
         self.reportView.setMaximumHeight(130)
@@ -234,8 +235,11 @@ class QGISRedDemandSectorsDialog(QDialog):
 
     def _showReport(self):
         sectors = self._reportSectors()
-        self.cbReportSector.setEnabled(not self.chTableBySectors.isChecked() and bool(sectors))
-        if self.chTableBySectors.isChecked():
+        single = self.chSingleSector.isChecked()
+        self.lbReportSector.setVisible(single)
+        self.cbReportSector.setVisible(single)
+        self.cbReportSector.setEnabled(bool(sectors))
+        if not single:
             self.reportView.setHtml(self._reportTableHtml(sectors))
             return
         index = self.cbReportSector.currentIndex()

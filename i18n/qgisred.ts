@@ -4299,7 +4299,7 @@ Continue?</source>
     </message>
     <message>
         <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="166"/>
-        <source>Table by sectors</source>
+        <source>Individual sector</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

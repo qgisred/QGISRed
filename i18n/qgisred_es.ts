@@ -4387,8 +4387,8 @@ La información de sectores existente podría ser reemplazada.
     </message>
     <message>
         <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="166"/>
-        <source>Table by sectors</source>
-        <translation>Tabla por sectores</translation>
+        <source>Individual sector</source>
+        <translation>Sector individual</translation>
     </message>
     <message>
         <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="177"/>

@@ -1,6 +1,5 @@
 """Digital Twin toolbar DLL calls (service connections, isolation valves, meters, readings/SCADA)."""
 
-import locale
 from ctypes import c_char_p
 from ._base import _load_dll, _encode, _to_string
 from ._canvas_guard import freezesCanvases
@@ -10,7 +9,7 @@ def _decode_text(binary):
     try:
         return binary.decode("utf-8")
     except UnicodeDecodeError:
-        return binary.decode(locale.getpreferredencoding(False), "replace")
+        return binary.decode("cp1252", "replace")
 
 
 class QGISRedDigitalTwinMixin:

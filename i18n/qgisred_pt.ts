@@ -4387,8 +4387,8 @@ Continuar?</translation>
     </message>
     <message>
         <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="166"/>
-        <source>Table by sectors</source>
-        <translation>Tabela por setores</translation>
+        <source>Individual sector</source>
+        <translation>Setor individual</translation>
     </message>
     <message>
         <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="177"/>
