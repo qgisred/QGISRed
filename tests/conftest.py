@@ -11,6 +11,16 @@ _PARENT = os.path.dirname(_PLUGIN_ROOT)
 if _PARENT not in sys.path:
     sys.path.insert(0, _PARENT)
 
+# The tests import the plugin as the package "QGISRed", which only resolves when the checkout folder
+# is named that way (QGIS plugins directory). Anywhere else (git_repo, a worktree, CI), register the
+# plugin root under that name so the tests do not depend on the folder name.
+if os.path.basename(_PLUGIN_ROOT) != 'QGISRed' and 'QGISRed' not in sys.modules:
+    import types
+    _pluginPackage = types.ModuleType('QGISRed')
+    _pluginPackage.__path__ = [_PLUGIN_ROOT]
+    _pluginPackage.__file__ = os.path.join(_PLUGIN_ROOT, '__init__.py')
+    sys.modules['QGISRed'] = _pluginPackage
+
 
 def _realQgisRequested():
     flag = os.environ.get('QGISRED_REAL_QGIS', '').strip().lower()
