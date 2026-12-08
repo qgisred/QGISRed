@@ -47,5 +47,5 @@ class QGISRed(
     especificComplementaryLayers = []
     complementaryLayers = ["IsolationValves", "ServiceConnections", "Meters"]
     TemporalFolder = "Temporal folder"
-    DependenciesVersion = "1.0.19.1"
+    DependenciesVersion = "1.0.19.2"
     gisredDll = None
