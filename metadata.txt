@@ -7,7 +7,7 @@ name=QGISRed
 qgisMinimumVersion=3.28
 qgisMaximumVersion=4.99
 description=Free professional software to build and analyze advanced water distribution network models and Digital Twins.
-version=0.19.1
+version=0.19.2
 author=Fernando Martínez. REDHISP Group (IIAMA- UPV). Developers: Fluit, Ingeniousware, WaterPi
 email=fmartine@hma.upv.es
 
@@ -23,7 +23,30 @@ homepage=https://qgisred.upv.es/
 
 hasProcessingProvider=no
 # Uncomment the following line and add your changelog:
-changelog=version 0.19:
+changelog=version 0.19.2 (beta):
+      Cross-platform support:
+      * QGISRed now works on Windows, macOS and Linux.
+      New analysis tools:
+      * Longitudinal profiles: Plots elevations, piezometric head, pressure, cumulative losses or quality along a path traced over the network, with branches and a maximum/minimum envelope.
+      * Water paths: Shows on the map where the water passing through a node comes from and where it is heading, as well as the possible routes between two nodes and the best route by flow, time, energy or length.
+      * Featured values: Shows the selected values on the map as fixed but movable labels, contrasting simulated and measured values (if any).
+      * Time evolution curves: Copy the chart to the clipboard, choose whether to keep charts when closing the panel, see date and time on the axis for the digital twin, and field data (if any) overlaid on the simulated curves.
+      Digital twin (in development):
+      * Demand sectors: Improved tool to identify demand sectors from flow meters, consumption meters and level sensors, with a report per sector and a warning for outdated sectors.
+      * Signals and field data: New signal properties, declaration of several signals per meter and a new editor for signal data with statistics and filtering. Import and export of field values from CSV and EPANET .dat files.
+      * Field data manager: List of signals, data coverage by year, month, day or hour, search for complete periods and location of linked meters on the map.
+      * Simulation period with dates: The simulation period is chosen by dates and it is shown in all the results.
+      Results and legends:
+      * A new option to show only the most relevant labels on the map, which are added as you zoom in.
+      * Legends use the classification method names from QGIS to set the ranges, with clearer messages when editing them.
+      Editing:
+      * Redesigned scenario builder: A new dialog lists the quantities to change in a single form with tabs for the import, export and reset operations, along with other options.
+      * The properties editor now offers only the patterns and curves of the right type for each property.
+      Performance:
+      * Reading and writing shape and INP files is faster, and the tools reuse the scenario resident in memory instead of rereading the files.
+      Languages:
+      * Revised texts and unified terminology in Spanish, English, French and Brazilian Portuguese.
+      version 0.19:
       User Interface:
       * Grouping of informative options such as News, Incidents, Manual, Rating, Subscriptions and About... in a new Info entry in the main menu.
       * Relocation of the Queries menu behind the Tools menu, in the main menu bar.
