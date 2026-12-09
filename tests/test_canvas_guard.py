@@ -180,7 +180,7 @@ WRITING_CALLS = {
 
 READING_CALLS = {
     "_analysis": ["Compute", "ExportToInp"],
-    "_digital_twin": ["GetFieldDataSignals", "GetFieldDataValues"],
+    "_digital_twin": ["GetFieldDataElementValues", "GetFieldDataSignals", "GetFieldDataValues"],
     "_tools": ["CheckDemandSectorTheme", "DemandSectorsIdentify", "GetDemandSectorThemes"],
     "_validation": ["CheckDiameters", "CheckInstallationDates", "CheckMaterials"],
 }

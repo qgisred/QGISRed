@@ -35,3 +35,11 @@ def test_rows_merge_signals_with_their_simulated_value_and_stack_by_level():
     assert measured["showSimulated"] and measured["showMeasured"]
     assert by_field[("simulated", "Demand")]["slot"] == 0
     assert by_field[("simulated", "Head")]["slot"] == -1
+
+
+def test_calculation_step_runs_to_the_next_calculation_time():
+    times = [0, 900, 1800, 3600]
+    assert fv_data.calculation_step(times, 900) == 900
+    assert fv_data.calculation_step(times, 1800) == 1800
+    assert fv_data.calculation_step(times, 3600) == 1800
+    assert fv_data.calculation_step([0], 0) == 0

@@ -114,16 +114,31 @@ class QGISRedDigitalTwinMixin:
         return _decode_text(b)
 
     @staticmethod
-    def GetFieldDataValues(projectFolder, networkName, signalIds, elapsedSeconds):
+    def GetFieldDataValues(projectFolder, networkName, signalIds, elapsedSeconds, stepSeconds):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)
         signalIds = _encode(signalIds)
         elapsedSeconds = _encode(elapsedSeconds)
+        stepSeconds = _encode(stepSeconds)
 
         mydll = _load_dll()
-        mydll.GetFieldDataValues.argtypes = (c_char_p, c_char_p, c_char_p, c_char_p)
+        mydll.GetFieldDataValues.argtypes = (c_char_p, c_char_p, c_char_p, c_char_p, c_char_p)
         mydll.GetFieldDataValues.restype = c_char_p
-        b = mydll.GetFieldDataValues(projectFolder, networkName, signalIds, elapsedSeconds)
+        b = mydll.GetFieldDataValues(projectFolder, networkName, signalIds, elapsedSeconds, stepSeconds)
+        return _decode_text(b)
+
+    @staticmethod
+    def GetFieldDataElementValues(projectFolder, networkName, requests, elapsedSeconds, stepSeconds):
+        projectFolder = _encode(projectFolder)
+        networkName = _encode(networkName)
+        requests = _encode(requests)
+        elapsedSeconds = _encode(elapsedSeconds)
+        stepSeconds = _encode(stepSeconds)
+
+        mydll = _load_dll()
+        mydll.GetFieldDataElementValues.argtypes = (c_char_p, c_char_p, c_char_p, c_char_p, c_char_p)
+        mydll.GetFieldDataElementValues.restype = c_char_p
+        b = mydll.GetFieldDataElementValues(projectFolder, networkName, requests, elapsedSeconds, stepSeconds)
         return _decode_text(b)
 
     @staticmethod

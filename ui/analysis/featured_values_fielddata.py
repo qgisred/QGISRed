@@ -43,5 +43,14 @@ def parse_values(text):
     return values
 
 
+def calculation_step(times_seconds, elapsed_seconds):
+    times = sorted(float(t) for t in times_seconds or [])
+    later = [t for t in times if t > elapsed_seconds + 0.5]
+    if later:
+        return later[0] - elapsed_seconds
+    earlier = [t for t in times if t < elapsed_seconds - 0.5]
+    return elapsed_seconds - earlier[-1] if earlier else 0.0
+
+
 def join_ids(signal_ids):
     return "\n".join(signal_ids)

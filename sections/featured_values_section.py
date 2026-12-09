@@ -216,8 +216,31 @@ class FeaturedValuesSection:
         signal_ids = sorted({row["signal"] for row in rows if row["slot"] >= 0 and row["showMeasured"]})
         if not signal_ids:
             return {}
+        step = self.fieldDataCalculationStep(elapsed_seconds)
         return fv_data.parse_values(self._featuredValuesQuery(
-            GISRed.GetFieldDataValues, fv_data.join_ids(signal_ids), repr(float(elapsed_seconds))))
+            GISRed.GetFieldDataValues, fv_data.join_ids(signal_ids), repr(float(elapsed_seconds)), repr(float(step))))
+
+    def _fieldDataCalculationTimes(self):
+        hyd_path, out_path = self._hydFilePath(), self._outFilePath()
+        if os.path.exists(hyd_path) and os.path.exists(out_path):
+            stamp = tuple((path, os.path.getmtime(path), os.path.getsize(path)) for path in (hyd_path, out_path))
+            cache = getattr(self, "_fieldDataCalculationTimesCache", None)
+            if cache is None or cache[0] != stamp:
+                from ..ui.analysis.qgisred_results_hyd import getHyd_Metadata
+                times = []
+                with suppress(Exception):
+                    times = list((getHyd_Metadata(hyd_path, out_path) or {}).get("hyd_times") or [])
+                cache = (stamp, times)
+                self._fieldDataCalculationTimesCache = cache
+            if cache[1]:
+                return cache[1]
+        source = None
+        with suppress(Exception):
+            source = self._getTimeSeriesSource()
+        return list(source["times"]) if source else []
+
+    def fieldDataCalculationStep(self, elapsed_seconds):
+        return fv_data.calculation_step(self._fieldDataCalculationTimes(), elapsed_seconds)
 
     def _featuredValuesElementData(self, rows):
         dock = self.ResultDockwidget
