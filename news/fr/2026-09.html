@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <title>QGISRed 0.19 — Nouveautés</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      font-size: 13px;
+      color: #222222;
+      margin: 0;
+      padding: 0;
+      background-color: #ffffff;
+    }
+
+    .page {
+      padding: 16px 32px;
+    }
+
+    h1 {
+      font-size: 17px;
+      color: #2a7fa8;
+      border-bottom: 2px solid #60bcd3;
+      padding-bottom: 6px;
+      margin-top: 0;
+      margin-bottom: 14px;
+    }
+
+    h2 {
+      font-size: 13px;
+      color: #5a8a18;
+      margin-top: 0;
+      margin-bottom: 8px;
+    }
+
+    p {
+      margin: 0 0 8px 10px;
+      line-height: 1.2;
+    }
+
+    ul {
+      margin: 0 0 4px 10px;
+      padding-left: 16px;
+      line-height: 1.3;
+    }
+
+    li {
+      margin-bottom: 2px;
+    }
+
+    .item li::marker {
+      color: #60bcd3;
+    }
+
+    .teaser li::marker {
+      color: #e08b1d;
+    }
+
+    .version-badge {
+      display: inline-block;
+      background-color: #7fa828;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 2px 10px;
+      border-radius: 10px;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+
+    .item {
+      border-left: 3px solid #60bcd3;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      background-color: #f7fcfe;
+    }
+
+    .teaser {
+      border-left: 3px solid #e08b1d;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      background-color: #fff8ee;
+    }
+
+    .teaser h2 {
+      color: #b5680f;
+    }
+
+    .platform-badge {
+      display: inline-block;
+      background-color: #e08b1d;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: bold;
+      padding: 1px 8px;
+      border-radius: 10px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    .more {
+      margin-top: 16px;
+      border-top: 1px solid #dddddd;
+      padding-top: 10px;
+      font-size: 12px;
+      color: #555555;
+    }
+
+    a {
+      color: #2a7fa8;
+    }
+
+    .hero-grid {
+      width: 100%;
+      margin-bottom: 16px;
+    }
+
+    .hero-grid td.tile {
+      width: 210px;
+      height: 210px;
+      padding: 20px;
+      border-radius: 10px;
+      vertical-align: top;
+    }
+
+    .tile a {
+      text-decoration: none;
+    }
+
+    .tile-title {
+      font-size: 15px;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    .tile-desc {
+      font-size: 12px;
+      color: #444444;
+      line-height: 1.35;
+    }
+
+    .tile-novedades {
+      background-color: #f7fcfe;
+      border: 2px solid #60bcd3;
+    }
+
+    .tile-novedades .tile-title {
+      color: #2a7fa8;
+    }
+
+    .tile-idiomas {
+      background-color: #f5faec;
+      border: 2px solid #7fa828;
+    }
+
+    .tile-idiomas .tile-title {
+      color: #5a8a18;
+    }
+
+    .tile-proxima {
+      background-color: #fff8ee;
+      border: 2px solid #e08b1d;
+    }
+
+    .tile-proxima .tile-title {
+      color: #b5680f;
+    }
+
+    .tile-registro {
+      background-color: #eef7fb;
+      border: 2px solid #2a7fa8;
+    }
+
+    .tile-registro .tile-title {
+      color: #2a7fa8;
+    }
+
+    .lang-box {
+      border-left: 3px solid #7fa828;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      background-color: #f5faec;
+    }
+
+    .registro-box {
+      border-left: 3px solid #2a7fa8;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      background-color: #eef7fb;
+    }
+
+    .registro-box h1 {
+      border-bottom: none;
+      padding-bottom: 0;
+      margin-bottom: 8px;
+    }
+
+    .back-top {
+      margin: 14px 0 22px 0;
+    }
+
+    .back-top a {
+      color: #2a7fa8;
+      font-weight: bold;
+      font-size: 11px;
+      text-decoration: none;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="page">
+
+  <a name="top"></a>
+
+  <table class="hero-grid" cellspacing="10">
+    <tr>
+      <td class="tile tile-novedades">
+        <a href="#novedades">
+          <div class="tile-title">✨ Nouveautés de la 0.19</div>
+          <div class="tile-desc">Interface, projets, édition graphique, cartes thématiques, demandes et
+            résultats : toutes les améliorations de la nouvelle version.</div>
+        </a>
+      </td>
+      <td class="tile tile-idiomas">
+        <a href="#idiomas">
+          <div class="tile-title">🌐 Retours sur les traductions</div>
+          <div class="tile-desc">QGISRed parle désormais 4 langues : si vous repérez une coquille ou une
+            traduction à améliorer, aidez-nous à la peaufiner.</div>
+        </a>
+      </td>
+    </tr>
+    <tr>
+      <td class="tile tile-proxima">
+        <a href="#proxima">
+          <div class="tile-title">🚀 Prochaine version</div>
+          <div class="tile-desc">QGISRed 0.20 ne sera plus limité à Windows : il fonctionnera aussi sur Mac et
+            Linux avec toutes ses fonctionnalités.</div>
+        </a>
+      </td>
+      <td class="tile tile-registro">
+        <a href="#registro">
+          <div class="tile-title">⭐ Inscription et évaluation</div>
+          <div class="tile-desc">Inscrivez-vous pour rester informé des nouveautés et aidez-nous à nous faire
+            connaître en évaluant le plugin.</div>
+        </a>
+      </td>
+    </tr>
+  </table>
+
+  <a name="novedades"></a>
+  <h1>Nouveautés de QGISRed <span class="version-badge">v0.19</span></h1>
+
+  <div class="item">
+    <h2>🧭 Interface repensée</h2>
+    <ul>
+      <li>Les options d'information (Nouveautés, Problèmes, Manuel, Évaluation, Abonnements, À propos...) sont
+        désormais regroupées dans une nouvelle entrée <b>Infos</b> du menu principal, et le menu Requêtes a été
+        déplacé juste après Outils.</li>
+      <li>Chaque panneau de QGISRed affiche désormais sa propre marque et un préfixe de titre pour le distinguer
+        des autres, et une icône d'avertissement signale les couches susceptibles d'être obsolètes après une
+        modification des données.</li>
+    </ul>
+  </div>
+
+  <div class="item">
+    <h2>📁 Gestionnaire de projets plus flexible</h2>
+    <ul>
+      <li>Le nom du projet QGISRed et celui du fichier de carte (qgz) peuvent désormais être modifiés
+        indépendamment, et lors du déplacement d'un projet, les données et le fichier de carte peuvent être
+        déplacés ensemble ou vers des dossiers distincts.</li>
+      <li>La sauvegarde est remplacée par <b>Exporter le projet</b> : choisissez les groupes de couches QGISRed et
+        les couches cartographiques externes à inclure, le tout regroupé dans un seul fichier .zip qui est
+        intégralement restauré, structure comprise, lors de l'importation.</li>
+    </ul>
+  </div>
+
+  <div class="item">
+    <h2>✏️ Édition graphique plus fluide</h2>
+    <ul>
+      <li>Avec la baguette, un clic bascule désormais entre ouvert et fermé ; Ctrl+clic bascule l'état
+        actif/fermé d'une vanne ou déclare un clapet anti-retour (CV) sur une conduite. L'insertion d'une pompe
+        ou d'une vanne sur un tronçon court ne déplace plus ses nœuds extrêmes.</li>
+      <li>La division d'une conduite numérote désormais le nouveau tronçon (récupérable en fusionnant les nœuds
+        dans l'ordre inverse), une connexion en T prolonge la dérivation jusqu'à la conduite principale, et les
+        outils de fusion/séparation de nœuds et d'annulation de T/croisements sont plus flexibles et plus
+        informatifs.</li>
+    </ul>
+  </div>
+
+  <div class="item">
+    <h2>🧩 Modification groupée des propriétés</h2>
+    <ul>
+      <li>Nouvelle option du menu Édition pour modifier en une seule fois la propriété choisie sur plusieurs
+        éléments à la fois, présélectionnés graphiquement ou filtrés selon le type de propriété.</li>
+      <li>La carte met en évidence les éléments sur le point de changer, et la table attributaire affiche un
+        aperçu des nouvelles valeurs avant leur application.</li>
+    </ul>
+  </div>
+
+  <div class="item">
+    <h2>🗺️ Cartes thématiques et éditeur de légendes</h2>
+    <ul>
+      <li>Nouvelles cartes thématiques : année d'installation, âge et coefficient de rugosité des conduites ;
+        altitude et demande de base totale graduée par taille pour les nœuds ; et une couleur propre et
+        modifiable pour chaque matériau. Une icône d'avertissement apparaît lorsqu'une carte thématique devient
+        obsolète suite à un changement d'unités ou de formule de perte de charge.</li>
+      <li>L'éditeur de légendes couvre désormais les couches de Données ainsi que celles créées par Requêtes et
+        Résultats, permet d'enregistrer l'assistant de classification plutôt qu'une légende fixe, et dispose de
+        sa propre bibliothèque de symboles, de rampes et de palettes de couleurs.</li>
+    </ul>
+  </div>
+
+  <div class="item">
+    <h2>💧 Constructeur de demandes</h2>
+    <ul>
+      <li>Nouveau module pour répartir les demandes par secteur, tronçon linéaire, polygone, consommation
+        ponctuelle ou branchements du Jumeau Numérique, en les distribuant selon le diamètre des conduites, la
+        distance aux conduites ou aux points de consommation, et d'autres critères.</li>
+      <li>Les demandes de base peuvent être réparties en catégories, les rendements hydrauliques et les modèles
+        appliqués par secteur ou par catégorie et rééquilibrés entre les niveaux. Les liens entre points de
+        consommation et nœuds de demande peuvent être modifiés et réutilisés.</li>
+    </ul>
+  </div>
+
+  <div class="item">
+    <h2>📊 Panneau de statistiques</h2>
+    <ul>
+      <li>Nouvelle option du menu Requêtes pour analyser les données et les résultats classés par plages ou par
+        une autre grandeur, avec des tableaux croisés, des filtres qui mettent en évidence les éléments sur la
+        carte, des histogrammes et des tableaux exportables en CSV.</li>
+      <li>La configuration de chaque requête statistique peut être enregistrée puis réimportée.</li>
+    </ul>
+  </div>
+
+  <div class="item">
+    <h2>⏳ Suivi de la progression du calcul</h2>
+    <ul>
+      <li>Un nouveau panneau de progression avec une barre de progression suit les calculs hydrauliques et de
+        qualité, et peut être mis en pause pour parcourir le processus étape par étape et l'examiner en détail.
+      </li>
+      <li>Il peut être ignoré pour accélérer les calculs, sauf pour les réseaux nécessitant des temps de
+        traitement longs.</li>
+    </ul>
+  </div>
+
+  <div class="item">
+    <h2>📈 Panneau des résultats et courbes d'évolution</h2>
+    <ul>
+      <li>Nouveaux formats de temps (heures cumulées, regroupées par jour, ou heure civile au format 24h/am-pm)
+        et une nouvelle barre d'animation pour une lecture à vitesse contrôlée ou pas à pas ; une icône
+        d'avertissement apparaît lorsque le scénario change et que les résultats deviennent obsolètes.</li>
+      <li>Un nouvel onglet <b>Apparence</b>, au-dessus de la carte, regroupe les options permettant de
+        personnaliser l'affichage des résultats : symbologie et couleur de fond.</li>
+      <li>Le panneau affiche désormais aussi des courbes d'évolution simplifiées et des histogrammes de
+        distribution pour la variable actuelle des nœuds ou des conduites, sans quitter le panneau des
+        résultats.</li>
+      <li>Les courbes d'évolution disposent de nouveaux boutons de navigation et d'une personnalisation complète
+        de l'apparence, d'un tableau de valeurs exportable en CSV, de l'export des graphiques en image, de
+        modèles réutilisables, et de la possibilité de garder plusieurs fenêtres de graphiques ouvertes en même
+        temps.</li>
+    </ul>
+  </div>
+
+  <div class="item">
+    <h2>🌐 Nouvelles langues et autres améliorations</h2>
+    <ul>
+      <li>QGISRed parle désormais français et portugais brésilien, en plus de l'espagnol et de l'anglais. La
+        compatibilité avec Qt6 et QGIS 4.xx a également été revue, et les noms des champs et des propriétés ont
+        été uniformisés (tous les champs d'identifiant se terminent désormais par « ID »).</li>
+      <li>La prise en charge des bibliothèques QGISRed pour les systèmes 32 bits a pris fin : le plugin fonctionne
+        désormais uniquement en 64 bits. Ont également été corrigés : des erreurs de chargement des
+        bibliothèques, l'export des fichiers INP, les courbes de comportement, les identifiants contenant des
+        espaces, et l'heure civile de début de la simulation.</li>
+    </ul>
+  </div>
+
+  <p class="back-top"><a href="#top">↑ Retour en haut</a></p>
+
+  <a name="idiomas"></a>
+  <div class="lang-box">
+    <h2>🌐 Retours sur les traductions</h2>
+    <p>Nous avons fait un effort important pour que QGISRed soit entièrement disponible en quatre langues :
+      espagnol, anglais, français et portugais brésilien. Cela ne se limite pas au plugin lui-même : le manuel
+      d'utilisation et le site web ont eux aussi été intégralement traduits.</p>
+    <p>Si vous repérez une coquille, une traduction maladroite ou un texte resté dans une autre langue, aidez-nous
+      à l'améliorer ! Signalez-le via les <a href="https://github.com/qgisred/QGISRed/issues">issues GitHub</a> et
+      nous l'examinerons dans les meilleurs délais.</p>
+  </div>
+
+  <p class="back-top"><a href="#top">↑ Retour en haut</a></p>
+
+  <a name="proxima"></a>
+  <div class="teaser">
+    <h2>🚀 Bientôt disponible : QGISRed multiplateforme <span class="platform-badge">v0.20</span></h2>
+    <p>La prochaine version 0.20 ne sera plus limitée à Windows : QGISRed fonctionnera également sur <b>Mac</b> et
+      <b>Linux</b>, apportant toutes ses fonctionnalités aux utilisateurs de tout système d'exploitation.</p>
+  </div>
+
+  <div class="more">
+    Vous souhaitez connaître tous les détails ? Consultez la section <a
+      href="https://qgisred.upv.es/fr/capacites/#actualites">actualités</a> de notre site.
+  </div>
+
+  <p class="back-top"><a href="#top">↑ Retour en haut</a></p>
+
+  <a name="registro"></a>
+  <div class="registro-box">
+    <h1 style="margin-top: 0;">Inscription et évaluation du plugin</h1>
+
+    <p>N'oubliez pas de vous <a href="https://qgisred.upv.es/fr/#newsletter">inscrire</a> pour
+      rester informé des nouveautés à venir : nouvelles versions, versions bêta, changements importants,
+      améliorations en cours, formations, tutoriels, etc.</p>
+    <p>Et si vous pensez que QGISRed répond, dans une certaine mesure, à vos attentes, n'oubliez pas de nous <a
+        href="https://plugins.qgis.org/plugins/QGISRed/">évaluer</a>. Cela nous aidera à promouvoir le produit et
+      à gagner la confiance de davantage d'utilisateurs.</p>
+  </div>
+
+  <p class="back-top"><a href="#top">↑ Retour en haut</a></p>
+
+</div>
+
+</body>
+
+</html>

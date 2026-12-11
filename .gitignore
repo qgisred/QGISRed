@@ -1,5 +1,4 @@
 **/__pycache__/
-/news/
 .vscode
 /layerStyles/*.qml
 *.qml

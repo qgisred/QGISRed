@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>QGISRed — We'd love your feedback</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      font-size: 13px;
+      color: #222222;
+      margin: 0;
+      padding: 0;
+      background-color: #ffffff;
+    }
+
+    .page {
+      padding: 16px 32px;
+    }
+
+    h1 {
+      font-size: 17px;
+      color: #2a7fa8;
+      border-bottom: 2px solid #60bcd3;
+      padding-bottom: 6px;
+      margin-top: 0;
+      margin-bottom: 14px;
+    }
+
+    h2 {
+      font-size: 13px;
+      color: #5a8a18;
+      margin-top: 0;
+      margin-bottom: 8px;
+    }
+
+    p {
+      margin: 0 0 8px 10px;
+      line-height: 1.2;
+    }
+
+    ul {
+      margin: 0 0 4px 10px;
+      padding-left: 16px;
+      line-height: 1.3;
+    }
+
+    li {
+      margin-bottom: 2px;
+    }
+
+    .item li::marker {
+      color: #60bcd3;
+    }
+
+    .teaser li::marker {
+      color: #e08b1d;
+    }
+
+    .version-badge {
+      display: inline-block;
+      background-color: #7fa828;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 2px 10px;
+      border-radius: 10px;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+
+    .item {
+      border-left: 3px solid #60bcd3;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      background-color: #f7fcfe;
+    }
+
+    .teaser {
+      border-left: 3px solid #e08b1d;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      background-color: #fff8ee;
+    }
+
+    .teaser h2 {
+      color: #b5680f;
+    }
+
+    .platform-badge {
+      display: inline-block;
+      background-color: #e08b1d;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: bold;
+      padding: 1px 8px;
+      border-radius: 10px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    .more {
+      margin-top: 16px;
+      border-top: 1px solid #dddddd;
+      padding-top: 10px;
+      font-size: 12px;
+      color: #555555;
+    }
+
+    a {
+      color: #2a7fa8;
+    }
+
+    .hero-grid {
+      width: 100%;
+      margin-bottom: 16px;
+    }
+
+    .hero-grid td.tile {
+      width: 210px;
+      height: 210px;
+      padding: 20px;
+      border-radius: 10px;
+      vertical-align: top;
+    }
+
+    .tile a {
+      text-decoration: none;
+    }
+
+    .tile-title {
+      font-size: 15px;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    .tile-desc {
+      font-size: 12px;
+      color: #444444;
+      line-height: 1.35;
+    }
+
+    .tile-novedades {
+      background-color: #f7fcfe;
+      border: 2px solid #60bcd3;
+    }
+
+    .tile-novedades .tile-title {
+      color: #2a7fa8;
+    }
+
+    .tile-idiomas {
+      background-color: #f5faec;
+      border: 2px solid #7fa828;
+    }
+
+    .tile-idiomas .tile-title {
+      color: #5a8a18;
+    }
+
+    .tile-proxima {
+      background-color: #fff8ee;
+      border: 2px solid #e08b1d;
+    }
+
+    .tile-proxima .tile-title {
+      color: #b5680f;
+    }
+
+    .tile-registro {
+      background-color: #eef7fb;
+      border: 2px solid #2a7fa8;
+    }
+
+    .tile-registro .tile-title {
+      color: #2a7fa8;
+    }
+
+    .lang-box {
+      border-left: 3px solid #7fa828;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      background-color: #f5faec;
+    }
+
+    .registro-box {
+      border-left: 3px solid #2a7fa8;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      background-color: #eef7fb;
+    }
+
+    .registro-box h1 {
+      border-bottom: none;
+      padding-bottom: 0;
+      margin-bottom: 8px;
+    }
+
+    .back-top {
+      margin: 14px 0 22px 0;
+    }
+
+    .back-top a {
+      color: #2a7fa8;
+      font-weight: bold;
+      font-size: 11px;
+      text-decoration: none;
+    }
+  
+    .feedback-box {
+      border-left: 3px solid #60bcd3;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      background-color: #f7fcfe;
+    }
+
+    .cta {
+      border: 2px solid #2a7fa8;
+      background-color: #eef7fb;
+      padding: 14px 18px;
+      margin: 16px 0;
+      text-align: center;
+    }
+
+    .cta a {
+      font-size: 15px;
+      font-weight: bold;
+      color: #2a7fa8;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="page">
+
+  <h1>We'd love your feedback <span class="version-badge">Beta coming soon</span></h1>
+
+  <p>Thank you for using QGISRed. We would love to hear about your experience: what works well, what feels difficult, any errors you run into, or any idea you may have.</p>
+
+  <div class="teaser">
+    <h2>🚀 A beta, coming soon</h2>
+    <p>We plan to release a <b>beta version with new features</b> shortly, and we would like to include the improvements end users ask for, whether small improvements or bug fixes. If something is missing or something does not behave as you expected, now is a great time to let us know.</p>
+  </div>
+
+  <div class="item">
+    <h2>💬 What can you tell us?</h2>
+    <ul>
+      <li>Errors or unexpected behaviour.</li>
+      <li>Small improvements that would make your work easier.</li>
+      <li>Features you miss.</li>
+      <li>Your overall experience: what you like and what could be better.</li>
+    </ul>
+  </div>
+
+  <div class="feedback-box">
+    <h2>🐙 Tell us on GitHub</h2>
+    <p>All feedback is centralised on GitHub. Open a new issue and briefly describe your suggestion; if it is an error, it will help us a lot if you tell us the steps to reproduce it, the QGIS and QGISRed versions you used, and a screenshot if possible.</p>
+  </div>
+
+  <div class="cta">
+    <a href="https://github.com/qgisred/QGISRed/issues/new">Open an issue on GitHub</a><br><br>
+    <a href="https://github.com/qgisred/QGISRed/issues" style="font-size: 12px; font-weight: normal;">Or browse the existing issues</a>
+  </div>
+
+  <p><b>Thank you for helping us improve QGISRed!</b></p>
+
+</div>
+
+</body>
+</html>

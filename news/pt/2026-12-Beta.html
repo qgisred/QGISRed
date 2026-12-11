@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Novidades do QGISRed 0.19.2</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      font-size: 13px;
+      color: #222222;
+      margin: 0;
+      padding: 0;
+      background-color: #ffffff;
+    }
+
+    .page {
+      padding: 16px 32px;
+    }
+
+    h1 {
+      font-size: 17px;
+      color: #2a7fa8;
+      border-bottom: 2px solid #60bcd3;
+      padding-bottom: 6px;
+      margin-top: 0;
+      margin-bottom: 14px;
+    }
+
+    h2 {
+      font-size: 13px;
+      color: #5a8a18;
+      margin-top: 0;
+      margin-bottom: 8px;
+    }
+
+    p {
+      margin: 0 0 8px 10px;
+      line-height: 1.2;
+    }
+
+    ul {
+      margin: 0 0 4px 10px;
+      padding-left: 16px;
+      line-height: 1.3;
+    }
+
+    li {
+      margin-bottom: 2px;
+    }
+
+    .item li::marker {
+      color: #60bcd3;
+    }
+
+    .teaser li::marker {
+      color: #e08b1d;
+    }
+
+    .version-badge {
+      display: inline-block;
+      background-color: #7fa828;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 2px 10px;
+      border-radius: 10px;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+
+    .item {
+      border-left: 3px solid #60bcd3;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      background-color: #f7fcfe;
+    }
+
+    .teaser {
+      border-left: 3px solid #e08b1d;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      background-color: #fff8ee;
+    }
+
+    .teaser h2 {
+      color: #b5680f;
+    }
+
+    .platform-badge {
+      display: inline-block;
+      background-color: #e08b1d;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: bold;
+      padding: 1px 8px;
+      border-radius: 10px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    .more {
+      margin-top: 16px;
+      border-top: 1px solid #dddddd;
+      padding-top: 10px;
+      font-size: 12px;
+      color: #555555;
+    }
+
+    a {
+      color: #2a7fa8;
+    }
+
+    .hero-grid {
+      width: 100%;
+      margin-bottom: 16px;
+    }
+
+    .hero-grid td.tile {
+      width: 210px;
+      height: 210px;
+      padding: 20px;
+      border-radius: 10px;
+      vertical-align: top;
+    }
+
+    .tile a {
+      text-decoration: none;
+    }
+
+    .tile-title {
+      font-size: 15px;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    .tile-desc {
+      font-size: 12px;
+      color: #444444;
+      line-height: 1.35;
+    }
+
+    .tile-novedades {
+      background-color: #f7fcfe;
+      border: 2px solid #60bcd3;
+    }
+
+    .tile-novedades .tile-title {
+      color: #2a7fa8;
+    }
+
+    .tile-idiomas {
+      background-color: #f5faec;
+      border: 2px solid #7fa828;
+    }
+
+    .tile-idiomas .tile-title {
+      color: #5a8a18;
+    }
+
+    .tile-proxima {
+      background-color: #fff8ee;
+      border: 2px solid #e08b1d;
+    }
+
+    .tile-proxima .tile-title {
+      color: #b5680f;
+    }
+
+    .tile-registro {
+      background-color: #eef7fb;
+      border: 2px solid #2a7fa8;
+    }
+
+    .tile-registro .tile-title {
+      color: #2a7fa8;
+    }
+
+    .lang-box {
+      border-left: 3px solid #7fa828;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      background-color: #f5faec;
+    }
+
+    .registro-box {
+      border-left: 3px solid #2a7fa8;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      background-color: #eef7fb;
+    }
+
+    .registro-box h1 {
+      border-bottom: none;
+      padding-bottom: 0;
+      margin-bottom: 8px;
+    }
+
+    .back-top {
+      margin: 14px 0 22px 0;
+    }
+
+    .back-top a {
+      color: #2a7fa8;
+      font-weight: bold;
+      font-size: 11px;
+      text-decoration: none;
+    }
+  
+    .download {
+      width: 100%;
+      margin: 18px 0 18px 0;
+    }
+
+    .download td {
+      background-color: #7fa828;
+      border: 2px solid #5a8a18;
+      padding: 14px 20px;
+      text-align: center;
+    }
+
+    .download a {
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: bold;
+      text-decoration: none;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+  <h1>Novidades da versão BETA do QGISRed <span class="version-badge">v0.19.2</span></h1>
+
+  <p>Obrigado por usar o QGISRed. Estas são as melhorias incorporadas na nova versão beta:</p>
+
+  <div class="lang-box">
+    <h2>🖥️ Suporte multiplataforma</h2>
+    <p>O QGISRed agora funciona em três sistemas operacionais: <span class="platform-badge" style="background-color:#2a7fa8;">Windows</span> <span class="platform-badge" style="background-color:#2a7fa8;">macOS</span> <span class="platform-badge" style="background-color:#2a7fa8;">Linux</span></p>
+  </div>
+
+  <div class="item">
+    <h2>📈 Novas ferramentas de análise</h2>
+    <ul>
+      <li><b>📐 Perfis longitudinais:</b> traça cotas, altura piezométrica, pressão, perdas acumuladas ou qualidade ao longo de um trajeto desenhado sobre a rede, com ramos e envoltória de máximos e mínimos.</li>
+      <li><b>🔀 Montante/jusante:</b> mostra no mapa de onde vem e para onde se dirige a água que passa por um nó, bem como as possíveis rotas entre dois nós e a rota ideal por vazão, tempo, energia ou comprimento.</li>
+      <li><b>📌 Valores em destaque:</b> mostra no mapa os valores selecionados em rótulos fixos, mas deslocáveis, com contraste entre valores simulados e medidos (se existirem).</li>
+      <li><b>📊 Curvas de evolução temporal:</b> copie o gráfico para a área de transferência, mantenha ou não os gráficos ao fechar o painel, veja data e hora no eixo para o gêmeo digital e os dados de campo (se existirem) sobre as curvas simuladas.</li>
+    </ul>
+  </div>
+
+  <div class="teaser">
+    <h2>🧬 Gêmeo digital <span class="platform-badge">EM DESENVOLVIMENTO</span></h2>
+    <ul>
+      <li><b>Setores de consumo:</b> ferramenta aprimorada para identificar os setores de consumo a partir de medidores de vazão, hidrômetros e sensores de nível, com relatório por setor e aviso de setores desatualizados.</li>
+      <li><b>Sinais e dados de campo:</b> novas propriedades dos sinais, declaração de vários sinais por medidor e novo editor de dados dos sinais com estatísticas e filtragem. Importação e exportação de valores de campo de arquivos CSV e .dat do EPANET.</li>
+      <li><b>Gerenciador de dados de campo:</b> lista de sinais, cobertura dos dados por ano, mês, dia ou hora, busca de períodos completos e localização dos medidores vinculados no mapa.</li>
+      <li><b>Período de simulação com datas:</b> o período de simulação é escolhido por datas e esta é exibida em todos os resultados.</li>
+    </ul>
+  </div>
+
+  <div class="item">
+    <h2>🎨 Resultados e legendas</h2>
+    <ul>
+      <li>Nova opção para mostrar no mapa apenas os rótulos mais relevantes, que vão sendo adicionados ao aproximar o zoom.</li>
+      <li>As legendas usam os nomes dos métodos de classificação do QGIS para estabelecer as faixas, com mensagens mais claras ao editá-las.</li>
+    </ul>
+  </div>
+
+  <div class="item">
+    <h2>✏️ Edição</h2>
+    <ul>
+      <li><b>Construtor de cenários redesenhado:</b> uma nova caixa de diálogo lista as grandezas a alterar em um único formulário com abas para as operações de importar, exportar e restaurar, além de outras opções.</li>
+      <li>O editor de propriedades oferece agora apenas os padrões e curvas do tipo correto para cada propriedade.</li>
+    </ul>
+  </div>
+
+  <div class="item">
+    <h2>⚡ Desempenho</h2>
+    <ul>
+      <li>A leitura e a gravação de arquivos shape e INP é mais rápida, e as ferramentas reutilizam o cenário residente em memória em vez de reler os arquivos.</li>
+    </ul>
+  </div>
+
+  <div class="lang-box">
+    <h2>🌍 Idiomas</h2>
+    <ul>
+      <li>Textos revisados e terminologia unificada em espanhol, inglês, francês e português do Brasil.</li>
+    </ul>
+  </div>
+
+  <table class="download" cellspacing="0" cellpadding="0">
+    <tr>
+      <td bgcolor="#7fa828" align="center"><a href="https://qgisred.upv.es/pt/beta/"><font color="#ffffff">⬇️ Baixe a versão beta</font></a></td>
+    </tr>
+  </table>
+
+  <div class="registro-box">
+    <h2>🐙 <a href="https://github.com/qgisred/QGISRed/issues/new">Conte-nos a sua opinião no GitHub</a></h2>
+    <p><b>Obrigado por nos ajudar a melhorar o QGISRed!</b></p>
+  </div>
+
+</div>
+
+</body>
+</html>

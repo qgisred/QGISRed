@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>QGISRed 0.18 — What's new</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      font-size: 13px;
+      color: #222222;
+      margin: 0;
+      padding: 16px 20px;
+      background-color: #ffffff;
+    }
+
+    h1 {
+      font-size: 17px;
+      color: #2a7fa8;
+      border-bottom: 2px solid #60bcd3;
+      padding-bottom: 6px;
+      margin-top: 0;
+    }
+
+    h2 {
+      font-size: 13px;
+      color: #5a8a18;
+      margin-top: 0;
+      margin-bottom: 4px;
+    }
+
+    p {
+      margin: 0 0 4px 10px;
+      line-height: 1.2;
+    }
+
+    .version-badge {
+      display: inline-block;
+      background-color: #7fa828;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 2px 10px;
+      border-radius: 10px;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+
+    .item {
+      border-left: 3px solid #60bcd3;
+      padding: 6px 10px;
+      margin-bottom: 8px;
+      background-color: #f7fcfe;
+    }
+
+    .more {
+      margin-top: 16px;
+      border-top: 1px solid #dddddd;
+      padding-top: 10px;
+      font-size: 12px;
+      color: #555555;
+    }
+
+    a {
+      color: #2a7fa8;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>What's new in QGISRed <span class="version-badge">v0.18</span></h1>
+
+  <div class="item">
+    <h2>Improvements in results storage and map visualization</h2>
+    <p>Results are now extracted directly from the binary .out file of Toolkit 2.3.4, providing faster response and
+      greater flexibility for any type of query.</p>
+    <p>The attribute table displays node or link variables as columns, refreshing at each time step as you navigate
+      through the simulation.</p>
+    <p>Statistics per element can be computed across the full simulation without re-running it, and all results can be
+      exported to a CSV file.</p>
+  </div>
+
+  <div class="item">
+    <h2>Time series curves for dynamic variables</h2>
+    <p>New <b>Time Series</b> option in the Calculate menu that opens a dedicated panel to display the temporal
+      evolution of any dynamic variable.</p>
+    <p>Clicking on an element automatically shows its curve, and multiple curves — even for different variables — can be
+      overlaid in the same chart.</p>
+    <p>A sliding cursor shows the value of all curves at the selected time step; the panel also allows customizing the
+      chart appearance and exporting the data.</p>
+  </div>
+
+  <div class="item">
+    <h2>Thematic maps</h2>
+    <p>New option in the Queries menu to display static values of any physical property on the map, classified by color
+      ranges.</p>
+    <p>Thematic layers share the files from the Inputs group and update automatically whenever the data is edited.</p>
+    <p>The default classification can be edited from the QGISRed Legend Editor and saved for the current project.</p>
+  </div>
+
+  <div class="item">
+    <h2>Element finder by ID</h2>
+    <p>New tool to locate any element by its ID, with automatic map panning and zoom adjustment to the found element.
+    </p>
+    <p>Displays the IDs of all connected elements, allowing navigation through the network by clicking on adjacent ones.
+    </p>
+    <p>Also works in reverse: click any element on the map to retrieve its ID, properties, and connectivity.</p>
+  </div>
+
+  <div class="item">
+    <h2>Element properties</h2>
+    <p>New option in the Queries menu that opens the Element Explorer in the right-side panel, integrated with the ID
+      finder.</p>
+    <p>All physical properties of the selected element are shown in a first tab, adapted to the element type and the
+      declared quality model.</p>
+    <p>If simulation results exist, a second tab shows the calculated values for that element, synchronized with the
+      time navigator in the results panel.</p>
+  </div>
+
+  <div class="item">
+    <h2>Queries by properties</h2>
+    <p>New panel to filter network elements that meet one or more criteria based on their physical properties or
+      simulation results.</p>
+    <p>Matching elements are highlighted on the map and statistics are shown, exportable to CSV; criteria can be saved
+      and reloaded.</p>
+    <p>When the queried property is dynamic, the selected elements and statistics update automatically as you navigate
+      through time.</p>
+  </div>
+
+  <div class="item">
+    <h2>Legend editor</h2>
+    <p>New option in the Project menu to customize, in an assisted way, the classification, colors and symbol sizes of
+      layers managed by QGISRed.</p>
+    <p>Offers automatic classification by equal intervals, percentiles, natural breaks and other criteria, with built-in
+      color ramps and palettes.</p>
+    <p>Edited legends can be saved for the current project or set as defaults for all future projects.</p>
+  </div>
+
+  <div class="item">
+    <h2>Other improvements and bug fixes</h2>
+    <p>Version 0.18 also includes numerous minor improvements across different areas of the plugin.</p>
+    <p>Several features from previous versions have been further refined and debugged.</p>
+  </div>
+
+  <div class="more">
+    Want to know all the details? Visit the <a href="https://qgisred.upv.es/en/capabilities/#news">news</a> section on
+    our website.
+  </div>
+
+  <h1 style="margin-top: 20px;">Register and plugin rating</h1>
+
+  <p>Don't forget to <a href="https://qgisred.upv.es/en/#newsletter">register</a> to stay up to date with the new
+    features we will be adding in the future: new versions, beta releases, important changes, ongoing improvements,
+    training courses, tutorials, etc.</p>
+  <p>And if you feel that QGISRed meets your expectations to some degree, please don't forget to <a
+      href="https://plugins.qgis.org/plugins/QGISRed/">rate us</a>. It will help us promote the product and gain more
+    users' trust.</p>
+
+</body>
+
+</html>

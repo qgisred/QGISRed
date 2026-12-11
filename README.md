@@ -269,7 +269,9 @@ for the credentials interactively and offer to save them.
 ## Publishing news / announcements
 
 The plugin shows a news dialog on startup whenever the server publishes a new announcement.
-The source files live in `news/` (git-ignored) and must be uploaded to the FTP server manually.
+The source files live in `news/` and must be uploaded to the FTP server manually.
+
+The plugin always reads `news.json`. If `news/<language>/news.json` exists locally (a development checkout; `MakeZip.bat` leaves `news/` out of the release) that copy is used, so a draft can be previewed before uploading it. Otherwise it is downloaded from the server. Delete `news/<language>/news.json` locally, or test from an installed release, to see what the server serves.
 
 ### Structure on the server
 

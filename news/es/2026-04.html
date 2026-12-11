@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <title>QGISRed 0.18 — Novedades</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      font-size: 13px;
+      color: #222222;
+      margin: 0;
+      padding: 16px 20px;
+      background-color: #ffffff;
+    }
+
+    h1 {
+      font-size: 17px;
+      color: #2a7fa8;
+      border-bottom: 2px solid #60bcd3;
+      padding-bottom: 6px;
+      margin-top: 0;
+    }
+
+    h2 {
+      font-size: 13px;
+      color: #5a8a18;
+      margin-top: 0;
+      margin-bottom: 4px;
+    }
+
+    p {
+      margin: 0 0 4px 10px;
+      line-height: 1.2;
+    }
+
+    .version-badge {
+      display: inline-block;
+      background-color: #7fa828;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 2px 10px;
+      border-radius: 10px;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+
+    .item {
+      border-left: 3px solid #60bcd3;
+      padding: 6px 10px;
+      margin-bottom: 8px;
+      background-color: #f7fcfe;
+    }
+
+    .more {
+      margin-top: 16px;
+      border-top: 1px solid #dddddd;
+      padding-top: 10px;
+      font-size: 12px;
+      color: #555555;
+    }
+
+    a {
+      color: #2a7fa8;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Novedades QGISRed <span class="version-badge">v0.18</span></h1>
+
+  <div class="item">
+    <h2>Mejoras en el almacenamiento de resultados y su visualización sobre el mapa</h2>
+    <p>Los resultados se extraen ahora directamente del fichero binario .out de la Toolkit 2.3.4, con respuesta más
+      rápida y mayor flexibilidad ante cualquier tipo de consulta.</p>
+    <p>La tabla de atributos muestra las magnitudes de nudos o líneas por columnas, refrescándose en cada instante al
+      navegar en el tiempo.</p>
+    <p>Se pueden calcular estadísticas por elemento a lo largo de la simulación sin necesidad de volver a simular, y
+      exportar todos los resultados a un fichero CSV.</p>
+  </div>
+
+  <div class="item">
+    <h2>Curvas de evolución de las variables dinámicas</h2>
+    <p>Nueva opción <b>Curvas Temporales</b> en el menú Calcular que abre un panel dedicado a mostrar la evolución en el
+      tiempo de cualquier variable dinámica.</p>
+    <p>Al pinchar sobre un elemento se muestra su curva automáticamente, y es posible superponer varias curvas —incluso
+      de magnitudes distintas— en la misma gráfica.</p>
+    <p>Un cursor deslizable muestra el valor de todas las curvas en el instante seleccionado; el panel permite
+      personalizar el aspecto y exportar los datos.</p>
+  </div>
+
+  <div class="item">
+    <h2>Confección de mapas temáticos</h2>
+    <p>Nueva opción en el menú Consultas para mostrar sobre el mapa los valores estáticos de cualquier propiedad física,
+      clasificados por rangos de colores.</p>
+    <p>Las capas temáticas comparten los ficheros del grupo Inputs y se actualizan automáticamente ante cualquier
+      edición de datos.</p>
+    <p>La clasificación por defecto puede editarse desde el Editor de Leyendas de QGISRed para su permanencia en el
+      proyecto.</p>
+  </div>
+
+  <div class="item">
+    <h2>Identificador de elementos a través de su ID</h2>
+    <p>Nueva herramienta para localizar cualquier elemento por su ID, con desplazamiento y ajuste de zoom automáticos al
+      elemento encontrado en el mapa.</p>
+    <p>Muestra los IDs de todos los elementos conectados, permitiendo navegar por la red pinchando sobre los adyacentes.
+    </p>
+    <p>También funciona a la inversa: pinchar un elemento en el mapa para conocer su ID, sus propiedades y su
+      conectividad.</p>
+  </div>
+
+  <div class="item">
+    <h2>Propiedades de los elementos</h2>
+    <p>Nueva opción en el menú Consultas que abre el Explorador de elementos en el panel lateral, integrado con el
+      buscador por ID.</p>
+    <p>Muestra todas las propiedades físicas del elemento seleccionado en una primera pestaña, adaptadas al tipo de
+      elemento y al modelo de calidad declarado.</p>
+    <p>Si existen resultados de simulación, una segunda pestaña los muestra para ese elemento, sincronizados con el
+      navegador temporal del panel de resultados.</p>
+  </div>
+
+  <div class="item">
+    <h2>Consultas por propiedades</h2>
+    <p>Nueva ventana en el panel lateral para filtrar los elementos de la red que cumplen uno o varios criterios sobre
+      sus propiedades físicas o resultados de simulación.</p>
+    <p>Los elementos encontrados se resaltan en el mapa y se muestran estadísticas sobre ellos, exportables a CSV; los
+      criterios pueden guardarse y recuperarse.</p>
+    <p>Si la propiedad consultada es dinámica, los elementos y estadísticas se actualizan automáticamente al navegar en
+      el tiempo.</p>
+  </div>
+
+  <div class="item">
+    <h2>Editor de leyendas</h2>
+    <p>Nueva opción en el menú Project para personalizar de forma asistida la clasificación, los colores y los tamaños
+      de los símbolos de las capas gestionadas por QGISRed.</p>
+    <p>Ofrece clasificación automática por intervalos iguales, percentiles, cortes naturales y otros criterios, con
+      rampas de color y paletas propias.</p>
+    <p>Las leyendas editadas pueden guardarse para el proyecto actual o establecerse como predeterminadas para todos los
+      proyectos futuros.</p>
+  </div>
+
+  <div class="item">
+    <h2>Otras mejoras y depuración de errores</h2>
+    <p>La versión 0.18 incluye numerosas mejoras menores en distintas áreas del plugin.</p>
+    <p>Se ha continuado depurando y perfeccionando las prestaciones introducidas en versiones anteriores.</p>
+  </div>
+
+  <div class="more">
+    ¿Quieres conocer todos los detalles? Visita la sección de <a
+      href="https://qgisred.upv.es/capacidades/#novedades">novedades</a> en nuestra web.
+  </div>
+
+  <h1 style="margin-top: 20px;">Registro y valoración del plugin</h1>
+
+  <p>No olvides <a href="https://qgisred.upv.es/#newsletter">registrarte</a> para estar al día de las novedades que
+    vayamos incorporando en el futuro: nuevas versiones, versiones beta, cambios importantes, mejoras en marcha, cursos
+    de formación, tutoriales, etc.</p>
+  <p>Ah, y si crees que QGISRed es un plugin que responde en cierto grado a tus expectativas, no olvides <a
+      href="https://plugins.qgis.org/plugins/QGISRed/">valorarnos</a>. Ello nos ayudará a promocionar el producto y
+    conseguir que más gente confíe en él.</p>
+
+</body>
+
+</html>

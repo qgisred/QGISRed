@@ -769,19 +769,33 @@ class LifecycleSection:
 
         return valid
 
+    _NEWS_BASE_URL = "https://qgisred.upv.es/files/news/"
+
+    @staticmethod
+    def _localNewsFolder(language):
+        """The news/ folder only exists in a development checkout: MakeZip.bat leaves it out of the release."""
+        return os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "news", language)
+
     def _fetchNews(self, force):
-        """Download the news, or None if there is nothing new to show. Runs off the GUI thread."""
+        """Return the news (id, title, html), or None if there is nothing new to show. Runs off the GUI thread.
+
+        A local news/<language>/news.json takes precedence over the server, so a draft can be
+        previewed before it is uploaded.
+        """
         locale = QgsApplication.locale()[0:2]
         language = locale if locale in ("es", "fr", "pt") else "en"
-        # Production version
-        news_json = "news.json"
-        # Development version
-        # news_json = "news_dev.json"
-        news_url = "https://qgisred.upv.es/files/news/" + language + "/" + news_json
+        localFolder = self._localNewsFolder(language)
+        localJson = os.path.join(localFolder, "news.json")
+        isLocal = os.path.isfile(localJson)
+        news_url = self._NEWS_BASE_URL + language + "/news.json"
         _ctx = ssl.create_default_context()
 
-        with urllib.request.urlopen(news_url, timeout=10, context=_ctx) as response:  # nosec B310 — news_url is a hardcoded https:// constant
-            data = json.loads(response.read().decode("utf-8"))
+        if isLocal:
+            with open(localJson, "r", encoding="utf-8") as f:
+                data = json.load(f)
+        else:
+            with urllib.request.urlopen(news_url, timeout=10, context=_ctx) as response:  # nosec B310 — news_url is a hardcoded https:// constant
+                data = json.loads(response.read().decode("utf-8"))
         news_id = data.get("id", "")
         title = data.get("title", self.tr("QGISRed news"))
         html_url = data.get("html_url", "")
@@ -797,6 +811,10 @@ class LifecycleSection:
                     seen_ids = [line.strip() for line in f if line.strip()]
             if news_id in seen_ids:
                 return None
+
+        if isLocal:
+            with open(os.path.join(localFolder, os.path.basename(html_url)), "r", encoding="utf-8") as f:
+                return news_id, title, f.read()
 
         # Resolve html_url relative to the news JSON URL
         resolved_html_url = urllib.parse.urljoin(news_url, html_url)
