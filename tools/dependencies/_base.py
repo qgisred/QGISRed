@@ -29,7 +29,11 @@ def _encode(string):
 
 
 def _to_string(binary):
-    return "".join(map(chr, binary))
+    # The DLL returns UTF-8; bytes from an older DLL were code-page text, one character per byte
+    try:
+        return bytes(binary).decode("utf-8")
+    except UnicodeDecodeError:
+        return "".join(map(chr, binary))
 
 
 class QGISRedBase:
