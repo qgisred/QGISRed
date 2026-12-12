@@ -3173,7 +3173,7 @@ Voulez-vous les vérifier à nouveau ?</translation>
     <message>
         <location filename="../sections/menu_section.py" line="1133"/>
         <source>Load readings...</source>
-        <translation type="unfinished"></translation>
+        <translation>Charger le télérelevé...</translation>
     </message>
 </context>
 <context>

@@ -3173,7 +3173,7 @@ Deseja verificá-los novamente?</translation>
     <message>
         <location filename="../sections/menu_section.py" line="1133"/>
         <source>Load readings...</source>
-        <translation type="unfinished"></translation>
+        <translation>Carregar telemedição...</translation>
     </message>
 </context>
 <context>
