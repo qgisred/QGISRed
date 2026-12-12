@@ -2538,6 +2538,11 @@ Deseja verificá-los novamente?</translation>
         <translation>Não foi possível baixar as dependências do QGISRed. Tente novamente mais tarde e, se o problema persistir, relate o problema no GitHub.</translation>
     </message>
     <message>
+        <location filename="../sections/lifecycle_section.py" line="742"/>
+        <source>The QGISRed dependencies (v{}) are not available yet for this operating system (HTTP 404). Please check for a newer QGISRed version, and if the problem persists, report the issue in GitHub.</source>
+        <translation>As dependências do QGISRed (v{}) ainda não estão disponíveis para este sistema operacional (HTTP 404). Verifique se há uma versão mais recente do QGISRed e, se o problema persistir, relate o problema no GitHub.</translation>
+    </message>
+    <message>
         <location filename="../sections/lifecycle_section.py" line="685"/>
         <source>QGISRed plugin requires some dependencies (v{}). Do you want to install them now?</source>
         <translation>O plugin QGISRed requer algumas dependências (v{}). Deseja instalá-las agora?</translation>

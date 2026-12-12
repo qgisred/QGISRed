@@ -2512,6 +2512,11 @@ Do you want to check them again?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <location filename="../sections/lifecycle_section.py" line="742"/>
+        <source>The QGISRed dependencies (v{}) are not available yet for this operating system (HTTP 404). Please check for a newer QGISRed version, and if the problem persists, report the issue in GitHub.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../sections/lifecycle_section.py" line="685"/>
         <source>QGISRed plugin requires some dependencies (v{}). Do you want to install them now?</source>
         <translation type="unfinished"></translation>

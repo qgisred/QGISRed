@@ -6,6 +6,7 @@ import os
 import tempfile
 import uuid
 import json
+import urllib.error
 import urllib.request
 import urllib.parse
 import ssl
@@ -739,11 +740,13 @@ class LifecycleSection:
                         QgsMessageLog.logMessage(
                             "Dependencies download failed: %s" % error,
                             "QGISRed", level=Qgis.MessageLevel.Warning)
-                        QMessageBox.warning(
-                            self.iface.mainWindow(),
-                            self.tr("QGISRed dependencies"),
-                            self.tr("The QGISRed dependencies could not be downloaded. Please try again later, and if the problem persists, report the issue in GitHub."),
-                        )
+                        if isinstance(error, urllib.error.HTTPError) and error.code == 404:
+                            # The release for this operating system has not been published (or the version is wrong)
+                            text = self.tr(
+                                "The QGISRed dependencies (v{}) are not available yet for this operating system (HTTP 404). Please check for a newer QGISRed version, and if the problem persists, report the issue in GitHub.").format(self.DependenciesVersion)
+                        else:
+                            text = self.tr("The QGISRed dependencies could not be downloaded. Please try again later, and if the problem persists, report the issue in GitHub.")
+                        QMessageBox.warning(self.iface.mainWindow(), self.tr("QGISRed dependencies"), text)
                         return valid
                     try:
                         installed = self._installDependenciesZip(localFile, gisredDir, progress)
