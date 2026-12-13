@@ -246,7 +246,7 @@ scheduled task downloads the ZIP from the release into `files/plugin/`
 ## Publishing news / announcements
 
 The plugin shows a news dialog on startup whenever the server publishes a new announcement.
-The source files live in `news/` and must be uploaded to the FTP server manually.
+The source files live in `news/` and are published with the **Release news** workflow (see step 4).
 
 The plugin always reads `news.json`. If `news/<language>/news.json` exists locally (a development checkout; `MakeZip.bat` leaves `news/` out of the release) that copy is used, so a draft can be previewed before uploading it. Otherwise it is downloaded from the server. Delete `news/<language>/news.json` locally, or test from an installed release, to see what the server serves.
 
@@ -283,12 +283,17 @@ files/news/
    Edit `news/es/<file>.html` and `news/en/<file>.html` with the new content.
    The `html_url` in each JSON is a relative path, so the HTML file must sit in the same folder as its JSON.
 
-4. **Upload to the FTP server.**
-   Replace the existing files on the server with the updated ones:
-   - `files/news/es/news.json`
-   - `files/news/es/<html_file>.html`
-   - `files/news/en/news.json`
-   - `files/news/en/<html_file>.html`
+4. **Publish.**
+   Commit and push the change to `master`, then run Actions > **Release news** on GitHub. The workflow runs
+   `scripts/build_news_zip.py`, which builds `news.zip` with, for each language folder, its `news.json` and
+   the one html file it points to (the other html files of the folder are not published). It fails without
+   publishing anything if a `news.json` is not valid or its html is missing. The ZIP becomes the asset of the
+   fixed release `news` (a pre-release, so it never shows up as the latest release of the plugin), and a Plesk
+   scheduled task copies it into `files/news/` on the server
+   (`scripts/deploy/plesk-sync-news.php`, see [scripts/deploy/README.md](scripts/deploy/README.md)): the html
+   files first and the `news.json` files last. Nothing is ever deleted from the server.
+
+   To check the ZIP locally before publishing: `python scripts/build_news_zip.py --out news.zip`.
 
 
 ## Adding a new Section

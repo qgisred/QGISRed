@@ -57,3 +57,42 @@ Igual que la web, el manual y las dependencias (`QGISRed_web`, `QGISRed_usermanu
 - Tarea programada «Run a PHP script» con `plesk-sync-plugin.php`, PHP 8.2, cron `*/5 * * * *`,
   notificación «Errors only».
 - Estado en `.sync-state/` (raíz de la cuenta): `plugin-<destino>.stamps.json` y el log `sync-manual.log`.
+
+# Publicación de las noticias en el servidor de la UPV
+
+Las noticias (`news/<idioma>/news.json` y el html al que apunta) se publican igual: el workflow
+**Release news** (`.github/workflows/news.yml`, a mano, en `master`) construye `news.zip` y lo publica como
+asset de la release fija `news` (marcada como pre-release para que nunca salga como la última del plugin), y
+un script de Plesk lo copia a `httpdocs/files/news/`. Pasos y formato de las noticias: sección «Publishing news /
+announcements» del README principal.
+
+```
+Actions > Release news ──► release «news» (news.zip)
+                                  ▲
+   Plesk, cada 5 min: scripts/deploy/plesk-sync-news.php ──► httpdocs/files/news/
+```
+
+## Qué hace `scripts/build_news_zip.py`
+
+Para cada carpeta de idioma de `news/` (dos letras; ignora `old/`) comprueba que `news.json` es un JSON válido
+con `id`, `title` y `html_url` no vacíos, que `html_url` es solo el nombre de un `.html` (sin ruta ni URL) y que ese
+fichero existe y no está vacío. El ZIP lleva `<idioma>/news.json` y ese html, y nada más. Es determinista (mismo
+contenido, mismos bytes). Si algo falla, termina con error y no escribe el ZIP. Se puede ejecutar en local:
+`python scripts/build_news_zip.py --out news.zip`.
+
+## Qué hace el script (`plesk-sync-news.php`)
+
+- Compara la **marca** (id + fecha) del asset `news.zip` con la guardada; si es igual y los ficheros están, no
+  hace nada ni descarga nada.
+- Si es nueva, descarga el ZIP y lo **comprueba entero antes de escribir nada**: solo entradas `<idioma>/<fichero>`
+  con nombre seguro (sin `..`, rutas absolutas ni subcarpetas), cada idioma con un `news.json` válido cuyo
+  `html_url` es un fichero del ZIP. Si algo falla, no escribe nada y reintenta en el siguiente ciclo.
+- Escribe primero los html y por último los `news.json` (cada uno a un temporal y con renombrado atómico), para
+  que ningún cliente lea un `news.json` cuyo html aún no está.
+- **Nunca borra nada**: los html de noticias anteriores se quedan en el servidor. Solo toca los idiomas que
+  vienen en el ZIP.
+
+Argumentos: sin argumento despliega en `httpdocs/files/news`; `httpdocs/files/news<sufijo>` en una carpeta de
+pruebas (por ejemplo `httpdocs/files/news-test`). Configuración en Plesk como el resto: el script puede estar en
+`deploy/`, usa el mismo `.github-token`, cron `*/5 * * * *`, notificación «Errors only»; la marca está en
+`.sync-state/news-<destino>.stamp.json`.
