@@ -1758,11 +1758,6 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="151"/>
-        <source>Statistics</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <location filename="../tools/qgisred_translatable_strings.py" line="177"/>
         <source>Base demands</source>
         <translation type="unfinished"></translation>
@@ -8424,6 +8419,21 @@ Cannot apply changes.</source>
     <message>
         <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="2249"/>
         <source>CSV Files (*.csv)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="1"/>
+        <source>Statistics</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="1"/>
+        <source>Time</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="1"/>
+        <source>values for report times</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

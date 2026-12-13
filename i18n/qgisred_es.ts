@@ -1563,11 +1563,6 @@
         <translation>Hora simulación</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="151"/>
-        <source>Statistics</source>
-        <translation>Estadísticas</translation>
-    </message>
-    <message>
         <location filename="../tools/qgisred_translatable_strings.py" line="153"/>
         <source>Chemical</source>
         <translation>Químico</translation>
@@ -8539,6 +8534,21 @@ No se pueden aplicar los cambios.</translation>
         <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="2249"/>
         <source>CSV Files (*.csv)</source>
         <translation>Archivos CSV (*.csv)</translation>
+    </message>
+    <message>
+        <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="1"/>
+        <source>Statistics</source>
+        <translation>Estadísticas</translation>
+    </message>
+    <message>
+        <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="1"/>
+        <source>Time</source>
+        <translation>Instante</translation>
+    </message>
+    <message>
+        <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="1"/>
+        <source>values for report times</source>
+        <translation>valores para los instantes de informe</translation>
     </message>
 </context>
 <context>

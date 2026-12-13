@@ -1563,11 +1563,6 @@
         <translation>Temps de simulation</translation>
     </message>
     <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="151"/>
-        <source>Statistics</source>
-        <translation>Statistiques</translation>
-    </message>
-    <message>
         <location filename="../tools/qgisred_translatable_strings.py" line="153"/>
         <source>Chemical</source>
         <translation>Chimique</translation>
@@ -8539,6 +8534,21 @@ Impossible d'appliquer les modifications.</translation>
         <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="2249"/>
         <source>CSV Files (*.csv)</source>
         <translation>Fichiers CSV (*.csv)</translation>
+    </message>
+    <message>
+        <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="1"/>
+        <source>Statistics</source>
+        <translation>Statistiques</translation>
+    </message>
+    <message>
+        <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="1"/>
+        <source>Time</source>
+        <translation>Temps</translation>
+    </message>
+    <message>
+        <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="1"/>
+        <source>values for report times</source>
+        <translation>valeurs pour les temps de rapport</translation>
     </message>
 </context>
 <context>

@@ -265,6 +265,7 @@ class QGISRedQueriesByPropertiesDock(QGISRedHighlightOwnerMixin, QDockWidget, FO
         self.initializeElementTypes()
         self.setupConnections()
         self.setupButtonIcons()
+        self.mGroupBox.setTitle(self.tr("Statistics"))
         self.mGroupBox.setCollapsed(False)
         self.frameMultipleCriteria.setVisible(False)
         self.multipleCriteriaComment.setVisible(False)
