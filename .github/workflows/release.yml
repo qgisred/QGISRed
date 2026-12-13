@@ -1,0 +1,92 @@
+# Release workflow — triggered manually (Actions > Release > Run workflow).
+#
+# Builds the plugin ZIP exactly as scripts/MakeZip.bat does (same exclusion list, it is the very
+# same script) and publishes it as the asset of the GitHub release v<version>.
+#
+# The version is read from metadata.txt: change it in a commit before running this (scripts/release.py
+# does that locally, and also the DependenciesVersion in qgisred.py). Run it on master.
+#   beta     → the release is marked as a pre-release, so GitHub does not show it as the latest one
+#   official → the release is marked as the latest one
+# Running it again for the same version replaces the ZIP and updates that flag.
+#
+# The server is NOT uploaded to from here (the UPV server is only reachable through its VPN): a
+# Plesk scheduled task downloads the ZIP from the release into files/plugin/ (see
+# scripts/deploy/README.md). A beta release can be deleted from GitHub whenever it is not needed;
+# that does not remove the ZIP already on the server.
+
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      kind:
+        description: "beta = pre-release, official = latest release"
+        type: choice
+        options: [beta, official]
+        default: beta
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  zip:
+    name: Build the ZIP and publish the release
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      # The runner would check out with CRLF line endings; the ZIP must have the ones in the repo.
+      - name: Keep the line endings of the repository
+        run: git config --global core.autocrlf false
+
+      - uses: actions/checkout@v4
+
+      - name: Read the version from metadata.txt
+        shell: bash
+        run: |
+          set -euo pipefail
+          v=$(grep -m1 '^version=' metadata.txt | cut -d= -f2 | tr -d '[:space:]')
+          [[ "$v" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::bad version '$v' in metadata.txt"; exit 1; }
+          echo "VERSION=$v" >> "$GITHUB_ENV"
+          echo "Version: $v"
+
+      # MakeZip.bat ends with `pause`, so it is run with an empty stdin. It leaves the ZIP in the
+      # parent folder of the checkout.
+      - name: Build the ZIP
+        shell: pwsh
+        run: |
+          cmd /c 'scripts\MakeZip.bat < NUL'
+          $zip = Join-Path (Split-Path $env:GITHUB_WORKSPACE -Parent) "QGISRed_v$($env:VERSION).zip"
+          if (-not (Test-Path $zip)) { throw "ZIP not found: $zip" }
+          Copy-Item $zip (Join-Path $env:RUNNER_TEMP "QGISRed_v$($env:VERSION).zip")
+          "{0} bytes" -f (Get-Item $zip).Length
+
+      # Only master is published; a run on any other branch just builds the ZIP.
+      - name: Publish the release
+        if: github.ref == 'refs/heads/master'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          KIND: ${{ inputs.kind }}
+        run: |
+          set -euo pipefail
+          tag="v$VERSION"
+          zip="$RUNNER_TEMP/QGISRed_v$VERSION.zip"
+          if [ "$KIND" = "beta" ]; then
+            title="QGISRed $VERSION (beta)"
+          else
+            title="QGISRed $VERSION"
+          fi
+          if gh release view "$tag" >/dev/null 2>&1; then
+            if [ "$KIND" = "beta" ]; then
+              gh release edit "$tag" --title "$title" --prerelease
+            else
+              gh release edit "$tag" --title "$title" --prerelease=false --latest
+            fi
+          elif [ "$KIND" = "beta" ]; then
+            gh release create "$tag" --target "$GITHUB_SHA" --title "$title" --notes "QGISRed plugin $VERSION" --prerelease
+          else
+            gh release create "$tag" --target "$GITHUB_SHA" --title "$title" --notes "QGISRed plugin $VERSION" --latest
+          fi
+          gh release upload "$tag" "$zip" --clobber
