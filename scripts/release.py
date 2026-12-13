@@ -1,18 +1,20 @@
 """
-release.py — QGISRed release script
+release.py — QGISRed local release script (for testing a build; it does not publish anything)
 
 Usage:
     python scripts/release.py             # asks for version manually
     python scripts/release.py --beta      # suggests patch+1  (0.17.3 → 0.17.4)
     python scripts/release.py --official  # suggests minor+1  (0.17.3 → 0.18.0)
+
+It writes the new version in metadata.txt and qgisred.py (DependenciesVersion) and builds the
+plugin ZIP with MakeZip.bat, next to the repository folder. The ZIP is NOT uploaded: to publish it,
+commit and push the version change and run the "Release" workflow on GitHub (Actions > Release),
+which builds the same ZIP and publishes it as a release; the server downloads it from there.
 """
 
 import re
 import sys
 import subprocess
-import ftplib
-import os
-import configparser
 from pathlib import Path
 
 # ── Paths ─────────────────────────────────────────────────────────────────────
@@ -21,7 +23,6 @@ REPO_ROOT   = SCRIPTS_DIR.parent
 METADATA    = REPO_ROOT / "metadata.txt"
 QGISRED_PY  = REPO_ROOT / "qgisred.py"
 MAKEZIP_BAT = SCRIPTS_DIR / "MakeZip.bat"
-FTP_CREDS   = SCRIPTS_DIR / ".ftp_credentials"
 
 
 # ── Version helpers ───────────────────────────────────────────────────────────
@@ -80,7 +81,7 @@ def update_qgisred_dependencies(new_version: str):
 # ── ZIP generation ────────────────────────────────────────────────────────────
 
 def run_makezip() -> Path:
-    print("\n[2/4] Generating ZIP...")
+    print("\n[2/2] Generating ZIP...")
     result = subprocess.run(
         [str(MAKEZIP_BAT)],
         shell=True,
@@ -95,88 +96,6 @@ def run_makezip() -> Path:
         raise RuntimeError(f"Expected ZIP not found: {zip_path}")
     print(f"  ZIP created: {zip_path}")
     return zip_path
-
-
-# ── FTP credentials ───────────────────────────────────────────────────────────
-
-def load_ftp_credentials() -> dict:
-    """Load FTP credentials from .ftp_credentials file or environment variables."""
-    cfg = {}
-
-    # Try file first
-    if FTP_CREDS.exists():
-        parser = configparser.ConfigParser()
-        parser.read(str(FTP_CREDS), encoding="utf-8")
-        if "ftp" in parser:
-            section = parser["ftp"]
-            cfg["host"]       = section.get("host", "")
-            cfg["port"]       = int(section.get("port", 21))
-            cfg["user"]       = section.get("user", "")
-            cfg["password"]   = section.get("password", "")
-            cfg["remote_dir"] = section.get("remote_dir", "/")
-            cfg["tls"]        = section.getboolean("tls", fallback=False)
-
-    # Environment variables override / fill gaps
-    cfg["host"]       = os.environ.get("FTP_HOST",     cfg.get("host", ""))
-    cfg["port"]       = int(os.environ.get("FTP_PORT", cfg.get("port", 21)))
-    cfg["user"]       = os.environ.get("FTP_USER",     cfg.get("user", ""))
-    cfg["password"]   = os.environ.get("FTP_PASS",     cfg.get("password", ""))
-    cfg["remote_dir"] = os.environ.get("FTP_DIR",      cfg.get("remote_dir", "/"))
-    tls_env = os.environ.get("FTP_TLS")
-    if tls_env is not None:
-        cfg["tls"] = tls_env.lower() in ("1", "true", "yes")
-    elif "tls" not in cfg:
-        cfg["tls"] = False
-
-    # Ask interactively for missing fields
-    missing = [k for k in ("host", "user", "password", "remote_dir") if not cfg.get(k)]
-    if missing:
-        print("\nSome FTP credentials are missing. Please enter them now:")
-        if not cfg.get("host"):
-            cfg["host"] = input("  FTP host: ").strip()
-        if not cfg.get("user"):
-            cfg["user"] = input("  FTP user: ").strip()
-        if not cfg.get("password"):
-            import getpass
-            cfg["password"] = getpass.getpass("  FTP password: ")
-        if not cfg.get("remote_dir"):
-            cfg["remote_dir"] = input("  Remote directory (e.g. /releases/QGISRed): ").strip()
-
-        save = input("\nSave credentials to scripts/.ftp_credentials? [y/N] ").strip().lower()
-        if save == "y":
-            _save_ftp_credentials(cfg)
-
-    return cfg
-
-
-def _save_ftp_credentials(cfg: dict):
-    content = (
-        "[ftp]\n"
-        f"host       = {cfg['host']}\n"
-        f"port       = {cfg['port']}\n"
-        f"user       = {cfg['user']}\n"
-        f"password   = {cfg['password']}\n"
-        f"remote_dir = {cfg['remote_dir']}\n"
-        f"tls        = {'true' if cfg.get('tls') else 'false'}\n"
-    )
-    FTP_CREDS.write_text(content, encoding="utf-8")
-    print(f"  Saved to {FTP_CREDS}")
-
-
-# ── FTP upload ────────────────────────────────────────────────────────────────
-
-def upload_ftp(zip_path: Path, cfg: dict):
-    print(f"\n[3/4] Uploading to FTP {cfg['host']}{cfg['remote_dir']} ...")
-    ftp_class = ftplib.FTP_TLS if cfg.get("tls") else ftplib.FTP
-    with ftp_class() as ftp:
-        ftp.connect(cfg["host"], cfg["port"])
-        ftp.login(cfg["user"], cfg["password"])
-        if cfg.get("tls"):
-            ftp.prot_p()
-        ftp.cwd(cfg["remote_dir"])
-        with open(zip_path, "rb") as f:
-            ftp.storbinary(f"STOR {zip_path.name}", f)
-    print(f"  Uploaded: {zip_path.name}")
 
 
 # ── Main ──────────────────────────────────────────────────────────────────────
@@ -203,25 +122,15 @@ def main():
         sys.exit(1)
 
     # 2. Update files
-    print(f"\n[1/4] Updating version to {new_version} ...")
+    print(f"\n[1/2] Updating version to {new_version} ...")
     update_metadata_version(new_version)
     update_qgisred_dependencies(new_version)
 
     # 3. Generate ZIP
     zip_path = run_makezip()
 
-    # 4. Upload
-    creds = load_ftp_credentials()
-    upload_ftp(zip_path, creds)
-
-    # 5. Cleanup
-    print()
-    delete = input(f"[4/4] Delete local ZIP {zip_path.name}? [y/N] ").strip().lower()
-    if delete == "y":
-        zip_path.unlink()
-        print(f"  Deleted {zip_path.name}")
-
-    print("\nRelease complete.")
+    print(f"\nDone. Local ZIP (not uploaded): {zip_path}")
+    print("To publish: commit and push the version change, then run Actions > Release on GitHub.")
 
 
 if __name__ == "__main__":

@@ -206,65 +206,42 @@ All test logic and helpers are located in the `tests/` directory.
 
 ## Releasing a new version
 
-The `scripts/` folder contains three scripts that automate the full release process:
-update version numbers, generate the ZIP, and upload it to the FTP server.
+A release is published by the **Release** workflow on GitHub; the scripts in `scripts/` only prepare
+the version change and let you test a build locally.
 
-### Scripts
+### 1. Change the version
 
-| Script | Description |
-|---|---|
-| `scripts/release_beta.bat` | Double-click shortcut — proposes **patch+1** (e.g. `0.17.3 → 0.17.4`) |
-| `scripts/release_official.bat` | Double-click shortcut — proposes **minor+1** (e.g. `0.17.3 → 0.18.0`) |
-| `scripts/release.py` | Main Python script, called by the `.bat` wrappers |
+Run `scripts/release_beta.bat` (proposes **patch+1**, e.g. `0.17.3 → 0.17.4`) or
+`scripts/release_official.bat` (proposes **minor+1**, e.g. `0.17.3 → 0.18.0`). Both call
+`scripts/release.py`, which:
 
-### What it does
+1. Reads the current version from `metadata.txt` and suggests the next one (press **Enter** to accept
+   it, or type another).
+2. Updates `metadata.txt` (`version=X.Y.Z`) and `qgisred.py` (`DependenciesVersion`).
+3. Calls `MakeZip.bat` to generate `QGISRed_vX.Y.Z.zip` in the parent folder, so you can try that ZIP
+   in QGIS. It does **not** upload anything.
 
-1. Reads the current version from `metadata.txt`.
-2. Suggests the next version based on the release type (or asks for it manually).
-3. You can accept the suggestion by pressing **Enter**, or type a different version.
-4. Updates `metadata.txt` (`version=X.Y.Z`) and `qgisred.py` (`DependenciesVersion`).
-5. Calls `MakeZip.bat` to generate `QGISRed_vX.Y.Z.zip` in the parent folder.
-6. Uploads the ZIP to the FTP server.
-7. Optionally deletes the local ZIP.
+You can also run it directly: `python scripts\release.py [--beta | --official]` (without an argument
+it asks for the version and suggests nothing). Add the news and the changelog by hand, then commit
+and push the version change to `master`.
 
-You can also invoke the script directly for full manual control:
+### 2. Run the workflow
 
-```bat
-python scripts\release.py              :: asks for version, no suggestion
-python scripts\release.py --beta       :: suggests patch+1
-python scripts\release.py --official   :: suggests minor+1
-```
+Actions > **Release** > Run workflow, on `master`, choosing:
 
-### FTP credentials
+- **beta**: the GitHub release `vX.Y.Z` is marked as a pre-release.
+- **official**: it is marked as the latest release.
 
-Credentials are stored in `scripts/.ftp_credentials` (never committed — already in `.gitignore`).
-A template is provided in the repository at `scripts/.ftp_credentials.template`.
+The workflow runs `MakeZip.bat` (the same exclusion list as the local build) and uploads
+`QGISRed_vX.Y.Z.zip` as the asset of the release. Running it again for the same version replaces the
+ZIP. A beta release can be deleted from GitHub when it is no longer needed; that does not remove the ZIP
+that is already on the server.
 
-Fields:
+### 3. The server
 
-| Field | Description |
-|---|---|
-| `host` | FTP server hostname |
-| `port` | FTP port (default `21`) |
-| `user` | FTP username |
-| `password` | FTP password |
-| `remote_dir` | Remote directory where the ZIP will be uploaded |
-| `tls` | Set to `true` if the server requires FTPS (FTP over TLS) |
-
-As an alternative to the file, you can set environment variables:
-`FTP_HOST`, `FTP_PORT`, `FTP_USER`, `FTP_PASS`, `FTP_DIR`, `FTP_TLS`.
-
-If the file does not exist and no environment variables are set, the script will ask
-for the credentials interactively and offer to save them.
-
-### First-time setup
-
-1. Copy the template and rename it:
-   ```bat
-   copy scripts\.ftp_credentials.template scripts\.ftp_credentials
-   ```
-2. Open `scripts\.ftp_credentials` and fill in the real values.
-3. Run `scripts\release_beta.bat` or `scripts\release_official.bat`.
+The UPV server is only reachable through its VPN, so nothing is uploaded from GitHub: a Plesk
+scheduled task downloads the ZIP from the release into `files/plugin/`
+(`scripts/deploy/plesk-sync-plugin.php`, see [scripts/deploy/README.md](scripts/deploy/README.md)).
 
 ## Publishing news / announcements
 
