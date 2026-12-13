@@ -1,0 +1,47 @@
+# Release news — triggered manually (Actions > Release news > Run workflow), on master.
+#
+# Builds news.zip from news/ (scripts/build_news_zip.py): for each language folder, its news.json and
+# the one html it points to. It fails, without publishing anything, if a news.json is not valid or its
+# html is missing. The ZIP is published as the asset of ONE fixed release called "news", replaced on
+# every run (the previous news stay in git history).
+#
+# Nothing is uploaded to the server from here (it is only reachable through the UPV VPN): a Plesk
+# scheduled task downloads the ZIP and copies it into files/news/ (scripts/deploy/plesk-sync-news.php,
+# see scripts/deploy/README.md). The release is marked as a pre-release so GitHub never shows it as the
+# latest release of the plugin. The repository is public: so is this release.
+
+name: Release news
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: release-news
+  cancel-in-progress: false
+
+jobs:
+  news:
+    name: Build news.zip and publish it
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build news.zip
+        run: python3 -I scripts/build_news_zip.py --out "$RUNNER_TEMP/news.zip"
+
+      # Only master is published; a run on any other branch just builds (and validates) the ZIP.
+      - name: Publish the release
+        if: github.ref == 'refs/heads/master'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          notes="News files for the plugin (news.zip). Replaced on every run; the server downloads it into files/news/."
+          if gh release view news >/dev/null 2>&1; then
+            gh release edit news --notes "$notes"
+          else
+            gh release create news --target "$GITHUB_SHA" --title "News" --notes "$notes" --prerelease --latest=false
+          fi
+          gh release upload news "$RUNNER_TEMP/news.zip" --clobber
