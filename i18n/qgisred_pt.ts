@@ -1563,6 +1563,11 @@
         <translation>Tempo de simulação</translation>
     </message>
     <message>
+        <location filename="../tools/qgisred_translatable_strings.py" line="151"/>
+        <source>Statistics</source>
+        <translation>Estatísticas</translation>
+    </message>
+    <message>
         <location filename="../tools/qgisred_translatable_strings.py" line="153"/>
         <source>Chemical</source>
         <translation>Químico</translation>

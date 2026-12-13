@@ -148,6 +148,7 @@ QCoreApplication.translate('FieldPrettyNames', "Element type")
 QCoreApplication.translate('FieldPrettyNames', "Node type")
 QCoreApplication.translate('FieldPrettyNames', "Link type")
 QCoreApplication.translate('FieldPrettyNames', "Simulation time")
+QCoreApplication.translate('FieldPrettyNames', "Statistics")
 
 # Quality results (dynamic — also translated via getQualityDisplayName)
 QCoreApplication.translate('FieldPrettyNames', "Chemical")

@@ -1758,6 +1758,11 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <location filename="../tools/qgisred_translatable_strings.py" line="151"/>
+        <source>Statistics</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../tools/qgisred_translatable_strings.py" line="177"/>
         <source>Base demands</source>
         <translation type="unfinished"></translation>
