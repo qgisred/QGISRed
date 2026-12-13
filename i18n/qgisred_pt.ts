@@ -2421,7 +2421,7 @@
         <source>These results no longer match the network: the inputs have changed since the simulation was run.
 
 Do you want to run the simulation again?</source>
-        <translation>Estes resultados já não correspondem à rede: as entradas mudaram desde que a simulação foi executada.
+        <translation>Estes resultados não correspondem mais à rede: as entradas mudaram desde que a simulação foi executada.
 
 Deseja simular novamente?</translation>
     </message>
@@ -2449,7 +2449,7 @@ Deseja reconstruí-lo agora?</translation>
         <source>This tree no longer matches the network: the inputs have changed since it was computed.
 
 Do you want to compute a new tree?</source>
-        <translation>Esta árvore já não corresponde à rede: as entradas mudaram desde que foi calculada.
+        <translation>Esta árvore não corresponde mais à rede: as entradas mudaram desde que foi calculada.
 
 Deseja calcular uma nova árvore?</translation>
     </message>
@@ -2463,7 +2463,7 @@ Deseja calcular uma nova árvore?</translation>
         <source>This connectivity check no longer matches the network: the inputs have changed since it was run.
 
 Do you want to check connectivity again?</source>
-        <translation>Esta verificação de conectividade já não corresponde à rede: as entradas mudaram desde que foi executada.
+        <translation>Esta verificação de conectividade não corresponde mais à rede: as entradas mudaram desde que foi executada.
 
 Deseja verificar a conectividade novamente?</translation>
     </message>
@@ -2477,7 +2477,7 @@ Deseja verificar a conectividade novamente?</translation>
         <source>These demand sectors no longer match the network: the inputs have changed since they were built.
 
 Do you want to build them again?</source>
-        <translation type="obsolete">Estes setores de consumo já não correspondem à rede: as entradas mudaram desde que foram construídos.
+        <translation type="obsolete">Estes setores de consumo não correspondem mais à rede: as entradas mudaram desde que foram construídos.
 
 Deseja construí-los novamente?</translation>
     </message>
@@ -2491,7 +2491,7 @@ Deseja construí-los novamente?</translation>
         <source>These isolated segments no longer match the network: the inputs have changed since they were computed.
 
 Do you want to compute them again?</source>
-        <translation>Estes segmentos isolados já não correspondem à rede: as entradas mudaram desde que foram calculados.
+        <translation>Estes segmentos isolados não correspondem mais à rede: as entradas mudaram desde que foram calculados.
 
 Deseja calculá-los novamente?</translation>
     </message>
@@ -2505,7 +2505,7 @@ Deseja calculá-los novamente?</translation>
         <source>These hydraulic sectors no longer match the network: the inputs have changed since they were checked.
 
 Do you want to check them again?</source>
-        <translation>Estes setores hidráulicos já não correspondem à rede: as entradas mudaram desde que foram verificados.
+        <translation>Estes setores hidráulicos não correspondem mais à rede: as entradas mudaram desde que foram verificados.
 
 Deseja verificá-los novamente?</translation>
     </message>
@@ -3397,7 +3397,7 @@ Deseja verificá-los novamente?</translation>
     <message>
         <location filename="../sections/profile_section.py" line="1530"/>
         <source>The point cannot be moved there without reusing already declared pipes or nodes.</source>
-        <translation>O ponto não pode ser movido para aí sem reutilizar tubagens ou nós já declarados.</translation>
+        <translation>O ponto não pode ser movido para aí sem reutilizar tubulações ou nós já declarados.</translation>
     </message>
     <message>
         <location filename="../sections/profile_section.py" line="1557"/>
@@ -3614,7 +3614,7 @@ Deseja também excluir os arquivos de resultados do disco?</translation>
     <message>
         <location filename="../sections/project_management_section.py" line="1228"/>
         <source>QGIS files (*.qgz *.qgs *.QGZ *.QGS)</source>
-        <translation>Ficheiros QGIS (*.qgz *.qgs *.QGZ *.QGS)</translation>
+        <translation>Arquivos QGIS (*.qgz *.qgs *.QGZ *.QGS)</translation>
     </message>
 </context>
 <context>
@@ -4373,7 +4373,7 @@ Continuar?</translation>
     <message>
         <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="341"/>
         <source>{0} valid sectors, {1} Z sectors and {2} uncontrolled sectors. Ignored meters: {3}.</source>
-        <translation>{0} setores válidos, {1} setores Z e {2} setores sem controlo. Medidores ignorados: {3}.</translation>
+        <translation>{0} setores válidos, {1} setores Z e {2} setores sem controle. Medidores ignorados: {3}.</translation>
     </message>
     <message>
         <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="253"/>
@@ -4383,7 +4383,7 @@ Continuar?</translation>
     <message>
         <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="255"/>
         <source>The network has changed and no sector is delimited by meters any more, so the saved sectors cannot be updated. Restore the meters, or delete the themes below.</source>
-        <translation>A rede mudou e já não há nenhum setor delimitado por medidores, pelo que os setores guardados não podem ser atualizados. Restabeleça os medidores ou elimine os temas abaixo.</translation>
+        <translation>A rede mudou e não há mais nenhum setor delimitado por medidores, portanto os setores salvos não podem ser atualizados. Restabeleça os medidores ou exclua os temas abaixo.</translation>
     </message>
     <message>
         <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="257"/>
@@ -4418,12 +4418,12 @@ Continuar?</translation>
     <message>
         <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="180"/>
         <source>Discarded: it is not over a pipe (or over a tank, for a level sensor).</source>
-        <translation>Descartado: não está sobre uma tubagem (ou sobre um reservatório, se for um sensor de nível).</translation>
+        <translation>Descartado: não está sobre uma tubulação (ou sobre um reservatório, se for um sensor de nível).</translation>
     </message>
     <message>
         <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="181"/>
         <source>Discarded: it is on a closed pipe.</source>
-        <translation>Descartado: está sobre uma tubagem fechada.</translation>
+        <translation>Descartado: está sobre uma tubulação fechada.</translation>
     </message>
     <message>
         <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="182"/>
@@ -4463,7 +4463,7 @@ Continuar?</translation>
     <message>
         <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="202"/>
         <source>Reservoirs and tanks</source>
-        <translation>Reservatórios e depósitos</translation>
+        <translation>Reservatórios e tanques</translation>
     </message>
     <message>
         <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="119"/>
@@ -4473,7 +4473,7 @@ Continuar?</translation>
     <message>
         <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="122"/>
         <source>Adjust the measurements of the downstream flow meters</source>
-        <translation>Ajustar as medições dos caudalímetros de saída</translation>
+        <translation>Ajustar as medições dos medidores de vazão de saída</translation>
     </message>
     <message>
         <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="123"/>
@@ -4483,12 +4483,12 @@ Continuar?</translation>
     <message>
         <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="124"/>
         <source>Ignore all the downstream flow meters</source>
-        <translation>Ignorar todos os caudalímetros a jusante</translation>
+        <translation>Ignorar todos os medidores de vazão a jusante</translation>
     </message>
     <message>
         <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="125"/>
         <source>Ignore all the upstream flow meters</source>
-        <translation>Ignorar todos os caudalímetros a montante</translation>
+        <translation>Ignorar todos os medidores de vazão a montante</translation>
     </message>
     <message>
         <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="143"/>
@@ -7646,7 +7646,7 @@ Não é possível aplicar as alterações.</translation>
     <message>
         <location filename="../ui/analysis/qgisred_profile_chart_options_dialog.py" line="76"/>
         <source>Show grid</source>
-        <translation>Mostrar grelha</translation>
+        <translation>Mostrar grade</translation>
     </message>
     <message>
         <location filename="../ui/analysis/qgisred_profile_chart_options_dialog.py" line="116"/>
@@ -7819,7 +7819,7 @@ Não é possível aplicar as alterações.</translation>
     <message>
         <location filename="../ui/analysis/qgisred_profile_dock.py" line="642"/>
         <source>Right-click an end node, choose Extend path, and keep clicking nodes to prolong it; right-click to finish.</source>
-        <translation>Clique com o botão direito em um nó de extremidade, escolha Prolongar trajeto e continue a clicar em nós para o prolongar; clique com o botão direito para terminar.</translation>
+        <translation>Clique com o botão direito em um nó de extremidade, escolha Prolongar trajeto e continue clicando em nós para prolongá-lo; clique com o botão direito para terminar.</translation>
     </message>
     <message>
         <location filename="../ui/analysis/qgisred_profile_dock.py" line="645"/>
