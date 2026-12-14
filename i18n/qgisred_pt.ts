@@ -3484,6 +3484,16 @@ Deseja verificá-los novamente?</translation>
         <source>QGISRed: Longitudinal profile</source>
         <translation>QGISRed: Perfil longitudinal</translation>
     </message>
+    <message>
+        <location filename="../sections/profile_section.py" line="1"/>
+        <source>There are no field data for the plotted profiles.</source>
+        <translation>Não há dados de campo para os perfis representados.</translation>
+    </message>
+    <message>
+        <location filename="../sections/profile_section.py" line="1"/>
+        <source>The dated field data are ignored because the model has no dated simulation period.</source>
+        <translation>Os dados de campo datados são ignorados porque o modelo não tem um período de simulação datado.</translation>
+    </message>
 </context>
 <context>
     <name>ProjectManagementSection</name>
@@ -8091,6 +8101,11 @@ Não é possível aplicar as alterações.</translation>
         <source>None</source>
         <translation>Nenhuma</translation>
     </message>
+    <message>
+        <location filename="../ui/analysis/qgisred_profile_dock.py" line="1"/>
+        <source>Show field data over the profiles</source>
+        <translation>Mostrar os dados de campo sobre os perfis</translation>
+    </message>
 </context>
 <context>
     <name>QGISRedProjectIO</name>
@@ -11751,6 +11766,19 @@ Não é possível aplicar as alterações.</translation>
         <location filename="../ui/analysis/results_distribution_renderer.py" line="429"/>
         <source>Cumulative</source>
         <translation>Acumulada</translation>
+    </message>
+</context>
+<context>
+    <name>ProfilePlotWidget</name>
+    <message>
+        <location filename="../ui/analysis/qgisred_profile_plot.py" line="1"/>
+        <source>Measured values</source>
+        <translation>Valores medidos</translation>
+    </message>
+    <message>
+        <location filename="../ui/analysis/qgisred_profile_plot.py" line="1"/>
+        <source>measured</source>
+        <translation>medido</translation>
     </message>
 </context>
 </TS>

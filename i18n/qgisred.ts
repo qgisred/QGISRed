@@ -3443,6 +3443,16 @@ Do you want to check them again?</source>
         <source>Pressure</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <location filename="../sections/profile_section.py" line="1"/>
+        <source>There are no field data for the plotted profiles.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sections/profile_section.py" line="1"/>
+        <source>The dated field data are ignored because the model has no dated simulation period.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>ProjectManagementSection</name>
@@ -7978,6 +7988,11 @@ Cannot apply changes.</source>
         <source>Quality</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <location filename="../ui/analysis/qgisred_profile_dock.py" line="1"/>
+        <source>Show field data over the profiles</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>QGISRedProjectIO</name>
@@ -11627,6 +11642,19 @@ Cannot apply changes.</source>
         <location filename="../ui/analysis/results_distribution_renderer.py" line="429"/>
         <source>Cumulative</source>
         <translation type="unfinished">Cumulative</translation>
+    </message>
+</context>
+<context>
+    <name>ProfilePlotWidget</name>
+    <message>
+        <location filename="../ui/analysis/qgisred_profile_plot.py" line="1"/>
+        <source>Measured values</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/analysis/qgisred_profile_plot.py" line="1"/>
+        <source>measured</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 </TS>

@@ -59,6 +59,7 @@ class QGISRedProfileDock(QGISRedDockActivationMixin, QDockWidget):
     secondaryVariableChanged = pyqtSignal(str)
     symbolsToggled = pyqtSignal(bool)
     envelopeModeChanged = pyqtSignal(str)
+    fieldDataToggled = pyqtSignal(bool)
     exportConfigRequested = pyqtSignal(str)
     importConfigRequested = pyqtSignal(str)
     newPanelRequested = pyqtSignal()
@@ -183,6 +184,12 @@ class QGISRedProfileDock(QGISRedDockActivationMixin, QDockWidget):
         self._envelopeActions["off"].setChecked(True)
         self.btnEnvelope.setMenu(envelope_menu)
         toolbar.addWidget(self.btnEnvelope)
+
+        self.btnFieldData = self._makeIconButton(toolbar_widget, ":/images/iconTsFieldData.svg",
+                                                 self.tr("Show field data over the profiles"), checkable=True)
+        self.btnFieldData.setEnabled(False)
+        self.btnFieldData.toggled.connect(self.fieldDataToggled)
+        toolbar.addWidget(self.btnFieldData)
 
         self.btnChartOptions = self._makeIconButton(toolbar_widget, ":/images/iconTsAxes.svg",
                                                     self.tr("Chart options"))
@@ -435,6 +442,14 @@ class QGISRedProfileDock(QGISRedDockActivationMixin, QDockWidget):
 
     def setStableRanges(self, left_points, right_points):
         self.plot.setStableRanges(left_points, right_points)
+
+    def setFieldDataAvailable(self, available):
+        self.btnFieldData.setEnabled(bool(available))
+        if not available and self.btnFieldData.isChecked():
+            self.btnFieldData.setChecked(False)
+
+    def fieldDataRequested(self):
+        return self.btnFieldData.isEnabled() and self.btnFieldData.isChecked()
 
     def clearPlot(self):
         self.plot.clear()

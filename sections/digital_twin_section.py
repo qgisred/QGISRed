@@ -229,6 +229,7 @@ class DigitalTwinSection:
 
         self.processCsharpResult(resMessage, "")
         self.refreshTimeSeriesFieldData()
+        self.refreshProfileFieldData()
 
     def runSetPipeStatus(self):
         if not self.checkDependencies():

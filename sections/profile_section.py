@@ -4,7 +4,13 @@
 import os
 from contextlib import suppress
 
+from qgis.core import QgsMessageLog
+
+from ..compat import QGIS_WARNING
+from ..tools.qgisred_dependencies import QGISRedDependencies as GISRed
 from ..tools.utils.qgisred_field_utils import QGISRedFieldUtils
+from ..ui.analysis import profile_field_data
+from ..ui.analysis import timeseries_field_data as field_data
 from ..tools.utils.qgisred_network_graph import build_adjacency_from_meta
 from ..tools.utils.qgisred_profile_path import (
     ProfilePathError,
@@ -135,6 +141,7 @@ class ProfileSection:
             dock.raise_()
             dock.setEditMode(True)
             self._drawProfileHighlight()
+            self._refreshProfileFieldDataAvailability()
         self._setProfileButtonChecked(True)
 
     def newProfilePanel(self):
@@ -191,6 +198,7 @@ class ProfileSection:
         dock.raise_()
         dock.setEditMode(True)
         self._setProfileButtonChecked(True)
+        self._refreshProfileFieldDataAvailability()
 
     def _wireProfileDock(self, dock):
         dock.editModeToggled.connect(lambda on, d=dock: self._onProfileEditToggled(d, on))
@@ -199,6 +207,7 @@ class ProfileSection:
         dock.secondaryVariableChanged.connect(lambda key, d=dock: self._onProfileVariableChanged(d, key))
         dock.symbolsToggled.connect(lambda checked, d=dock: self._onProfileSymbolsToggled(d, checked))
         dock.envelopeModeChanged.connect(lambda mode, d=dock: self._onProfileEnvelopeModeChanged(d, mode))
+        dock.fieldDataToggled.connect(lambda checked, d=dock: self._onProfileFieldDataToggled(d, checked))
         dock.exportConfigRequested.connect(lambda path, d=dock: self._onProfileExportConfig(d, path))
         dock.importConfigRequested.connect(lambda path, d=dock: self._onProfileImportConfig(d, path))
         dock.newPanelRequested.connect(self.newProfilePanel)
@@ -602,6 +611,57 @@ class ProfileSection:
         self._activateProfile(dock)
         self._profileEnvelopeMode = mode or "off"
         self._redrawProfile()
+
+    def _profileDocks(self):
+        return [state.dock for state in (getattr(self, "_profiles", None) or []) if state.dock is not None]
+
+    def _refreshProfileFieldDataAvailability(self):
+        docks = self._profileDocks()
+        if not docks:
+            return
+        available = False
+        with suppress(Exception):
+            available = field_data.has_stored_data(self.featuredValuesSignals(reload=True))
+        for dock in docks:
+            with suppress(Exception):
+                dock.setFieldDataAvailable(available)
+
+    def refreshProfileFieldData(self):
+        self._refreshProfileFieldDataAvailability()
+        if any(dock.fieldDataRequested() for dock in self._profileDocks()):
+            self._onProfileTimeChanged()
+
+    def _onProfileFieldDataToggled(self, dock, checked):
+        self._activateProfile(dock)
+        dock._fieldDataUndated = False
+        dock._fieldDataShown = 0
+        self._redrawProfile()
+        if checked and dock.plot._series and not dock._fieldDataShown and not dock._fieldDataUndated:
+            self.pushMessage(self.tr("There are no field data for the plotted profiles."), level=0, duration=5)
+
+    def _attachProfileFieldData(self, dock, series):
+        shown = 0
+        undated = False
+        if dock.fieldDataRequested():
+            measured = profile_field_data.measured_elements(self.featuredValuesSignals())
+            requests = profile_field_data.build_requests(series, measured, self._profileVariableUnit)
+            if requests:
+                elapsed = float(self._profileCurrentTimeSeconds())
+                step = float(self.fieldDataCalculationStep(elapsed))
+                try:
+                    answer = GISRed.GetFieldDataElementValues(
+                        self.ProjectDirectory, self.NetworkName, requests, repr(elapsed), repr(step))
+                except Exception as exc:
+                    answer = str(exc)
+                if not answer.startswith(profile_field_data.OK):
+                    QgsMessageLog.logMessage("Field data profiles: {}".format(answer), "QGISRed", QGIS_WARNING)
+                values, undated = profile_field_data.parse_values(answer)
+                shown = profile_field_data.attach(series, values)
+        if undated and not getattr(dock, "_fieldDataUndated", False):
+            self.pushMessage(
+                self.tr("The dated field data are ignored because the model has no dated simulation period."), level=1, duration=8)
+        dock._fieldDataUndated = undated
+        dock._fieldDataShown = shown
 
     def _profileStats(self):
         cache = getattr(self, "_profileStatCache", None)
@@ -1744,6 +1804,7 @@ class ProfileSection:
                 "color": self._profileVariableColor(key),
                 "fill": key == "Elevation",
                 "symbols_mode": "full",
+                "variable": key,
             })
             if key == "Head":
                 elevation_samples = sample_node_variable(
@@ -1781,6 +1842,7 @@ class ProfileSection:
                     "node_ids": node_id_strs,
                     "color": self._profileVariableColor(secondary_key),
                     "y_axis": "right",
+                    "variable": secondary_key,
                     "fill": False,
                     "deletable": True,
                     "symbols_mode": "arrows",
@@ -1794,6 +1856,8 @@ class ProfileSection:
             s["path_label"] = self.tr("Main path")
         with suppress(Exception):
             self._appendProfileBranchSeries(series, key)
+        with suppress(Exception):
+            self._attachProfileFieldData(dock, series)
         time_text = self._profileTimeText()
         if time_text:
             title = self.tr("Longitudinal profiles at {0}").format(time_text)
@@ -1981,6 +2045,7 @@ class ProfileSection:
                 "path_key": branch_key,
                 "path_label": branch_label,
                 "symbols_mode": "full",
+                "variable": key,
             })
             if key == "Head":
                 elev_samples = sample_node_variable(

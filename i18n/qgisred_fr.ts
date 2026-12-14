@@ -3484,6 +3484,16 @@ Voulez-vous les vérifier à nouveau ?</translation>
         <source>QGISRed: Longitudinal profile</source>
         <translation>QGISRed : Profil en long</translation>
     </message>
+    <message>
+        <location filename="../sections/profile_section.py" line="1"/>
+        <source>There are no field data for the plotted profiles.</source>
+        <translation>Il n&apos;y a pas de données de terrain pour les profils tracés.</translation>
+    </message>
+    <message>
+        <location filename="../sections/profile_section.py" line="1"/>
+        <source>The dated field data are ignored because the model has no dated simulation period.</source>
+        <translation>Les données de terrain datées sont ignorées car le modèle n&apos;a pas de période de simulation datée.</translation>
+    </message>
 </context>
 <context>
     <name>ProjectManagementSection</name>
@@ -8091,6 +8101,11 @@ Impossible d'appliquer les modifications.</translation>
         <source>None</source>
         <translation>Aucune</translation>
     </message>
+    <message>
+        <location filename="../ui/analysis/qgisred_profile_dock.py" line="1"/>
+        <source>Show field data over the profiles</source>
+        <translation>Afficher les données de terrain sur les profils</translation>
+    </message>
 </context>
 <context>
     <name>QGISRedProjectIO</name>
@@ -11751,6 +11766,19 @@ Impossible d'appliquer les modifications.</translation>
         <location filename="../ui/analysis/results_distribution_renderer.py" line="429"/>
         <source>Cumulative</source>
         <translation>Cumulée</translation>
+    </message>
+</context>
+<context>
+    <name>ProfilePlotWidget</name>
+    <message>
+        <location filename="../ui/analysis/qgisred_profile_plot.py" line="1"/>
+        <source>Measured values</source>
+        <translation>Valeurs mesurées</translation>
+    </message>
+    <message>
+        <location filename="../ui/analysis/qgisred_profile_plot.py" line="1"/>
+        <source>measured</source>
+        <translation>mesuré</translation>
     </message>
 </context>
 </TS>

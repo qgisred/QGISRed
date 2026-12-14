@@ -23,6 +23,11 @@ from ...tools.utils.qgisred_profile_plot_utils import (
     series_path_keys,
 )
 from .profile_chart_settings import ProfileAxisSettings, ProfileGeneralSettings
+from .timeseries_axis_settings import TimeSeriesGeneralSettings
+from .timeseries_plot_renderer import TimeSeriesPlotRenderer
+from . import timeseries_field_data as field_data
+
+_FIELD_ROW = object()
 
 _LINE_STYLES = {
     "solid": Qt.PenStyle.SolidLine,
@@ -102,6 +107,8 @@ class ProfilePlotWidget(QWidget):
         self._axis_cfg_y_right = ProfileAxisSettings()
         self._general_cfg = ProfileGeneralSettings()
         self._curve_overrides = {}
+        self._field_cfg = TimeSeriesGeneralSettings()
+        self._marker_renderer = TimeSeriesPlotRenderer()
 
     def sizeHint(self):
         return QSize(640, 320)
@@ -207,6 +214,7 @@ class ProfilePlotWidget(QWidget):
                 "fill": bool(s.get("fill", True)),
                 "deletable": bool(s.get("deletable", False)),
                 "symbols_mode": s.get("symbols_mode"),
+                "field_points": [(float(d), float(v)) for d, v in s.get("field_points") or [] if v is not None],
                 "width": base_width,
                 "line_style": "solid",
                 "show_markers": True,
@@ -310,7 +318,7 @@ class ProfilePlotWidget(QWidget):
         for s in self._series:
             if s.get("y_axis", "left") != which:
                 continue
-            for d, v in s["points"]:
+            for d, v in s["points"] + s.get("field_points", []):
                 if v is not None and x0 - 1e-9 <= d <= x1 + 1e-9:
                     values.append(v)
         stable = self._stable.get(which)
@@ -533,6 +541,9 @@ class ProfilePlotWidget(QWidget):
             for s in self._series:
                 self._drawValueLabels(painter, s, px, py_of(s), plot)
         self._drawCursor(painter, plot, px, py_of)
+        for s in self._series:
+            for d, v in s.get("field_points", []):
+                self._drawFieldMarker(painter, QPointF(px(d), py_of(s)(v)), self._fieldMarkerSize(), s["color"])
         painter.restore()
 
         self._drawTitleAndAxisLabels(painter, full, plot)
@@ -540,6 +551,54 @@ class ProfilePlotWidget(QWidget):
             self._drawLegend(painter, plot)
         self._drawZoomRect(painter, plot)
         painter.end()
+
+    def _hasFieldData(self):
+        return any(s.get("field_points") for s in self._series)
+
+    def _fieldMarkerSize(self):
+        return max(2.0, min(float(self._field_cfg.field_marker_size or 7), 24.0))
+
+    def _drawFieldMarker(self, painter, point, size, curve_color):
+        outline, fill = field_data.marker_colors(curve_color, self._field_cfg)
+        self._marker_renderer._draw_point_marker(
+            painter, point, size, self._field_cfg.field_marker_symbol or "square", outline, fill=fill)
+
+    def _fieldMarkerPixels(self):
+        if self._last_px is None or self._last_py_of is None:
+            return []
+        return [QPointF(self._last_px(d), self._last_py_of(s)(v))
+                for s in self._series for d, v in s.get("field_points", [])]
+
+    def _readoutOrigin(self, plot, line_x, width, height):
+        def clamp(x):
+            return max(plot.left() + 2, min(x, plot.right() - width - 2))
+
+        right = line_x + 12
+        left = line_x - 12 - width
+        if right + width > plot.right():
+            right, left = left, right
+        top = plot.top() + 6
+        bottom = max(top, plot.bottom() - 6 - height)
+        candidates = [(clamp(x), y) for y in (top, bottom) for x in (right, left)]
+        margin = self._fieldMarkerSize() / 2.0 + 3.0
+        markers = self._fieldMarkerPixels()
+        for bx, by in candidates:
+            box = QRectF(bx, by, width, height).adjusted(-margin, -margin, margin, margin)
+            if not any(box.contains(point) for point in markers):
+                return bx, by
+        return candidates[0]
+
+    def _measuredRows(self, active, snap_x):
+        rows = {}
+        position = 0
+        for s in active:
+            if nearest_visible_point(s["points"], snap_x) is None:
+                continue
+            for d, v in s.get("field_points", []):
+                if abs(d - snap_x) <= 1e-6:
+                    rows[position] = v
+            position += 1
+        return rows
 
     def _dataArea(self, plot):
         left, top, right, bottom = profile_data_area(plot.left(), plot.top(), plot.right(), plot.bottom())
@@ -906,6 +965,10 @@ class ProfilePlotWidget(QWidget):
                 fill = QColor(base)
                 fill.setAlpha(120)
                 entries.append({"label": env["band_label"], "kind": "band", "color": fill})
+        if self._hasFieldData():
+            fixed = QColor(self._field_cfg.field_marker_color_hex or "")
+            entries.append({"label": self.tr("Measured values"), "kind": "marker",
+                            "color": fixed if fixed.isValid() else QColor(field_data.NEUTRAL_COLOR)})
         return entries
 
     def _drawLegend(self, painter, plot):
@@ -947,6 +1010,8 @@ class ProfilePlotWidget(QWidget):
                 painter.setPen(Qt.PenStyle.NoPen)
                 painter.setBrush(QBrush(e["color"]))
                 painter.drawRect(QRectF(x, cy - 4, box, 8))
+            elif e["kind"] == "marker":
+                self._drawFieldMarker(painter, QPointF(x + box / 2.0, cy), min(float(box), 12.0) - 3, e["color"])
             else:
                 style = Qt.PenStyle.DashLine if e.get("dashed") else Qt.PenStyle.SolidLine
                 painter.setPen(QPen(e["color"], e["width"], style))
@@ -1020,14 +1085,14 @@ class ProfilePlotWidget(QWidget):
             painter.setBrush(QBrush(s["color"]))
             painter.drawEllipse(QPointF(px(d), py_of(s)(v)), 4.5, 4.5)
 
-        self._drawReadout(painter, plot, line_x, snapshot)
+        self._drawReadout(painter, plot, line_x, snapshot, self._measuredRows(active, snap_x))
 
     def _readoutTitle(self, snapshot):
         if len(series_path_keys(self._series)) < 2:
             return ""
         return snapshot.get("path_label") or ""
 
-    def _drawReadout(self, painter, plot, line_x, snapshot):
+    def _drawReadout(self, painter, plot, line_x, snapshot, measured=None):
         painter.setFont(QFont("Arial", 8))
         fm = QFontMetrics(painter.font())
         title = self._readoutTitle(snapshot)
@@ -1040,20 +1105,19 @@ class ProfilePlotWidget(QWidget):
             rows.append((None, "ID: {}".format(truncate_id(node_id))))
         rows.append((None, "{}: {}".format(self._x_label or "Distance",
                                            format_profile_value(snapshot["distance"]))))
-        for entry in snapshot["entries"]:
+        for position, entry in enumerate(snapshot["entries"]):
             rows.append((entry["color"], "{}: {}".format(entry["label"], format_profile_value(entry["value"]))))
+            if measured and position in measured:
+                rows.append((_FIELD_ROW, "{} ({}): {}".format(
+                    entry["label"], self.tr("measured"), format_profile_value(measured[position])), entry["color"]))
 
-        text_width = max(fm.horizontalAdvance(text) for _color, text in rows)
+        text_width = max(fm.horizontalAdvance(row[1]) for row in rows)
         if title:
             text_width = max(text_width, QFontMetrics(title_font).horizontalAdvance(title))
         width = text_width + 26
         height = len(rows) * 15 + 8 + title_h
 
-        bx = line_x + 12
-        if bx + width > plot.right():
-            bx = line_x - 12 - width
-        bx = max(plot.left() + 2, min(bx, plot.right() - width - 2))
-        by = plot.top() + 6
+        bx, by = self._readoutOrigin(plot, line_x, width, height)
 
         painter.setPen(QPen(QColor(180, 190, 200)))
         painter.setBrush(QBrush(QColor(255, 255, 255, 235)))
@@ -1067,8 +1131,12 @@ class ProfilePlotWidget(QWidget):
                              Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter, title)
             painter.setFont(QFont("Arial", 8))
             ty += title_h
-        for color, text in rows:
-            if color is not None:
+        for row in rows:
+            color, text = row[0], row[1]
+            if color is _FIELD_ROW:
+                self._drawFieldMarker(painter, QPointF(bx + 10.5, ty + 7.5), 8.0, row[2])
+                text_x = bx + 20
+            elif color is not None:
                 painter.setPen(Qt.PenStyle.NoPen)
                 painter.setBrush(QBrush(color))
                 painter.drawRect(QRectF(bx + 6, ty + 3, 9, 9))
