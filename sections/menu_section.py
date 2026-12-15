@@ -1132,6 +1132,19 @@ class MenuSection:
         self.dtToolbar.addSeparator()
 
         action = self._make_action(
+            ":/images/iconIncorporateConnectionsToModel.svg",
+            self.tr("Convert service connections into pipes/nodes"),
+            self.runAddConnections,
+            parent=self.iface.mainWindow(),
+        )
+        self.add_to_group(action, self.dtMenu, self.dtToolbar)
+        self.add_to_dropdown(action, dtDropButton)
+
+        dtDropButton.menu().addSeparator()
+        self.dtMenu.addSeparator()
+        self.dtToolbar.addSeparator()
+
+        action = self._make_action(
             ":/images/iconLoadMeterReadings.svg",
             self.tr("Load readings..."),
             self.runLoadReadings,
@@ -1153,19 +1166,6 @@ class MenuSection:
             ":/images/iconSetPipeStatusFromValves.svg",
             self.tr("Set pipe's initial status from isolation valves"),
             self.runSetPipeStatus,
-            parent=self.iface.mainWindow(),
-        )
-        self.add_to_group(action, self.dtMenu, self.dtToolbar)
-        self.add_to_dropdown(action, dtDropButton)
-
-        dtDropButton.menu().addSeparator()
-        self.dtMenu.addSeparator()
-        self.dtToolbar.addSeparator()
-
-        action = self._make_action(
-            ":/images/iconIncorporateConnectionsToModel.svg",
-            self.tr("Convert service connections into pipes/nodes"),
-            self.runAddConnections,
             parent=self.iface.mainWindow(),
         )
         self.add_to_group(action, self.dtMenu, self.dtToolbar)
