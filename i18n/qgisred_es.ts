@@ -859,17 +859,17 @@
 <context>
     <name>DigitalTwinSection</name>
     <message>
-        <location filename="../sections/digital_twin_section.py" line="244"/>
+        <location filename="../sections/digital_twin_section.py" line="245"/>
         <source>The isolation valves SHP file does not exist</source>
         <translation>El archivo SHP de válvulas de seccionamiento no existe</translation>
     </message>
     <message>
-        <location filename="../sections/digital_twin_section.py" line="268"/>
+        <location filename="../sections/digital_twin_section.py" line="269"/>
         <source>The service connections SHP file does not exist</source>
         <translation>El archivo SHP de acometidas no existe</translation>
     </message>
     <message>
-        <location filename="../sections/digital_twin_section.py" line="255"/>
+        <location filename="../sections/digital_twin_section.py" line="256"/>
         <source>The isolation valves do not change the initial status of any pipe</source>
         <translation>Las válvulas de seccionamiento no modifican el estado inicial de ninguna tubería</translation>
     </message>
@@ -1135,42 +1135,42 @@
         <translation>Ejecute el modelo antes de declarar valores destacados.</translation>
     </message>
     <message>
-        <location filename="../sections/featured_values_section.py" line="277"/>
+        <location filename="../sections/featured_values_section.py" line="300"/>
         <source>links</source>
         <translation>líneas</translation>
     </message>
     <message>
-        <location filename="../sections/featured_values_section.py" line="403"/>
+        <location filename="../sections/featured_values_section.py" line="426"/>
         <source>Featured values</source>
         <translation>Valores destacados</translation>
     </message>
     <message>
-        <location filename="../sections/featured_values_section.py" line="463"/>
+        <location filename="../sections/featured_values_section.py" line="486"/>
         <source>Simulated</source>
         <translation>Simulado</translation>
     </message>
     <message>
-        <location filename="../sections/featured_values_section.py" line="463"/>
+        <location filename="../sections/featured_values_section.py" line="486"/>
         <source>Measured</source>
         <translation>Medido</translation>
     </message>
     <message>
-        <location filename="../sections/featured_values_section.py" line="483"/>
+        <location filename="../sections/featured_values_section.py" line="506"/>
         <source>The featured values could not be saved: %1</source>
         <translation>No se han podido guardar los valores destacados: %1</translation>
     </message>
     <message>
-        <location filename="../sections/featured_values_section.py" line="578"/>
+        <location filename="../sections/featured_values_section.py" line="601"/>
         <source>No network element found at this location.</source>
         <translation>No se ha encontrado ningún elemento de la red en esta ubicación.</translation>
     </message>
     <message>
-        <location filename="../sections/featured_values_section.py" line="613"/>
+        <location filename="../sections/featured_values_section.py" line="636"/>
         <source>The selected featured values have no position on the map.</source>
         <translation>Los valores destacados seleccionados no tienen posición en el mapa.</translation>
     </message>
     <message>
-        <location filename="../sections/featured_values_section.py" line="622"/>
+        <location filename="../sections/featured_values_section.py" line="645"/>
         <source>Bookmark &apos;%1&apos; created.</source>
         <translation>Marcador '%1' creado.</translation>
     </message>
@@ -2463,20 +2463,6 @@ Do you want to check connectivity again?</source>
 ¿Desea volver a comprobar la conectividad?</translation>
     </message>
     <message>
-        <location filename="../sections/layer_management_section.py" line="833"/>
-        <source>Outdated demand sectors</source>
-        <translation type="obsolete">Sectores de demanda obsoletos</translation>
-    </message>
-    <message>
-        <location filename="../sections/layer_management_section.py" line="833"/>
-        <source>These demand sectors no longer match the network: the inputs have changed since they were built.
-
-Do you want to build them again?</source>
-        <translation type="obsolete">Estos sectores de demanda ya no corresponden a la red: los datos de entrada han cambiado desde que se construyeron.
-
-¿Desea volver a construirlos?</translation>
-    </message>
-    <message>
         <location filename="../sections/layer_management_section.py" line="852"/>
         <source>Outdated isolated segments</source>
         <translation>Polígonos de corte obsoletos</translation>
@@ -2508,87 +2494,87 @@ Do you want to check them again?</source>
 <context>
     <name>LifecycleSection</name>
     <message>
-        <location filename="../sections/lifecycle_section.py" line="275"/>
+        <location filename="../sections/lifecycle_section.py" line="277"/>
         <source>Loaded sucssesfully</source>
         <translation>Cargado exitósamente</translation>
     </message>
     <message>
-        <location filename="../sections/lifecycle_section.py" line="761"/>
+        <location filename="../sections/lifecycle_section.py" line="767"/>
         <source>QGISRed dependencies</source>
         <translation>Dependencias de QGISRed</translation>
     </message>
     <message>
-        <location filename="../sections/lifecycle_section.py" line="85"/>
+        <location filename="../sections/lifecycle_section.py" line="87"/>
         <source>Click to change it</source>
         <translation>Pincha para cambiar</translation>
     </message>
     <message>
-        <location filename="../sections/lifecycle_section.py" line="864"/>
+        <location filename="../sections/lifecycle_section.py" line="888"/>
         <source>QGISRed news</source>
         <translation>Noticias QGISRed</translation>
     </message>
     <message>
-        <location filename="../sections/lifecycle_section.py" line="761"/>
+        <location filename="../sections/lifecycle_section.py" line="767"/>
         <source>The installation of the QGISRed dependencies failed. Please try again, and if the problem persists, report the issue in GitHub.</source>
         <translation>La instalación de las dependencias de QGISRed ha fallado. Por favor, inténtalo de nuevo y, si el problema persiste, reporta un issue en GitHub.</translation>
     </message>
     <message>
-        <location filename="../sections/lifecycle_section.py" line="742"/>
+        <location filename="../sections/lifecycle_section.py" line="751"/>
         <source>The QGISRed dependencies could not be downloaded. Please try again later, and if the problem persists, report the issue in GitHub.</source>
         <translation>No se han podido descargar las dependencias de QGISRed. Por favor, inténtalo de nuevo más tarde y, si el problema persiste, reporta un issue en GitHub.</translation>
     </message>
     <message>
-        <location filename="../sections/lifecycle_section.py" line="742"/>
+        <location filename="../sections/lifecycle_section.py" line="748"/>
         <source>The QGISRed dependencies (v{}) are not available yet for this operating system (HTTP 404). Please check for a newer QGISRed version, and if the problem persists, report the issue in GitHub.</source>
         <translation>Las dependencias de QGISRed (v{}) aún no están disponibles para este sistema operativo (HTTP 404). Comprueba si hay una versión más reciente de QGISRed y, si el problema persiste, reporta un issue en GitHub.</translation>
     </message>
     <message>
-        <location filename="../sections/lifecycle_section.py" line="685"/>
+        <location filename="../sections/lifecycle_section.py" line="689"/>
         <source>QGISRed plugin requires some dependencies (v{}). Do you want to install them now?</source>
         <translation>El complemento QGISRed requiere algunas dependencias (v{}). ¿Desea instalarlas ahora?</translation>
     </message>
     <message>
-        <location filename="../sections/lifecycle_section.py" line="819"/>
+        <location filename="../sections/lifecycle_section.py" line="843"/>
         <source>Checking for QGISRed news…</source>
         <translation>Comprobando las noticias de QGISRed…</translation>
     </message>
     <message>
-        <location filename="../sections/lifecycle_section.py" line="837"/>
+        <location filename="../sections/lifecycle_section.py" line="861"/>
         <source>QGISRed news are not available: the server could not be reached.</source>
         <translation>Las noticias de QGISRed no están disponibles: no se ha podido conectar con el servidor.</translation>
     </message>
     <message>
-        <location filename="../sections/lifecycle_section.py" line="846"/>
+        <location filename="../sections/lifecycle_section.py" line="870"/>
         <source>There are no QGISRed news to show.</source>
         <translation>No hay noticias de QGISRed que mostrar.</translation>
     </message>
     <message>
-        <location filename="../sections/lifecycle_section.py" line="664"/>
+        <location filename="../sections/lifecycle_section.py" line="668"/>
         <source>Do you also want to remove the QGISRed dependencies?</source>
         <translation>¿Desea eliminar también las dependencias de QGISRed?</translation>
     </message>
     <message>
-        <location filename="../sections/lifecycle_section.py" line="627"/>
+        <location filename="../sections/lifecycle_section.py" line="629"/>
         <source>Removing previous dependencies…</source>
         <translation>Eliminando las dependencias anteriores…</translation>
     </message>
     <message>
-        <location filename="../sections/lifecycle_section.py" line="632"/>
+        <location filename="../sections/lifecycle_section.py" line="634"/>
         <source>Extracting files…</source>
         <translation>Extrayendo archivos…</translation>
     </message>
     <message>
-        <location filename="../sections/lifecycle_section.py" line="642"/>
+        <location filename="../sections/lifecycle_section.py" line="644"/>
         <source>Finishing up…</source>
         <translation>Finalizando…</translation>
     </message>
     <message>
-        <location filename="../sections/lifecycle_section.py" line="708"/>
+        <location filename="../sections/lifecycle_section.py" line="712"/>
         <source>Downloading dependencies…</source>
         <translation>Descargando dependencias…</translation>
     </message>
     <message>
-        <location filename="../sections/lifecycle_section.py" line="673"/>
+        <location filename="../sections/lifecycle_section.py" line="677"/>
         <source>QGISRed is not available for Linux ARM64 yet. If you need it, please let us know in GitHub.</source>
         <translation>QGISRed todavía no está disponible para Linux ARM64. Si lo necesitas, háznoslo saber en GitHub.</translation>
     </message>
@@ -2596,12 +2582,12 @@ Do you want to check them again?</source>
 <context>
     <name>MenuSection</name>
     <message>
-        <location filename="../sections/menu_section.py" line="910"/>
+        <location filename="../sections/menu_section.py" line="911"/>
         <source>Featured values...</source>
         <translation>Valores destacados...</translation>
     </message>
     <message>
-        <location filename="../sections/menu_section.py" line="890"/>
+        <location filename="../sections/menu_section.py" line="891"/>
         <source>Upstream/downstream...</source>
         <translation>Aguas arriba/abajo...</translation>
     </message>
@@ -2861,152 +2847,142 @@ Do you want to check them again?</source>
         <translation>Interpolar cotas desde archivos .asc</translation>
     </message>
     <message>
-        <location filename="../sections/menu_section.py" line="1177"/>
+        <location filename="../sections/menu_section.py" line="1178"/>
         <source>Obtain demand sectors</source>
         <translation>Obtener sectores de demanda</translation>
     </message>
     <message>
-        <location filename="../sections/menu_section.py" line="813"/>
+        <location filename="../sections/menu_section.py" line="814"/>
         <source>Analysis</source>
         <translation>Análisis</translation>
     </message>
     <message>
-        <location filename="../sections/menu_section.py" line="808"/>
+        <location filename="../sections/menu_section.py" line="809"/>
         <source>QGISRed Analysis</source>
         <translation>Análisis de QGISRed</translation>
     </message>
     <message>
-        <location filename="../sections/menu_section.py" line="826"/>
+        <location filename="../sections/menu_section.py" line="827"/>
         <source>Run model</source>
         <translation>Ejecutar modelo</translation>
     </message>
     <message>
-        <location filename="../sections/menu_section.py" line="837"/>
+        <location filename="../sections/menu_section.py" line="838"/>
         <source>Results browser</source>
         <translation>Explorador de resultados</translation>
     </message>
     <message>
-        <location filename="../sections/menu_section.py" line="847"/>
+        <location filename="../sections/menu_section.py" line="848"/>
         <source>Status report</source>
         <translation>Informe de estado</translation>
     </message>
     <message>
-        <location filename="../sections/menu_section.py" line="857"/>
+        <location filename="../sections/menu_section.py" line="858"/>
         <source>Analysis options...</source>
         <translation>Opciones de análisis...</translation>
     </message>
     <message>
-        <location filename="../sections/menu_section.py" line="951"/>
+        <location filename="../sections/menu_section.py" line="952"/>
         <source>Digital twin</source>
         <translation>Gemelo digital</translation>
     </message>
     <message>
-        <location filename="../sections/menu_section.py" line="946"/>
+        <location filename="../sections/menu_section.py" line="947"/>
         <source>QGISRed Digital Twin</source>
         <translation>Gemelo digital de QGISRed</translation>
     </message>
     <message>
-        <location filename="../sections/menu_section.py" line="962"/>
+        <location filename="../sections/menu_section.py" line="963"/>
         <source>Add service connection</source>
         <translation>Añadir acometida</translation>
     </message>
     <message>
-        <location filename="../sections/menu_section.py" line="972"/>
+        <location filename="../sections/menu_section.py" line="973"/>
         <source>Add isolation valve</source>
         <translation>Añadir válvula de seccionamiento</translation>
     </message>
     <message>
-        <location filename="../sections/menu_section.py" line="993"/>
+        <location filename="../sections/menu_section.py" line="994"/>
         <source>Add meter</source>
         <translation>Añadir medidor</translation>
     </message>
     <message>
-        <location filename="../sections/menu_section.py" line="1002"/>
+        <location filename="../sections/menu_section.py" line="1003"/>
         <source>Add automatic meter</source>
         <translation>Añadir medidor automático</translation>
     </message>
     <message>
-        <location filename="../sections/menu_section.py" line="1013"/>
+        <location filename="../sections/menu_section.py" line="1014"/>
         <source>Add manometer</source>
         <translation>Añadir manómetro</translation>
     </message>
     <message>
-        <location filename="../sections/menu_section.py" line="1023"/>
+        <location filename="../sections/menu_section.py" line="1024"/>
         <source>Add flowmeter</source>
         <translation>Añadir caudalímetro</translation>
     </message>
     <message>
-        <location filename="../sections/menu_section.py" line="1033"/>
+        <location filename="../sections/menu_section.py" line="1034"/>
         <source>Add countermeter</source>
         <translation>Añadir contador</translation>
     </message>
     <message>
-        <location filename="../sections/menu_section.py" line="1043"/>
+        <location filename="../sections/menu_section.py" line="1044"/>
         <source>Add level sensor</source>
         <translation>Añadir sensor de nivel</translation>
     </message>
     <message>
-        <location filename="../sections/menu_section.py" line="1053"/>
+        <location filename="../sections/menu_section.py" line="1054"/>
         <source>Add differential manometer</source>
         <translation>Añadir manómetro diferencial</translation>
     </message>
     <message>
-        <location filename="../sections/menu_section.py" line="1063"/>
+        <location filename="../sections/menu_section.py" line="1064"/>
         <source>Add quality sensor</source>
         <translation>Añadir sensor de calidad</translation>
     </message>
     <message>
-        <location filename="../sections/menu_section.py" line="1073"/>
+        <location filename="../sections/menu_section.py" line="1074"/>
         <source>Add energy sensor</source>
         <translation>Añadir sensor de energía</translation>
     </message>
     <message>
-        <location filename="../sections/menu_section.py" line="1083"/>
+        <location filename="../sections/menu_section.py" line="1084"/>
         <source>Add status sensor</source>
         <translation>Añadir sensor de estado</translation>
     </message>
     <message>
-        <location filename="../sections/menu_section.py" line="1093"/>
+        <location filename="../sections/menu_section.py" line="1094"/>
         <source>Add valve opening</source>
         <translation>Añadir abridor de válvula</translation>
     </message>
     <message>
-        <location filename="../sections/menu_section.py" line="1103"/>
+        <location filename="../sections/menu_section.py" line="1104"/>
         <source>Add tachometer</source>
         <translation>Añadir tacómetro</translation>
     </message>
     <message>
-        <location filename="../sections/menu_section.py" line="1134"/>
-        <source>Load meter readings...</source>
-        <translation type="obsolete">Cargar lecturas de medidor...</translation>
-    </message>
-    <message>
-        <location filename="../sections/menu_section.py" line="1151"/>
+        <location filename="../sections/menu_section.py" line="1152"/>
         <source>Set pipe&apos;s initial status from isolation valves</source>
         <translation>Establecer estado inicial de tuberías desde válvulas de seccionamiento</translation>
     </message>
     <message>
         <location filename="../sections/menu_section.py" line="1143"/>
-        <source>Load field data...</source>
-        <translation type="obsolete">Cargar datos de campo...</translation>
-    </message>
-    <message>
-        <location filename="../sections/menu_section.py" line="1142"/>
         <source>Field data manager</source>
         <translation>Gestor de datos de campo</translation>
     </message>
     <message>
-        <location filename="../sections/menu_section.py" line="1164"/>
+        <location filename="../sections/menu_section.py" line="1165"/>
         <source>Convert service connections into pipes/nodes</source>
         <translation>Convertir acometidas en tuberías/nudos</translation>
     </message>
     <message>
-        <location filename="../sections/menu_section.py" line="745"/>
+        <location filename="../sections/menu_section.py" line="746"/>
         <source>Queries</source>
         <translation>Consultas</translation>
     </message>
     <message>
-        <location filename="../sections/menu_section.py" line="740"/>
+        <location filename="../sections/menu_section.py" line="741"/>
         <source>QGISRed Queries</source>
         <translation>Consultas de QGISRed</translation>
     </message>
@@ -3046,27 +3022,27 @@ Do you want to check them again?</source>
         <translation>Constructor de escenarios...</translation>
     </message>
     <message>
-        <location filename="../sections/menu_section.py" line="932"/>
+        <location filename="../sections/menu_section.py" line="933"/>
         <source>Export model to INP...</source>
         <translation>Exportar modelo a INP...</translation>
     </message>
     <message>
-        <location filename="../sections/menu_section.py" line="923"/>
+        <location filename="../sections/menu_section.py" line="924"/>
         <source>Export results to CSV...</source>
         <translation>Exportar resultados a CSV...</translation>
     </message>
     <message>
-        <location filename="../sections/menu_section.py" line="765"/>
+        <location filename="../sections/menu_section.py" line="766"/>
         <source>Find elements by ID...</source>
         <translation>Encontrar elementos por Id...</translation>
     </message>
     <message>
-        <location filename="../sections/menu_section.py" line="756"/>
+        <location filename="../sections/menu_section.py" line="757"/>
         <source>Thematic maps...</source>
         <translation>Mapas temáticos...</translation>
     </message>
     <message>
-        <location filename="../sections/menu_section.py" line="785"/>
+        <location filename="../sections/menu_section.py" line="786"/>
         <source>Queries by properties...</source>
         <translation>Consultas por propiedades...</translation>
     </message>
@@ -3086,12 +3062,12 @@ Do you want to check them again?</source>
         <translation>Convertir coeficientes de rugosidad</translation>
     </message>
     <message>
-        <location filename="../sections/menu_section.py" line="775"/>
+        <location filename="../sections/menu_section.py" line="776"/>
         <source>Element properties...</source>
         <translation>Propiedades de los elementos...</translation>
     </message>
     <message>
-        <location filename="../sections/menu_section.py" line="726"/>
+        <location filename="../sections/menu_section.py" line="727"/>
         <source>Minimum Cost Tree...</source>
         <translation>Árbol Mínimo Coste...</translation>
     </message>
@@ -3146,32 +3122,32 @@ Do you want to check them again?</source>
         <translation>Editar propiedades por grupo...</translation>
     </message>
     <message>
-        <location filename="../sections/menu_section.py" line="880"/>
+        <location filename="../sections/menu_section.py" line="881"/>
         <source>Longitudinal profile...</source>
         <translation>Perfil longitudinal...</translation>
     </message>
     <message>
-        <location filename="../sections/menu_section.py" line="794"/>
+        <location filename="../sections/menu_section.py" line="795"/>
         <source>Statistics on properties...</source>
         <translation>Estadísticas sobre propiedades...</translation>
     </message>
     <message>
         <location filename="../sections/menu_section.py" line="708"/>
         <source>Demand sector builder (new version)...</source>
-        <translation type="obsolete">Constructor de sectores de demanda (nueva versión)...</translation>
+        <translation type="unfinished">Constructor de sectores de demanda (nueva versión)...</translation>
     </message>
     <message>
-        <location filename="../sections/menu_section.py" line="870"/>
+        <location filename="../sections/menu_section.py" line="871"/>
         <source>Time evolution curves...</source>
         <translation>Curvas de evolución temporal...</translation>
     </message>
     <message>
-        <location filename="../sections/menu_section.py" line="900"/>
+        <location filename="../sections/menu_section.py" line="901"/>
         <source>Routes between two nodes...</source>
         <translation>Rutas entre dos nudos...</translation>
     </message>
     <message>
-        <location filename="../sections/menu_section.py" line="1133"/>
+        <location filename="../sections/menu_section.py" line="1134"/>
         <source>Load readings...</source>
         <translation>Cargar telelectura...</translation>
     </message>
@@ -3253,244 +3229,257 @@ Do you want to check them again?</source>
     </message>
 </context>
 <context>
+    <name>ProfilePlotWidget</name>
+    <message>
+        <location filename="../ui/analysis/qgisred_profile_plot.py" line="970"/>
+        <source>Measured values</source>
+        <translation>Valores medidos</translation>
+    </message>
+    <message>
+        <location filename="../ui/analysis/qgisred_profile_plot.py" line="1111"/>
+        <source>measured</source>
+        <translation>medido</translation>
+    </message>
+</context>
+<context>
     <name>ProfileSection</name>
     <message>
-        <location filename="../sections/profile_section.py" line="1066"/>
+        <location filename="../sections/profile_section.py" line="1126"/>
         <source>Extend path</source>
         <translation>Prolongar trayecto</translation>
     </message>
     <message>
-        <location filename="../sections/profile_section.py" line="1067"/>
+        <location filename="../sections/profile_section.py" line="1127"/>
         <source>Create branch</source>
         <translation>Crear rama</translation>
     </message>
     <message>
-        <location filename="../sections/profile_section.py" line="1068"/>
+        <location filename="../sections/profile_section.py" line="1128"/>
         <source>Declare pass node</source>
         <translation>Declarar nudo de paso</translation>
     </message>
     <message>
-        <location filename="../sections/profile_section.py" line="1069"/>
+        <location filename="../sections/profile_section.py" line="1129"/>
         <source>Move pass node</source>
         <translation>Mover nudo de paso</translation>
     </message>
     <message>
-        <location filename="../sections/profile_section.py" line="1070"/>
+        <location filename="../sections/profile_section.py" line="1130"/>
         <source>Delete pass node</source>
         <translation>Eliminar nudo de paso</translation>
     </message>
     <message>
-        <location filename="../sections/profile_section.py" line="1071"/>
+        <location filename="../sections/profile_section.py" line="1131"/>
         <source>Start new path here</source>
         <translation>Iniciar nuevo trayecto aquí</translation>
     </message>
     <message>
-        <location filename="../sections/profile_section.py" line="1146"/>
+        <location filename="../sections/profile_section.py" line="1206"/>
         <source>Click nodes to trace the path; right-click to finish.</source>
         <translation>Pulse nudos para trazar el trayecto; clic derecho para terminar.</translation>
     </message>
     <message>
-        <location filename="../sections/profile_section.py" line="1172"/>
+        <location filename="../sections/profile_section.py" line="1232"/>
         <source>Click nodes to build the branch; right-click to finish.</source>
         <translation>Pulse nudos para construir la rama; clic derecho para terminar.</translation>
     </message>
     <message>
-        <location filename="../sections/profile_section.py" line="1178"/>
+        <location filename="../sections/profile_section.py" line="1238"/>
         <source>Click the destination node for the pass point.</source>
         <translation>Pulse el nudo de destino para el punto de paso.</translation>
     </message>
     <message>
-        <location filename="../sections/profile_section.py" line="1799"/>
+        <location filename="../sections/profile_section.py" line="1863"/>
         <source>Longitudinal profiles at {0}</source>
         <translation>Perfiles longitudinales a las {0}</translation>
     </message>
     <message>
-        <location filename="../sections/profile_section.py" line="1801"/>
+        <location filename="../sections/profile_section.py" line="1865"/>
         <source>Longitudinal profiles</source>
         <translation>Perfiles longitudinales</translation>
     </message>
     <message>
-        <location filename="../sections/profile_section.py" line="148"/>
+        <location filename="../sections/profile_section.py" line="155"/>
         <source>Run a simulation first to build a longitudinal profile.</source>
         <translation>Ejecute primero una simulación para construir un perfil longitudinal.</translation>
     </message>
     <message>
-        <location filename="../sections/profile_section.py" line="917"/>
+        <location filename="../sections/profile_section.py" line="977"/>
         <source>No network node found at this location.</source>
         <translation>No se ha encontrado ningún nudo de la red en esta ubicación.</translation>
     </message>
     <message>
-        <location filename="../sections/profile_section.py" line="1252"/>
+        <location filename="../sections/profile_section.py" line="1312"/>
         <source>Selected node is not connected to the previous one along the network.</source>
         <translation>El nudo seleccionado no está conectado con el anterior a lo largo de la red.</translation>
     </message>
     <message>
-        <location filename="../sections/profile_section.py" line="1507"/>
+        <location filename="../sections/profile_section.py" line="1567"/>
         <source>A branching point can only be moved to a node with the same or higher connectivity.</source>
         <translation>Un nudo con bifurcación solo puede moverse a un nudo de conectividad igual o mayor.</translation>
     </message>
     <message>
-        <location filename="../sections/profile_section.py" line="1265"/>
+        <location filename="../sections/profile_section.py" line="1325"/>
         <source>That node is already part of the current path and cannot be repeated.</source>
         <translation>Ese nudo ya forma parte del trayecto actual y no se puede repetir.</translation>
     </message>
     <message>
-        <location filename="../sections/profile_section.py" line="1276"/>
+        <location filename="../sections/profile_section.py" line="1336"/>
         <source>That node cannot be added because reaching it would pass again through a node already in the path. Pick a different node.</source>
         <translation>Ese nudo no se puede añadir porque para llegar a él habría que pasar de nuevo por un nudo que ya está en el trayecto. Elija otro nudo.</translation>
     </message>
     <message>
-        <location filename="../sections/profile_section.py" line="1850"/>
+        <location filename="../sections/profile_section.py" line="1914"/>
         <source>Accumulated head loss</source>
         <translation>Pérdidas acumuladas</translation>
     </message>
     <message>
-        <location filename="../sections/profile_section.py" line="1870"/>
+        <location filename="../sections/profile_section.py" line="1934"/>
         <source>Distance</source>
         <translation>Distancia</translation>
     </message>
     <message>
-        <location filename="../sections/profile_section.py" line="1990"/>
+        <location filename="../sections/profile_section.py" line="2055"/>
         <source>Elevation</source>
         <translation>Cotas</translation>
     </message>
     <message>
-        <location filename="../sections/profile_section.py" line="1848"/>
+        <location filename="../sections/profile_section.py" line="1912"/>
         <source>Head</source>
         <translation>Altura piezométrica</translation>
     </message>
     <message>
-        <location filename="../sections/profile_section.py" line="1849"/>
+        <location filename="../sections/profile_section.py" line="1913"/>
         <source>Pressure</source>
         <translation>Presión</translation>
     </message>
     <message>
-        <location filename="../sections/profile_section.py" line="1840"/>
+        <location filename="../sections/profile_section.py" line="1904"/>
         <source>Quality</source>
         <translation>Calidad</translation>
     </message>
     <message>
-        <location filename="../sections/profile_section.py" line="1406"/>
+        <location filename="../sections/profile_section.py" line="1466"/>
         <source>Pick an intermediate node of the current profile path.</source>
         <translation>Seleccione un nudo intermedio del trazado actual del perfil.</translation>
     </message>
     <message>
-        <location filename="../sections/profile_section.py" line="1451"/>
+        <location filename="../sections/profile_section.py" line="1511"/>
         <source>Pick a declared profile point to remove.</source>
         <translation>Seleccione un nudo de paso declarado para eliminarlo.</translation>
     </message>
     <message>
-        <location filename="../sections/profile_section.py" line="1499"/>
+        <location filename="../sections/profile_section.py" line="1559"/>
         <source>Only declared profile points can be moved.</source>
         <translation>Solo se pueden mover los nudos de paso declarados.</translation>
     </message>
     <message>
-        <location filename="../sections/profile_section.py" line="1417"/>
+        <location filename="../sections/profile_section.py" line="1477"/>
         <source>This point starts a branch and cannot be removed. Trim the branch from its far end first.</source>
         <translation>Este nudo es el origen de una rama y no se puede eliminar. Recorte la rama desde su extremo primero.</translation>
     </message>
     <message>
-        <location filename="../sections/profile_section.py" line="1530"/>
+        <location filename="../sections/profile_section.py" line="1590"/>
         <source>The point cannot be moved there without reusing already declared pipes or nodes.</source>
         <translation>El nudo no se puede mover ahí sin reutilizar tuberías o nudos ya declarados.</translation>
     </message>
     <message>
-        <location filename="../sections/profile_section.py" line="1557"/>
+        <location filename="../sections/profile_section.py" line="1617"/>
         <source>This branch has derivations. Remove them first from their far ends.</source>
         <translation>Esta rama tiene derivaciones. Elimínelas primero desde sus extremos.</translation>
     </message>
     <message>
-        <location filename="../sections/profile_section.py" line="1970"/>
+        <location filename="../sections/profile_section.py" line="2034"/>
         <source>Branch</source>
         <translation>Rama</translation>
     </message>
     <message>
-        <location filename="../sections/profile_section.py" line="1794"/>
+        <location filename="../sections/profile_section.py" line="1856"/>
         <source>Main path</source>
         <translation>Trayecto principal</translation>
     </message>
     <message>
-        <location filename="../sections/profile_section.py" line="1282"/>
+        <location filename="../sections/profile_section.py" line="1342"/>
         <source>Selected node is not connected to the branch along the network.</source>
         <translation>El nudo seleccionado no está conectado con la rama a lo largo de la red.</translation>
     </message>
     <message>
-        <location filename="../sections/profile_section.py" line="1876"/>
+        <location filename="../sections/profile_section.py" line="1940"/>
         <source>Id</source>
         <translation>Id</translation>
     </message>
     <message>
-        <location filename="../sections/profile_section.py" line="851"/>
+        <location filename="../sections/profile_section.py" line="911"/>
         <source>The profile configuration could not be exported.</source>
         <translation>No se pudo exportar la configuración del perfil.</translation>
     </message>
     <message>
-        <location filename="../sections/profile_section.py" line="853"/>
+        <location filename="../sections/profile_section.py" line="913"/>
         <source>Profile configuration exported.</source>
         <translation>Configuración del perfil exportada.</translation>
     </message>
     <message>
-        <location filename="../sections/profile_section.py" line="865"/>
+        <location filename="../sections/profile_section.py" line="925"/>
         <source>The profile configuration could not be imported.</source>
         <translation>No se pudo importar la configuración del perfil.</translation>
     </message>
     <message>
-        <location filename="../sections/profile_section.py" line="879"/>
+        <location filename="../sections/profile_section.py" line="939"/>
         <source>The saved profile does not match the current network.</source>
         <translation>El perfil guardado no coincide con la red actual.</translation>
     </message>
     <message>
-        <location filename="../sections/profile_section.py" line="911"/>
+        <location filename="../sections/profile_section.py" line="971"/>
         <source>Profile configuration imported.</source>
         <translation>Configuración del perfil importada.</translation>
     </message>
     <message>
-        <location filename="../sections/profile_section.py" line="691"/>
+        <location filename="../sections/profile_section.py" line="751"/>
         <source>Maxima</source>
         <translation>Máximos</translation>
     </message>
     <message>
-        <location filename="../sections/profile_section.py" line="692"/>
+        <location filename="../sections/profile_section.py" line="752"/>
         <source>Minima</source>
         <translation>Mínimos</translation>
     </message>
     <message>
-        <location filename="../sections/profile_section.py" line="693"/>
+        <location filename="../sections/profile_section.py" line="753"/>
         <source>Envelope</source>
         <translation>Envolvente</translation>
     </message>
     <message>
-        <location filename="../sections/profile_section.py" line="1883"/>
+        <location filename="../sections/profile_section.py" line="1947"/>
         <source>Maximum</source>
         <translation>Máximo</translation>
     </message>
     <message>
-        <location filename="../sections/profile_section.py" line="1883"/>
+        <location filename="../sections/profile_section.py" line="1947"/>
         <source>Max. time</source>
         <translation>Hora máx.</translation>
     </message>
     <message>
-        <location filename="../sections/profile_section.py" line="1883"/>
+        <location filename="../sections/profile_section.py" line="1947"/>
         <source>Minimum</source>
         <translation>Mínimo</translation>
     </message>
     <message>
-        <location filename="../sections/profile_section.py" line="1883"/>
+        <location filename="../sections/profile_section.py" line="1947"/>
         <source>Min. time</source>
         <translation>Hora mín.</translation>
     </message>
     <message>
-        <location filename="../sections/profile_section.py" line="162"/>
+        <location filename="../sections/profile_section.py" line="169"/>
         <source>QGISRed: Longitudinal profile</source>
         <translation>QGISRed: Perfil longitudinal</translation>
     </message>
     <message>
-        <location filename="../sections/profile_section.py" line="1"/>
+        <location filename="../sections/profile_section.py" line="640"/>
         <source>There are no field data for the plotted profiles.</source>
         <translation>No hay datos de campo para los perfiles representados.</translation>
     </message>
     <message>
-        <location filename="../sections/profile_section.py" line="1"/>
+        <location filename="../sections/profile_section.py" line="661"/>
         <source>The dated field data are ignored because the model has no dated simulation period.</source>
         <translation>Los datos de campo fechados se ignoran porque el modelo no tiene un periodo de simulación fechado.</translation>
     </message>
@@ -4206,11 +4195,6 @@ La información de sectores existente podría ser reemplazada.
         <translation>Crear sectores</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="40"/>
-        <source>Cancel</source>
-        <translation type="obsolete">Cancelar</translation>
-    </message>
-    <message>
         <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="83"/>
         <source>The sectors are delimited by the active flow meters, counters and level sensors.</source>
         <translation>Los sectores quedan delimitados por los caudalímetros, contadores y sensores de nivel activos.</translation>
@@ -4266,39 +4250,9 @@ La información de sectores existente podría ser reemplazada.
         <translation>Válido</translation>
     </message>
     <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="184"/>
-        <source>{0} valid sectors, {1} Z sectors and {2} uncontrolled sectors (these are not created). Ignored meters: {3}.</source>
-        <translation type="obsolete">{0} sectores válidos, {1} sectores Z y {2} sectores sin control (estos no se crean). Medidores ignorados: {3}.</translation>
-    </message>
-    <message>
         <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="59"/>
         <source>Close</source>
         <translation>Cerrar</translation>
-    </message>
-    <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="110"/>
-        <source>The sectors have changed since they were created. Click here to update them.</source>
-        <translation type="obsolete">Los sectores han cambiado desde que se crearon. Pulse aquí para actualizarlos.</translation>
-    </message>
-    <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="106"/>
-        <source>Rename sectors</source>
-        <translation type="obsolete">Renombrar sectores</translation>
-    </message>
-    <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="113"/>
-        <source>Rename</source>
-        <translation type="obsolete">Renombrar</translation>
-    </message>
-    <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="115"/>
-        <source>Sector ID:</source>
-        <translation type="obsolete">ID del sector:</translation>
-    </message>
-    <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="117"/>
-        <source>New ID:</source>
-        <translation type="obsolete">Nuevo ID:</translation>
     </message>
     <message>
         <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="260"/>
@@ -4349,21 +4303,6 @@ La información de sectores existente podría ser reemplazada.
         <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="411"/>
         <source>There is already a sector with that ID.</source>
         <translation>Ya existe un sector con ese ID.</translation>
-    </message>
-    <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="52"/>
-        <source>Apply names</source>
-        <translation type="obsolete">Aplicar nombres</translation>
-    </message>
-    <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="238"/>
-        <source>Create or update the sectors to be able to rename them.</source>
-        <translation type="obsolete">Cree o actualice los sectores para poder renombrarlos.</translation>
-    </message>
-    <message>
-        <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="269"/>
-        <source>The names you changed have not been applied and will be lost. Continue?</source>
-        <translation type="obsolete">Los nombres que ha cambiado no se han aplicado y se perderán. ¿Continuar?</translation>
     </message>
     <message>
         <location filename="../ui/digitaltwin/qgisred_demandsectors_dialog.py" line="271"/>
@@ -7762,347 +7701,347 @@ No se pueden aplicar los cambios.</translation>
 <context>
     <name>QGISRedProfileDock</name>
     <message>
-        <location filename="../ui/analysis/qgisred_profile_dock.py" line="639"/>
+        <location filename="../ui/analysis/qgisred_profile_dock.py" line="654"/>
         <source>Trace the first path</source>
         <translation>Trazar el primer trayecto</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_profile_dock.py" line="667"/>
+        <location filename="../ui/analysis/qgisred_profile_dock.py" line="682"/>
         <source>Double right-click an end pass node to extend the path.</source>
         <translation>Doble clic derecho en un nudo de paso extremo para prolongar el trayecto.</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_profile_dock.py" line="668"/>
+        <location filename="../ui/analysis/qgisred_profile_dock.py" line="683"/>
         <source>Double right-click an interior pass node to start a branch.</source>
         <translation>Doble clic derecho en un nudo de paso interior para arrancar una rama.</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_profile_dock.py" line="662"/>
+        <location filename="../ui/analysis/qgisred_profile_dock.py" line="677"/>
         <source>Mouse shortcuts</source>
         <translation>Atajos de ratón</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_profile_dock.py" line="664"/>
+        <location filename="../ui/analysis/qgisred_profile_dock.py" line="679"/>
         <source>Left-click a pass node to start moving it, then click the free destination node.</source>
         <translation>Clic izquierdo en un nudo de paso para empezar a moverlo; luego pulse el nudo libre de destino.</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_profile_dock.py" line="665"/>
+        <location filename="../ui/analysis/qgisred_profile_dock.py" line="680"/>
         <source>Double-click an intermediate node to turn it into a pass node.</source>
         <translation>Doble clic en un nudo intermedio para convertirlo en nudo de paso.</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_profile_dock.py" line="666"/>
+        <location filename="../ui/analysis/qgisred_profile_dock.py" line="681"/>
         <source>Double-click a pass node to delete it.</source>
         <translation>Doble clic en un nudo de paso para eliminarlo.</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_profile_dock.py" line="116"/>
+        <location filename="../ui/analysis/qgisred_profile_dock.py" line="117"/>
         <source>Edit paths: click nodes to trace, right-click a node for its options. Press next button for more info</source>
         <translation>Editar trayectos: pulse nudos para trazar, clic derecho en un nudo para sus opciones. Pulse el botón siguiente para más información</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_profile_dock.py" line="612"/>
+        <location filename="../ui/analysis/qgisred_profile_dock.py" line="627"/>
         <source>How to edit paths</source>
         <translation>Cómo editar trayectos</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_profile_dock.py" line="307"/>
+        <location filename="../ui/analysis/qgisred_profile_dock.py" line="314"/>
         <source>Turn on &apos;Edit paths&apos; and click nodes on the map</source>
         <translation>Active 'Editar trayectos' y pulse nudos en el mapa</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_profile_dock.py" line="632"/>
+        <location filename="../ui/analysis/qgisred_profile_dock.py" line="647"/>
         <source>A profile can follow a single path or a tree (a main path with branches). Everything starts by activating the Edit paths button: with editing on, click network nodes to trace the first path and right-click any node to open its options menu, which lists only the actions available for that node. With editing off, moving over a path just tracks it and shows its values on the chart.</source>
         <translation>Un perfil puede seguir un único trayecto o un árbol (un trayecto principal con ramas). Todo empieza activando el botón Editar trayectos: con la edición activada, pulse nudos de la red para trazar el primer trayecto y haga clic derecho en cualquier nudo para abrir su menú de opciones, que solo muestra las acciones disponibles para ese nudo. Con la edición desactivada, pasar sobre un trayecto solo lo resalta y muestra sus valores en el gráfico.</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_profile_dock.py" line="639"/>
+        <location filename="../ui/analysis/qgisred_profile_dock.py" line="654"/>
         <source>With Edit paths on and no path yet, click the pass nodes one after another and right-click to finish (just like drawing a pipe in QGISRed).</source>
         <translation>Con Editar trayectos activado y sin ningún trayecto todavía, pulse los nudos de paso uno tras otro y haga clic derecho para terminar (igual que al dibujar una tubería en QGISRed).</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_profile_dock.py" line="642"/>
+        <location filename="../ui/analysis/qgisred_profile_dock.py" line="657"/>
         <source>Right-click an end node, choose Extend path, and keep clicking nodes to prolong it; right-click to finish.</source>
         <translation>Haga clic derecho en un nudo extremo, elija Prolongar trayecto y siga pulsando nudos para prolongarlo; clic derecho para terminar.</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_profile_dock.py" line="645"/>
+        <location filename="../ui/analysis/qgisred_profile_dock.py" line="660"/>
         <source>Right-click an intermediate node of a path (one that is not a pass node yet) and choose Declare pass node.</source>
         <translation>Haga clic derecho en un nudo intermedio de un trayecto (uno que aún no sea nudo de paso) y elija Declarar nudo de paso.</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_profile_dock.py" line="648"/>
+        <location filename="../ui/analysis/qgisred_profile_dock.py" line="663"/>
         <source>Right-click an interior pass node, choose Create branch, and click the new branch nodes one after another; right-click to finish. A branch needs a converging line that is not already part of a path, so it is only offered where one is free.</source>
         <translation>Haga clic derecho en un nudo de paso interior, elija Crear rama y pulse los nuevos nudos de la rama uno tras otro; clic derecho para terminar. Una rama necesita una línea convergente que no forme parte ya de un trayecto, por lo que solo se ofrece donde hay alguna libre.</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_profile_dock.py" line="652"/>
+        <location filename="../ui/analysis/qgisred_profile_dock.py" line="667"/>
         <source>Right-click it, choose Move pass node, then click the destination node. A branch point can only be moved to a node with the same or higher connectivity.</source>
         <translation>Haga clic derecho en él, elija Mover nudo de paso y luego pulse el nudo de destino. Un nudo con bifurcación solo puede moverse a un nudo de conectividad igual o mayor.</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_profile_dock.py" line="655"/>
+        <location filename="../ui/analysis/qgisred_profile_dock.py" line="670"/>
         <source>Right-click it and choose Delete pass node. A branch origin cannot be removed directly.</source>
         <translation>Haga clic derecho en él y elija Eliminar nudo de paso. El origen de una rama no puede eliminarse directamente.</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_profile_dock.py" line="642"/>
+        <location filename="../ui/analysis/qgisred_profile_dock.py" line="657"/>
         <source>Extend a path</source>
         <translation>Prolongar un trayecto</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_profile_dock.py" line="645"/>
+        <location filename="../ui/analysis/qgisred_profile_dock.py" line="660"/>
         <source>Declare a pass node</source>
         <translation>Declarar un nudo de paso</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_profile_dock.py" line="652"/>
+        <location filename="../ui/analysis/qgisred_profile_dock.py" line="667"/>
         <source>Move a pass node</source>
         <translation>Mover un nudo de paso</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_profile_dock.py" line="655"/>
+        <location filename="../ui/analysis/qgisred_profile_dock.py" line="670"/>
         <source>Remove a pass node</source>
         <translation>Eliminar un nudo de paso</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_profile_dock.py" line="648"/>
+        <location filename="../ui/analysis/qgisred_profile_dock.py" line="663"/>
         <source>Create a branch</source>
         <translation>Crear una rama</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_profile_dock.py" line="658"/>
+        <location filename="../ui/analysis/qgisred_profile_dock.py" line="673"/>
         <source>Remove a branch</source>
         <translation>Eliminar una rama</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_profile_dock.py" line="658"/>
+        <location filename="../ui/analysis/qgisred_profile_dock.py" line="673"/>
         <source>Delete its pass nodes from the far end toward the origin. When only the branch end is left, deleting it removes the whole branch.</source>
         <translation>Elimine sus nudos de paso desde el extremo hacia el origen. Cuando solo quede el final de la rama, al eliminarlo se borrará la rama completa.</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_profile_dock.py" line="80"/>
+        <location filename="../ui/analysis/qgisred_profile_dock.py" line="81"/>
         <source>QGISRed: Longitudinal profile</source>
         <translation>QGISRed: Perfil longitudinal</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_profile_dock.py" line="132"/>
+        <location filename="../ui/analysis/qgisred_profile_dock.py" line="133"/>
         <source>Zoom window</source>
         <translation>Zoom ventana</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_profile_dock.py" line="137"/>
+        <location filename="../ui/analysis/qgisred_profile_dock.py" line="138"/>
         <source>Pan</source>
         <translation>Desplazar</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_profile_dock.py" line="141"/>
+        <location filename="../ui/analysis/qgisred_profile_dock.py" line="142"/>
         <source>Zoom in</source>
         <translation>Acercar</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_profile_dock.py" line="145"/>
+        <location filename="../ui/analysis/qgisred_profile_dock.py" line="146"/>
         <source>Zoom out</source>
         <translation>Alejar</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_profile_dock.py" line="149"/>
+        <location filename="../ui/analysis/qgisred_profile_dock.py" line="150"/>
         <source>Zoom to full extent</source>
         <translation>Ajustar a los datos</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_profile_dock.py" line="231"/>
+        <location filename="../ui/analysis/qgisred_profile_dock.py" line="238"/>
         <source>Remove the current profile path</source>
         <translation>Eliminar el trayecto del perfil actual</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_profile_dock.py" line="237"/>
+        <location filename="../ui/analysis/qgisred_profile_dock.py" line="244"/>
         <source>Variable:</source>
         <translation>Variable:</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_profile_dock.py" line="359"/>
+        <location filename="../ui/analysis/qgisred_profile_dock.py" line="366"/>
         <source>Elevation</source>
         <translation>Cotas</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_profile_dock.py" line="361"/>
+        <location filename="../ui/analysis/qgisred_profile_dock.py" line="368"/>
         <source>Pressure</source>
         <translation>Presión</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_profile_dock.py" line="363"/>
+        <location filename="../ui/analysis/qgisred_profile_dock.py" line="370"/>
         <source>Quality</source>
         <translation>Calidad</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_profile_dock.py" line="362"/>
+        <location filename="../ui/analysis/qgisred_profile_dock.py" line="369"/>
         <source>Accumulated head loss</source>
         <translation>Pérdidas acumuladas</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_profile_dock.py" line="155"/>
+        <location filename="../ui/analysis/qgisred_profile_dock.py" line="156"/>
         <source>Show the variable value at each declared profile point</source>
         <translation>Mostrar el valor de la variable en cada nudo de paso declarado</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_profile_dock.py" line="161"/>
+        <location filename="../ui/analysis/qgisred_profile_dock.py" line="162"/>
         <source>Show element symbols and flow direction along the profile</source>
         <translation>Mostrar los símbolos de los elementos y el sentido del flujo a lo largo del perfil</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_profile_dock.py" line="167"/>
+        <location filename="../ui/analysis/qgisred_profile_dock.py" line="168"/>
         <source>Show the maximum and minimum at each node over the whole simulation</source>
         <translation>Mostrar el máximo y el mínimo en cada nudo en toda la simulación</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_profile_dock.py" line="194"/>
+        <location filename="../ui/analysis/qgisred_profile_dock.py" line="201"/>
         <source>Show/Hide values table</source>
         <translation>Mostrar/Ocultar tabla de valores</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_profile_dock.py" line="524"/>
+        <location filename="../ui/analysis/qgisred_profile_dock.py" line="539"/>
         <source>Export values to CSV</source>
         <translation>Exportar valores a CSV</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_profile_dock.py" line="561"/>
+        <location filename="../ui/analysis/qgisred_profile_dock.py" line="576"/>
         <source>Save chart as image</source>
         <translation>Guardar la gráfica como imagen</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_profile_dock.py" line="187"/>
+        <location filename="../ui/analysis/qgisred_profile_dock.py" line="194"/>
         <source>Chart options</source>
         <translation>Opciones del gráfico</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_profile_dock.py" line="524"/>
+        <location filename="../ui/analysis/qgisred_profile_dock.py" line="539"/>
         <source>CSV file (*.csv)</source>
         <translation>Archivo CSV (*.csv)</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_profile_dock.py" line="559"/>
+        <location filename="../ui/analysis/qgisred_profile_dock.py" line="574"/>
         <source>PNG image (*.png)</source>
         <translation>Imagen PNG (*.png)</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_profile_dock.py" line="559"/>
+        <location filename="../ui/analysis/qgisred_profile_dock.py" line="574"/>
         <source>SVG image (*.svg)</source>
         <translation>Imagen SVG (*.svg)</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_profile_dock.py" line="521"/>
+        <location filename="../ui/analysis/qgisred_profile_dock.py" line="536"/>
         <source>There are no values to export</source>
         <translation>No hay valores que exportar</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_profile_dock.py" line="550"/>
+        <location filename="../ui/analysis/qgisred_profile_dock.py" line="565"/>
         <source>The values could not be exported</source>
         <translation>No se han podido exportar los valores</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_profile_dock.py" line="552"/>
+        <location filename="../ui/analysis/qgisred_profile_dock.py" line="567"/>
         <source>Values exported to CSV</source>
         <translation>Valores exportados a CSV</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_profile_dock.py" line="557"/>
+        <location filename="../ui/analysis/qgisred_profile_dock.py" line="572"/>
         <source>There is no chart to export</source>
         <translation>No hay ninguna gráfica que exportar</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_profile_dock.py" line="573"/>
+        <location filename="../ui/analysis/qgisred_profile_dock.py" line="588"/>
         <source>The chart image could not be saved</source>
         <translation>No se ha podido guardar la imagen de la gráfica</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_profile_dock.py" line="575"/>
+        <location filename="../ui/analysis/qgisred_profile_dock.py" line="590"/>
         <source>Chart image saved</source>
         <translation>Imagen de la gráfica guardada</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_profile_dock.py" line="209"/>
+        <location filename="../ui/analysis/qgisred_profile_dock.py" line="216"/>
         <source>Copy chart to clipboard</source>
         <translation>Copiar gráfica al portapapeles</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_profile_dock.py" line="581"/>
+        <location filename="../ui/analysis/qgisred_profile_dock.py" line="596"/>
         <source>Chart copied to clipboard</source>
         <translation>Gráfica copiada al portapapeles</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_profile_dock.py" line="730"/>
+        <location filename="../ui/analysis/qgisred_profile_dock.py" line="745"/>
         <source>Export profile configuration</source>
         <translation>Exportar configuración del perfil</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_profile_dock.py" line="743"/>
+        <location filename="../ui/analysis/qgisred_profile_dock.py" line="758"/>
         <source>Import profile configuration</source>
         <translation>Importar configuración del perfil</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_profile_dock.py" line="224"/>
+        <location filename="../ui/analysis/qgisred_profile_dock.py" line="231"/>
         <source>Edit chart description</source>
         <translation>Editar la descripción de la gráfica</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_profile_dock.py" line="743"/>
+        <location filename="../ui/analysis/qgisred_profile_dock.py" line="758"/>
         <source>Configuration file (*.cfg)</source>
         <translation>Archivo de configuración (*.cfg)</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_profile_dock.py" line="755"/>
+        <location filename="../ui/analysis/qgisred_profile_dock.py" line="770"/>
         <source>Chart description</source>
         <translation>Descripción de la gráfica</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_profile_dock.py" line="757"/>
+        <location filename="../ui/analysis/qgisred_profile_dock.py" line="772"/>
         <source>Describe the chart content (up to 256 characters):</source>
         <translation>Describa el contenido de la gráfica (hasta 256 caracteres):</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_profile_dock.py" line="173"/>
+        <location filename="../ui/analysis/qgisred_profile_dock.py" line="174"/>
         <source>Off</source>
         <translation>Desactivada</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_profile_dock.py" line="174"/>
+        <location filename="../ui/analysis/qgisred_profile_dock.py" line="175"/>
         <source>Shaded band only</source>
         <translation>Solo banda sombreada</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_profile_dock.py" line="175"/>
+        <location filename="../ui/analysis/qgisred_profile_dock.py" line="176"/>
         <source>Boundary lines only</source>
         <translation>Solo líneas de contorno</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_profile_dock.py" line="176"/>
+        <location filename="../ui/analysis/qgisred_profile_dock.py" line="177"/>
         <source>Band and lines</source>
         <translation>Banda y líneas</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_profile_dock.py" line="110"/>
+        <location filename="../ui/analysis/qgisred_profile_dock.py" line="111"/>
         <source>New profile panel</source>
         <translation>Nuevo panel de perfil</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_profile_dock.py" line="360"/>
+        <location filename="../ui/analysis/qgisred_profile_dock.py" line="367"/>
         <source>Head + Elevation</source>
         <translation>Altura piezométrica + Cotas</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_profile_dock.py" line="249"/>
+        <location filename="../ui/analysis/qgisred_profile_dock.py" line="256"/>
         <source>2nd axis:</source>
         <translation>2º eje:</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_profile_dock.py" line="372"/>
+        <location filename="../ui/analysis/qgisred_profile_dock.py" line="379"/>
         <source>None</source>
         <translation>Ninguna</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_profile_dock.py" line="1"/>
+        <location filename="../ui/analysis/qgisred_profile_dock.py" line="188"/>
         <source>Show field data over the profiles</source>
         <translation>Mostrar los datos de campo sobre los perfiles</translation>
     </message>
@@ -8394,176 +8333,176 @@ No se pueden aplicar los cambios.</translation>
         <translation>Comentario opcional para este conjunto de criterios</translation>
     </message>
     <message>
-        <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="280"/>
+        <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="281"/>
         <source>Import criteria from file</source>
         <translation>Importar criterios desde archivo</translation>
     </message>
     <message>
-        <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="282"/>
+        <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="283"/>
         <source>Export criteria to file</source>
         <translation>Exportar criterios a archivo</translation>
     </message>
     <message>
-        <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="304"/>
+        <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="305"/>
         <source>Export statistics to file</source>
         <translation>Exportar estadísticas a archivo</translation>
     </message>
     <message>
-        <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="517"/>
+        <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="518"/>
         <source>Switch to single criteria</source>
         <translation>Cambiar a criterio único</translation>
     </message>
     <message>
-        <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="517"/>
+        <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="518"/>
         <source>Switching to single criteria will discard all criteria except the first one. Proceed?</source>
         <translation>Cambiar a criterio único descartará todos los criterios excepto el primero. Continuar?</translation>
     </message>
     <message>
-        <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="587"/>
+        <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="588"/>
         <source>Nodes</source>
         <translation>Nudos</translation>
     </message>
     <message>
-        <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="590"/>
+        <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="591"/>
         <source>Links</source>
         <translation>Líneas</translation>
     </message>
     <message>
-        <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="1664"/>
+        <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="1665"/>
         <source>Sum</source>
         <translation>Suma</translation>
     </message>
     <message>
-        <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="1664"/>
+        <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="1665"/>
         <source>StdD</source>
         <translation>Desv. Típica</translation>
     </message>
     <message>
-        <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="1670"/>
+        <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="1671"/>
         <source>Count</source>
         <translation>Recuento</translation>
     </message>
     <message>
-        <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="1666"/>
+        <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="1667"/>
         <source>Avg</source>
         <translation>Promedio</translation>
     </message>
     <message>
-        <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="1666"/>
+        <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="1667"/>
         <source>Min</source>
         <translation>Mínimo</translation>
     </message>
     <message>
-        <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="1666"/>
+        <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="1667"/>
         <source>Max</source>
         <translation>Máximo</translation>
     </message>
     <message>
-        <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="1697"/>
+        <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="1698"/>
         <source>All</source>
         <translation>Todo</translation>
     </message>
     <message>
-        <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="2071"/>
+        <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="2074"/>
         <source>Save criteria file</source>
         <translation>Guardar archivo de criterios</translation>
     </message>
     <message>
-        <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="2265"/>
+        <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="2268"/>
         <source>Export successful</source>
         <translation>Exportación exitosa</translation>
     </message>
     <message>
-        <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="2265"/>
+        <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="2268"/>
         <source>Saved to:
 </source>
         <translation>Guardado en:
 </translation>
     </message>
     <message>
-        <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="2267"/>
+        <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="2270"/>
         <source>Export failed</source>
         <translation>Exportación fallida</translation>
     </message>
     <message>
-        <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="2105"/>
+        <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="2108"/>
         <source>Open criteria file</source>
         <translation>Abrir archivo de criterios</translation>
     </message>
     <message>
-        <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="2184"/>
+        <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="2187"/>
         <source>Import failed</source>
         <translation>Importación fallida</translation>
     </message>
     <message>
-        <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="2249"/>
+        <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="2252"/>
         <source>Save statistics file</source>
         <translation>Guardar archivo de estadísticas</translation>
     </message>
     <message>
-        <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="285"/>
+        <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="286"/>
         <source>Move selected criterion up</source>
         <translation>Mover el criterio seleccionado arriba</translation>
     </message>
     <message>
-        <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="287"/>
+        <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="288"/>
         <source>Move selected criterion down</source>
         <translation>Mover el criterio seleccionado abajo</translation>
     </message>
     <message>
-        <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="289"/>
+        <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="290"/>
         <source>Delete selected criterion</source>
         <translation>Eliminar el criterio seleccionado</translation>
     </message>
     <message>
-        <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="290"/>
+        <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="291"/>
         <source>Enable/disable selected criterion</source>
         <translation>Habilitar/deshabilitar el criterio seleccionado</translation>
     </message>
     <message>
-        <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="292"/>
+        <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="293"/>
         <source>Edit selected criterion</source>
         <translation>Editar criterio seleccionado</translation>
     </message>
     <message>
-        <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="294"/>
+        <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="295"/>
         <source>Show/hide comment for this set of criteria</source>
         <translation>Mostrar/ocultar comentario para este conjunto de criterios</translation>
     </message>
     <message>
-        <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="941"/>
+        <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="942"/>
         <source>None</source>
         <translation>Ninguna</translation>
     </message>
     <message>
-        <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="1475"/>
+        <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="1476"/>
         <source>Statistics of %1 for selected elements</source>
         <translation>Estadísticas de %1 para los elementos seleccionados</translation>
     </message>
     <message>
-        <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="2105"/>
+        <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="2108"/>
         <source>Text files (*.txt)</source>
         <translation>Archivos de texto (*.txt)</translation>
     </message>
     <message>
-        <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="2249"/>
+        <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="2252"/>
         <source>CSV Files (*.csv)</source>
         <translation>Archivos CSV (*.csv)</translation>
     </message>
     <message>
-        <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="1"/>
+        <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="268"/>
         <source>Statistics</source>
         <translation>Estadísticas</translation>
     </message>
     <message>
-        <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="1"/>
-        <source>Time</source>
-        <translation>Instante</translation>
+        <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="1935"/>
+        <source>values for report times</source>
+        <translation type="unfinished">valores para los instantes de informe</translation>
     </message>
     <message>
-        <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="1"/>
-        <source>values for report times</source>
-        <translation>valores para los instantes de informe</translation>
+        <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="1939"/>
+        <source>Time</source>
+        <translation type="unfinished">Instante</translation>
     </message>
 </context>
 <context>
@@ -10367,16 +10306,6 @@ No se pueden aplicar los cambios.</translation>
         <translation>Pulse este icono para volver a comprobar la conectividad</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="375"/>
-        <source>Demand sectors may be outdated — the network has changed since they were built</source>
-        <translation type="obsolete">Los sectores de demanda pueden estar obsoletos — la red ha cambiado desde que se construyeron</translation>
-    </message>
-    <message>
-        <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="376"/>
-        <source>Click this icon to build them again</source>
-        <translation type="obsolete">Pulse este icono para volver a construirlos</translation>
-    </message>
-    <message>
         <location filename="../tools/utils/qgisred_stale_layer_manager.py" line="388"/>
         <source>Isolated segments may be outdated — the network has changed since they were computed</source>
         <translation>Los polígonos de corte pueden estar obsoletos — la red ha cambiado desde que se calcularon</translation>
@@ -11766,19 +11695,6 @@ No se pueden aplicar los cambios.</translation>
         <location filename="../ui/analysis/results_distribution_renderer.py" line="429"/>
         <source>Cumulative</source>
         <translation>Acumulada</translation>
-    </message>
-</context>
-<context>
-    <name>ProfilePlotWidget</name>
-    <message>
-        <location filename="../ui/analysis/qgisred_profile_plot.py" line="1"/>
-        <source>Measured values</source>
-        <translation>Valores medidos</translation>
-    </message>
-    <message>
-        <location filename="../ui/analysis/qgisred_profile_plot.py" line="1"/>
-        <source>measured</source>
-        <translation>medido</translation>
     </message>
 </context>
 </TS>

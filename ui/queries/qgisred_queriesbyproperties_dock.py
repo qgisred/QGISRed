@@ -1932,10 +1932,12 @@ class QGISRedQueriesByPropertiesDock(QGISRedHighlightOwnerMixin, QDockWidget, FO
             self.labelResults.setText("")
 
     def formatStatsLabelText(self, statName):
-        return f"<b>{statName} {self.tr('values for report times')}</b>"
+        suffix = self.tr("values for report times")
+        return f"<b>{statName} {suffix}</b>"
 
     def formatTimeLabelText(self, timeText):
-        return f"{self.tr('Time')}: <b>{timeText}</b>"
+        label = self.tr("Time")
+        return f"{label}: <b>{timeText}</b>"
 
     def onResultsTimeChanged(self, timeText):
         self.currentResultsTimeText = timeText
