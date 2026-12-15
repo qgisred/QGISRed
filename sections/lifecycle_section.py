@@ -33,6 +33,7 @@ from ..tools.utils.qgisred_maptip import QGISRedMapTip
 # would be indistinguishable from a real stored value of None/False. Shared between unload()
 # and _offerToRemoveDependencies(), which must compare against the very same object.
 _SETTING_MISSING = object()
+_PLUGIN_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 class LifecycleSection:
@@ -658,7 +659,9 @@ class LifecycleSection:
         valueNow = QgsSettings().value("/PythonPlugins/QGISRed", _SETTING_MISSING)
         if valueNow == valueBeforeUnload:
             return
-        box = QMessageBox(self.iface.mainWindow())
+        if os.path.isdir(_PLUGIN_DIR):
+            return
+        box =QMessageBox(self.iface.mainWindow())
         box.setWindowTitle(self.tr("QGISRed dependencies"))
         box.setWindowIcon(QIcon(":/images/qgisred.svg"))
         box.setIcon(QMessageBox.Icon.Question)
