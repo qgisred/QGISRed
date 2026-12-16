@@ -164,13 +164,15 @@ class QGISRedFileSystemUtils:
         return os.path.join(self.getQGISRedFolder(), APP_DATA_MATERIALS_FOLDER)
 
     def getMaterialFiles(self):
-        """Returns a list of (name, path) tuples for all .dbf files in defaults and materials folders."""
+        """Returns (name, path) tuples for the Materials_*.dbf tables in the defaults folder and
+        every .dbf in the user's materials folder."""
         result = []
-        for folder in (self.getDefaultsFolder(), self.getMaterialsFolder()):
+        for folder, prefix in ((self.getDefaultsFolder(), "materials"), (self.getMaterialsFolder(), "")):
             if not os.path.isdir(folder):
                 continue
             for fname in sorted(os.listdir(folder)):
-                if fname.lower().endswith(".dbf"):
+                lower = fname.lower()
+                if lower.endswith(".dbf") and lower.startswith(prefix):
                     result.append((os.path.splitext(fname)[0], os.path.join(folder, fname)))
         return result
 

@@ -87,6 +87,18 @@ class TestFileSystemUtils:
         with patch("sys.platform", "linux"), patch.dict(os.environ, {"XDG_CONFIG_HOME": xdg}):
             assert utils.getMaterialsFolder() == os.path.join(xdg, "QGISRed", APP_DATA_MATERIALS_FOLDER)
 
+    def test_getMaterialFiles_takes_only_the_materials_tables_from_defaults(self, utils, tmp_path):
+        defaults, materials = tmp_path / "defaults", tmp_path / "materials"
+        defaults.mkdir()
+        materials.mkdir()
+        for name in ("DefaultValues.dbf", "Materials_en.dbf", "Materials_es.dbf", "notes.txt"):
+            (defaults / name).write_text("")
+        (materials / "Mine.dbf").write_text("")
+        with patch.object(type(utils), "getDefaultsFolder", return_value=str(defaults)), \
+                patch.object(type(utils), "getMaterialsFolder", return_value=str(materials)):
+            names = [name for name, _ in utils.getMaterialFiles()]
+        assert names == ["Materials_en", "Materials_es", "Mine"]
+
     def test_getGISRedDllFolder_windows_x64(self, utils):
         # QGIS is 64-bit only, so Windows always resolves to x64 - there is no x86 build.
         appdata = os.path.join(tempfile.gettempdir(), "AppData")
