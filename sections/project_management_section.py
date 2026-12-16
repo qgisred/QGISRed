@@ -628,14 +628,14 @@ class ProjectManagementSection:
             return
         # Validations
         self.defineCurrentProject()
-        if not self.isValidProject():
-            return
-        if self.isLayerOnEdition():
+        validProject = self.isValidProject(silent=True)
+        if validProject and self.isLayerOnEdition():
             return
 
         # Process
         QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
-        resMessage = GISRed.DefaultValues(self.ProjectDirectory, self.NetworkName)
+        projectDir = self.ProjectDirectory if validProject else ""
+        resMessage = GISRed.DefaultValues(projectDir, self.NetworkName)
         QApplication.restoreOverrideCursor()
 
         if resMessage == "False":
