@@ -33,6 +33,7 @@ from qgis.gui import QgsAttributeTableFilterModel, QgsAttributeTableModel, QgsAt
 from qgis.utils import iface as _iface
 
 from .qgisred_auxiliary_layers import parseLayerPath, ISOLATED_CONNECTIONS_STYLE_NAME
+from .qgisred_auxiliary_ids import applyAutomaticIds
 from .qgisred_base_demand_fields import resolveBaseDemandField
 from .qgisred_color_utils import deltaE, complementaryColor
 from .qgisred_field_utils import QGISRedFieldUtils
@@ -1744,6 +1745,7 @@ class QGISRedStylingUtils:
         self.setStyle(layer, layerType.styleName, variant=themeName, keepLabelVisibility=True)
         self.completeDemandBuilderStyle(layer, layerType.key == "Consumptions", baseDemandField)
         self.watchDemandBuilderCategories(layer, layerType.key == "Consumptions")
+        applyAutomaticIds(layer, layerType.key, os.path.dirname(layer.source().split("|")[0]), self.NetworkName)
         layer.triggerRepaint()
 
     def completeDemandBuilderStyle(self, layer, consumptionPoints, baseDemandField="", removeMissing=False):

@@ -32,6 +32,11 @@ class _FakeSignal:
         pass
 
 
+class _FakeFields(list):
+    def indexFromName(self, name):
+        return -1
+
+
 class _FakeLayer:
     def __init__(self, source=""):
         self.loadedPath = None
@@ -73,7 +78,7 @@ class _FakeLayer:
         return self.layerSource
 
     def fields(self):
-        return []
+        return _FakeFields()
 
     def triggerRepaint(self):
         self.repainted = True
