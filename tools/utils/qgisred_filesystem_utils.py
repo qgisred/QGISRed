@@ -27,6 +27,7 @@ PLANNING_DEMAND_SECTORS_SUBDIR = os.path.join(DIR_AUXILIARY_LAYERS, DIR_SECTORS,
 
 INSTALL_DEFAULTS_FOLDER   = "defaults"
 APP_DATA_MATERIALS_FOLDER = "materials"
+APP_DATA_DEFAULT_VALUES_FOLDER = "defaultvalues"
 ELEMENT_LAYERS = [
     "Pipes",
     "Junctions",
@@ -162,6 +163,21 @@ class QGISRedFileSystemUtils:
     def getMaterialsFolder(self):
         """Per-user folder with the user's own material tables (written by the C# side)."""
         return os.path.join(self.getQGISRedFolder(), APP_DATA_MATERIALS_FOLDER)
+
+    def getUserDefaultValuesFolder(self):
+        """Per-user folder with the default value tables the user saved (written by the C# side)."""
+        return os.path.join(self.getQGISRedFolder(), APP_DATA_DEFAULT_VALUES_FOLDER)
+
+    def getUserDefaultValuesFiles(self):
+        """Returns (name, path) tuples for the default value tables the user saved."""
+        folder = self.getUserDefaultValuesFolder()
+        if not os.path.isdir(folder):
+            return []
+        return [
+            (os.path.splitext(fname)[0], os.path.join(folder, fname))
+            for fname in sorted(os.listdir(folder))
+            if fname.lower().endswith(".dbf")
+        ]
 
     def getMaterialFiles(self):
         """Returns (name, path) tuples for the Materials_*.dbf tables in the defaults folder and

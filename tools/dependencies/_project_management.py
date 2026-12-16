@@ -19,18 +19,19 @@ class QGISRedProjectManagementMixin:
         return _to_string(b)
 
     @staticmethod
-    def CreateProject(projectFolder, networkName, epsg, units, headloss, materialPath):
+    def CreateProject(projectFolder, networkName, epsg, units, headloss, materialPath, defaultValuesPath=""):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)
         epsg = _encode(epsg)
         units = _encode(units)
         headloss = _encode(headloss)
         materialPath = _encode(materialPath)
+        defaultValuesPath = _encode(defaultValuesPath)
 
         mydll = _load_dll()
-        mydll.CreateProject.argtypes = (c_char_p, c_char_p, c_char_p, c_char_p, c_char_p, c_char_p)
+        mydll.CreateProject.argtypes = (c_char_p, c_char_p, c_char_p, c_char_p, c_char_p, c_char_p, c_char_p)
         mydll.CreateProject.restype = c_char_p
-        b = mydll.CreateProject(projectFolder, networkName, epsg, units, headloss, materialPath)
+        b = mydll.CreateProject(projectFolder, networkName, epsg, units, headloss, materialPath, defaultValuesPath)
         return _to_string(b)
 
     @staticmethod
@@ -58,16 +59,17 @@ class QGISRedProjectManagementMixin:
 
     @staticmethod
     @freezesCanvases
-    def ImportFromInp(projectFolder, networkName, inpFile, epsg):
+    def ImportFromInp(projectFolder, networkName, inpFile, epsg, defaultValuesPath=""):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)
         inpFile = _encode(inpFile)
         epsg = _encode(epsg)
+        defaultValuesPath = _encode(defaultValuesPath)
 
         mydll = _load_dll()
-        mydll.ImportFromInp.argtypes = (c_char_p, c_char_p, c_char_p, c_char_p)
+        mydll.ImportFromInp.argtypes = (c_char_p, c_char_p, c_char_p, c_char_p, c_char_p)
         mydll.ImportFromInp.restype = c_char_p
-        b = mydll.ImportFromInp(projectFolder, networkName, inpFile, epsg)
+        b = mydll.ImportFromInp(projectFolder, networkName, inpFile, epsg, defaultValuesPath)
         return _to_string(b)
 
     @staticmethod

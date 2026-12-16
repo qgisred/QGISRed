@@ -69,6 +69,7 @@ class QGISRedImportDialog(QDialog, FORM_CLASS):
         self.chkScSelectedPipes.toggled.connect(self.scSelectedPipesToggled)
         self.btImportShps.clicked.connect(self.importShpProject)
         self._loadMaterials()
+        self._loadDefaultValues()
         # QGISRed project
         self.btSelectZip.clicked.connect(self.selectZIP)
         self.btImportProject.clicked.connect(self.importProject)
@@ -88,6 +89,12 @@ class QGISRedImportDialog(QDialog, FORM_CLASS):
         self.cbMaterials.clear()
         for name, path in QGISRedFileSystemUtils().getMaterialFiles():
             self.cbMaterials.addItem(name, path)
+
+    def _loadDefaultValues(self):
+        QGISRedUIUtils.fillDefaultValuesCombos(
+            [(self.cbDefaultValues, self.label_defaultvalues), (self.cbDefaultValuesInp, self.label_defaultvalues_inp)],
+            self.tr("Factory"),
+        )
 
     def config(self, ifac, direct, netw, parent):
         self.parent = parent
@@ -143,6 +150,8 @@ class QGISRedImportDialog(QDialog, FORM_CLASS):
             self.cbHeadloss.setVisible(False)
             self.cbCreateSubfolder.setVisible(False)
             self.label_materials.setVisible(False)
+            self.label_defaultvalues.setVisible(False)
+            self.cbDefaultValues.setVisible(False)
             self.cbMaterials.setVisible(False)
 
     def onTabChanged(self, index):
@@ -245,10 +254,11 @@ class QGISRedImportDialog(QDialog, FORM_CLASS):
         units = self.cbUnits.currentText()
         headloss = self.cbHeadloss.currentText()
         materialPath = self.cbMaterials.itemData(self.cbMaterials.currentIndex()) or ""
+        defaultValuesPath = self.cbDefaultValues.currentData() or ""
 
         # Process
         QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
-        resMessage = GISRed.CreateProject(self.ProjectDirectory, self.NetworkName, epsg, units, headloss, materialPath)
+        resMessage = GISRed.CreateProject(self.ProjectDirectory, self.NetworkName, epsg, units, headloss, materialPath, defaultValuesPath)
         QApplication.restoreOverrideCursor()
 
         # Message
@@ -307,7 +317,8 @@ class QGISRedImportDialog(QDialog, FORM_CLASS):
             self.parent.zoomToFullExtent = True
             epsg = self.crs.authid().replace("EPSG:", "")
             QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
-            resMessage = GISRed.ImportFromInp(self.ProjectDirectory, self.NetworkName, self.InpFile, epsg)
+            defaultValuesPath = self.cbDefaultValuesInp.currentData() or ""
+            resMessage = GISRed.ImportFromInp(self.ProjectDirectory, self.NetworkName, self.InpFile, epsg, defaultValuesPath)
             QApplication.restoreOverrideCursor()
             self.parent.ProjectDirectory = self.ProjectDirectory
             self.parent.NetworkName = self.NetworkName

@@ -34,6 +34,7 @@ class QGISRedCreateProjectDialog(QDialog, FORM_CLASS):
         self.btSelectDirectory.clicked.connect(self.selectDirectory)
         self.btSelectCRS.clicked.connect(self.selectCRS)
         self._loadMaterials()
+        self._loadDefaultValues()
         # Variables:
         gplFolder = QGISRedFileSystemUtils().getQGISRedFolder()
         os.makedirs(gplFolder, exist_ok=True)
@@ -49,6 +50,9 @@ class QGISRedCreateProjectDialog(QDialog, FORM_CLASS):
         self.cbMaterials.clear()
         for name, path in QGISRedFileSystemUtils().getMaterialFiles():
             self.cbMaterials.addItem(name, path)
+
+    def _loadDefaultValues(self):
+        QGISRedUIUtils.fillDefaultValuesCombos([(self.cbDefaultValues, self.label_defaultvalues)], self.tr("Factory"))
 
     def config(self, ifac, direct, netw, parent):
         self.iface = ifac
@@ -121,10 +125,13 @@ class QGISRedCreateProjectDialog(QDialog, FORM_CLASS):
             units = self.cbUnits.currentText()
             headloss = self.cbHeadloss.currentText()
             materialPath = self.cbMaterials.currentData() or ""
+            defaultValuesPath = self.cbDefaultValues.currentData() or ""
 
             # Process
             QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
-            resMessage = GISRed.CreateProject(self.ProjectDirectory, self.NetworkName, epsg, units, headloss, materialPath)
+            resMessage = GISRed.CreateProject(
+                self.ProjectDirectory, self.NetworkName, epsg, units, headloss, materialPath, defaultValuesPath
+            )
             QApplication.restoreOverrideCursor()
 
             # Message

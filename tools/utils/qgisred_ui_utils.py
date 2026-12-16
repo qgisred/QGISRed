@@ -177,6 +177,23 @@ class QGISRedUIUtils:
         """)
 
     @staticmethod
+    def fillDefaultValuesCombos(pairs, factoryName):
+        """Fill each (combo, label) with the factory defaults and the user's saved tables.
+
+        Their path is the item data (empty for the factory ones). Without any saved table the
+        choice is meaningless, so the combos and their labels are hidden.
+        """
+        from .qgisred_filesystem_utils import QGISRedFileSystemUtils
+        userFiles = QGISRedFileSystemUtils().getUserDefaultValuesFiles()
+        for combo, label in pairs:
+            combo.clear()
+            combo.addItem(factoryName, "")
+            for name, path in userFiles:
+                combo.addItem(name, path)
+            combo.setVisible(bool(userFiles))
+            label.setVisible(bool(userFiles))
+
+    @staticmethod
     def applyComboStyle(combo):
         """Apply the standard QGISRed combobox style to a QComboBox instance."""
         from qgis.PyQt.QtCore import Qt

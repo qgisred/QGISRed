@@ -4,6 +4,7 @@ import shutil
 import tempfile
 from unittest.mock import patch
 from QGISRed.tools.utils.qgisred_filesystem_utils import (
+    APP_DATA_DEFAULT_VALUES_FOLDER,
     APP_DATA_MATERIALS_FOLDER,
     INSTALL_DEFAULTS_FOLDER,
     QGISRedFileSystemUtils,
@@ -98,6 +99,20 @@ class TestFileSystemUtils:
                 patch.object(type(utils), "getMaterialsFolder", return_value=str(materials)):
             names = [name for name, _ in utils.getMaterialFiles()]
         assert names == ["Materials_en", "Materials_es", "Mine"]
+
+    def test_getUserDefaultValuesFolder_is_per_user(self, utils):
+        assert utils.getUserDefaultValuesFolder() == os.path.join(utils.getQGISRedFolder(), APP_DATA_DEFAULT_VALUES_FOLDER)
+
+    def test_getUserDefaultValuesFiles_lists_the_saved_tables(self, utils, tmp_path):
+        (tmp_path / "Zeta.dbf").write_text("")
+        (tmp_path / "alpha.DBF").write_text("")
+        (tmp_path / "notes.txt").write_text("")
+        with patch.object(type(utils), "getUserDefaultValuesFolder", return_value=str(tmp_path)):
+            assert [name for name, _ in utils.getUserDefaultValuesFiles()] == ["Zeta", "alpha"]
+
+    def test_getUserDefaultValuesFiles_without_the_folder_is_empty(self, utils, tmp_path):
+        with patch.object(type(utils), "getUserDefaultValuesFolder", return_value=str(tmp_path / "missing")):
+            assert utils.getUserDefaultValuesFiles() == []
 
     def test_getGISRedDllFolder_windows_x64(self, utils):
         # QGIS is 64-bit only, so Windows always resolves to x64 - there is no x86 build.
