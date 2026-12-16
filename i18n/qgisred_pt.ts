@@ -3134,7 +3134,7 @@ Deseja verificá-los novamente?</translation>
     <message>
         <location filename="../sections/menu_section.py" line="708"/>
         <source>Demand sector builder (new version)...</source>
-        <translation type="unfinished">Construtor de setores de consumo (nova versão)...</translation>
+        <translation>Construtor de setores de consumo (nova versão)...</translation>
     </message>
     <message>
         <location filename="../sections/menu_section.py" line="871"/>
@@ -3952,6 +3952,16 @@ Deseja também excluir os arquivos de resultados do disco?</translation>
         <location filename="../ui/general/qgisred_createproject_dialog.ui" line="304"/>
         <source>Materials:</source>
         <translation>Materiais:</translation>
+    </message>
+    <message>
+        <location filename="../ui/general/qgisred_createproject_dialog.ui" line="1"/>
+        <source>Default values:</source>
+        <translation>Valores predefinidos:</translation>
+    </message>
+    <message>
+        <location filename="../ui/general/qgisred_createproject_dialog.py" line="1"/>
+        <source>Factory</source>
+        <translation>De fábrica</translation>
     </message>
 </context>
 <context>
@@ -6172,6 +6182,16 @@ Continuar?</translation>
         <location filename="../ui/general/qgisred_import_dialog.py" line="302"/>
         <source>INP file does not exist</source>
         <translation>O arquivo INP não existe</translation>
+    </message>
+    <message>
+        <location filename="../ui/general/qgisred_import_dialog.ui" line="1"/>
+        <source>Default values:</source>
+        <translation>Valores predefinidos:</translation>
+    </message>
+    <message>
+        <location filename="../ui/general/qgisred_import_dialog.py" line="1"/>
+        <source>Factory</source>
+        <translation>De fábrica</translation>
     </message>
 </context>
 <context>
@@ -8497,12 +8517,12 @@ Não é possível aplicar as alterações.</translation>
     <message>
         <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="1935"/>
         <source>values for report times</source>
-        <translation type="unfinished">valores para os tempos do relatório</translation>
+        <translation>valores para os tempos do relatório</translation>
     </message>
     <message>
         <location filename="../ui/queries/qgisred_queriesbyproperties_dock.py" line="1939"/>
         <source>Time</source>
-        <translation type="unfinished">Tempo</translation>
+        <translation>Tempo</translation>
     </message>
 </context>
 <context>

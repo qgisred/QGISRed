@@ -3939,6 +3939,16 @@ Do you also want to delete the result files from disk?</source>
         <source>Materials:</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <location filename="../ui/general/qgisred_createproject_dialog.ui" line="1"/>
+        <source>Default values:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/general/qgisred_createproject_dialog.py" line="1"/>
+        <source>Factory</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>QGISRedDemandSectorBuilderDialog</name>
@@ -6147,6 +6157,16 @@ Continue?</source>
     <message>
         <location filename="../ui/general/qgisred_import_dialog.py" line="302"/>
         <source>INP file does not exist</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/general/qgisred_import_dialog.ui" line="1"/>
+        <source>Default values:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/general/qgisred_import_dialog.py" line="1"/>
+        <source>Factory</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
