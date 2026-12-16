@@ -149,12 +149,12 @@ class TestMapTipElementWordsAreTranslatable:
 
 class TestUnitAbbreviationWordsAreTranslatable:
     def test_every_word_is_mirrored(self):
-        from QGISRed.tools.utils.qgisred_field_utils import TRANSLATED_UNIT_ABBREVIATIONS
+        from QGISRed.tools.utils.qgisred_field_utils import TRANSLATED_UNIT_WORDS
 
         literals = _translated_literals("UnitAbbreviations")
-        missing = sorted(set(TRANSLATED_UNIT_ABBREVIATIONS) - literals)
+        missing = sorted(set(TRANSLATED_UNIT_WORDS) - literals)
         assert not missing, (
-            "Unit abbreviations in TRANSLATED_UNIT_ABBREVIATIONS with no "
+            "Unit abbreviations in TRANSLATED_UNIT_WORDS with no "
             "QCoreApplication.translate('UnitAbbreviations', ...) call in "
             "tools/qgisred_translatable_strings.py: {}".format(", ".join(missing))
         )

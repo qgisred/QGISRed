@@ -11015,13 +11015,8 @@ No se pueden aplicar los cambios.</translation>
     </message>
     <message>
         <location filename="../tools/qgisred_translatable_strings.py" line="316"/>
-        <source>l/inhab/day</source>
-        <translation>l/hab/día</translation>
-    </message>
-    <message>
-        <location filename="../tools/qgisred_translatable_strings.py" line="317"/>
-        <source>l/m²/day</source>
-        <translation>l/m²/día</translation>
+        <source>day</source>
+        <translation>día</translation>
     </message>
 </context>
 <context>

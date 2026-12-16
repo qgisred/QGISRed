@@ -18,13 +18,19 @@ from QGISRed.tools.utils.qgisred_styling_utils import QGISRedStylingUtils
 _UNITS_CSV = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "defaults",
                           "qgisred_properties_units_decimals.csv")
 _YEARS = {"es": "años", "fr": "ans", "pt": "anos", "en": "yrs"}
+_WORDS = {
+    "es": {"yrs": "años", "inhab": "hab", "day": "día"},
+    "fr": {"yrs": "ans", "inhab": "hab", "day": "j"},
+    "pt": {"yrs": "anos", "inhab": "hab", "day": "dia"},
+    "en": {"yrs": "yrs", "inhab": "inhab", "day": "day"},
+}
 
 
 def _speaking(monkeypatch, language):
     class Translator:
         @staticmethod
         def translate(context, text):
-            return _YEARS[language] if (context, text) == ("UnitAbbreviations", "yrs") else text
+            return _WORDS[language][text] if context == "UnitAbbreviations" and text in _WORDS[language] else text
 
     monkeypatch.setattr(fieldUtilsModule, "QCoreApplication", Translator)
 
@@ -113,6 +119,18 @@ class TestTheAgeUnit:
     def test_symbols_are_not_translated(self, monkeypatch):
         _speaking(monkeypatch, "es")
         assert QGISRedFieldUtils.translateUnitAbbreviation("m") == "m"
+
+    @pytest.mark.parametrize("abbr, expected", [
+        ("1/day", {"es": "1/día", "fr": "1/j", "pt": "1/dia"}),
+        ("mg/L/day", {"es": "mg/L/día", "fr": "mg/L/j", "pt": "mg/L/dia"}),
+        ("l/inhab/day", {"es": "l/hab/día", "fr": "l/hab/j", "pt": "l/hab/dia"}),
+        ("l/m²/day", {"es": "l/m²/día", "fr": "l/m²/j", "pt": "l/m²/dia"}),
+        ("mm", {"es": "mm", "fr": "mm", "pt": "mm"}),
+    ])
+    @pytest.mark.parametrize("language", ["es", "fr", "pt"])
+    def test_the_words_inside_an_abbreviation_are_translated(self, monkeypatch, language, abbr, expected):
+        _speaking(monkeypatch, language)
+        assert QGISRedFieldUtils.translateUnitAbbreviation(abbr) == expected[language]
 
     def test_the_units_file_measures_every_age_in_yrs(self):
         with open(_UNITS_CSV, encoding="utf-8-sig") as handle:

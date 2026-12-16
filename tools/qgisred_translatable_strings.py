@@ -310,11 +310,10 @@ QCoreApplication.translate('UnitFullNames', "Acres")
 QCoreApplication.translate('UnitFullNames', "Liters per square meter per day")
 QCoreApplication.translate('UnitFullNames', "Gallons per acre per day")
 
-# Unit abbreviations that are words (getUnitAbbreviation) — context 'UnitAbbreviations'
+# Words inside the unit abbreviations (getUnitAbbreviation) — context 'UnitAbbreviations'
 QCoreApplication.translate('UnitAbbreviations', "yrs")
 QCoreApplication.translate('UnitAbbreviations', "inhab")
-QCoreApplication.translate('UnitAbbreviations', "l/inhab/day")
-QCoreApplication.translate('UnitAbbreviations', "l/m²/day")
+QCoreApplication.translate('UnitAbbreviations', "day")
 
 # Layer names shown in QGIS legend (Inputs group)
 QCoreApplication.translate('InputLayerNames', "Pipes")

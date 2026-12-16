@@ -156,12 +156,11 @@ _PRESSURE_UNITS_MARKER = _UNIT_MARKER_PREFIX + "PressUnits"
 _VOLUME_UNITS_MARKER = _UNIT_MARKER_PREFIX + "VolumeUnits"
 _MASS_UNITS_MARKER = _UNIT_MARKER_PREFIX + "MassUnits"
 _CURRENCY_MARKER = _UNIT_MARKER_PREFIX + "Currency"
-# Unit abbreviations that are words, translated under the 'UnitAbbreviations' context
+# Words inside the unit abbreviations, translated one by one under the 'UnitAbbreviations'
+# context so that composites (1/day, mg/L/day, l/inhab/day) need no entry of their own
 # (mirrored in tools/qgisred_translatable_strings.py)
 AGE_UNIT_ABBREVIATION = "yrs"
-# Rates of the demand builder sectors; compared after _formatExponents, hence the superscript
-PER_CAPITA_UNIT_ABBREVIATIONS = ("inhab", "l/inhab/day", "l/m²/day")
-TRANSLATED_UNIT_ABBREVIATIONS = (AGE_UNIT_ABBREVIATION,) + PER_CAPITA_UNIT_ABBREVIATIONS
+TRANSLATED_UNIT_WORDS = (AGE_UNIT_ABBREVIATION, "inhab", "day")
 # Exponent characters, plain and superscript. Both tables are built from the same two
 # strings so the rendering done by _formatExponents and the plain spelling recovered by
 # plain_unit_abbr() cannot drift apart.
@@ -419,10 +418,13 @@ class QGISRedFieldUtils:
 
     @staticmethod
     def translateUnitAbbreviation(abbr):
-        """Abbreviations that are words in each language (years: yrs, años, ans, anos); symbols stay as they are."""
-        if abbr in TRANSLATED_UNIT_ABBREVIATIONS:
-            return QCoreApplication.translate("UnitAbbreviations", abbr)
-        return abbr
+        """Words inside an abbreviation in each language (yrs: años, ans, anos; day: día, j, dia); symbols stay as they are."""
+        return re.sub(
+            r"[A-Za-z]+",
+            lambda word: QCoreApplication.translate("UnitAbbreviations", word.group(0))
+            if word.group(0) in TRANSLATED_UNIT_WORDS else word.group(0),
+            abbr,
+        )
 
     @staticmethod
     def ageUnit():
