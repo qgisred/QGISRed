@@ -2659,7 +2659,7 @@ Do you want to check them again?</source>
     <message>
         <location filename="../sections/menu_section.py" line="210"/>
         <source>Default values...</source>
-        <translation>Valores predeterminados...</translation>
+        <translation>Valores por defecto...</translation>
     </message>
     <message>
         <location filename="../sections/menu_section.py" line="232"/>
