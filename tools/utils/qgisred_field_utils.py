@@ -6,6 +6,7 @@ import csv as _csv
 from qgis.PyQt.QtCore import QCoreApplication
 from qgis.core import QgsMessageLog, Qgis  # noqa: F401 (Qgis kept for potential callers)
 from ...compat import QGIS_WARNING
+from .qgisred_decimal_overrides import decimalKey, decimalOverrides
 from .qgisred_filesystem_utils import QGISRedFileSystemUtils
 from .qgisred_project_utils import QGISRedProjectUtils
 from .qgisred_result_fields import resultTypeField
@@ -620,6 +621,7 @@ class QGISRedFieldUtils:
                             "element":         element,
                             "fieldName":       fieldName,
                             "property":        prop,
+                            "raw_property":    line[2].strip(),
                             "si_name":         line[3].strip(),
                             "si_abbr":         line[4].strip(),
                             "si_dec":          int(si_dec_s) if si_dec_s.isdigit() else None,
@@ -775,6 +777,10 @@ class QGISRedFieldUtils:
         if not row:
             return default
         unitSystem = QGISRedProjectUtils.getUnits()
+        chosen = decimalOverrides().get(decimalKey(
+            row["element"], row["fieldName"], row.get("raw_property", row["property"]), row["condition_value"], unitSystem))
+        if chosen is not None:
+            return chosen
         dec = row["si_dec"] if unitSystem == "SI" else row["us_dec"]
         return dec if dec is not None else default
 

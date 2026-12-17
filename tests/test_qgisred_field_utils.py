@@ -616,6 +616,49 @@ class TestGetDecimals:
             assert fu.getDecimals("Pipes", "Diameter") == 1
 
 
+class TestGetDecimalsChosenByTheUser:
+    """The project's default values table replaces the decimals of the CSV row it names."""
+
+    @staticmethod
+    def _decimals(fu, chosen, element, field, flow="LPS", **kwargs):
+        with patch("QGISRed.tools.utils.qgisred_project_utils.QgsProject") as MockProj, \
+                patch("QGISRed.tools.utils.qgisred_field_utils.decimalOverrides", return_value=chosen):
+            MockProj.instance.return_value = _make_project(flow)
+            return fu.getDecimals(element, field, **kwargs)
+
+    def test_a_chosen_value_replaces_the_csv(self, fu):
+        assert self._decimals(fu, {"Pipes|Diameter|Diameter||SI": 3}, "Pipes", "Diameter") == 3
+
+    def test_the_other_unit_system_keeps_the_csv(self, fu):
+        assert self._decimals(fu, {"Pipes|Diameter|Diameter||US": 5}, "Pipes", "Diameter") == 1
+
+    def test_flow_decimals_belong_to_the_flow_unit(self, fu):
+        chosen = {"Global|FlowUnits|FlowUnits|LPS|SI": 4}
+        assert self._decimals(fu, chosen, "Links", "Flow", flow="LPS") == 4
+        assert self._decimals(fu, chosen, "Links", "Flow", flow="LPM") == 1
+
+    def test_small_flows_take_their_own_row(self, fu):
+        assert self._decimals(fu, {"Global|SmallFlowUnits|SmallFlowUnits|LPS|SI": 6}, "Consumptions", "BaseDem") == 6
+
+    def test_the_roughness_of_the_formula_is_the_chosen_row(self, fu):
+        chosen = {"Pipes|RoughCoeff|Roughness coeff|D-W|SI": 5}
+        with patch("QGISRed.tools.utils.qgisred_field_utils.QGISRedProjectUtils.getHeadlossFormula", return_value="D-W"):
+            assert self._decimals(fu, chosen, "Pipes", "RoughCoeff", conditionFeature="D-W") == 5
+
+    def test_nothing_chosen_keeps_the_csv(self, fu):
+        assert self._decimals(fu, {}, "Pipes", "Diameter") == 1
+
+
+class TestDecimalOverridesTable:
+    def test_a_project_without_table_has_no_overrides(self, tmp_path):
+        from QGISRed.tools.utils.qgisred_decimal_overrides import decimalOverrides
+        assert decimalOverrides(str(tmp_path / "missing_DefaultValues.dbf")) == {}
+
+    def test_the_key_is_the_csv_row_and_the_unit_system(self):
+        from QGISRed.tools.utils.qgisred_decimal_overrides import decimalKey
+        assert decimalKey("Pipes", "RoughCoeff", "Roughness coeff", "D-W", "SI") == "Pipes|RoughCoeff|Roughness coeff|D-W|SI"
+
+
 # ---------------------------------------------------------------------------
 # Quality model-aware unit resolution
 # ---------------------------------------------------------------------------
