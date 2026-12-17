@@ -1030,7 +1030,7 @@ class QGISRedLayerUtils:
         backdrops = [layer for layer in order if cls.isBackdropLayer(layer)]
         backdropIds = {layer.id() for layer in backdrops}
         rest = [layer for layer in order if layer.id() not in backdropIds]
-        raised = cls._sourcesAboveResults(rest)
+        raised = cls._markersAboveResults(rest)
         if not backdrops and raised == rest:
             cls._clearOwnRenderOrder(root)
             return False
@@ -1048,23 +1048,27 @@ class QGISRedLayerUtils:
         QgsProject.instance().writeEntry(cls._CUSTOM_ORDER_ENTRY[0], cls._CUSTOM_ORDER_ENTRY[1], True)
         return True
 
-    @classmethod
-    def _sourcesAboveResults(cls, order):
-        """Lift the Sources layer over the results layers, wherever the legend keeps it.
+    MARKER_LAYER_IDENTIFIERS = ("qgisred_sources", "qgisred_meters", "qgisred_isolationvalves")
 
-        A source is a marker sitting on a node; the result symbology of that node would
-        otherwise paint over it.
+    @classmethod
+    def _markersAboveResults(cls, order):
+        """Lift the sources, meters and isolation valves over the results layers.
+
+        Each is a marker sitting on a node or a pipe; the result symbology underneath
+        would otherwise paint over it. They keep the relative order the legend gives them.
         """
         resultIds = {layer.id() for layer in cls.getLayersByGroupIdentifier("qgisred_results")}
-        sources = [layer for layer in order if layer.customProperty("qgisred_identifier") == "qgisred_sources"]
+        markers = [
+            layer for layer in order if layer.customProperty("qgisred_identifier") in cls.MARKER_LAYER_IDENTIFIERS
+        ]
         topResult = next((i for i, layer in enumerate(order) if layer.id() in resultIds), None)
-        if not sources or topResult is None:
+        if not markers or topResult is None:
             return order
 
-        sourceIds = {layer.id() for layer in sources}
-        others = [layer for layer in order if layer.id() not in sourceIds]
+        markerIds = {layer.id() for layer in markers}
+        others = [layer for layer in order if layer.id() not in markerIds]
         position = next(i for i, layer in enumerate(others) if layer.id() in resultIds)
-        return others[:position] + sources + others[position:]
+        return others[:position] + markers + others[position:]
 
     @staticmethod
     def _sameLayers(current, wanted):

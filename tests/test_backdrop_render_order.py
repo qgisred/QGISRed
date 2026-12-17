@@ -204,6 +204,20 @@ class TestSourcesAboveResults:
         assert QGISRedLayerUtils.applyBackdropRenderOrder() is True
         assert root.orderIds() == ["sources", "nodes", "pipes"]
 
+    def test_meters_and_isolation_valves_are_drawn_over_the_results(self, project):
+        results = _FakeLayer("nodes", "qgisred_results_nodes")
+        meters = _FakeLayer("meters", "qgisred_meters")
+        valves = _FakeLayer("valves", "qgisred_isolationvalves")
+        pipes = _FakeLayer("pipes", "qgisred_pipes")
+        root, _ = project(
+            [results, meters, valves, pipes],
+            inputIds=["meters", "valves", "pipes"],
+            resultIds=["nodes"],
+        )
+
+        assert QGISRedLayerUtils.applyBackdropRenderOrder() is True
+        assert root.orderIds() == ["meters", "valves", "nodes", "pipes"]
+
     def test_sources_already_over_the_results_need_no_custom_order(self, project):
         results = _FakeLayer("nodes", "qgisred_results_nodes")
         sources = _FakeLayer("sources", "qgisred_sources")
