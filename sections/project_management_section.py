@@ -642,6 +642,9 @@ class ProjectManagementSection:
             self.pushMessage(self.tr("Some issues occurred in the process"), level=1, duration=5)
             return
         self.processCsharpResult(resMessage, "")
+        resultsDock = getattr(self, "ResultDockwidget", None)
+        if validProject and resultsDock is not None:
+            resultsDock._reloadResultsWithNewDecimals()
 
     def runMaterials(self):
         if not self.checkDependencies():

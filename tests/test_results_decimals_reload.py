@@ -131,3 +131,35 @@ def test_no_layers_is_a_noop():
     dock = MockDock()
     dock._reloadResultsWithNewDecimals()
     assert dock.rebuilt == 0
+
+
+def test_time_change_checks_the_decimals_before_filling_the_results():
+    from QGISRed.ui.analysis.qgisred_results_dock import QGISRedResultsDock
+    dock = MagicMock()
+    dock.Computing = False
+    dock._statsMode = False
+    dock.validationsOpenResult.return_value = True
+    dock._deferIfBusyReading.return_value = False
+    calls = []
+    dock._reloadResultsWithNewDecimals.side_effect = lambda: calls.append("decimals")
+    dock.completeResultLayers.side_effect = lambda: calls.append("fill")
+
+    with patch("QGISRed.ui.analysis.qgisred_results_dock.QApplication"):
+        QGISRedResultsDock.timeChanged(dock)
+
+    assert calls == ["decimals", "fill"]
+
+
+def test_default_values_dialog_refreshes_the_results_decimals():
+    from QGISRed.sections.project_management_section import ProjectManagementSection
+    section = MagicMock()
+    section.checkDependencies.return_value = True
+    section.isValidProject.return_value = True
+    section.isLayerOnEdition.return_value = False
+
+    with patch("QGISRed.sections.project_management_section.GISRed") as gisred, \
+            patch("QGISRed.sections.project_management_section.QApplication"):
+        gisred.DefaultValues.return_value = "commit"
+        ProjectManagementSection.runDefaultValues(section)
+
+    section.ResultDockwidget._reloadResultsWithNewDecimals.assert_called_once()

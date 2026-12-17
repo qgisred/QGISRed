@@ -1805,6 +1805,8 @@ class QGISRedResultsDock(
         if self._deferIfBusyReading(self.timeChanged):
             return
 
+        self._reloadResultsWithNewDecimals()
+
         QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
         self._beginResultsOverlay()
         self.beginResultsUpdate()
