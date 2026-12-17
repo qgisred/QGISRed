@@ -17,6 +17,8 @@ the spec "El panel de Resultados de QGISRed y sus estilos" (F. Martinez Alzamora
   and their classes are only placeholders; the breaks of Demand come from the absolute
   values of the junctions and those of Head ignore the reservoirs, and Demand keeps a
   white, larger class below zero like the pressures;
+- a grey first class for the elements whose value is exactly 0 (demands, quality, flows,
+  velocities and headlosses), apart from the lighter grey of the features with no value;
 - Status as three groups of EPANET states: Open, Active, Closed;
 - NodeNone and LinkNone for the "None" choice of the dock: one uniform grey symbol.
 
@@ -40,6 +42,7 @@ TEMPLATES_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "result
 PALETTE = ("#004eff", "#00ffff", "#00ff00", "#ffd800", "#ff3800")
 PALETTE_NAME = "QGISRed EPANET Results"
 NEGATIVE_COLOR = "#ffffff"
+ZERO_COLOR = "#808080"
 NONE_COLOR = "#c0c0c0"
 
 # Sizes in millimetres, a little above the input layers so results draw over them.
@@ -86,28 +89,30 @@ ICON_FILES = {
 }
 
 
-def fixedStyle(name, element, identifier, breaks, minimum, maximum, shift, negativeClass=False):
+def fixedStyle(name, element, identifier, breaks, minimum, maximum, shift, negativeClass=False, zeroClass=False):
     """A style with fixed thresholds.
 
     `breaks` are the thresholds between classes; the first class starts at `minimum` and
     the last one ends at `maximum`. Inner bounds sit `shift` below the threshold (half of
     the last displayed decimal) so a value exactly on a threshold reads in the upper
     class, as the labels "15 < 30" say. `negativeClass` adds a white, larger first class
-    for values below zero (pressures).
+    for values below zero (pressures); `zeroClass` a grey first one for the exact zeros.
     """
     return {"name": name, "element": element, "identifier": identifier, "kind": "fixed", "breaks": breaks,
-            "minimum": minimum, "maximum": maximum, "shift": shift, "negativeClass": negativeClass}
+            "minimum": minimum, "maximum": maximum, "shift": shift, "negativeClass": negativeClass,
+            "zeroClass": zeroClass}
 
 
-def prettyStyle(name, element, identifier, field, sampleField=None, negativeClass=False):
+def prettyStyle(name, element, identifier, field, sampleField=None, negativeClass=False, zeroClass=False):
     """A style whose five classes are Pretty Breaks over the data, recomputed on every load.
 
     `sampleField` is the expression the breaks are computed over when it differs from
     the classified `field` (absolute demands of the junctions only, heads without the
-    reservoirs). `negativeClass` keeps a white, larger first class below zero.
+    reservoirs). `negativeClass` keeps a white, larger first class below zero and `zeroClass`
+    a grey one for the exact zeros, after it.
     """
     return {"name": name, "element": element, "identifier": identifier, "kind": "pretty", "field": field,
-            "sampleField": sampleField, "negativeClass": negativeClass}
+            "sampleField": sampleField, "negativeClass": negativeClass, "zeroClass": zeroClass}
 
 
 def noneStyle(element):
@@ -119,10 +124,10 @@ def noneStyle(element):
 def qualityStyles(element):
     identifier = "qgisred_%s_quality" % element.lower()
     return (
-        fixedStyle(element + "Chlorine", element, identifier, (0.2, 0.4, 0.6, 0.8), 0, 2, 0.005),
-        prettyStyle(element + "Chemical", element, identifier, "Quality"),
-        fixedStyle(element + "Trace", element, identifier, (20, 40, 60, 80), 0, 100, 0.05),
-        fixedStyle(element + "Age", element, identifier, (12, 24, 48, 72), 0, 1000, 0.05),
+        fixedStyle(element + "Chlorine", element, identifier, (0.2, 0.4, 0.6, 0.8), 0, 2, 0.005, zeroClass=True),
+        prettyStyle(element + "Chemical", element, identifier, "Quality", zeroClass=True),
+        fixedStyle(element + "Trace", element, identifier, (20, 40, 60, 80), 0, 100, 0.05, zeroClass=True),
+        fixedStyle(element + "Age", element, identifier, (12, 24, 48, 72), 0, 1000, 0.05, zeroClass=True),
     )
 
 
@@ -134,14 +139,20 @@ RESULT_STYLES = (
     prettyStyle("NodeHead", "Node", "qgisred_node_head", "Head",
                 sampleField=NODE_VALUES_EXCEPT % ("RESERVOIR", '"Head"')),
     prettyStyle("NodeDemand", "Node", "qgisred_node_demand", "Demand",
-                sampleField=NODE_VALUES_EXCEPT % ("TANK','RESERVOIR", 'abs("Demand")'), negativeClass=True),
+                sampleField=NODE_VALUES_EXCEPT % ("TANK','RESERVOIR", 'abs("Demand")'), negativeClass=True,
+                zeroClass=True),
 ) + qualityStyles("Node") + (
-    prettyStyle("LinkFlow", "Link", "qgisred_link_flow", "abs(Flow)"),
-    fixedStyle("LinkVelocitySI", "Link", "qgisred_link_velocity", (0.25, 0.5, 0.75, 1), 0, 10, 0.005),
-    fixedStyle("LinkVelocityUS", "Link", "qgisred_link_velocity", (0.75, 1.5, 2.25, 3), 0, 30, 0.005),
-    fixedStyle("LinkHeadLossSI", "Link", "qgisred_link_headloss", (0.1, 0.5, 1, 2), 0, 50, 0.005),
-    fixedStyle("LinkHeadLossUS", "Link", "qgisred_link_headloss", (0.3, 1.5, 3, 6), 0, 150, 0.005),
-    fixedStyle("LinkUnitHdLoss", "Link", "qgisred_link_unitheadloss", (0.5, 1, 2, 5), 0, 50, 0.005),
+    prettyStyle("LinkFlow", "Link", "qgisred_link_flow", "abs(Flow)", zeroClass=True),
+    fixedStyle("LinkVelocitySI", "Link", "qgisred_link_velocity", (0.25, 0.5, 0.75, 1), 0, 10, 0.005,
+               zeroClass=True),
+    fixedStyle("LinkVelocityUS", "Link", "qgisred_link_velocity", (0.75, 1.5, 2.25, 3), 0, 30, 0.005,
+               zeroClass=True),
+    fixedStyle("LinkHeadLossSI", "Link", "qgisred_link_headloss", (0.1, 0.5, 1, 2), 0, 50, 0.005,
+               zeroClass=True),
+    fixedStyle("LinkHeadLossUS", "Link", "qgisred_link_headloss", (0.3, 1.5, 3, 6), 0, 150, 0.005,
+               zeroClass=True),
+    fixedStyle("LinkUnitHdLoss", "Link", "qgisred_link_unitheadloss", (0.5, 1, 2, 5), 0, 50, 0.005,
+               zeroClass=True),
     fixedStyle("LinkFricFactor", "Link", "qgisred_link_frictionfactor", (0.01, 0.015, 0.02, 0.03), 0, 1, 0.0005),
     prettyStyle("LinkReactRate", "Link", "qgisred_link_reactionrate", "ReactRate"),
 ) + qualityStyles("Link") + (
@@ -242,7 +253,13 @@ def fixedClasses(spec):
         # The class below zero: white and larger.
         colors = [NEGATIVE_COLOR] + [spanColor(index, colorCount - 1) for index in range(colorCount - 1)]
         sizes[0] = NEGATIVE_PRESSURE_SIZE
-    return [(bounds[i], bounds[i + 1], labels[i], colors[i], sizes[i]) for i in range(colorCount)]
+    classes = [(bounds[i], bounds[i + 1], labels[i], colors[i], sizes[i]) for i in range(colorCount)]
+    if spec["zeroClass"]:
+        # The first class now starts above the zeros the grey class takes.
+        lower, upper, label, color, size = classes[0]
+        classes[0] = (lower, upper, "0 < " + label[2:], color, size)
+        classes.insert(0, (0, 0, "0", ZERO_COLOR, JUNCTION_SIZE))
+    return classes
 
 
 def prettyClasses(spec):
@@ -255,6 +272,8 @@ def prettyClasses(spec):
                for index in range(count)]
     if spec["negativeClass"]:
         classes.insert(0, (-OPEN_BOUND, NEGATIVE_UPPER, "< 0", NEGATIVE_COLOR, NEGATIVE_DEMAND_SIZE))
+    if spec["zeroClass"]:
+        classes.insert(1 if spec["negativeClass"] else 0, (0, 0, "0", ZERO_COLOR, JUNCTION_SIZE))
     return classes
 
 
@@ -333,6 +352,8 @@ def legendStrategy(spec):
         intervals["sampleField"] = spec["sampleField"]
     if spec["negativeClass"]:
         intervals["negativeClass"] = True
+    if spec["zeroClass"]:
+        intervals["zeroClass"] = True
     return {
         "schema": "qgisred.legendStrategy.v2",
         "mode": "graduated",

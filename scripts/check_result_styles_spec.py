@@ -62,6 +62,7 @@ STYLES_FOLDER = os.path.join(PLUGIN_ROOT, "defaults", "layerStyles")
 PALETTE = ["#004eff", "#00ffff", "#00ff00", "#ffd800", "#ff3800"]
 PALETTE_NAME = "QGISRed EPANET Results"
 NEGATIVE_COLOR = "#ffffff"
+ZERO_COLOR = "#808080"
 
 RESULT_SIZES = {"junction": 2.0, "negativePressure": 3.0, "negativeDemand": 3.5, "tankReservoir": 8.0, "line": 0.7,
                 "pumpValve": 7.0}
@@ -85,6 +86,11 @@ FIXED_STYLES = {
     "LinkAge": ("Quality", (12, 24, 48, 72), 0, 1000),
 }
 NEGATIVE_PRESSURE_STYLES = ("NodePressureSI", "NodePressureUS")
+# Not in the spec document: a grey first class for the elements whose value is exactly 0.
+ZERO_FIXED_STYLES = (
+    "NodeChlorine", "NodeTrace", "NodeAge", "LinkVelocitySI", "LinkVelocityUS", "LinkHeadLossSI",
+    "LinkHeadLossUS", "LinkUnitHdLoss", "LinkChlorine", "LinkTrace", "LinkAge")
+ZERO_PRETTY_STYLES = ("NodeDemand", "NodeChemical", "LinkFlow", "LinkChemical")
 
 # name: field the dock classifies with Pretty Breaks, 5 intervals
 PRETTY_STYLES = {
@@ -334,7 +340,7 @@ def checkFileNames():
     note("the document spells the suffix '_SI' / '_US'; the plugin ships 'SI' / 'US' without the underscore")
 
 
-def checkSizes(name, layer, renderer, negativeSize=None):
+def checkSizes(name, layer, renderer, negativeSize=None, zeroClasses=0):
     symbols = classSymbols(renderer)
     units = set()
     for symbol in symbols:
@@ -369,6 +375,7 @@ def checkColors(name, renderer, expected):
 def checkFixedStyle(name, layer):
     field, thresholds, minimum, maximum = FIXED_STYLES[name]
     negative = name in NEGATIVE_PRESSURE_STYLES
+    zero = name in ZERO_FIXED_STYLES
     section(name)
     renderer = loadShippedStyle(layer, name, field)
     if renderer is None:
@@ -378,11 +385,15 @@ def checkFixedStyle(name, layer):
         return
     report(renderer.classAttribute() == field, "%s: classifies %s" % (name, renderer.classAttribute()))
     ranges = renderer.ranges()
-    expectedCount = 5 + (1 if negative else 0)
-    countText = " (5 plus the negative pressures)" if negative else ""
+    expectedCount = 5 + (1 if negative else 0) + (1 if zero else 0)
+    countText = " (5 plus the negative pressures)" if negative else " (5 plus the exact zeros)" if zero else ""
     report(len(ranges) == expectedCount, "%s: %d ranges%s" % (name, len(ranges), countText))
     if len(ranges) != expectedCount:
         return
+    if zero:
+        report(same(ranges[0].lowerValue(), 0) and same(ranges[0].upperValue(), 0) and ranges[0].label() == "0",
+               "%s: the first range holds the exact zeros (%s)" % (name, ranges[0].label()))
+        ranges = ranges[1:]
     report(same(ranges[0].lowerValue(), minimum) and same(ranges[-1].upperValue(), maximum),
            "%s: first range starts at %g and last ends at %g" % (name, ranges[0].lowerValue(), ranges[-1].upperValue()))
     consecutive = all(same(ranges[i].upperValue(), ranges[i + 1].lowerValue()) for i in range(len(ranges) - 1))
@@ -396,10 +407,10 @@ def checkFixedStyle(name, layer):
     labels = [classRange.label() for classRange in ranges]
     texts = ["%g" % value for value in thresholds]
     expectedLabels = ["< " + texts[0]] + ["%s < %s" % pair for pair in zip(texts, texts[1:])] + ["> " + texts[-1]]
-    if negative:
-        expectedLabels = ["< 0", "0 < " + texts[0]] + expectedLabels[1:]
+    if negative or zero:
+        expectedLabels = (["< 0"] if negative else []) + ["0 < " + texts[0]] + expectedLabels[1:]
     report(labels == expectedLabels, "%s: labels %s" % (name, labels))
-    checkColors(name, renderer, ([NEGATIVE_COLOR] if negative else []) + PALETTE)
+    checkColors(name, renderer, ([NEGATIVE_COLOR] if negative else [ZERO_COLOR] if zero else []) + PALETTE)
     checkSizes(name, layer, renderer, negativeSize=RESULT_SIZES["negativePressure"] if negative else None)
     report(not layer.labelsEnabled(), "%s: no map labels switched on by the style" % name)
 
@@ -428,7 +439,12 @@ def checkPrettyStyle(name, layer):
     if negative:
         report(strategy.get("intervals", {}).get("negativeClass") is True and allRanges[0].label() == "< 0",
                "%s: the first range holds the negative demands (%s)" % (name, allRanges[0].label()))
-    ranges = allRanges[1:] if negative else allRanges
+    zero = name in ZERO_PRETTY_STYLES
+    if zero:
+        zeroIndex = 1 if negative else 0
+        report(strategy.get("intervals", {}).get("zeroClass") is True and allRanges[zeroIndex].label() == "0",
+               "%s: a range holds the exact zeros (%s)" % (name, allRanges[zeroIndex].label()))
+    ranges = allRanges[int(negative) + int(zero):]
     labels = [classRange.label() for classRange in ranges]
     if len(ranges) == 5:
         report(True, "%s: 5 intervals over the data on screen: %s" % (name, labels))
@@ -442,7 +458,7 @@ def checkPrettyStyle(name, layer):
     openEnded = labels[0].startswith("< ") and labels[-1].startswith("> ")
     report(openEnded, "%s: first range is 'below', last is 'above' (%s ... %s)" % (name, labels[0], labels[-1]))
     actualColors = [hexColor(symbol.color()) for symbol in classSymbols(renderer)]
-    expectedColors = ([NEGATIVE_COLOR] if negative else []) + PALETTE
+    expectedColors = ([NEGATIVE_COLOR] if negative else []) + ([ZERO_COLOR] if zero else []) + PALETTE
     checkColors(name, renderer, expectedColors if len(ranges) == 5 else actualColors)
     checkSizes(name, layer, renderer, negativeSize=RESULT_SIZES["negativeDemand"] if negative else None)
     report(not layer.labelsEnabled(), "%s: no map labels switched on by the style" % name)

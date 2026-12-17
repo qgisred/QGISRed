@@ -104,18 +104,18 @@ class TestFixedThresholds:
     @pytest.mark.parametrize("name, labels", [
         ("NodePressureSI", ["< 0", "0 < 15", "15 < 30", "30 < 40", "40 < 50", "> 50"]),
         ("NodePressureUS", ["< 0", "0 < 20", "20 < 40", "40 < 60", "60 < 70", "> 70"]),
-        ("NodeChlorine", ["< 0.2", "0.2 < 0.4", "0.4 < 0.6", "0.6 < 0.8", "> 0.8"]),
-        ("NodeTrace", ["< 20", "20 < 40", "40 < 60", "60 < 80", "> 80"]),
-        ("NodeAge", ["< 12", "12 < 24", "24 < 48", "48 < 72", "> 72"]),
-        ("LinkVelocitySI", ["< 0.25", "0.25 < 0.5", "0.5 < 0.75", "0.75 < 1", "> 1"]),
-        ("LinkVelocityUS", ["< 0.75", "0.75 < 1.5", "1.5 < 2.25", "2.25 < 3", "> 3"]),
-        ("LinkHeadLossSI", ["< 0.1", "0.1 < 0.5", "0.5 < 1", "1 < 2", "> 2"]),
-        ("LinkHeadLossUS", ["< 0.3", "0.3 < 1.5", "1.5 < 3", "3 < 6", "> 6"]),
-        ("LinkUnitHdLoss", ["< 0.5", "0.5 < 1", "1 < 2", "2 < 5", "> 5"]),
+        ("NodeChlorine", ["0", "0 < 0.2", "0.2 < 0.4", "0.4 < 0.6", "0.6 < 0.8", "> 0.8"]),
+        ("NodeTrace", ["0", "0 < 20", "20 < 40", "40 < 60", "60 < 80", "> 80"]),
+        ("NodeAge", ["0", "0 < 12", "12 < 24", "24 < 48", "48 < 72", "> 72"]),
+        ("LinkVelocitySI", ["0", "0 < 0.25", "0.25 < 0.5", "0.5 < 0.75", "0.75 < 1", "> 1"]),
+        ("LinkVelocityUS", ["0", "0 < 0.75", "0.75 < 1.5", "1.5 < 2.25", "2.25 < 3", "> 3"]),
+        ("LinkHeadLossSI", ["0", "0 < 0.1", "0.1 < 0.5", "0.5 < 1", "1 < 2", "> 2"]),
+        ("LinkHeadLossUS", ["0", "0 < 0.3", "0.3 < 1.5", "1.5 < 3", "3 < 6", "> 6"]),
+        ("LinkUnitHdLoss", ["0", "0 < 0.5", "0.5 < 1", "1 < 2", "2 < 5", "> 5"]),
         ("LinkFricFactor", ["< 0.01", "0.01 < 0.015", "0.015 < 0.02", "0.02 < 0.03", "> 0.03"]),
-        ("LinkChlorine", ["< 0.2", "0.2 < 0.4", "0.4 < 0.6", "0.6 < 0.8", "> 0.8"]),
-        ("LinkTrace", ["< 20", "20 < 40", "40 < 60", "60 < 80", "> 80"]),
-        ("LinkAge", ["< 12", "12 < 24", "24 < 48", "48 < 72", "> 72"]),
+        ("LinkChlorine", ["0", "0 < 0.2", "0.2 < 0.4", "0.4 < 0.6", "0.6 < 0.8", "> 0.8"]),
+        ("LinkTrace", ["0", "0 < 20", "20 < 40", "40 < 60", "60 < 80", "> 80"]),
+        ("LinkAge", ["0", "0 < 12", "12 < 24", "24 < 48", "48 < 72", "> 72"]),
     ])
     def test_labels(self, name, labels):
         assert _labels(name) == labels
@@ -164,13 +164,25 @@ class TestPrettyBreakStyles:
     def test_placeholder_classes_already_wear_the_palette_and_a_source_ramp(self, name):
         root = _root(name)
         assert root.find("renderer-v2/classificationMethod").get("id") == "Pretty"
-        placeholders = 6 if name == "NodeDemand" else 5
+        spec = next(spec for spec in generator.RESULT_STYLES if spec["name"] == name)
+        placeholders = 5 + spec["negativeClass"] + spec["zeroClass"]
         assert len(root.findall("renderer-v2/ranges/range")) == placeholders
         assert _classColors(name)[-5:] == list(SPEC_PALETTE)
         ramp = root.find("renderer-v2/colorramp")
         assert ramp.get("name") == "[source]" and ramp.get("type") == "preset"
         rampColors = [_rgb(_option(ramp, "preset_color_%d" % index)) for index in range(5)]
         assert rampColors == list(SPEC_PALETTE)
+
+    @pytest.mark.parametrize("name", ["NodeDemand", "NodeChemical", "LinkFlow", "LinkChemical"])
+    def test_the_strategy_keeps_the_grey_class_of_the_zeros(self, name):
+        strategy = json.loads(_customProperty(name, "qgisred_legend_strategy"))
+        assert strategy["intervals"]["zeroClass"] is True
+        assert (0, 0, "0") in _ranges(name)
+
+    @pytest.mark.parametrize("name", ["NodeHead", "LinkReactRate"])
+    def test_the_other_variables_have_no_class_of_zeros(self, name):
+        strategy = json.loads(_customProperty(name, "qgisred_legend_strategy"))
+        assert "zeroClass" not in strategy["intervals"]
 
     def test_flow_classifies_its_absolute_value(self):
         assert _root("LinkFlow").find("renderer-v2").get("attr") == "abs(Flow)"
@@ -192,6 +204,7 @@ class TestPrettyBreakStyles:
         assert strategy["intervals"]["negativeClass"] is True
         ranges = _ranges("NodeDemand")
         assert ranges[0] == (-1e10, -0.005, "< 0")
+        assert ranges[1] == (0, 0, "0")
         assert _classColors("NodeDemand")[0] == "#ffffff"
         circle = next(layer for layer in _classSymbols("NodeDemand")[0].findall("layer")
                       if layer.get("class") == "SimpleMarker")
@@ -199,16 +212,22 @@ class TestPrettyBreakStyles:
 
 
 class TestColoursAndSizes:
-    @pytest.mark.parametrize("name", ["NodeChlorine", "LinkVelocitySI", "LinkFricFactor"])
-    def test_five_classes_take_the_five_palette_colours_in_order(self, name):
-        assert _classColors(name) == list(SPEC_PALETTE)
+    @pytest.mark.parametrize("name", ["NodeChlorine", "LinkVelocitySI"])
+    def test_a_grey_class_for_the_zeros_comes_first_and_the_rest_take_the_palette(self, name):
+        assert _classColors(name) == [generator.ZERO_COLOR] + list(SPEC_PALETTE)
+
+    def test_five_classes_take_the_five_palette_colours_in_order(self):
+        assert _classColors("LinkFricFactor") == list(SPEC_PALETTE)
+
+    def test_the_zero_grey_is_not_the_grey_of_the_features_with_no_value(self):
+        assert generator.ZERO_COLOR != generator.NONE_COLOR
 
     def test_the_negative_pressure_class_is_white_and_the_others_take_the_palette(self):
         assert _classColors("NodePressureSI") == ["#ffffff"] + list(SPEC_PALETTE)
         assert _classColors("NodePressureUS") == ["#ffffff"] + list(SPEC_PALETTE)
 
     def test_tank_and_reservoir_frames_are_a_darker_shade_of_the_class_colour(self):
-        symbol = _classSymbols("NodeChlorine")[0]
+        symbol = _classSymbols("NodeChlorine")[1]
         water, frame = symbol.findall("layer")[:2]
         assert _rgb(_option(water, "color")) == SPEC_PALETTE[0]
         assert _rgb(_option(frame, "color")) == "#00319f"

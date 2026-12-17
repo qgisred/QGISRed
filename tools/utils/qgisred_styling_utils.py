@@ -238,6 +238,7 @@ def create_combined_cursor(icon, iface=None, icon_size=24):
 
 # Sentinel label used to identify the hidden NULL/else rule across calls.
 _NULL_RULE_LABEL = "__qgisred_null__"
+_NUMBER_PATTERN = r"[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?"
 UNIT_SEPARATOR = "  "
 _NUMBER_TOKEN = re.compile(r"^-?\d+(?:[.,]\d+)?$")
 # The Age value of a map tip and the unit written after it, if any
@@ -575,8 +576,9 @@ class QGISRedStylingUtils:
                     self.applyCategorizedColors(layer, field, fieldIndex, colorsBlock,
                                                 descending=strategy.get("classOrder") == "descending")
             elif mode == "graduated":
-                keepsNegativeClass = bool(self.resolveIntervalsBlock(strategy).get("negativeClass"))
-                self.applyGraduatedColors(layer, colorsBlock, keepsNegativeClass)
+                intervals = self.resolveIntervalsBlock(strategy)
+                leadingClasses = bool(intervals.get("negativeClass")) + bool(intervals.get("zeroClass"))
+                self.applyGraduatedColors(layer, colorsBlock, leadingClasses)
 
         if "sizes" in parts:
             self.applySizesStrategy(layer, strategy.get("sizes") or {})
@@ -633,8 +635,9 @@ class QGISRedStylingUtils:
             )
             return
 
-        negativeClass = self.cloneNegativeClass(layer) if intervalsBlock.get("negativeClass") else None
-        templateSymbol = self.cloneRendererTemplateSymbol(layer, 1 if negativeClass else 0)
+        leading = self.cloneLeadingClasses(
+            layer, intervalsBlock.get("negativeClass"), intervalsBlock.get("zeroClass"))
+        templateSymbol = self.cloneRendererTemplateSymbol(layer, len(leading))
         renderer = QgsGraduatedSymbolRenderer(intervalsBlock.get("sampleField") or field)
         renderer.setSourceSymbol(templateSymbol.clone())
         renderer.setSourceColorRamp(self.cloneRendererRamp(layer))
@@ -648,30 +651,53 @@ class QGISRedStylingUtils:
             renderer.addClassLowerUpper(-OPEN_RANGE_BOUND, OPEN_RANGE_BOUND)
             renderer.updateRangeSymbol(0, templateSymbol.clone())
             renderer.updateRangeLabel(0, self.singleValueLabel(layer, field))
-        self.openOuterRanges(renderer, firstLower=0 if negativeClass else None)
-        if negativeClass is not None:
-            self.prependNegativeClass(renderer, *negativeClass)
+        self.openOuterRanges(renderer, firstLower=0 if leading else None)
+        self.prependLeadingClasses(renderer, leading)
         layer.setRenderer(renderer)
 
-    def cloneNegativeClass(self, layer):
-        """(symbol, upper bound) of the class below zero the loaded style states, or None."""
-        renderer = layer.renderer()
-        if not isinstance(renderer, QgsGraduatedSymbolRenderer) or len(renderer.ranges()) < 2:
-            return None
-        first = renderer.ranges()[0]
-        if first.upperValue() >= 0:
-            return None
-        return first.symbol().clone(), first.upperValue()
+    @staticmethod
+    def isNegativeClass(classRange):
+        return classRange.upperValue() < 0
 
     @staticmethod
-    def prependNegativeClass(renderer, symbol, upper):
-        """Put the white, larger class of the values below zero in front of the computed ones."""
-        renderer.updateRangeLowerValue(0, upper)
-        renderer.addClassLowerUpper(-OPEN_RANGE_BOUND, upper)
-        lastIndex = len(renderer.ranges()) - 1
-        renderer.updateRangeSymbol(lastIndex, symbol)
-        renderer.updateRangeLabel(lastIndex, "< 0")
-        renderer.moveClass(lastIndex, 0)
+    def isZeroClass(classRange):
+        return classRange.lowerValue() == 0 and classRange.upperValue() == 0
+
+    def cloneLeadingClasses(self, layer, negative, zero):
+        """(symbol, lower, upper, label) of the fixed classes the loaded style states in front.
+
+        The class below zero and the class of the exact zeros are not computed from the data:
+        the replay keeps them as the style file draws them.
+        """
+        renderer = layer.renderer()
+        if not isinstance(renderer, QgsGraduatedSymbolRenderer) or len(renderer.ranges()) < 2:
+            return []
+        wanted = []
+        if negative:
+            wanted.append(self.isNegativeClass)
+        if zero:
+            wanted.append(self.isZeroClass)
+        leading = []
+        for classRange, matches in zip(renderer.ranges(), wanted):
+            if not matches(classRange):
+                return []
+            leading.append((classRange.symbol().clone(), classRange.lowerValue(),
+                            classRange.upperValue(), classRange.label()))
+        return leading
+
+    @staticmethod
+    def prependLeadingClasses(renderer, leading):
+        """Put the fixed classes (below zero, exact zeros) in front of the computed ones."""
+        if not leading:
+            return
+        if leading[0][2] < 0:
+            renderer.updateRangeLowerValue(0, leading[0][2])
+        for symbol, lower, upper, label in reversed(leading):
+            renderer.addClassLowerUpper(lower, upper)
+            lastIndex = len(renderer.ranges()) - 1
+            renderer.updateRangeSymbol(lastIndex, symbol)
+            renderer.updateRangeLabel(lastIndex, label)
+            renderer.moveClass(lastIndex, 0)
 
     def singleValueLabel(self, layer, field):
         fieldIndex = layer.fields().indexFromName(field)
@@ -938,8 +964,8 @@ class QGISRedStylingUtils:
                 self._setSymbolColor(symbol, QColor.fromRgb(192, 192, 192))
                 renderer.updateCategorySymbol(index, symbol)
 
-    def applyGraduatedColors(self, layer, colorsBlock, keepsNegativeClass=False):
-        """Colour the classes from the ramp; the class below zero keeps its own (white) colour."""
+    def applyGraduatedColors(self, layer, colorsBlock, leadingClasses=0):
+        """Colour the classes from the ramp; the leading fixed classes (below zero, exact zeros) keep their own."""
         renderer = layer.renderer()
         if not isinstance(renderer, QgsGraduatedSymbolRenderer):
             return
@@ -963,7 +989,13 @@ class QGISRedStylingUtils:
             # numeric ranges instead, which never match, so interpolate the palette by position.
             kind = PALETTE_KIND_SPAN
         ranges = renderer.ranges()
-        firstIndex = 1 if keepsNegativeClass and len(ranges) > 1 and ranges[0].upperValue() < 0 else 0
+        firstIndex = 0
+        for classRange in ranges[:leadingClasses]:
+            if not (self.isNegativeClass(classRange) or self.isZeroClass(classRange)):
+                break
+            firstIndex += 1
+        if firstIndex >= len(ranges):
+            firstIndex = 0
         rangeCount = max(len(ranges) - firstIndex, 1)
         for index in range(firstIndex, len(ranges)):
             color = self.rampClassColor(
@@ -2391,6 +2423,8 @@ class QGISRedStylingUtils:
                     if quoted_attr in expr:
                         rule.setFilterExpression(expr.replace(quoted_attr, "(" + class_attr + ")"))
 
+            self.isolateZeroClass(new_renderer.rootRule().children(), renderer.ranges(), "(" + class_attr + ")")
+
             null_rule = QgsRuleBasedRenderer.Rule(null_symbol.clone())
             null_rule.setIsElse(True)
             null_rule.setLabel(_NULL_RULE_LABEL)
@@ -2400,6 +2434,28 @@ class QGISRedStylingUtils:
 
             # Hide the NULL rule from the legend.
             layer.setLegend(_NullHiddenLegend(layer))
+
+    @classmethod
+    def isolateZeroClass(cls, rules, ranges, attribute):
+        """Make the rule of the exact zeros match them and nothing else.
+
+        convertFromRenderer reads a range as (lower, upper] and leaves the first one with no
+        lower bound, so a [0, 0] range would match nothing, or everything below zero. The
+        class that follows keeps what lies below zero but gives up the zeros, which would
+        otherwise be drawn over the grey ones.
+        """
+        zero = next((index for index, classRange in enumerate(ranges) if cls.isZeroClass(classRange)), None)
+        if zero is None or zero + 1 >= len(rules):
+            return
+        rules[zero].setFilterExpression("%s >= 0 AND %s <= 0" % (attribute, attribute))
+        following = rules[zero + 1]
+        existing = following.filterExpression()
+        if zero == 0:
+            existing = re.sub(r"^.*?>\s*" + _NUMBER_PATTERN + r"\s+AND\s+", "", existing)
+            if existing.lstrip().startswith(attribute + " >"):
+                existing = ""
+        following.setFilterExpression(
+            (existing + " AND " if existing else "") + "%s <> 0" % attribute)
 
     def applyNoVariableStyle(self, layer):
         """Turn the single symbol of NodeNone / LinkNone into one rule hidden from the legend,

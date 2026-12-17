@@ -171,6 +171,52 @@ class TestPrettyReplayOnRealQgis:
         assert ranges[1].symbol().color().name() == ramp.color(0.0).name()
         assert ranges[-1].symbol().color().name() == ramp.color(1.0).name()
 
+    def test_the_class_of_the_zeros_of_the_loaded_style_is_kept_in_front(self):
+        from qgis.core import QgsGraduatedSymbolRenderer, QgsRendererRange, QgsMarkerSymbol
+
+        layer = _pointLayer("Quality", [0.0, 0.0, 4.0, 9.0, 14.0, 21.0, 27.0])
+        zero = QgsMarkerSymbol.createSimple({"size": "2", "color": "128,128,128,255"})
+        regular = QgsMarkerSymbol.createSimple({"size": "2"})
+        layer.setRenderer(QgsGraduatedSymbolRenderer("Quality", [
+            QgsRendererRange(0, 0, zero, "0"), QgsRendererRange(0, 1, regular, "0 - 1")]))
+        strategy = _prettyStrategy("Quality")
+        strategy["parts"] = ["intervals", "colors"]
+        strategy["intervals"]["zeroClass"] = True
+        strategy["colors"] = {"source": "ramp", "rampName": "Spectral", "invertRamp": False}
+
+        QGISRedStylingUtils().applyLegendStrategy(layer, strategy)
+
+        ranges = layer.renderer().ranges()
+        assert (ranges[0].lowerValue(), ranges[0].upperValue(), ranges[0].label()) == (0, 0, "0")
+        assert ranges[0].symbol().color().name() == "#808080"
+        assert ranges[1].lowerValue() == -1e10 and ranges[1].label().startswith("0 < ")
+        assert ranges[-1].upperValue() == 1e10
+        ramp = QGISRedStylingUtils().findColorRamp("Spectral")
+        assert ranges[1].symbol().color().name() == ramp.color(0.0).name()
+
+    def test_the_zeros_class_goes_after_the_class_below_zero(self):
+        from qgis.core import QgsGraduatedSymbolRenderer, QgsRendererRange, QgsMarkerSymbol
+
+        layer = _pointLayer("Demand", [-3.0, 0.0, 4.0, 9.0, 14.0, 21.0])
+        negative = QgsMarkerSymbol.createSimple({"size": "3.5", "color": "255,255,255,255"})
+        zero = QgsMarkerSymbol.createSimple({"size": "2", "color": "128,128,128,255"})
+        regular = QgsMarkerSymbol.createSimple({"size": "2"})
+        layer.setRenderer(QgsGraduatedSymbolRenderer("Demand", [
+            QgsRendererRange(-1e10, -0.005, negative, "< 0"), QgsRendererRange(0, 0, zero, "0"),
+            QgsRendererRange(0, 1, regular, "0 - 1")]))
+        strategy = _prettyStrategy("Demand")
+        strategy["intervals"]["negativeClass"] = True
+        strategy["intervals"]["zeroClass"] = True
+
+        QGISRedStylingUtils().applyLegendStrategy(layer, strategy)
+
+        ranges = layer.renderer().ranges()
+        assert [classRange.label() for classRange in ranges[:2]] == ["< 0", "0"]
+        assert ranges[0].symbol().size() == 3.5
+        assert ranges[1].symbol().color().name() == "#808080"
+        assert ranges[2].lowerValue() == -0.005 and ranges[2].label().startswith("0 < ")
+        assert all(classRange.symbol().size() == 2 for classRange in ranges[2:])
+
     def test_a_single_value_keeps_one_class_named_after_it(self):
         layer = _pointLayer("Demand", [0.0, 0.0, 0.0])
 
@@ -180,6 +226,71 @@ class TestPrettyReplayOnRealQgis:
         assert len(ranges) == 1
         assert (ranges[0].lowerValue(), ranges[0].upperValue()) == (-1e10, 1e10)
         assert ranges[0].label() == "0"
+
+
+def _matchingRules(layer, values):
+    """Labels of the rules each value falls in, once applyNullStyle turned the legend into rules."""
+    from qgis.core import QgsExpression, QgsExpressionContext, QgsExpressionContextUtils, QgsFeature
+
+    rules = [rule for rule in layer.renderer().rootRule().children() if not rule.isElse()]
+    field = layer.fields().names()[0]
+    result = {}
+    for value in values:
+        feature = QgsFeature(layer.fields())
+        feature.setAttribute(field, value)
+        context = QgsExpressionContext()
+        context.appendScope(QgsExpressionContextUtils.layerScope(layer))
+        context.setFeature(feature)
+        result[value] = [rule.label() for rule in rules if QgsExpression(rule.filterExpression()).evaluate(context)]
+    return result
+
+
+@pytest.mark.skipif(not REAL_QGIS, reason="converts a real graduated renderer into rules")
+class TestZeroClassRulesOnRealQgis:
+    def _legend(self, field, leading):
+        from qgis.core import QgsGraduatedSymbolRenderer, QgsRendererRange, QgsMarkerSymbol
+
+        layer = _pointLayer(field, [0.0])
+        ranges = [QgsRendererRange(lower, upper, QgsMarkerSymbol.createSimple({"size": "2"}), label)
+                  for lower, upper, label in leading + [(0, 1, "0 < 1"), (1, 5, "1 < 5"), (5, 1e10, "> 5")]]
+        layer.setRenderer(QgsGraduatedSymbolRenderer(field, ranges))
+        QGISRedStylingUtils().applyNullStyle(layer)
+        return layer
+
+    def test_only_an_exact_zero_falls_in_the_grey_class(self):
+        layer = self._legend("Velocity", [(0, 0, "0")])
+
+        hits = _matchingRules(layer, [0.0, 0.001, 1.0, 5.0, 9.0])
+
+        assert hits[0.0] == ["0"]
+        assert hits[0.001] == ["0 < 1"]
+        assert hits[1.0] == ["0 < 1"]
+        assert hits[5.0] == ["1 < 5"]
+        assert hits[9.0] == ["> 5"]
+
+    def test_what_lies_below_zero_stays_in_the_first_class_and_not_in_the_zeros(self):
+        layer = self._legend("HeadLoss", [(0, 0, "0")])
+
+        assert _matchingRules(layer, [-2.0])[-2.0] == ["0 < 1"]
+
+    def test_the_class_after_the_class_below_zero_gives_up_the_zeros_too(self):
+        layer = self._legend("Demand", [(-1e10, -0.005, "< 0"), (0, 0, "0")])
+
+        hits = _matchingRules(layer, [-3.0, 0.0, 0.5])
+
+        assert hits[-3.0] == ["< 0"]
+        assert hits[0.0] == ["0"]
+        assert hits[0.5] == ["0 < 1"]
+
+    def test_the_legend_editor_reads_every_class_back(self):
+        from QGISRed.tools.utils.qgisred_legend_rule_utils import parseRangeFilter
+
+        layer = self._legend("Velocity", [(0, 0, "0")])
+
+        parsed = [parseRangeFilter(rule.filterExpression())
+                  for rule in layer.renderer().rootRule().children() if not rule.isElse()]
+
+        assert [(lower, upper) for _attribute, lower, upper in parsed] == [(0, 0), (0, 1), (1, 5), (5, 1e10)]
 
 
 @pytest.mark.skipif(not REAL_QGIS, reason="converts a real graduated renderer into rules")
