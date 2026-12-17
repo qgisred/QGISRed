@@ -514,7 +514,9 @@ class QGISRedLayerUtils:
             if self._isUnderAuxiliaryLayersGroup(layer):
                 layer.setDataSource(layerPath, layer.name(), "ogr", QgsDataProvider.ProviderOptions())
                 layer.setAttributeTableConfig(QgsAttributeTableConfig())
-                layer.updateFields()
+            # reloadData() refreshes the provider's fields but not the layer's copy, which
+            # an open attribute table keeps showing (old decimals, old field widths)
+            layer.updateFields()
             layer.updateExtents()
             layer.triggerRepaint()
         self.refreshThematicMapLayers(layerPath)
@@ -555,6 +557,7 @@ class QGISRedLayerUtils:
                 provider = layer.dataProvider()
                 if provider is not None:
                     provider.reloadData()
+                layer.updateFields()
                 layer.updateExtents()
                 for adaptSymbology in (self._reapplyGraduatedStrategy,
                                        self._rebuildCategorizedThematicRenderer,

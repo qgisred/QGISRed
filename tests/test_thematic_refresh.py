@@ -3,7 +3,7 @@
 edit to that file must reload and repaint them automatically — without touching the
 thematic symbology that gives them their meaning."""
 import json
-from unittest.mock import MagicMock
+from unittest.mock import MagicMock, patch
 
 import pytest
 
@@ -13,6 +13,7 @@ from QGISRed.tools.utils.qgisred_layer_utils import QGISRedLayerUtils
 from QGISRed.tools.utils.qgisred_styling_utils import QGISRedStylingUtils
 from QGISRed.tools.utils.qgisred_thematicmaps_builder import QGISRedThematicMapsBuilder
 from QGISRed.ui.edition import qgisred_groupedit_dialog as groupedit_module
+from .conftest import REAL_QGIS
 
 
 PIPES_PATH = "/proj/Net_Pipes.shp"
@@ -358,3 +359,69 @@ class TestGroupEditAcceptRefreshesThematicMaps:
 
         layerUtilsClass.assert_not_called()
         dialog.accept.assert_not_called()
+
+
+class TestReloadRefreshesTheLayerFields:
+    @pytest.mark.mock_only
+    def test_the_main_layer_and_the_thematic_layers_update_their_fields(self):
+        utils = _utils([])
+        mainLayer = _mockLayer("qgisred_pipes", PIPES_PATH)
+        utils._findLayerByPath = MagicMock(return_value=mainLayer)
+        utils._isUnderAuxiliaryLayersGroup = MagicMock(return_value=False)
+        utils.refreshThematicMapLayers = MagicMock()
+
+        utils._tryReloadExistingLayer(PIPES_PATH)
+
+        mainLayer.updateFields.assert_called_once()
+
+        thematic = _mockLayer("qgisred_query_pipes_diameter", PIPES_PATH)
+        _utils([thematic]).refreshThematicMapLayers(PIPES_PATH)
+        thematic.updateFields.assert_called_once()
+
+
+def _writeShapefile(path, decimals):
+    from qgis.core import (QgsFields, QgsField, QgsFeature, QgsGeometry, QgsPointXY, QgsVectorFileWriter,
+                           QgsCoordinateReferenceSystem, QgsWkbTypes, QgsCoordinateTransformContext)
+    from qgis.PyQt.QtCore import QVariant
+
+    fields = QgsFields()
+    fields.append(QgsField("BaseDem", QVariant.Double, "double", 17, decimals))
+    options = QgsVectorFileWriter.SaveVectorOptions()
+    options.driverName = "ESRI Shapefile"
+    writer = QgsVectorFileWriter.create(
+        str(path), fields, QgsWkbTypes.Point, QgsCoordinateReferenceSystem("EPSG:25830"),
+        QgsCoordinateTransformContext(), options)
+    feature = QgsFeature(fields)
+    feature.setGeometry(QgsGeometry.fromPointXY(QgsPointXY(1, 1)))
+    feature["BaseDem"] = 1.23456
+    writer.addFeature(feature)
+    del writer
+
+
+@pytest.mark.skipif(not REAL_QGIS, reason="needs the real OGR provider")
+class TestReloadWithTheRealProvider:
+    def test_a_layer_shows_the_decimals_of_the_rewritten_file(self, tmp_path):
+        import shutil
+        from qgis.core import QgsVectorLayer
+
+        project = tmp_path / "project"
+        project.mkdir()
+        incoming = tmp_path / "incoming"
+        incoming.mkdir()
+        target = project / "Net_Junctions.shp"
+        _writeShapefile(target, 2)
+        layer = QgsVectorLayer(str(target), "Junctions", "ogr")
+        assert layer.fields().field("BaseDem").precision() == 2
+
+        _writeShapefile(incoming / "Net_Junctions.shp", 3)
+        for extension in ("shp", "shx", "dbf"):
+            shutil.copyfile(incoming / ("Net_Junctions." + extension), project / ("Net_Junctions." + extension))
+
+        utils = _utils([layer])
+        utils._findLayerByPath = MagicMock(return_value=layer)
+        utils._isUnderAuxiliaryLayersGroup = MagicMock(return_value=False)
+        utils.refreshThematicMapLayers = MagicMock()
+        with patch.object(layer_utils_module, "maybeRebuildSpatialIndex"):
+            utils._tryReloadExistingLayer(str(target))
+
+        assert layer.fields().field("BaseDem").precision() == 3
