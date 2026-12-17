@@ -152,7 +152,8 @@ _TWO_COMPONENTS_MIXING = "2COMP"
 # the whole row so its decimals come from Global/VolumeUnits (see _redirectVolumeRow).
 _UNIT_MARKER_PREFIX = "See "
 _FLOW_UNITS_MARKER = _UNIT_MARKER_PREFIX + "FlowUnits"
-_SMALL_FLOW_UNITS_MARKER = _UNIT_MARKER_PREFIX + "SmallFlowUnits"
+_DEMAND_UNITS_MARKER = _UNIT_MARKER_PREFIX + "DemandUnits"
+_SMALL_DEMAND_UNITS_MARKER = _UNIT_MARKER_PREFIX + "SmallDemandUnits"
 _PRESSURE_UNITS_MARKER = _UNIT_MARKER_PREFIX + "PressUnits"
 _VOLUME_UNITS_MARKER = _UNIT_MARKER_PREFIX + "VolumeUnits"
 _MASS_UNITS_MARKER = _UNIT_MARKER_PREFIX + "MassUnits"
@@ -666,8 +667,11 @@ class QGISRedFieldUtils:
             if QGISRedProjectUtils.getQualityModel().lower() in _NON_CHEMICAL_MODELS:
                 return {}
 
-        if fieldName in ("Flow", "Demand"):
+        if fieldName == "Flow":
             return self._getRowByCondition("Global", "FlowUnits", QGISRedProjectUtils.getFlowUnit())
+
+        if fieldName == "Demand":
+            return self._getRowByCondition("Global", "DemandUnits", QGISRedProjectUtils.getFlowUnit())
 
         if fieldName == "Pressure":
             condVal = "METERS" if QGISRedProjectUtils.getUnits() == "SI" else "PSI"
@@ -684,21 +688,21 @@ class QGISRedFieldUtils:
             row = self._getRowByCondition(element, fieldName, conditionFeature)
         else:
             row = self._getFirstRow(element, fieldName) or self._getFirstRowByProperty(element, fieldName)
-        return self._redirectSmallFlowRow(self._redirectVolumeRow(row))
+        return self._redirectSmallDemandRow(self._redirectVolumeRow(row))
 
-    def _redirectSmallFlowRow(self, row):
+    def _redirectSmallDemandRow(self, row):
         """Resolve rows of single consumption flows (service connections, consumptions...).
 
-        A row whose whole abbreviation is ``See SmallFlowUnits`` takes its unit and its
-        decimals from the Global/SmallFlowUnits row of the project flow unit: the same unit
+        A row whose whole abbreviation is ``See SmallDemandUnits`` takes its unit and its
+        decimals from the Global/SmallDemandUnits row of the project flow unit: the same unit
         as any other flow, with more decimals because a dwelling can use less than 0.01 l/s.
         """
         if not row or row["element"] == "Global":
             return row
         abbr = row["si_abbr"] if QGISRedProjectUtils.getUnits() == "SI" else row["us_abbr"]
-        if abbr.strip() != _SMALL_FLOW_UNITS_MARKER:
+        if abbr.strip() != _SMALL_DEMAND_UNITS_MARKER:
             return row
-        return self._getRowByCondition("Global", "SmallFlowUnits", QGISRedProjectUtils.getFlowUnit()) or row
+        return self._getRowByCondition("Global", "SmallDemandUnits", QGISRedProjectUtils.getFlowUnit()) or row
 
     def _redirectVolumeRow(self, row):
         """Resolve rows that delegate their unit to the project volume units.
@@ -790,6 +794,8 @@ class QGISRedFieldUtils:
             return abbr
         if _UNIT_MARKER_PREFIX in abbr:
             abbr = abbr.replace(_FLOW_UNITS_MARKER, self._getFlowFieldAbbr())
+            abbr = abbr.replace(_SMALL_DEMAND_UNITS_MARKER, self._getFlowFieldAbbr())
+            abbr = abbr.replace(_DEMAND_UNITS_MARKER, self._getFlowFieldAbbr())
             abbr = abbr.replace(_PRESSURE_UNITS_MARKER, self._getPressureFieldAbbr())
             abbr = abbr.replace(_VOLUME_UNITS_MARKER, self._getVolumeAbbr())
             abbr = abbr.replace(_MASS_UNITS_MARKER, self._getMassAbbr())

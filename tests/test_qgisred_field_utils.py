@@ -300,7 +300,7 @@ class TestVolumeUnits:
 
 
 # ---------------------------------------------------------------------------
-# Small flow units  (Global/SmallFlowUnits, reached through the 'See SmallFlowUnits' token)
+# Small flow units  (Global/SmallDemandUnits, reached through the 'See SmallDemandUnits' token)
 # ---------------------------------------------------------------------------
 class TestSmallFlowUnits:
     @pytest.mark.parametrize("element, unit_code, expected_abbr, expected_decimals", [
@@ -637,8 +637,13 @@ class TestGetDecimalsChosenByTheUser:
         assert self._decimals(fu, chosen, "Links", "Flow", flow="LPS") == 4
         assert self._decimals(fu, chosen, "Links", "Flow", flow="LPM") == 1
 
+    def test_node_demand_and_link_flow_are_chosen_apart(self, fu):
+        chosen = {"Global|DemandUnits|DemandUnits|LPS|SI": 5}
+        assert self._decimals(fu, chosen, "Nodes", "Demand") == 5
+        assert self._decimals(fu, chosen, "Links", "Flow") == 2
+
     def test_small_flows_take_their_own_row(self, fu):
-        assert self._decimals(fu, {"Global|SmallFlowUnits|SmallFlowUnits|LPS|SI": 6}, "Consumptions", "BaseDem") == 6
+        assert self._decimals(fu, {"Global|SmallDemandUnits|SmallDemandUnits|LPS|SI": 6}, "Consumptions", "BaseDem") == 6
 
     def test_the_roughness_of_the_formula_is_the_chosen_row(self, fu):
         chosen = {"Pipes|RoughCoeff|Roughness coeff|D-W|SI": 5}

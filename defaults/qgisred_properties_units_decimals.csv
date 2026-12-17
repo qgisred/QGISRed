@@ -55,16 +55,16 @@ Pumps,Descrip,Description,Text,,,Text,,,,
 Junctions,Id,Identifier,Text,,,Text,,,,
 Junctions,JunctionID,Identifier,Text,,,Text,,,,
 Junctions,Elevation,Elevation,Meters,m,2,Feet,ft,2,,
-Junctions,BaseDem,Base demand,See FlowUnits,See FlowUnits,,See FlowUnits,See FlowUnits,,,
+Junctions,BaseDem,Base demand,See DemandUnits,See DemandUnits,,See DemandUnits,See DemandUnits,,,
 Junctions,IdPattDem,Demand pattern,Text,,,Text,,,,
 Junctions,DemPattID,Demand pattern,Text,,,Text,,,,
-Junctions,EmittCoef,Emitter coefficient,Flow/sqr(Pressure),See FlowUnits/sqr(See PressUnits),2,Flow/sqr(Pressure),See FlowUnits/sqr(See PressUnits),2,,
+Junctions,EmittCoef,Emitter coefficient,Flow/sqr(Pressure),See DemandUnits/sqr(See PressUnits),2,Flow/sqr(Pressure),See DemandUnits/sqr(See PressUnits),2,,
 Junctions,IniQuality,Initial quality,mass/Liter,See MassUnits/L,3,Mass/Liter,See MassUnits/L,3,Chemical,Leave blank for other Quality Models
 Junctions,Tag,Tag,Text,,,Text,,,,
 Junctions,Descrip,Description,Text,,,Text,,,,
 Multiple Demands,DemandID,Identifier,Text,,,Text,,,,
-Multiple Demands,BaseDemand,Base demand,See FlowUnits,See FlowUnits,,See FlowUnits,See FlowUnits,,,
-Multiple Demands,BaseDem,Base demand,See FlowUnits,See FlowUnits,,See FlowUnits,See FlowUnits,,,
+Multiple Demands,BaseDemand,Base demand,See DemandUnits,See DemandUnits,,See DemandUnits,See DemandUnits,,,
+Multiple Demands,BaseDem,Base demand,See DemandUnits,See DemandUnits,,See DemandUnits,See DemandUnits,,,
 Multiple Demands,IdPattern,Demand pattern,Text,,,Text,,,,
 Multiple Demands,IdDemPatt,Demand pattern,Text,,,Text,,,,
 Multiple Demands,DemPattID,Demand pattern,Text,,,Text,,,,
@@ -162,8 +162,8 @@ Service Connection,Material,Material,Text,,,Text,,,,
 Service Connection,InstDate,Installation date,Year as Text,,,Year as Text,,,,
 Service Connection,InstalDate,Installation date,Year as Text,,,Year as Text,,,,
 Service Connection,Age,Age,Years,yrs,1,Years,yrs,1,,
-Service Connection,BaseDemand,Base demand,See SmallFlowUnits,See SmallFlowUnits,,See SmallFlowUnits,See SmallFlowUnits,,,
-Service Connection,BaseDem,Base demand,See SmallFlowUnits,See SmallFlowUnits,,See SmallFlowUnits,See SmallFlowUnits,,,
+Service Connection,BaseDemand,Base demand,See SmallDemandUnits,See SmallDemandUnits,,See SmallDemandUnits,See SmallDemandUnits,,,
+Service Connection,BaseDem,Base demand,See SmallDemandUnits,See SmallDemandUnits,,See SmallDemandUnits,See SmallDemandUnits,,,
 Service Connection,Pattern,Demand pattern,Text,,,Text,,,,
 Service Connection,DemPattID,Demand pattern,Text,,,Text,,,,
 Service Connection,Reliabilit,Reliability,Unitless,,2,Unitless,,2,,
@@ -200,12 +200,12 @@ Nodes,NodeType,Node type,Text,,,Text,,,,
 Nodes,Time,Simulation time,Time as Text,,,Time as Text,,,,
 Nodes,Pressure,Pressure,See PressUnits,See PressUnits,,See PressUnits,See PressUnits,,,
 Nodes,Head,Head,Meters,m,2,Feet,ft,2,,
-Nodes,Demand,Demand,See FlowUnits,See FlowUnits,,See FlowUnits,See FlowUnits,,,
+Nodes,Demand,Demand,See DemandUnits,See DemandUnits,,See DemandUnits,See DemandUnits,,,
 Nodes,Volume,Tank volume,See VolumeUnits,See VolumeUnits,,See VolumeUnits,See VolumeUnits,,,
-Nodes,FullDem,Full demand,See FlowUnits,See FlowUnits,,See FlowUnits,See FlowUnits,,,Not yet available
-Nodes,DemDeficit,Demand deficit,See FlowUnits,See FlowUnits,,See FlowUnits,See FlowUnits,,,Not yet available
-Nodes,Leaks,Leakage flow,See FlowUnits,See FlowUnits,,See FlowUnits,See FlowUnits,,,Not yet available
-Nodes,EmittFlow,Emitter flow,See FlowUnits,See FlowUnits,,See FlowUnits,See FlowUnits,,,Not yet available
+Nodes,FullDem,Full demand,See DemandUnits,See DemandUnits,,See DemandUnits,See DemandUnits,,,Not yet available
+Nodes,DemDeficit,Demand deficit,See DemandUnits,See DemandUnits,,See DemandUnits,See DemandUnits,,,Not yet available
+Nodes,Leaks,Leakage flow,See DemandUnits,See DemandUnits,,See DemandUnits,See DemandUnits,,,Not yet available
+Nodes,EmittFlow,Emitter flow,See DemandUnits,See DemandUnits,,See DemandUnits,See DemandUnits,,,Not yet available
 Nodes,Quality,Chemical,Mass/Liter,See MassUnits/L,2,mass/Liter,See MassUnits/L,2,Chemical,Quality model
 Nodes,Quality,Trace,Percent,%,1,Percent,%,1,Trace,Quality model
 Nodes,Quality,Age,Hours,hr,1,Hours,hr,1,Age,Quality model
@@ -227,17 +227,17 @@ Links,Quality,Trace,Percent,%,1,Percent,%,1,Trace,Quality model
 Links,Quality,Age,Hours,hr,1,Hours,hr,1,Age,Quality model
 Consumptions,DemID,Identifier,Text,,,Text,,,,
 Consumptions,Category,Category,Text,,,Text,,,,
-Consumptions,BaseDem,Base demand,See SmallFlowUnits,See SmallFlowUnits,,See SmallFlowUnits,See SmallFlowUnits,,,The user names this column: the row applies to every base demand column of the theme
+Consumptions,BaseDem,Base demand,See SmallDemandUnits,See SmallDemandUnits,,See SmallDemandUnits,See SmallDemandUnits,,,The user names this column: the row applies to every base demand column of the theme
 Demand Links,DemID,Consumption identifier,Text,,,Text,,,,
 Demand Links,Category,Category,Text,,,Text,,,,
-Demand Links,QDem,Consumption demand,See SmallFlowUnits,See SmallFlowUnits,,See SmallFlowUnits,See SmallFlowUnits,,,Whole demand of the consumption
+Demand Links,QDem,Consumption demand,See SmallDemandUnits,See SmallDemandUnits,,See SmallDemandUnits,See SmallDemandUnits,,,Whole demand of the consumption
 Demand Links,%Dem,Share of the consumption,Percent,%,2,Percent,%,2,,QLink / QDem
-Demand Links,QLink,Linked demand,See SmallFlowUnits,See SmallFlowUnits,,See SmallFlowUnits,See SmallFlowUnits,,,Part of the consumption assigned to the junction
+Demand Links,QLink,Linked demand,See SmallDemandUnits,See SmallDemandUnits,,See SmallDemandUnits,See SmallDemandUnits,,,Part of the consumption assigned to the junction
 Demand Links,%Load,Share of the junction load,Percent,%,2,Percent,%,2,,QLink / QLoad
-Demand Links,QLoad,Junction load,See SmallFlowUnits,See SmallFlowUnits,,See SmallFlowUnits,See SmallFlowUnits,,,Demand of all the consumptions linked to the junction
+Demand Links,QLoad,Junction load,See SmallDemandUnits,See SmallDemandUnits,,See SmallDemandUnits,See SmallDemandUnits,,,Demand of all the consumptions linked to the junction
 Demand Links,JunctionID,Junction identifier,Text,,,Text,,,,
 Sectors,SectorID,Identifier,Text,,,Text,,,,
-Sectors,TotDem,Total demand,See FlowUnits,See FlowUnits,,See FlowUnits,See FlowUnits,,,
+Sectors,TotDem,Total demand,See DemandUnits,See DemandUnits,,See DemandUnits,See DemandUnits,,,
 Sectors,Population,Population,Inhabitants,inhab,0,Inhabitants,inhab,0,,
 Sectors,PopDem,Demand per inhabitant,Liters per inhabitant per day,l/inhab/day,2,Gallons per capita per day,gpcd,2,,Fixed unit whatever the flow units of the project
 Sectors,Area,Served area,Square meters,m^2,2,Acres,acres,2,,
@@ -256,17 +256,28 @@ Global,FlowUnits,FlowUnits,,,,Gallons/min,gpm,1,GPM,
 Global,FlowUnits,FlowUnits,,,,Million gal/day,mgd,2,MGD,
 Global,FlowUnits,FlowUnits,,,,Imperial MGD,imgd,2,IMGD,
 Global,FlowUnits,FlowUnits,,,,Acre-feet/day,afd,2,AFD,
-Global,SmallFlowUnits,SmallFlowUnits,liters/sec,lps,4,,,,LPS,Flows of single consumptions (a dwelling can use less than 0.01 l/s)
-Global,SmallFlowUnits,SmallFlowUnits,liters/min,lpm,3,,,,LPM,
-Global,SmallFlowUnits,SmallFlowUnits,megaliters/day,mld,5,,,,MLD,
-Global,SmallFlowUnits,SmallFlowUnits,cubic meters/sec,cms,7,,,,CMS,Not yet available
-Global,SmallFlowUnits,SmallFlowUnits,cubic metres/hr,cmh,4,,,,CMH,
-Global,SmallFlowUnits,SmallFlowUnits,cubic metres/day,cmd,3,,,,CMD,
-Global,SmallFlowUnits,SmallFlowUnits,,,,Cubic feet/sec,cfs,6,CFS,
-Global,SmallFlowUnits,SmallFlowUnits,,,,Gallons/min,gpm,3,GPM,
-Global,SmallFlowUnits,SmallFlowUnits,,,,Million gal/day,mgd,6,MGD,
-Global,SmallFlowUnits,SmallFlowUnits,,,,Imperial MGD,imgd,6,IMGD,
-Global,SmallFlowUnits,SmallFlowUnits,,,,Acre-feet/day,afd,6,AFD,
+Global,DemandUnits,DemandUnits,liters/sec,lps,2,,,,LPS,
+Global,DemandUnits,DemandUnits,liters/min,lpm,1,,,,LPM,
+Global,DemandUnits,DemandUnits,megaliters/day,mld,2,,,,MLD,
+Global,DemandUnits,DemandUnits,cubic meters/sec,cms,2,,,,CMS,Not yet available
+Global,DemandUnits,DemandUnits,cubic metres/hr,cmh,2,,,,CMH,
+Global,DemandUnits,DemandUnits,cubic metres/day,cmd,2,,,,CMD,
+Global,DemandUnits,DemandUnits,,,,Cubic feet/sec,cfs,2,CFS,
+Global,DemandUnits,DemandUnits,,,,Gallons/min,gpm,1,GPM,
+Global,DemandUnits,DemandUnits,,,,Million gal/day,mgd,2,MGD,
+Global,DemandUnits,DemandUnits,,,,Imperial MGD,imgd,2,IMGD,
+Global,DemandUnits,DemandUnits,,,,Acre-feet/day,afd,2,AFD,
+Global,SmallDemandUnits,SmallDemandUnits,liters/sec,lps,4,,,,LPS,Flows of single consumptions (a dwelling can use less than 0.01 l/s)
+Global,SmallDemandUnits,SmallDemandUnits,liters/min,lpm,3,,,,LPM,
+Global,SmallDemandUnits,SmallDemandUnits,megaliters/day,mld,5,,,,MLD,
+Global,SmallDemandUnits,SmallDemandUnits,cubic meters/sec,cms,7,,,,CMS,Not yet available
+Global,SmallDemandUnits,SmallDemandUnits,cubic metres/hr,cmh,4,,,,CMH,
+Global,SmallDemandUnits,SmallDemandUnits,cubic metres/day,cmd,3,,,,CMD,
+Global,SmallDemandUnits,SmallDemandUnits,,,,Cubic feet/sec,cfs,6,CFS,
+Global,SmallDemandUnits,SmallDemandUnits,,,,Gallons/min,gpm,3,GPM,
+Global,SmallDemandUnits,SmallDemandUnits,,,,Million gal/day,mgd,6,MGD,
+Global,SmallDemandUnits,SmallDemandUnits,,,,Imperial MGD,imgd,6,IMGD,
+Global,SmallDemandUnits,SmallDemandUnits,,,,Acre-feet/day,afd,6,AFD,
 Global,PressUnits,PressureUnits,Meters water column ,m,2,,,,METERS,
 Global,PressUnits,PressureUnits,,,,Pounds/ sq inch,psi,2,PSI,
 Global,PressUnits,PressureUnits,KiloPascals,kPa,1,,,,KPA,Not yet available
