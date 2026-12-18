@@ -89,7 +89,7 @@ NEGATIVE_PRESSURE_STYLES = ("NodePressureSI", "NodePressureUS")
 # Not in the spec document: a grey first class for the elements whose value is exactly 0.
 ZERO_FIXED_STYLES = (
     "NodeChlorine", "NodeTrace", "NodeAge", "LinkVelocitySI", "LinkVelocityUS", "LinkHeadLossSI",
-    "LinkHeadLossUS", "LinkUnitHdLoss", "LinkChlorine", "LinkTrace", "LinkAge")
+    "LinkHeadLossUS", "LinkUnitHdLoss", "LinkFricFactor", "LinkChlorine", "LinkTrace", "LinkAge")
 ZERO_PRETTY_STYLES = ("NodeDemand", "NodeChemical", "LinkFlow", "LinkChemical")
 
 # name: field the dock classifies with Pretty Breaks, 5 intervals

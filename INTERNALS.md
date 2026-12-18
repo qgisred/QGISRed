@@ -650,7 +650,7 @@ records that as `junctionRatios` relative to the smallest class, and `applySymbo
 scales each rule by its ratio; `applyNullStyle` clones the grey no-value symbol from the last
 class, never the first.
 
-Demand, Flow, the quality kinds, Velocity and the headlosses start with a grey (`#808080`) class `0` for the exact zeros, apart from the lighter grey of the no-value rule. A graduated range [0, 0] does not survive `convertFromRenderer`, which reads ranges as (lower, upper] and leaves the first with no lower bound, so `applyNullStyle` rewrites that rule as `>= 0 AND <= 0` and makes the next class give up the zeros (`isolateZeroClass`); what lies below zero stays in the first coloured class. The Pretty Breaks styles flag it with `zeroClass` in their strategy, next to `negativeClass`, and the replay keeps both in front of the computed classes. Nothing of this lives in the style database.
+Demand, Flow, the quality kinds, Velocity, the headlosses and the friction factor start with a grey (`#808080`) class `0` for the exact zeros, apart from the lighter grey of the no-value rule. A graduated range [0, 0] does not survive `convertFromRenderer`, which reads ranges as (lower, upper] and leaves the first with no lower bound, so `applyNullStyle` rewrites that rule as `>= 0 AND <= 0` and makes the next class give up the zeros (`isolateZeroClass`); what lies below zero stays in the first coloured class. The Pretty Breaks styles flag it with `zeroClass` in their strategy, next to `negativeClass`, and the replay keeps both in front of the computed classes. Nothing of this lives in the style database.
 
 ### Every size is in millimetres
 

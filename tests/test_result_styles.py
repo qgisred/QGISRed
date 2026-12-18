@@ -112,7 +112,7 @@ class TestFixedThresholds:
         ("LinkHeadLossSI", ["0", "0 < 0.1", "0.1 < 0.5", "0.5 < 1", "1 < 2", "> 2"]),
         ("LinkHeadLossUS", ["0", "0 < 0.3", "0.3 < 1.5", "1.5 < 3", "3 < 6", "> 6"]),
         ("LinkUnitHdLoss", ["0", "0 < 0.5", "0.5 < 1", "1 < 2", "2 < 5", "> 5"]),
-        ("LinkFricFactor", ["< 0.01", "0.01 < 0.015", "0.015 < 0.02", "0.02 < 0.03", "> 0.03"]),
+        ("LinkFricFactor", ["0", "0 < 0.01", "0.01 < 0.015", "0.015 < 0.02", "0.02 < 0.03", "> 0.03"]),
         ("LinkChlorine", ["0", "0 < 0.2", "0.2 < 0.4", "0.4 < 0.6", "0.6 < 0.8", "> 0.8"]),
         ("LinkTrace", ["0", "0 < 20", "20 < 40", "40 < 60", "60 < 80", "> 80"]),
         ("LinkAge", ["0", "0 < 12", "12 < 24", "24 < 48", "48 < 72", "> 72"]),
@@ -132,7 +132,7 @@ class TestFixedThresholds:
         assert ranges[-1][1] == maximum
 
     def test_classes_are_consecutive_and_a_value_on_a_threshold_reads_in_the_upper_class(self):
-        ranges = _ranges("LinkFricFactor")
+        ranges = _ranges("LinkFricFactor")[1:]
         assert [upper for _lower, upper, _label in ranges[:-1]] == [0.0095, 0.0145, 0.0195, 0.0295]
         assert [lower for lower, _upper, _label in ranges[1:]] == [0.0095, 0.0145, 0.0195, 0.0295]
         pressure = _ranges("NodePressureSI")
@@ -212,12 +212,12 @@ class TestPrettyBreakStyles:
 
 
 class TestColoursAndSizes:
-    @pytest.mark.parametrize("name", ["NodeChlorine", "LinkVelocitySI"])
+    @pytest.mark.parametrize("name", ["NodeChlorine", "LinkVelocitySI", "LinkFricFactor"])
     def test_a_grey_class_for_the_zeros_comes_first_and_the_rest_take_the_palette(self, name):
         assert _classColors(name) == [generator.ZERO_COLOR] + list(SPEC_PALETTE)
 
-    def test_five_classes_take_the_five_palette_colours_in_order(self):
-        assert _classColors("LinkFricFactor") == list(SPEC_PALETTE)
+    def test_a_style_without_zero_class_takes_the_five_palette_colours_in_order(self):
+        assert _classColors("NodeHead") == list(SPEC_PALETTE)
 
     def test_the_zero_grey_is_not_the_grey_of_the_features_with_no_value(self):
         assert generator.ZERO_COLOR != generator.NONE_COLOR

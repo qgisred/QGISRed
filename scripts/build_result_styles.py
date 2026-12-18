@@ -18,7 +18,7 @@ the spec "El panel de Resultados de QGISRed y sus estilos" (F. Martinez Alzamora
   values of the junctions and those of Head ignore the reservoirs, and Demand keeps a
   white, larger class below zero like the pressures;
 - a grey first class for the elements whose value is exactly 0 (demands, quality, flows,
-  velocities and headlosses), apart from the lighter grey of the features with no value;
+  velocities, headlosses and friction factors), apart from the lighter grey of the features with no value;
 - Status as three groups of EPANET states: Open, Active, Closed;
 - NodeNone and LinkNone for the "None" choice of the dock: one uniform grey symbol.
 
@@ -153,7 +153,8 @@ RESULT_STYLES = (
                zeroClass=True),
     fixedStyle("LinkUnitHdLoss", "Link", "qgisred_link_unitheadloss", (0.5, 1, 2, 5), 0, 50, 0.005,
                zeroClass=True),
-    fixedStyle("LinkFricFactor", "Link", "qgisred_link_frictionfactor", (0.01, 0.015, 0.02, 0.03), 0, 1, 0.0005),
+    fixedStyle("LinkFricFactor", "Link", "qgisred_link_frictionfactor", (0.01, 0.015, 0.02, 0.03), 0, 1, 0.0005,
+               zeroClass=True),
     prettyStyle("LinkReactRate", "Link", "qgisred_link_reactionrate", "ReactRate"),
 ) + qualityStyles("Link") + (
     {"name": "LinkStatus", "element": "Link", "identifier": "qgisred_link_status", "kind": "status"},
