@@ -20,9 +20,6 @@ from ...tools.utils.qgisred_field_utils import QGISRedFieldUtils
 from ...tools.qgisred_dependencies import QGISRedDependencies as GISRed
 import os
 
-
-_AMERICAN_FLOW_UNITS = ("CFS", "GPM", "MGD", "IMGD", "AFD")
-
 FORM_CLASS, _ = uic.loadUiType(os.path.join(os.path.dirname(__file__), "qgisred_import_dialog.ui"))
 
 
@@ -104,7 +101,6 @@ class QGISRedImportDialog(QDialog, FORM_CLASS):
         utils = QGISRedLayerUtils(direct, netw, ifac)
         self.crs = utils.getProjectCrs()
         self.tbCRS.setText(self.crs.description())
-        self.updateMapUnitsLabel()
         self.ProcessDone = False
         self.InpFile = ""
 
@@ -121,10 +117,10 @@ class QGISRedImportDialog(QDialog, FORM_CLASS):
         self.tbScLength.setText(str(5))
         self.isPunctualConnection = False
         self.tbScLength.setEnabled(self.isPunctualConnection)
-        self.lbUnits_2.setText(self._lengthUnitAbbreviation())
+        self.updateLengthUnitLabels()
+        self.cbUnits.currentTextChanged.connect(self.updateLengthUnitLabels)
 
         self.tbScMaxDiameter.setText(str(0))
-        self.lbScDiameterUnits.setText(self._diameterUnitAbbreviation())
         self.chkScMaxDiameter.setChecked(False)
         self.chkScSelectedPipes.setChecked(False)
         self.selectedPipeIds = self._getSelectedPipeIds()
@@ -191,34 +187,6 @@ class QGISRedImportDialog(QDialog, FORM_CLASS):
                 self.crs = QgsCoordinateReferenceSystem()
                 self.crs.createFromId(crsId, QgsCoordinateReferenceSystem.InternalCrsId)
                 self.tbCRS.setText(self.crs.description())
-                self.updateMapUnitsLabel()
-
-    def updateMapUnitsLabel(self):
-        self.lbUnits.setText(str(self.convertMapUnits(self.crs.mapUnits())).replace("DistanceUnit.", ""))
-
-    def convertMapUnits(self, units):
-        if units == 0:
-            return "Meters"
-        if units == 1:
-            return "Kilometers"
-        if units == 2:
-            return "Feets"
-        if units == 3:
-            return "NauticalMiles"
-        if units == 4:
-            return "Yards"
-        if units == 5:
-            return "Miles"
-        if units == 6:
-            return "Degrees"
-        if units == 7:
-            return "Centimeters"
-        if units == 8:
-            return "Milimeters"
-        if units == 9:
-            return "Unknown"
-
-        return units
 
     def validationsCreateProject(self, validateName=True):
         if not self.NewProject:
@@ -653,18 +621,21 @@ class QGISRedImportDialog(QDialog, FORM_CLASS):
         self.selectComboBoxItem(self.cbJunction_Tag, ["tag"])
         self.selectComboBoxItem(self.cbJunction_Descr, ["descrip", "descr", "description", "descripcion", "descripción"])
 
-    def _serviceConnectionUnitAbbreviation(self, fieldName, siAbbr, usAbbr):
-        # En un proyecto nuevo todavia no hay unidades escritas en el QgsProject: se deducen del
-        # caudal elegido en el propio dialogo.
-        if self.NewProject:
-            return usAbbr if self.cbUnits.currentText() in _AMERICAN_FLOW_UNITS else siAbbr
-        return QGISRedFieldUtils().getUnitAbbreviation("Service Connection", fieldName) or siAbbr
+    def _unitAbbreviation(self, element, fieldName):
+        unitSystem = (QGISRedProjectUtils.unitSystemOfFlowUnit(self.cbUnits.currentText())
+                      if self.NewProject else QGISRedProjectUtils.getUnits())
+        return QGISRedFieldUtils().getUnitAbbreviationForSystem(element, fieldName, unitSystem)
+
+    def updateLengthUnitLabels(self):
+        self.lbUnits.setText(self._unitAbbreviation("Global", "SpatialTolerance"))
+        self.lbUnits_2.setText(self._lengthUnitAbbreviation())
+        self.lbScDiameterUnits.setText(self._diameterUnitAbbreviation())
 
     def _diameterUnitAbbreviation(self):
-        return self._serviceConnectionUnitAbbreviation("Diameter", "mm", "in")
+        return self._unitAbbreviation("Service Connection", "Diameter")
 
     def _lengthUnitAbbreviation(self):
-        return self._serviceConnectionUnitAbbreviation("Length", "m", "ft")
+        return self._unitAbbreviation("Service Connection", "Length")
 
     def _getSelectedPipeIds(self):
         if self.NewProject:

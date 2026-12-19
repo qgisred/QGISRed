@@ -76,6 +76,10 @@ class QGISRedProjectUtils:
         return "US" if units in _AMERICAN_UNITS else "SI"
 
     @staticmethod
+    def unitSystemOfFlowUnit(flowUnit) -> str:
+        return "US" if flowUnit in _AMERICAN_UNITS else "SI"
+
+    @staticmethod
     def metersPerMapUnit(crs) -> float:
         if crs is None or not crs.isValid() or crs.isGeographic():
             return 1.0

@@ -210,6 +210,12 @@ class TestTheUnitLabels:
     """Nothing converts these two values, so each label has to name the project's own unit: the
     diameter is compared against Pipe.Diameter and the length is written to the Length attribute."""
 
+    @pytest.fixture(autouse=True)
+    def _projectUnits(self, monkeypatch):
+        import QGISRed.ui.general.qgisred_import_dialog as module
+
+        monkeypatch.setattr(module.QGISRedProjectUtils, "getUnits", staticmethod(lambda: "SI"))
+
     def _dialog(self, newProject, flowUnit="LPS"):
         dialog = QGISRedImportDialog.__new__(QGISRedImportDialog)
         dialog.NewProject = newProject
@@ -227,24 +233,17 @@ class TestTheUnitLabels:
         assert dialog._diameterUnitAbbreviation() == "in"
         assert dialog._lengthUnitAbbreviation() == "ft"
 
-    def test_an_existing_project_asks_the_field_utils_for_the_service_connection_row(self, monkeypatch):
+    def test_the_spatial_tolerance_has_its_own_row_in_the_units_csv(self):
+        assert self._dialog(True, "LPS")._unitAbbreviation("Global", "SpatialTolerance") == "m"
+        assert self._dialog(True, "GPM")._unitAbbreviation("Global", "SpatialTolerance") == "ft"
+
+    def test_an_existing_project_follows_the_unit_system_stored_in_it(self, monkeypatch):
         import QGISRed.ui.general.qgisred_import_dialog as module
 
-        utils = MagicMock(**{"getUnitAbbreviation.return_value": "ft"})
-        monkeypatch.setattr(module, "QGISRedFieldUtils", lambda: utils)
+        monkeypatch.setattr(module.QGISRedProjectUtils, "getUnits", staticmethod(lambda: "US"))
 
         assert self._dialog(False)._lengthUnitAbbreviation() == "ft"
-        utils.getUnitAbbreviation.assert_called_with("Service Connection", "Length")
-
-    def test_an_unknown_unit_falls_back_to_the_si_abbreviation(self, monkeypatch):
-        import QGISRed.ui.general.qgisred_import_dialog as module
-
-        monkeypatch.setattr(module, "QGISRedFieldUtils",
-                            lambda: MagicMock(**{"getUnitAbbreviation.return_value": ""}))
-        dialog = self._dialog(False)
-
-        assert dialog._diameterUnitAbbreviation() == "mm"
-        assert dialog._lengthUnitAbbreviation() == "m"
+        assert self._dialog(False)._diameterUnitAbbreviation() == "in"
 
 
 @pytest.mark.mock_only

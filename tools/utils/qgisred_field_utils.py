@@ -411,10 +411,13 @@ class QGISRedFieldUtils:
         getUnitAbbreviation('Nodes',  'Quality')           -> 'mg/L'  (Chemical, SI, mg/L conc.)
         getUnitAbbreviation('Valves', 'Setting', 'PRV')    -> 'm'  (SI pressure)
         """
+        return self.getUnitAbbreviationForSystem(element, fieldName, QGISRedProjectUtils.getUnits(), conditionFeature)
+
+    def getUnitAbbreviationForSystem(self, element: str, fieldName: str, unitSystem: str, conditionFeature: str = "") -> str:
+        """Same as getUnitAbbreviation for an explicit 'SI' or 'US' system, e.g. before the project exists."""
         row = self._resolveRow(element, fieldName, conditionFeature)
         if not row:
             return ""
-        unitSystem = QGISRedProjectUtils.getUnits()
         abbr = row["si_abbr"] if unitSystem == "SI" else row["us_abbr"]
         return self.translateUnitAbbreviation(self._resolveAbbr(abbr))
 

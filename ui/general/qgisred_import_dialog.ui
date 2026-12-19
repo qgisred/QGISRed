@@ -467,7 +467,7 @@
            <item>
             <widget class="QLabel" name="lbUnits">
              <property name="toolTip">
-              <string>Length units (meters, degrees) depending on CRS</string>
+              <string>Length unit of the project: meters or feet, depending on the flow unit</string>
              </property>
              <property name="frameShape">
               <enum>QFrame::NoFrame</enum>

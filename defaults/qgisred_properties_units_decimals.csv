@@ -293,3 +293,4 @@ Global,Currency,Currency,GBPounds,£,2,GBPounds,£,2,GBP,Not yet available
 Global,Currency,Currency,Euros,€,2,Euros,€,2,EU,Not yet available
 Global,Currency,Currency,Yenes,¥,0,Yenes,¥,0,JPY,Not yet available
 Global,Currency,Currency,Yuanes,¥,1,Yuanes,¥,1,CNY,Not yet available
+Global,SpatialTolerance,Spatial tolerance,Meters,m,,Feet,ft,,,
