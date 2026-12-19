@@ -25,20 +25,24 @@ def _pipes(path="C:/proj/Net_Pipes.shp"):
 
 
 @pytest.mark.mock_only
-@pytest.mark.parametrize("actual, stored, sent", [(0.3048, 1.0, True), (1.0, 1.0, False), (0.3048, 0.3048, False)])
+@pytest.mark.parametrize("actual, stored, sent", [
+    (("25830", 1.0, "W", "N"), ("25830", 1.0, "", ""), True),
+    (("2229", 0.3048, "W", "N"), ("2229", 1.0, "W", "N"), True),
+    (("25830", 1.0, "W", "N"), ("25830", 1.0, "W", "N"), False),
+])
 def test_metadata_is_updated_only_when_the_pipes_crs_disagrees(actual, stored, sent):
     section = _section([_pipes()])
     with patch(SECTION + ".isinstance", create=True, return_value=True), \
             patch(SECTION + ".QGISRedProjectUtils") as utils, \
             patch(SECTION + ".GISRed") as dll:
-        utils.metersPerMapUnit.return_value = actual
-        utils.readStoredMetersPerMapUnit.return_value = stored
+        utils.crsMetadata.return_value = actual
+        utils.readStoredCrs.return_value = stored
 
         section.syncMetersPerMapUnit()
 
-    assert dll.SetMetersPerMapUnit.called is sent
+    assert dll.SetCrs.called is sent
     if sent:
-        dll.SetMetersPerMapUnit.assert_called_once_with("C:/proj", "Net", actual)
+        dll.SetCrs.assert_called_once_with("C:/proj", "Net", *actual)
 
 
 @pytest.mark.mock_only
@@ -48,4 +52,4 @@ def test_nothing_is_sent_without_a_pipes_layer():
             patch(SECTION + ".GISRed") as dll:
         section.syncMetersPerMapUnit()
 
-    dll.SetMetersPerMapUnit.assert_not_called()
+    dll.SetCrs.assert_not_called()

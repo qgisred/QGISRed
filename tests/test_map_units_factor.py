@@ -44,16 +44,36 @@ def test_epsg_is_turned_into_an_authid(epsg, authid):
         meters.assert_called_once_with(crsClass.return_value)
 
 
-@pytest.mark.parametrize("content, expected", [
-    ("<GISRed><MetersPerMapUnit>0.3048006096</MetersPerMapUnit></GISRed>", 0.3048006096),
-    ("<GISRed><Title>Old</Title></GISRed>", 1.0),
-    ("<GISRed><MetersPerMapUnit>abc</MetersPerMapUnit></GISRed>", 1.0),
-])
-def test_stored_value_is_read_from_the_metadata(tmp_path, content, expected):
-    (tmp_path / "Net_Metadata.txt").write_text(content, encoding="utf-8")
+def test_stored_crs_is_read_from_the_metadata(tmp_path):
+    (tmp_path / "Net_Metadata.txt").write_text(
+        "<GISRed><EPSG>3857</EPSG><MetersPerMapUnit>0.3048006096</MetersPerMapUnit>"
+        "<CrsWkt>PROJCS[&quot;X&quot;]</CrsWkt><CrsName>Some CRS</CrsName></GISRed>",
+        encoding="utf-8",
+    )
 
-    assert QGISRedProjectUtils.readStoredMetersPerMapUnit(str(tmp_path), "Net") == pytest.approx(expected)
+    epsg, metersPerMapUnit, wkt, name = QGISRedProjectUtils.readStoredCrs(str(tmp_path), "Net")
+
+    assert (epsg, wkt, name) == ("3857", 'PROJCS["X"]', "Some CRS")
+    assert metersPerMapUnit == pytest.approx(0.3048006096)
 
 
-def test_missing_metadata_means_one(tmp_path):
-    assert QGISRedProjectUtils.readStoredMetersPerMapUnit(str(tmp_path), "Net") == 1.0
+def test_old_metadata_has_no_crs_beyond_the_epsg(tmp_path):
+    (tmp_path / "Net_Metadata.txt").write_text("<GISRed><EPSG>25830</EPSG></GISRed>", encoding="utf-8")
+
+    assert QGISRedProjectUtils.readStoredCrs(str(tmp_path), "Net") == ("25830", 1.0, "", "")
+
+
+def test_missing_or_broken_metadata_means_nothing_stored(tmp_path):
+    assert QGISRedProjectUtils.readStoredCrs(str(tmp_path), "Net") == ("", 1.0, "", "")
+    (tmp_path / "Net_Metadata.txt").write_text("not xml", encoding="utf-8")
+    assert QGISRedProjectUtils.readStoredCrs(str(tmp_path), "Net") == ("", 1.0, "", "")
+
+
+@pytest.mark.mock_only
+def test_crs_metadata_collects_the_four_values():
+    crs = MagicMock()
+    crs.authid.return_value = "EPSG:25830"
+    crs.description.return_value = "ETRS89 / UTM 30N"
+    with patch.object(QGISRedProjectUtils, "metersPerMapUnit", return_value=1.0), \
+            patch.object(QGISRedProjectUtils, "crsToWkt", return_value="WKT"):
+        assert QGISRedProjectUtils.crsMetadata(crs) == ("25830", 1.0, "WKT", "ETRS89 / UTM 30N")

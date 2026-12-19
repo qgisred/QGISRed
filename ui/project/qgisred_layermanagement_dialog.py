@@ -563,15 +563,6 @@ class QGISRedLayerManagementDialog(QDialog, FORM_CLASS):
         crs = projSelector.crs()
         if not crs.isValid():
             return
-        # The DLL reprojects from an EPSG code alone. A custom CRS reaches it as a
-        # "USER:xxxxx" identifier it cannot resolve, so refuse it here instead.
-        if not crs.authid().startswith("EPSG:"):
-            self.pushMessage(
-                self.tr("Warning"),
-                self.tr("Only coordinate systems with an EPSG code are supported"),
-                level=1,
-            )
-            return
         self.crs = crs
         self.tbCRS.setText(self.crs.description())
 
@@ -609,6 +600,6 @@ class QGISRedLayerManagementDialog(QDialog, FORM_CLASS):
         self.parent.applyAuxiliaryLayerSelection(
             self.auxiliaryRowPaths(onlyChecked=True), self.auxiliaryRowPaths()
         )
-        self.parent.applyInputLayerSelection(selected, managed, epsg)
+        self.parent.applyInputLayerSelection(selected, managed, epsg, self.crs if epsg is not None else None)
 
         super(QGISRedLayerManagementDialog, self).accept()

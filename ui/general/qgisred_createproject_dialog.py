@@ -122,7 +122,7 @@ class QGISRedCreateProjectDialog(QDialog, FORM_CLASS):
         # Validations
         isValid = self.validationsCreateProject()
         if isValid is True:
-            epsg = self.crs.authid().replace("EPSG:", "")
+            epsg, metersPerMapUnit, crsWkt, crsName = QGISRedProjectUtils.crsMetadata(self.crs)
             units = self.cbUnits.currentText()
             headloss = self.cbHeadloss.currentText()
             materialPath = self.cbMaterials.currentData() or ""
@@ -131,7 +131,7 @@ class QGISRedCreateProjectDialog(QDialog, FORM_CLASS):
             # Process
             QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
             resMessage = GISRed.CreateProject(
-                self.ProjectDirectory, self.NetworkName, epsg, QGISRedProjectUtils.metersPerMapUnit(self.crs),
+                self.ProjectDirectory, self.NetworkName, epsg, metersPerMapUnit, crsWkt, crsName,
                 units, headloss, materialPath, defaultValuesPath
             )
             QApplication.restoreOverrideCursor()

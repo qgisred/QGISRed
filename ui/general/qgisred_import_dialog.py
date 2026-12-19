@@ -104,7 +104,7 @@ class QGISRedImportDialog(QDialog, FORM_CLASS):
         utils = QGISRedLayerUtils(direct, netw, ifac)
         self.crs = utils.getProjectCrs()
         self.tbCRS.setText(self.crs.description())
-        self.lbUnits.setText(self.tr("Degrees"))
+        self.updateMapUnitsLabel()
         self.ProcessDone = False
         self.InpFile = ""
 
@@ -191,7 +191,10 @@ class QGISRedImportDialog(QDialog, FORM_CLASS):
                 self.crs = QgsCoordinateReferenceSystem()
                 self.crs.createFromId(crsId, QgsCoordinateReferenceSystem.InternalCrsId)
                 self.tbCRS.setText(self.crs.description())
-                self.lbUnits.setText(str(self.convertMapUnits(self.crs.mapUnits())).replace("DistanceUnit.", ""))
+                self.updateMapUnitsLabel()
+
+    def updateMapUnitsLabel(self):
+        self.lbUnits.setText(str(self.convertMapUnits(self.crs.mapUnits())).replace("DistanceUnit.", ""))
 
     def convertMapUnits(self, units):
         if units == 0:
@@ -251,7 +254,7 @@ class QGISRedImportDialog(QDialog, FORM_CLASS):
         return True
 
     def createProject(self):
-        epsg = self.crs.authid().replace("EPSG:", "")
+        epsg, metersPerMapUnit, crsWkt, crsName = QGISRedProjectUtils.crsMetadata(self.crs)
         units = self.cbUnits.currentText()
         headloss = self.cbHeadloss.currentText()
         materialPath = self.cbMaterials.itemData(self.cbMaterials.currentIndex()) or ""
@@ -260,7 +263,7 @@ class QGISRedImportDialog(QDialog, FORM_CLASS):
         # Process
         QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
         resMessage = GISRed.CreateProject(
-            self.ProjectDirectory, self.NetworkName, epsg, QGISRedProjectUtils.metersPerMapUnit(self.crs),
+            self.ProjectDirectory, self.NetworkName, epsg, metersPerMapUnit, crsWkt, crsName,
             units, headloss, materialPath, defaultValuesPath
         )
         QApplication.restoreOverrideCursor()
@@ -319,12 +322,12 @@ class QGISRedImportDialog(QDialog, FORM_CLASS):
             self.close()
             # Process
             self.parent.zoomToFullExtent = True
-            epsg = self.crs.authid().replace("EPSG:", "")
+            epsg, metersPerMapUnit, crsWkt, crsName = QGISRedProjectUtils.crsMetadata(self.crs)
             QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
             defaultValuesPath = self.cbDefaultValuesInp.currentData() or ""
             resMessage = GISRed.ImportFromInp(
                 self.ProjectDirectory, self.NetworkName, self.InpFile, epsg,
-                QGISRedProjectUtils.metersPerMapUnit(self.crs), defaultValuesPath
+                metersPerMapUnit, crsWkt, crsName, defaultValuesPath
             )
             QApplication.restoreOverrideCursor()
             self.parent.ProjectDirectory = self.ProjectDirectory
@@ -1309,7 +1312,7 @@ class QGISRedImportDialog(QDialog, FORM_CLASS):
             if self.NewProject:
                 self.parent.zoomToFullExtent = True
 
-            epsg = self.crs.authid().replace("EPSG:", "")
+            epsg, metersPerMapUnit, crsWkt, crsName = QGISRedProjectUtils.crsMetadata(self.crs)
             shapes = self.createShpsNames()
             # fields = self.createShpFields()
 
@@ -1317,7 +1320,7 @@ class QGISRedImportDialog(QDialog, FORM_CLASS):
             QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
             resMessage = GISRed.ImportFromShps(
                 self.ProjectDirectory, self.NetworkName, shapes, fields, epsg,
-                QGISRedProjectUtils.metersPerMapUnit(self.crs), tolerance,
+                metersPerMapUnit, crsWkt, crsName, tolerance,
                 scLength, scMaxDiameter, scPipeIds
             )
             QApplication.restoreOverrideCursor()

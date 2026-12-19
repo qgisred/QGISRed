@@ -163,10 +163,21 @@ class ProjectManagementSection:
         )
         if pipes is None:
             return
-        actual = QGISRedProjectUtils.metersPerMapUnit(pipes.crs())
-        stored = QGISRedProjectUtils.readStoredMetersPerMapUnit(self.ProjectDirectory, self.NetworkName)
-        if abs(actual - stored) > 1e-12 * max(actual, stored):
-            GISRed.SetMetersPerMapUnit(self.ProjectDirectory, self.NetworkName, actual)
+        actual = QGISRedProjectUtils.crsMetadata(pipes.crs())
+        stored = QGISRedProjectUtils.readStoredCrs(self.ProjectDirectory, self.NetworkName)
+        if not self._sameStoredCrs(actual, stored):
+            GISRed.SetCrs(self.ProjectDirectory, self.NetworkName, *actual)
+
+    @staticmethod
+    def _sameStoredCrs(actual, stored):
+        epsg, metersPerMapUnit, wkt, name = actual
+        storedEpsg, storedMetersPerMapUnit, storedWkt, storedName = stored
+        return (
+            epsg == storedEpsg
+            and abs(metersPerMapUnit - storedMetersPerMapUnit) <= 1e-12 * max(metersPerMapUnit, storedMetersPerMapUnit)
+            and wkt == storedWkt
+            and name == storedName
+        )
 
     def runOpenedQgisProject(self):
         if self._loading_project:
@@ -395,9 +406,14 @@ class ProjectManagementSection:
     def runChangeCrs(self):
         # Process
         QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
+        crs = getattr(self, "specificCrs", None)
+        if crs is not None:
+            _, metersPerMapUnit, crsWkt, crsName = QGISRedProjectUtils.crsMetadata(crs)
+        else:
+            metersPerMapUnit = QGISRedProjectUtils.metersPerMapUnitForEpsg(self.specificEpsg)
+            crsWkt = crsName = ""
         resMessage = GISRed.ChangeCrs(
-            self.ProjectDirectory, self.NetworkName, self.specificEpsg,
-            QGISRedProjectUtils.metersPerMapUnitForEpsg(self.specificEpsg)
+            self.ProjectDirectory, self.NetworkName, self.specificEpsg, metersPerMapUnit, crsWkt, crsName
         )
         QApplication.restoreOverrideCursor()
 

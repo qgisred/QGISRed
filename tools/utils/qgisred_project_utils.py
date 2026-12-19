@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 import os
-import re
+from xml.etree import ElementTree
 
 from qgis.PyQt.QtCore import QCoreApplication
 from qgis.core import QgsCoordinateReferenceSystem, QgsProject, QgsUnitTypes
@@ -83,20 +83,45 @@ class QGISRedProjectUtils:
         return factor if factor > 0 else 1.0
 
     @staticmethod
-    def readStoredMetersPerMapUnit(projectDirectory, networkName) -> float:
-        path = os.path.join(projectDirectory, networkName + "_Metadata.txt")
-        try:
-            with open(path, encoding="utf-8") as metadata:
-                match = re.search(r"<MetersPerMapUnit>\s*([^<\s]+)\s*</MetersPerMapUnit>", metadata.read())
-            return float(match.group(1)) if match else 1.0
-        except (OSError, ValueError):
-            return 1.0
-
-    @staticmethod
     def metersPerMapUnitForEpsg(epsg) -> float:
         code = str(epsg)
         crs = QgsCoordinateReferenceSystem(code if ":" in code else "EPSG:" + code)
         return QGISRedProjectUtils.metersPerMapUnit(crs)
+
+    @staticmethod
+    def crsToWkt(crs) -> str:
+        variant = getattr(QgsCoordinateReferenceSystem, "WKT1_ESRI", None)
+        if variant is None:
+            variant = QgsCoordinateReferenceSystem.WktVariant.WKT1_ESRI
+        return crs.toWkt(variant)
+
+    @staticmethod
+    def crsMetadata(crs):
+        """The four values the DLL stores for a CRS: code, metres per map unit, WKT and name."""
+        return (
+            crs.authid().replace("EPSG:", ""),
+            QGISRedProjectUtils.metersPerMapUnit(crs),
+            QGISRedProjectUtils.crsToWkt(crs),
+            crs.description(),
+        )
+
+    @staticmethod
+    def readStoredCrs(projectDirectory, networkName):
+        path = os.path.join(projectDirectory, networkName + "_Metadata.txt")
+        try:
+            root = ElementTree.parse(path).getroot()
+        except (OSError, ElementTree.ParseError):
+            return "", 1.0, "", ""
+
+        def text(tag):
+            node = root.find(tag)
+            return (node.text or "").strip() if node is not None else ""
+
+        try:
+            metersPerMapUnit = float(text("MetersPerMapUnit"))
+        except ValueError:
+            metersPerMapUnit = 1.0
+        return text("EPSG"), metersPerMapUnit, text("CrsWkt"), text("CrsName")
 
     @staticmethod
     def getFlowUnit() -> str:

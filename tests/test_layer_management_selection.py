@@ -274,15 +274,14 @@ class TestSelectCRS:
 
         assert dialog.crs is crs
 
-    def test_a_custom_crs_is_refused_with_a_warning(self, tmp_path):
-        """The DLL only reprojects from an EPSG code; USER:xxxxx means nothing to it."""
+    def test_a_custom_crs_is_accepted_because_the_dll_gets_its_wkt(self, tmp_path):
         dialog = _makeDialog(tmp_path)
-        original = dialog.crs = MagicMock()
+        dialog.crs = MagicMock()
 
-        self._select(dialog, "USER:100001")
+        crs = self._select(dialog, "USER:100001")
 
-        assert dialog.crs is original
-        assert dialog.messageBar.pushMessage.call_args[0][2] == 1
+        assert dialog.crs is crs
+        dialog.messageBar.pushMessage.assert_not_called()
 
     def test_cancelling_the_selector_changes_nothing(self, tmp_path):
         dialog = _makeDialog(tmp_path)
@@ -364,7 +363,7 @@ class TestAccept:
         for element in dialog.elements:
             element.checkBox.isChecked.return_value = element.name in ("Pipes", "Meters")
 
-        selected, managed, epsg = self._accept(dialog, monkeypatch)
+        selected, managed, epsg, _crs = self._accept(dialog, monkeypatch)
 
         assert selected == ["Pipes", "Meters"]
         assert managed == MANAGED
