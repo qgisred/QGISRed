@@ -18,12 +18,13 @@ from ...tools.utils.qgisred_identifier_utils import QGISRedIdentifierUtils
 from ...tools.utils.qgisred_ui_utils import QGISRedBanner, QGISRedUIUtils
 from ...tools.utils.qgisred_field_utils import QGISRedFieldUtils
 from ...tools.qgisred_dependencies import QGISRedDependencies as GISRed
+from .qgisred_import_layer_list import ImportLayerListMixin, COMPLEMENTARY_KEYS
 import os
 
 FORM_CLASS, _ = uic.loadUiType(os.path.join(os.path.dirname(__file__), "qgisred_import_dialog.ui"))
 
 
-class QGISRedImportDialog(QDialog, FORM_CLASS):
+class QGISRedImportDialog(ImportLayerListMixin, QDialog, FORM_CLASS):
     # Common variables
     iface = None
     NewProject = True
@@ -52,6 +53,7 @@ class QGISRedImportDialog(QDialog, FORM_CLASS):
         self.btSelectCRS.clicked.connect(self.selectCRS)
         self.btSelectInp.clicked.connect(self.selectINP)
         # SHPs
+        self._setupLayerList()
         self.btSelectSHPDirectory.clicked.connect(self.selectSHPDirectory)
         self.cbPipeLayer.currentIndexChanged.connect(self.pipeLayerChanged)
         self.cbValveLayer.currentIndexChanged.connect(self.valveLayerChanged)
@@ -315,58 +317,23 @@ class QGISRedImportDialog(QDialog, FORM_CLASS):
             return
 
         self.tbShpDirectory.setText(selected_directory)
-        # self.tbShpDirectory.setCursorPosition(0)
 
-        dirList = os.listdir(selected_directory)
-        self.cbPipeLayer.clear()
-        self.cbPipeLayer.addItem(self.noneLabel)
-        self.cbValveLayer.clear()
-        self.cbValveLayer.addItem(self.noneLabel)
-        self.cbPumpLayer.clear()
-        self.cbPumpLayer.addItem(self.noneLabel)
-        self.cbTankLayer.clear()
-        self.cbTankLayer.addItem(self.noneLabel)
-        self.cbReservoirLayer.clear()
-        self.cbReservoirLayer.addItem(self.noneLabel)
-        self.cbJunctionLayer.clear()
-        self.cbJunctionLayer.addItem(self.noneLabel)
-        self.cbServiceConnectionLayer.clear()
-        self.cbServiceConnectionLayer.addItem(self.noneLabel)
-        self.cbIsolationValveLayer.clear()
-        self.cbIsolationValveLayer.addItem(self.noneLabel)
-        self.cbMeterLayer.clear()
-        self.cbMeterLayer.addItem(self.noneLabel)
-
-        self.layerGeometryType = {}
-        for file in dirList:
-            if ".shp" in file:
-                layerPath = os.path.join(self.tbShpDirectory.text(), file)
-                vlayer = QgsVectorLayer(layerPath, "layer", "ogr")
-                if not vlayer.isValid():
-                    continue
-                features = vlayer.getFeatures()
-                # only check first feature
-                for feature in features:
-                    featureType = feature.geometry().type()
-                    name = os.path.splitext(os.path.basename(file))[0]
-                    if featureType == WKB_LINE_GEOMETRY:
-                        self.cbPipeLayer.addItem(name)
-                    if featureType == WKB_LINE_GEOMETRY or featureType == WKB_POINT_GEOMETRY:
-                        if featureType == WKB_LINE_GEOMETRY:
-                            self.layerGeometryType[name] = "Line"
-                        else:
-                            self.layerGeometryType[name] = "Point"
-                        self.cbValveLayer.addItem(name)
-                        self.cbPumpLayer.addItem(name)
-                        self.cbServiceConnectionLayer.addItem(name)
-                    if featureType == WKB_POINT_GEOMETRY:
-                        self.cbTankLayer.addItem(name)
-                        self.cbReservoirLayer.addItem(name)
-                        self.cbJunctionLayer.addItem(name)
-                        self.cbIsolationValveLayer.addItem(name)
-                        self.cbMeterLayer.addItem(name)
-                    break
-                vlayer = None
+        layers = []
+        for file in sorted(os.listdir(selected_directory)):
+            if ".shp" not in file:
+                continue
+            vlayer = QgsVectorLayer(os.path.join(selected_directory, file), "layer", "ogr")
+            if not vlayer.isValid():
+                continue
+            for feature in vlayer.getFeatures():
+                featureType = feature.geometry().type()
+                name = os.path.splitext(os.path.basename(file))[0]
+                if featureType == WKB_LINE_GEOMETRY:
+                    layers.append((name, "Line"))
+                elif featureType == WKB_POINT_GEOMETRY:
+                    layers.append((name, "Point"))
+                break
+        self._fillLayerList(layers)
 
     def selectComboBoxItem(self, combobox, options):
         for i in range(combobox.count()):
@@ -810,40 +777,7 @@ class QGISRedImportDialog(QDialog, FORM_CLASS):
         if newItem != 0 and newItem != 2 and newItem != 3:
             self.cbMeter_Orientation.setCurrentIndex(0)
 
-    def createShpsNames(self):
-        shpFolder = self.tbShpDirectory.text()
-        shpNames = ""
-
-        name = self.cbPipeLayer.currentText()
-        if not name == self.noneLabel:
-            shpNames = shpNames + "[PIPES]" + os.path.join(shpFolder, name) + ","
-        name = self.cbValveLayer.currentText()
-        if not name == self.noneLabel:
-            shpNames = shpNames + "[VALVES]" + os.path.join(shpFolder, name) + ","
-        name = self.cbPumpLayer.currentText()
-        if not name == self.noneLabel:
-            shpNames = shpNames + "[PUMPS]" + os.path.join(shpFolder, name) + ","
-        name = self.cbTankLayer.currentText()
-        if not name == self.noneLabel:
-            shpNames = shpNames + "[TANKS]" + os.path.join(shpFolder, name) + ","
-        name = self.cbReservoirLayer.currentText()
-        if not name == self.noneLabel:
-            shpNames = shpNames + "[RESERVOIRS]" + os.path.join(shpFolder, name) + ","
-        name = self.cbJunctionLayer.currentText()
-        if not name == self.noneLabel:
-            shpNames = shpNames + "[JUNCTIONS]" + os.path.join(shpFolder, name) + ","
-        name = self.cbServiceConnectionLayer.currentText()
-        if not name == self.noneLabel:
-            shpNames = shpNames + "[SERVICECONNECTIONS]" + os.path.join(shpFolder, name) + ","
-        name = self.cbIsolationValveLayer.currentText()
-        if not name == self.noneLabel:
-            shpNames = shpNames + "[ISOLATIONVALVES]" + os.path.join(shpFolder, name) + ","
-        name = self.cbMeterLayer.currentText()
-        if not name == self.noneLabel:
-            shpNames = shpNames + "[METERS]" + os.path.join(shpFolder, name) + ","
-        return shpNames
-
-    def createShpFields(self):
+    def _pipeFields(self):
         fields = ""
 
         name = self.cbPipeLayer.currentText()
@@ -899,6 +833,10 @@ class QGISRedImportDialog(QDialog, FORM_CLASS):
             fields = fields + ";"
 
             fields = fields + ","  # To separate layers
+        return fields
+
+    def _valveFields(self):
+        fields = ""
 
         name = self.cbValveLayer.currentText()
         if not name == self.noneLabel:
@@ -937,6 +875,10 @@ class QGISRedImportDialog(QDialog, FORM_CLASS):
             fields = fields + ";"
 
             fields = fields + ","  # To separate layers
+        return fields
+
+    def _pumpFields(self):
+        fields = ""
 
         name = self.cbPumpLayer.currentText()
         if not name == self.noneLabel:
@@ -980,6 +922,10 @@ class QGISRedImportDialog(QDialog, FORM_CLASS):
             fields = fields + ";"
 
             fields = fields + ","  # To separate layers
+        return fields
+
+    def _tankFields(self):
+        fields = ""
 
         name = self.cbTankLayer.currentText()
         if not name == self.noneLabel:
@@ -1036,6 +982,10 @@ class QGISRedImportDialog(QDialog, FORM_CLASS):
             fields = fields + ";"
 
             fields = fields + ","  # To separate layers
+        return fields
+
+    def _reservoirFields(self):
+        fields = ""
 
         name = self.cbReservoirLayer.currentText()
         if not name == self.noneLabel:
@@ -1063,6 +1013,10 @@ class QGISRedImportDialog(QDialog, FORM_CLASS):
             fields = fields + ";"
 
             fields = fields + ","  # To separate layers
+        return fields
+
+    def _junctionFields(self):
+        fields = ""
 
         name = self.cbJunctionLayer.currentText()
         if not name == self.noneLabel:
@@ -1094,6 +1048,10 @@ class QGISRedImportDialog(QDialog, FORM_CLASS):
             fields = fields + ";"
 
             fields = fields + ","  # To separate layers
+        return fields
+
+    def _serviceConnectionFields(self):
+        fields = ""
 
         name = self.cbServiceConnectionLayer.currentText()
         if not name == self.noneLabel:
@@ -1144,6 +1102,10 @@ class QGISRedImportDialog(QDialog, FORM_CLASS):
             fields = fields + ";"
             fields = fields + ";"  # Reliability
             fields = fields + ","  # To separate layers
+        return fields
+
+    def _isolationValveFields(self):
+        fields = ""
 
         name = self.cbIsolationValveLayer.currentText()
         if not name == self.noneLabel:
@@ -1182,6 +1144,10 @@ class QGISRedImportDialog(QDialog, FORM_CLASS):
             fields = fields + ";"
 
             fields = fields + ","  # To separate layers
+        return fields
+
+    def _meterFields(self):
+        fields = ""
 
         name = self.cbMeterLayer.currentText()
         if not name == self.noneLabel:
@@ -1221,7 +1187,6 @@ class QGISRedImportDialog(QDialog, FORM_CLASS):
             fields = fields + ";"
 
             fields = fields + ","  # To separate layers
-
         return fields
 
     def importShpProject(self):
@@ -1298,18 +1263,8 @@ class QGISRedImportDialog(QDialog, FORM_CLASS):
             self.parent.ProjectDirectory = self.ProjectDirectory
             self.parent.NetworkName = self.NetworkName
 
-            self.parent.especificComplementaryLayers = []
-            sc = self.cbServiceConnectionLayer.currentText()
-            if not sc == self.noneLabel:
-                self.parent.especificComplementaryLayers.append("ServiceConnections")
-
-            iv = self.cbIsolationValveLayer.currentText()
-            if not iv == self.noneLabel:
-                self.parent.especificComplementaryLayers.append("IsolationValves")
-
-            me = self.cbMeterLayer.currentText()
-            if not me == self.noneLabel:
-                self.parent.especificComplementaryLayers.append("Meters")
+            assignedKeys = [key for _, key in self.assignedLayers()]
+            self.parent.especificComplementaryLayers = [key for key in COMPLEMENTARY_KEYS if key in assignedKeys]
 
             self.parent.processCsharpResult(resMessage, "")
 

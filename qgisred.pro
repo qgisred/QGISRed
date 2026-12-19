@@ -48,6 +48,7 @@ SOURCES = qgisred.py \
           ui/general/qgisred_createproject_dialog.py \
           ui/general/qgisred_exportproject_dialog.py \
           ui/general/qgisred_import_dialog.py \
+          ui/general/qgisred_import_layer_list.py \
           ui/general/qgisred_loadproject_dialog.py \
           ui/general/qgisred_moveproject_dialog.py \
           ui/general/qgisred_projectmanager_dialog.py \

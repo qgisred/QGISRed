@@ -90,30 +90,47 @@ class TestTheNoneSentinelIsConsistent:
                 continue
             assert '"None"' not in line, line.strip()
 
-    def test_every_layer_combo_uses_the_shared_sentinel(self):
-        source = self._source()
-        combos = ["cbPipeLayer", "cbValveLayer", "cbPumpLayer", "cbTankLayer", "cbReservoirLayer",
-                  "cbJunctionLayer", "cbServiceConnectionLayer", "cbIsolationValveLayer", "cbMeterLayer"]
-        for combo in combos:
-            assert "%s.addItem(self.noneLabel)" % combo in source, combo
+    def test_the_type_combo_of_each_layer_starts_with_the_shared_sentinel(self):
+        path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                            "ui", "general", "qgisred_import_layer_list.py")
+        with open(path, encoding="utf-8") as f:
+            assert "combo.addItem(self.noneLabel, None)" in f.read()
 
-    def test_an_unset_pipes_combo_keeps_the_pipes_tag_out_of_the_shapes_string(self):
+    def test_a_layer_without_type_keeps_its_tag_out_of_the_shapes_string(self):
         dialog = QGISRedImportDialog.__new__(QGISRedImportDialog)
-        dialog.noneLabel = "Ninguna"
         dialog.tbShpDirectory = MagicMock()
         dialog.tbShpDirectory.text.return_value = "C:/shps"
-        for combo in ("cbPipeLayer", "cbValveLayer", "cbPumpLayer", "cbTankLayer", "cbReservoirLayer",
-                      "cbJunctionLayer", "cbIsolationValveLayer", "cbMeterLayer"):
-            setattr(dialog, combo, MagicMock())
-            getattr(dialog, combo).currentText.return_value = "Ninguna"
-        dialog.cbServiceConnectionLayer = MagicMock()
-        dialog.cbServiceConnectionLayer.currentText.return_value = "serviceConnections"
+        dialog.assignedLayers = lambda: [("serviceConnections", "ServiceConnections")]
 
         shapes = dialog.createShpsNames()
 
         assert "[PIPES]" not in shapes
-        assert "Ninguna" not in shapes
         assert "[SERVICECONNECTIONS]" in shapes
+
+    def test_two_layers_of_the_same_type_travel_in_table_order(self):
+        dialog = QGISRedImportDialog.__new__(QGISRedImportDialog)
+        dialog.tbShpDirectory = MagicMock()
+        dialog.tbShpDirectory.text.return_value = "C:/shps"
+        dialog.assignedLayers = lambda: [("old", "Pipes"), ("junctions", "Junctions"), ("new", "Pipes")]
+
+        shapes = dialog.createShpsNames()
+
+        def path(name):
+            return os.path.join("C:/shps", name)
+
+        assert shapes == "[PIPES]%s,[JUNCTIONS]%s,[PIPES]%s," % (path("old"), path("junctions"), path("new"))
+
+    def test_each_layer_contributes_the_fields_of_its_own_assignment(self):
+        dialog = QGISRedImportDialog.__new__(QGISRedImportDialog)
+        shown = []
+        dialog.assignedLayers = lambda: [("old", "Pipes"), ("new", "Pipes")]
+        dialog._saveShownMapping = lambda: None
+        dialog._showLayerPanel = lambda name, key: shown.append(name)
+        dialog._showRowPanel = lambda row: None
+        dialog.twLayers = MagicMock()
+        dialog._pipeFields = lambda: "[PIPES]%s;," % shown[-1]
+
+        assert dialog.createShpFields() == "[PIPES]old;,[PIPES]new;,"
 
 
 class TestReadingTheSelectedPipes:
@@ -265,6 +282,7 @@ class TestWhatReachesTheDll:
         dialog.validationsCreateProject = lambda: True
         dialog.createShpFields = lambda: "[PIPES]Id;"
         dialog.createShpsNames = lambda: "[PIPES]pipes,"
+        dialog.assignedLayers = lambda: [("pipes", "Pipes")]
         dialog.close = lambda: None
         dialog.NewProject = False
         dialog.ProjectDirectory = "C:/net"
@@ -277,9 +295,6 @@ class TestWhatReachesTheDll:
         dialog.crs = MagicMock()
         dialog.crs.authid.return_value = "EPSG:25830"
         dialog.parent = MagicMock()
-        for combo in ("cbServiceConnectionLayer", "cbIsolationValveLayer", "cbMeterLayer"):
-            setattr(dialog, combo, MagicMock())
-            getattr(dialog, combo).currentText.return_value = dialog.noneLabel
 
         dialog.importShpProject()
         return calls, messages
