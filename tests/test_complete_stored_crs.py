@@ -25,20 +25,22 @@ def _pipes(path="C:/proj/Net_Pipes.shp"):
 
 
 @pytest.mark.mock_only
-@pytest.mark.parametrize("actual, stored, sent", [
-    (("25830", 1.0, "W", "N"), ("25830", 1.0, "", ""), True),
-    (("2229", 0.3048, "W", "N"), ("2229", 1.0, "W", "N"), True),
-    (("25830", 1.0, "W", "N"), ("25830", 1.0, "W", "N"), False),
+@pytest.mark.parametrize("stored, sent", [
+    (("25830", 1.0, "", ""), True),
+    (("", 1.0, "", ""), True),
+    (("25830", 1.0, "W", "N"), False),
+    (("2229", 1.0, "W", "N"), False),
 ])
-def test_metadata_is_updated_only_when_the_pipes_crs_disagrees(actual, stored, sent):
+def test_metadata_is_completed_only_when_it_has_no_crs_text(stored, sent):
     section = _section([_pipes()])
+    actual = ("25830", 1.0, "W2", "N2")
     with patch(SECTION + ".isinstance", create=True, return_value=True), \
             patch(SECTION + ".QGISRedProjectUtils") as utils, \
             patch(SECTION + ".GISRed") as dll:
         utils.crsMetadata.return_value = actual
         utils.readStoredCrs.return_value = stored
 
-        section.syncMetersPerMapUnit()
+        section.completeStoredCrs()
 
     assert dll.SetCrs.called is sent
     if sent:
@@ -49,7 +51,9 @@ def test_metadata_is_updated_only_when_the_pipes_crs_disagrees(actual, stored, s
 def test_nothing_is_sent_without_a_pipes_layer():
     section = _section([_pipes("C:/other/Other_Pipes.shp")])
     with patch(SECTION + ".isinstance", create=True, return_value=True), \
+            patch(SECTION + ".QGISRedProjectUtils") as utils, \
             patch(SECTION + ".GISRed") as dll:
-        section.syncMetersPerMapUnit()
+        utils.readStoredCrs.return_value = ("", 1.0, "", "")
+        section.completeStoredCrs()
 
     dll.SetCrs.assert_not_called()

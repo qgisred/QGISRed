@@ -155,30 +155,18 @@ class ProjectManagementSection:
 
         return False
 
-    def syncMetersPerMapUnit(self):
+    def completeStoredCrs(self):
+        stored = QGISRedProjectUtils.readStoredCrs(self.ProjectDirectory, self.NetworkName)
+        if stored[2]:
+            return
         pipesPath = os.path.normcase(self.generatePath(self.ProjectDirectory, self.NetworkName + "_Pipes.shp"))
         pipes = next(
             (layer for layer in self.getLayers()
              if isinstance(layer, QgsVectorLayer) and os.path.normcase(self.getLayerPath(layer)) == pipesPath),
             None,
         )
-        if pipes is None:
-            return
-        actual = QGISRedProjectUtils.crsMetadata(pipes.crs())
-        stored = QGISRedProjectUtils.readStoredCrs(self.ProjectDirectory, self.NetworkName)
-        if not self._sameStoredCrs(actual, stored):
-            GISRed.SetCrs(self.ProjectDirectory, self.NetworkName, *actual)
-
-    @staticmethod
-    def _sameStoredCrs(actual, stored):
-        epsg, metersPerMapUnit, wkt, name = actual
-        storedEpsg, storedMetersPerMapUnit, storedWkt, storedName = stored
-        return (
-            epsg == storedEpsg
-            and abs(metersPerMapUnit - storedMetersPerMapUnit) <= 1e-12 * max(metersPerMapUnit, storedMetersPerMapUnit)
-            and wkt == storedWkt
-            and name == storedName
-        )
+        if pipes is not None:
+            GISRed.SetCrs(self.ProjectDirectory, self.NetworkName, *QGISRedProjectUtils.crsMetadata(pipes.crs()))
 
     def runOpenedQgisProject(self):
         if self._loading_project:
@@ -190,7 +178,7 @@ class ProjectManagementSection:
             return
 
         self.readOptions(self.ProjectDirectory, self.NetworkName)
-        self.syncMetersPerMapUnit()
+        self.completeStoredCrs()
 
         identifiers = QGISRedIdentifierUtils(self.ProjectDirectory, self.NetworkName, self.iface)
         # Enforce group identifiers first so findGroupByIdentifier works inside
@@ -523,7 +511,7 @@ class ProjectManagementSection:
                 if not loaded_qgis:
                     self._migrateLayersToSubfolders()
                 QGISRedIdentifierUtils(self.ProjectDirectory, self.NetworkName, self.iface).enforceAllIdentifiers()
-                self.syncMetersPerMapUnit()
+                self.completeStoredCrs()
             finally:
                 self._loading_project = False
                 self.layerOperationInProgress = False
