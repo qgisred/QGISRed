@@ -1,6 +1,9 @@
 # -*- coding: utf-8 -*-
+import os
+import re
+
 from qgis.PyQt.QtCore import QCoreApplication
-from qgis.core import QgsProject
+from qgis.core import QgsCoordinateReferenceSystem, QgsProject, QgsUnitTypes
 
 _AMERICAN_UNITS = frozenset(["CFS", "GPM", "MGD", "IMGD", "AFD"])
 # How each EPANET flow unit is written after a value
@@ -71,6 +74,29 @@ class QGISRedProjectUtils:
         """Return 'SI' or 'US' based on the project flow unit setting."""
         units, _ = QgsProject.instance().readEntry("QGISRed", "project_units", "LPS")
         return "US" if units in _AMERICAN_UNITS else "SI"
+
+    @staticmethod
+    def metersPerMapUnit(crs) -> float:
+        if crs is None or not crs.isValid() or crs.isGeographic():
+            return 1.0
+        factor = QgsUnitTypes.fromUnitToUnitFactor(crs.mapUnits(), QgsUnitTypes.DistanceMeters)
+        return factor if factor > 0 else 1.0
+
+    @staticmethod
+    def readStoredMetersPerMapUnit(projectDirectory, networkName) -> float:
+        path = os.path.join(projectDirectory, networkName + "_Metadata.txt")
+        try:
+            with open(path, encoding="utf-8") as metadata:
+                match = re.search(r"<MetersPerMapUnit>\s*([^<\s]+)\s*</MetersPerMapUnit>", metadata.read())
+            return float(match.group(1)) if match else 1.0
+        except (OSError, ValueError):
+            return 1.0
+
+    @staticmethod
+    def metersPerMapUnitForEpsg(epsg) -> float:
+        code = str(epsg)
+        crs = QgsCoordinateReferenceSystem(code if ":" in code else "EPSG:" + code)
+        return QGISRedProjectUtils.metersPerMapUnit(crs)
 
     @staticmethod
     def getFlowUnit() -> str:

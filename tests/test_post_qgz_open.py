@@ -40,6 +40,7 @@ def _make_section(project_dir="C:/proj", network_name="TestNet"):
     section.TemporalFolder = "Temporal Folder"
     section.iface = MagicMock()
     section.layerOperationInProgress = False
+    section.syncMetersPerMapUnit = MagicMock()
     return section
 
 

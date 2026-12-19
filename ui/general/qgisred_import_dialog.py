@@ -9,6 +9,7 @@ from qgis.gui import QgsProjectionSelectionDialog as QgsGenericProjectionSelecto
 from ...tools.utils.qgisred_layer_utils import QGISRedLayerUtils
 from ...tools.utils.qgisred_filesystem_utils import QGISRedFileSystemUtils, ELEMENT_LAYERS
 from ...tools.utils.qgisred_project_io import QGISRedProjectIO
+from ...tools.utils.qgisred_project_utils import QGISRedProjectUtils
 from ...tools.utils.qgisred_project_export import (
     QGISRedProjectPackage,
     REASON_NO_PIPES_IN_ZIP, REASON_SCHEMA_TOO_NEW, REASON_UNSAFE_MEMBER,
@@ -258,7 +259,10 @@ class QGISRedImportDialog(QDialog, FORM_CLASS):
 
         # Process
         QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
-        resMessage = GISRed.CreateProject(self.ProjectDirectory, self.NetworkName, epsg, units, headloss, materialPath, defaultValuesPath)
+        resMessage = GISRed.CreateProject(
+            self.ProjectDirectory, self.NetworkName, epsg, QGISRedProjectUtils.metersPerMapUnit(self.crs),
+            units, headloss, materialPath, defaultValuesPath
+        )
         QApplication.restoreOverrideCursor()
 
         # Message
@@ -318,7 +322,10 @@ class QGISRedImportDialog(QDialog, FORM_CLASS):
             epsg = self.crs.authid().replace("EPSG:", "")
             QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
             defaultValuesPath = self.cbDefaultValuesInp.currentData() or ""
-            resMessage = GISRed.ImportFromInp(self.ProjectDirectory, self.NetworkName, self.InpFile, epsg, defaultValuesPath)
+            resMessage = GISRed.ImportFromInp(
+                self.ProjectDirectory, self.NetworkName, self.InpFile, epsg,
+                QGISRedProjectUtils.metersPerMapUnit(self.crs), defaultValuesPath
+            )
             QApplication.restoreOverrideCursor()
             self.parent.ProjectDirectory = self.ProjectDirectory
             self.parent.NetworkName = self.NetworkName
@@ -1309,7 +1316,8 @@ class QGISRedImportDialog(QDialog, FORM_CLASS):
             # Process
             QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
             resMessage = GISRed.ImportFromShps(
-                self.ProjectDirectory, self.NetworkName, shapes, fields, epsg, tolerance,
+                self.ProjectDirectory, self.NetworkName, shapes, fields, epsg,
+                QGISRedProjectUtils.metersPerMapUnit(self.crs), tolerance,
                 scLength, scMaxDiameter, scPipeIds
             )
             QApplication.restoreOverrideCursor()

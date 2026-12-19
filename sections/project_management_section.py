@@ -22,6 +22,7 @@ from ..tools.utils.qgisred_filesystem_utils import (
 )
 from ..tools.utils.qgisred_identifier_utils import QGISRedIdentifierUtils
 from ..tools.utils.qgisred_project_io import QGISRedProjectIO
+from ..tools.utils.qgisred_project_utils import QGISRedProjectUtils
 from ..tools.utils.qgisred_close_guard import QGISRedCloseGuard
 from ..tools.qgisred_dependencies import QGISRedDependencies as GISRed
 from ..ui.general.qgisred_projectmanager_dialog import QGISRedProjectManagerDialog
@@ -153,6 +154,20 @@ class ProjectManagementSection:
 
         return False
 
+    def syncMetersPerMapUnit(self):
+        pipesPath = os.path.normcase(self.generatePath(self.ProjectDirectory, self.NetworkName + "_Pipes.shp"))
+        pipes = next(
+            (layer for layer in self.getLayers()
+             if isinstance(layer, QgsVectorLayer) and os.path.normcase(self.getLayerPath(layer)) == pipesPath),
+            None,
+        )
+        if pipes is None:
+            return
+        actual = QGISRedProjectUtils.metersPerMapUnit(pipes.crs())
+        stored = QGISRedProjectUtils.readStoredMetersPerMapUnit(self.ProjectDirectory, self.NetworkName)
+        if abs(actual - stored) > 1e-12 * max(actual, stored):
+            GISRed.SetMetersPerMapUnit(self.ProjectDirectory, self.NetworkName, actual)
+
     def runOpenedQgisProject(self):
         if self._loading_project:
             return
@@ -163,6 +178,7 @@ class ProjectManagementSection:
             return
 
         self.readOptions(self.ProjectDirectory, self.NetworkName)
+        self.syncMetersPerMapUnit()
 
         identifiers = QGISRedIdentifierUtils(self.ProjectDirectory, self.NetworkName, self.iface)
         # Enforce group identifiers first so findGroupByIdentifier works inside
@@ -379,7 +395,10 @@ class ProjectManagementSection:
     def runChangeCrs(self):
         # Process
         QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
-        resMessage = GISRed.ChangeCrs(self.ProjectDirectory, self.NetworkName, self.specificEpsg)
+        resMessage = GISRed.ChangeCrs(
+            self.ProjectDirectory, self.NetworkName, self.specificEpsg,
+            QGISRedProjectUtils.metersPerMapUnitForEpsg(self.specificEpsg)
+        )
         QApplication.restoreOverrideCursor()
 
         if resMessage == "True":
@@ -462,6 +481,7 @@ class ProjectManagementSection:
                 if not loaded_qgis:
                     self._migrateLayersToSubfolders()
                 QGISRedIdentifierUtils(self.ProjectDirectory, self.NetworkName, self.iface).enforceAllIdentifiers()
+                self.syncMetersPerMapUnit()
             finally:
                 self._loading_project = False
                 self.layerOperationInProgress = False

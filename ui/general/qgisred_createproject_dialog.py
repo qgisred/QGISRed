@@ -8,6 +8,7 @@ from qgis.gui import QgsProjectionSelectionDialog as QgsGenericProjectionSelecto
 from ...tools.utils.qgisred_layer_utils import QGISRedLayerUtils
 from ...tools.utils.qgisred_filesystem_utils import QGISRedFileSystemUtils, ELEMENT_LAYERS
 from ...tools.utils.qgisred_project_io import QGISRedProjectIO
+from ...tools.utils.qgisred_project_utils import QGISRedProjectUtils
 from ...tools.utils.qgisred_ui_utils import QGISRedBanner, QGISRedUIUtils
 from ...tools.qgisred_dependencies import QGISRedDependencies as GISRed
 
@@ -130,7 +131,8 @@ class QGISRedCreateProjectDialog(QDialog, FORM_CLASS):
             # Process
             QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
             resMessage = GISRed.CreateProject(
-                self.ProjectDirectory, self.NetworkName, epsg, units, headloss, materialPath, defaultValuesPath
+                self.ProjectDirectory, self.NetworkName, epsg, QGISRedProjectUtils.metersPerMapUnit(self.crs),
+                units, headloss, materialPath, defaultValuesPath
             )
             QApplication.restoreOverrideCursor()
 
