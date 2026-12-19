@@ -26,6 +26,7 @@ SOURCES = qgisred.py \
           tools/utils/qgisred_base_demand_fields.py \
           tools/utils/qgisred_filesystem_utils.py \
           tools/utils/qgisred_field_utils.py \
+          tools/utils/qgisred_reprojection_utils.py \
           tools/utils/qgisred_styling_utils.py \
           tools/utils/qgisred_identifier_utils.py \
           tools/utils/qgisred_layer_utils.py \

@@ -189,6 +189,8 @@ class QGISRedImportDialog(ImportLayerListMixin, QDialog, FORM_CLASS):
                 self.crs = QgsCoordinateReferenceSystem()
                 self.crs.createFromId(crsId, QgsCoordinateReferenceSystem.InternalCrsId)
                 self.tbCRS.setText(self.crs.description())
+                self._crsChosenByUser = True
+                self._refreshCrsMarks()
 
     def validationsCreateProject(self, validateName=True):
         if not self.NewProject:
@@ -329,9 +331,9 @@ class QGISRedImportDialog(ImportLayerListMixin, QDialog, FORM_CLASS):
                 featureType = feature.geometry().type()
                 name = os.path.splitext(os.path.basename(file))[0]
                 if featureType == WKB_LINE_GEOMETRY:
-                    layers.append((name, "Line"))
+                    layers.append((name, "Line", vlayer.crs()))
                 elif featureType == WKB_POINT_GEOMETRY:
-                    layers.append((name, "Point"))
+                    layers.append((name, "Point", vlayer.crs()))
                 break
         self._fillLayerList(layers)
 
@@ -1239,9 +1241,13 @@ class QGISRedImportDialog(ImportLayerListMixin, QDialog, FORM_CLASS):
                 self.pushMessage(self.tr("Validations"), self.tr("Any SHP selected for importing"), level=1)
                 return
 
+            if not self.prepareLayersCrs():
+                return
+
             # Process
             if self.NewProject:
                 if not self.createProject():
+                    self.cleanLayersCrs()
                     return
 
             self.close()
@@ -1254,11 +1260,14 @@ class QGISRedImportDialog(ImportLayerListMixin, QDialog, FORM_CLASS):
 
             # Process
             QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
-            resMessage = GISRed.ImportFromShps(
-                self.ProjectDirectory, self.NetworkName, shapes, fields, epsg,
-                metersPerMapUnit, crsWkt, crsName, tolerance,
-                scLength, scMaxDiameter, scPipeIds
-            )
+            try:
+                resMessage = GISRed.ImportFromShps(
+                    self.ProjectDirectory, self.NetworkName, shapes, fields, epsg,
+                    metersPerMapUnit, crsWkt, crsName, tolerance,
+                    scLength, scMaxDiameter, scPipeIds
+                )
+            finally:
+                self.cleanLayersCrs()
             QApplication.restoreOverrideCursor()
             self.parent.ProjectDirectory = self.ProjectDirectory
             self.parent.NetworkName = self.NetworkName

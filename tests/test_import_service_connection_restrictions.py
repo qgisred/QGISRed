@@ -283,6 +283,8 @@ class TestWhatReachesTheDll:
         dialog.createShpFields = lambda: "[PIPES]Id;"
         dialog.createShpsNames = lambda: "[PIPES]pipes,"
         dialog.assignedLayers = lambda: [("pipes", "Pipes")]
+        dialog.prepareLayersCrs = lambda: True
+        dialog.cleanLayersCrs = lambda: None
         dialog.close = lambda: None
         dialog.NewProject = False
         dialog.ProjectDirectory = "C:/net"
