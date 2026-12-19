@@ -2407,12 +2407,12 @@
 <context>
     <name>LayerManagementSection</name>
     <message>
-        <location filename="../sections/layer_management_section.py" line="833"/>
+        <location filename="../sections/layer_management_section.py" line="834"/>
         <source>Outdated results</source>
         <translation>Résultats obsolètes</translation>
     </message>
     <message>
-        <location filename="../sections/layer_management_section.py" line="833"/>
+        <location filename="../sections/layer_management_section.py" line="834"/>
         <source>These results no longer match the network: the inputs have changed since the simulation was run.
 
 Do you want to run the simulation again?</source>
@@ -2421,12 +2421,12 @@ Do you want to run the simulation again?</source>
 Voulez-vous relancer la simulation ?</translation>
     </message>
     <message>
-        <location filename="../sections/layer_management_section.py" line="838"/>
+        <location filename="../sections/layer_management_section.py" line="839"/>
         <source>Outdated thematic map</source>
         <translation>Carte thématique obsolète</translation>
     </message>
     <message>
-        <location filename="../sections/layer_management_section.py" line="838"/>
+        <location filename="../sections/layer_management_section.py" line="839"/>
         <source>This thematic map was built with project settings that have changed since.
 
 Do you want to rebuild it now?</source>
@@ -2435,12 +2435,12 @@ Do you want to rebuild it now?</source>
 Voulez-vous la reconstruire maintenant ?</translation>
     </message>
     <message>
-        <location filename="../sections/layer_management_section.py" line="843"/>
+        <location filename="../sections/layer_management_section.py" line="844"/>
         <source>Outdated tree</source>
         <translation>Arbre obsolète</translation>
     </message>
     <message>
-        <location filename="../sections/layer_management_section.py" line="843"/>
+        <location filename="../sections/layer_management_section.py" line="844"/>
         <source>This tree no longer matches the network: the inputs have changed since it was computed.
 
 Do you want to compute a new tree?</source>
@@ -2449,12 +2449,12 @@ Do you want to compute a new tree?</source>
 Voulez-vous calculer un nouvel arbre ?</translation>
     </message>
     <message>
-        <location filename="../sections/layer_management_section.py" line="848"/>
+        <location filename="../sections/layer_management_section.py" line="849"/>
         <source>Outdated connectivity check</source>
         <translation>Vérification de connectivité obsolète</translation>
     </message>
     <message>
-        <location filename="../sections/layer_management_section.py" line="848"/>
+        <location filename="../sections/layer_management_section.py" line="849"/>
         <source>This connectivity check no longer matches the network: the inputs have changed since it was run.
 
 Do you want to check connectivity again?</source>
@@ -2463,12 +2463,12 @@ Do you want to check connectivity again?</source>
 Voulez-vous vérifier à nouveau la connectivité ?</translation>
     </message>
     <message>
-        <location filename="../sections/layer_management_section.py" line="853"/>
+        <location filename="../sections/layer_management_section.py" line="854"/>
         <source>Outdated isolated segments</source>
         <translation>Segments isolés obsolètes</translation>
     </message>
     <message>
-        <location filename="../sections/layer_management_section.py" line="853"/>
+        <location filename="../sections/layer_management_section.py" line="854"/>
         <source>These isolated segments no longer match the network: the inputs have changed since they were computed.
 
 Do you want to compute them again?</source>
@@ -2477,12 +2477,12 @@ Do you want to compute them again?</source>
 Voulez-vous les calculer à nouveau ?</translation>
     </message>
     <message>
-        <location filename="../sections/layer_management_section.py" line="858"/>
+        <location filename="../sections/layer_management_section.py" line="859"/>
         <source>Outdated hydraulic sectors</source>
         <translation>Secteurs hydrauliques obsolètes</translation>
     </message>
     <message>
-        <location filename="../sections/layer_management_section.py" line="858"/>
+        <location filename="../sections/layer_management_section.py" line="859"/>
         <source>These hydraulic sectors no longer match the network: the inputs have changed since they were checked.
 
 Do you want to check them again?</source>
@@ -3487,77 +3487,77 @@ Voulez-vous les vérifier à nouveau ?</translation>
 <context>
     <name>ProjectManagementSection</name>
     <message>
-        <location filename="../sections/project_management_section.py" line="124"/>
+        <location filename="../sections/project_management_section.py" line="125"/>
         <source>No valid project is opened</source>
         <translation>Aucun projet valide n'est ouvert</translation>
     </message>
     <message>
-        <location filename="../sections/project_management_section.py" line="701"/>
+        <location filename="../sections/project_management_section.py" line="727"/>
         <source>Some issues occurred in the process</source>
         <translation>Des problèmes sont survenus durant le processus</translation>
     </message>
     <message>
-        <location filename="../sections/project_management_section.py" line="476"/>
+        <location filename="../sections/project_management_section.py" line="502"/>
         <source>QGISRed: Open project</source>
         <translation>QGISRed : Ouvrir le projet</translation>
     </message>
     <message>
-        <location filename="../sections/project_management_section.py" line="653"/>
+        <location filename="../sections/project_management_section.py" line="679"/>
         <source>Project options updated</source>
         <translation>Options du projet mises à jour</translation>
     </message>
     <message>
-        <location filename="../sections/project_management_section.py" line="710"/>
+        <location filename="../sections/project_management_section.py" line="736"/>
         <source>Save QGIS project</source>
         <translation>Enregistrer le projet QGIS</translation>
     </message>
     <message>
-        <location filename="../sections/project_management_section.py" line="710"/>
+        <location filename="../sections/project_management_section.py" line="736"/>
         <source>QGIS projects (*.qgz *.qgs)</source>
         <translation>Projets QGIS (*.qgz *.qgs)</translation>
     </message>
     <message>
-        <location filename="../sections/project_management_section.py" line="152"/>
+        <location filename="../sections/project_management_section.py" line="153"/>
         <source>Some layer is in Edit Mode. Please, commit it before continuing.</source>
         <translation>Une couche est en mode édition. Veuillez valider les modifications avant de continuer.</translation>
     </message>
     <message>
-        <location filename="../sections/project_management_section.py" line="75"/>
+        <location filename="../sections/project_management_section.py" line="76"/>
         <source>The project has changes. Please save them before continuing.</source>
         <translation>Le projet contient des modifications. Veuillez les enregistrer avant de continuer.</translation>
     </message>
     <message>
-        <location filename="../sections/project_management_section.py" line="81"/>
+        <location filename="../sections/project_management_section.py" line="82"/>
         <source>Open project</source>
         <translation>Ouvrir le projet</translation>
     </message>
     <message>
-        <location filename="../sections/project_management_section.py" line="81"/>
+        <location filename="../sections/project_management_section.py" line="82"/>
         <source>Do you want to close the current project and continue?</source>
         <translation>Voulez-vous fermer le projet actuel et continuer ?</translation>
     </message>
     <message>
-        <location filename="../sections/project_management_section.py" line="96"/>
+        <location filename="../sections/project_management_section.py" line="97"/>
         <source>Open layers</source>
         <translation>Ouvrir les couches</translation>
     </message>
     <message>
-        <location filename="../sections/project_management_section.py" line="96"/>
+        <location filename="../sections/project_management_section.py" line="97"/>
         <source>Do you want to close the current layers and continue?</source>
         <translation>Voulez-vous fermer les couches actuelles et continuer ?</translation>
     </message>
     <message>
-        <location filename="../sections/project_management_section.py" line="224"/>
+        <location filename="../sections/project_management_section.py" line="225"/>
         <source>Map project saved</source>
         <translation>Projet QGIS enregistré</translation>
     </message>
     <message>
-        <location filename="../sections/project_management_section.py" line="883"/>
+        <location filename="../sections/project_management_section.py" line="909"/>
         <source>Old simulation results found</source>
         <translation>Anciens résultats de simulation trouvés</translation>
     </message>
     <message>
-        <location filename="../sections/project_management_section.py" line="883"/>
+        <location filename="../sections/project_management_section.py" line="909"/>
         <source>Result layers from a previous version of QGISRed have been detected.They will be removed from QGIS and you will need to run the simulation again.
 
 Do you also want to delete the result files from disk?</source>
@@ -3566,49 +3566,54 @@ Do you also want to delete the result files from disk?</source>
 Voulez-vous également supprimer les fichiers de résultats du disque ?</translation>
     </message>
     <message>
-        <location filename="../sections/project_management_section.py" line="137"/>
+        <location filename="../sections/project_management_section.py" line="138"/>
         <source>Please, open the project from the QGISRed project manager</source>
         <translation>Veuillez ouvrir le projet depuis le gestionnaire de projets QGISRed</translation>
     </message>
     <message>
-        <location filename="../sections/project_management_section.py" line="734"/>
+        <location filename="../sections/project_management_section.py" line="760"/>
         <source>The QGIS project file is not in the project folder nor in its parent folder (%1). Use the Move option to relocate it before exporting.</source>
         <translation>Le fichier de projet QGIS ne se trouve ni dans le dossier du projet ni dans son dossier parent (%1). Utilisez l'option Déplacer pour le relocaliser avant d'exporter.</translation>
     </message>
     <message>
-        <location filename="../sections/project_management_section.py" line="1293"/>
+        <location filename="../sections/project_management_section.py" line="1319"/>
         <source>QGISRed</source>
         <translation>QGISRed</translation>
     </message>
     <message>
-        <location filename="../sections/project_management_section.py" line="767"/>
+        <location filename="../sections/project_management_section.py" line="793"/>
         <source>The project could not be exported:</source>
         <translation>Le projet n'a pas pu être exporté :</translation>
     </message>
     <message>
-        <location filename="../sections/project_management_section.py" line="772"/>
+        <location filename="../sections/project_management_section.py" line="798"/>
         <source>Zip file stored in:</source>
         <translation>Fichier ZIP enregistré dans :</translation>
     </message>
     <message>
-        <location filename="../sections/project_management_section.py" line="796"/>
+        <location filename="../sections/project_management_section.py" line="822"/>
         <source>The QGIS project has unsaved changes. Do you want to save it before exporting?</source>
         <translation>Le projet QGIS comporte des modifications non enregistrées. Voulez-vous l'enregistrer avant d'exporter ?</translation>
     </message>
     <message>
-        <location filename="../sections/project_management_section.py" line="1296"/>
+        <location filename="../sections/project_management_section.py" line="1322"/>
         <source>Do you want to save the map of the current project?</source>
         <translation>Voulez-vous enregistrer la carte du projet actuel ?</translation>
     </message>
     <message>
-        <location filename="../sections/project_management_section.py" line="1267"/>
+        <location filename="../sections/project_management_section.py" line="1293"/>
         <source>Open Project</source>
         <translation>Ouvrir un projet</translation>
     </message>
     <message>
-        <location filename="../sections/project_management_section.py" line="1267"/>
+        <location filename="../sections/project_management_section.py" line="1293"/>
         <source>QGIS files (*.qgz *.qgs *.QGZ *.QGS)</source>
         <translation>Fichiers QGIS (*.qgz *.qgs *.QGZ *.QGS)</translation>
+    </message>
+    <message>
+        <location filename="../sections/project_management_section.py" line="418"/>
+        <source>The layers could not be reprojected: {}</source>
+        <translation>Les couches n'ont pas pu être reprojetées : {}</translation>
     </message>
 </context>
 <context>

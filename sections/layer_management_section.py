@@ -80,7 +80,7 @@ class LayerManagementSection:
 
     """Open Layers"""
 
-    def applyInputLayerSelection(self, selectedLayers, managedLayers, epsg, crs=None):
+    def applyInputLayerSelection(self, selectedLayers, managedLayers, epsg, crs=None, originalCrs=None):
         """Apply the selection made in the layer-management dialog to the Inputs group.
 
         Only the difference is applied: an element that was checked and stays checked is
@@ -93,6 +93,7 @@ class LayerManagementSection:
         """
         self.specificEpsg = epsg
         self.specificCrs = crs
+        self.specificOriginalCrs = originalCrs
         self.specificLayers = list(selectedLayers)
         self.layerOperationInProgress = True
 

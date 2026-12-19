@@ -363,7 +363,7 @@ class TestAccept:
         for element in dialog.elements:
             element.checkBox.isChecked.return_value = element.name in ("Pipes", "Meters")
 
-        selected, managed, epsg, _crs = self._accept(dialog, monkeypatch)
+        selected, managed, epsg, _crs, _original = self._accept(dialog, monkeypatch)
 
         assert selected == ["Pipes", "Meters"]
         assert managed == MANAGED
@@ -385,3 +385,13 @@ class TestAccept:
             element.checkBox.isChecked.return_value = False
 
         assert self._accept(dialog, monkeypatch)[2] == "25830"
+
+    def test_a_changed_crs_also_sends_the_one_the_project_had(self, tmp_path, monkeypatch):
+        dialog = _makeDialog(tmp_path)
+        dialog.originalCrs = MagicMock()
+        dialog.crs = MagicMock()
+        dialog.crs.authid.return_value = "EPSG:25830"
+        for element in dialog.elements:
+            element.checkBox.isChecked.return_value = False
+
+        assert self._accept(dialog, monkeypatch)[4] is dialog.originalCrs

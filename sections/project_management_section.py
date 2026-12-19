@@ -23,6 +23,7 @@ from ..tools.utils.qgisred_filesystem_utils import (
 from ..tools.utils.qgisred_identifier_utils import QGISRedIdentifierUtils
 from ..tools.utils.qgisred_project_io import QGISRedProjectIO
 from ..tools.utils.qgisred_project_utils import QGISRedProjectUtils
+from ..tools.utils.qgisred_reprojection_utils import QGISRedReprojectionUtils
 from ..tools.utils.qgisred_close_guard import QGISRedCloseGuard
 from ..tools.qgisred_dependencies import QGISRedDependencies as GISRed
 from ..ui.general.qgisred_projectmanager_dialog import QGISRedProjectManagerDialog
@@ -403,9 +404,34 @@ class ProjectManagementSection:
 
         return "?".join(parts)
 
+    def reprojectProjectFiles(self):
+        """Move every shapefile of the project to the new CRS. Returns False if some could not be moved."""
+        original = getattr(self, "specificOriginalCrs", None)
+        target = getattr(self, "specificCrs", None)
+        if original is None or target is None or not original.isValid():
+            return True
+
+        paths = QGISRedReprojectionUtils.projectShapefiles(self.ProjectDirectory, self.NetworkName)
+        changed, errors = QGISRedReprojectionUtils.reprojectInPlace(paths, target, original)
+        if errors:
+            names = ", ".join(os.path.basename(path) for path, _ in errors)
+            self.pushMessage(self.tr("The layers could not be reprojected: {}").format(names), level=2, duration=10)
+            return False
+
+        utils = QGISRedLayerUtils(self.ProjectDirectory, self.NetworkName, self.iface)
+        for path in changed:
+            layer = utils._tryReloadExistingLayer(path)
+            if layer is not None:
+                layer.setCrs(target)
+        QgsProject.instance().setCrs(target)
+        return True
+
     def runChangeCrs(self):
         # Process
         QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
+        if not self.reprojectProjectFiles():
+            QApplication.restoreOverrideCursor()
+            return
         crs = getattr(self, "specificCrs", None)
         if crs is not None:
             _, metersPerMapUnit, crsWkt, crsName = QGISRedProjectUtils.crsMetadata(crs)

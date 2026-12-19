@@ -600,6 +600,9 @@ class QGISRedLayerManagementDialog(QDialog, FORM_CLASS):
         self.parent.applyAuxiliaryLayerSelection(
             self.auxiliaryRowPaths(onlyChecked=True), self.auxiliaryRowPaths()
         )
-        self.parent.applyInputLayerSelection(selected, managed, epsg, self.crs if epsg is not None else None)
+        changesCrs = epsg is not None
+        self.parent.applyInputLayerSelection(
+            selected, managed, epsg, self.crs if changesCrs else None, self.originalCrs if changesCrs else None
+        )
 
         super(QGISRedLayerManagementDialog, self).accept()
