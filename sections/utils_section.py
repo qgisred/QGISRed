@@ -29,7 +29,18 @@ class UtilsSection:
         pix_per_inch = self._getScreenDpiX()
         unitsPerPixel = self.iface.mapCanvas().getCoordinateTransform().mapUnitsPerPixel()
         un = 25.4 / pix_per_inch
-        return 1 * unitsPerPixel / un
+        return self._toPipesUnits(1 * unitsPerPixel / un)
+
+    def _toPipesUnits(self, canvasLength):
+        pipesCrs = QGISRedLayerUtils(self.ProjectDirectory, self.NetworkName, self.iface).getProjectCrs()
+        canvas = self.iface.mapCanvas()
+        canvasCrs = canvas.mapSettings().destinationCrs()
+        if pipesCrs is None or pipesCrs == canvasCrs:
+            return canvasLength
+        xform = QgsCoordinateTransform(canvasCrs, pipesCrs, QgsProject.instance())
+        start = canvas.center()
+        end = QgsPointXY(start.x() + canvasLength, start.y())
+        return xform.transform(start).distance(xform.transform(end))
 
     def _getScreenDpiX(self):
         """Horizontal screen DPI. Uses the Win32 API on Windows and Qt elsewhere."""
