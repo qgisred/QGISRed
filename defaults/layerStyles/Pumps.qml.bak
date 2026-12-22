@@ -67,7 +67,7 @@
         </layer>
         <layer locked="0" class="MarkerLine" enabled="1" pass="0" id="{b356d598-d92a-48f8-8c9c-5b608e49dac1}">
           <Option type="Map">
-            <Option type="QString" name="average_angle_length" value="4"/>
+            <Option type="QString" name="average_angle_length" value="0"/>
             <Option type="QString" name="average_angle_map_unit_scale" value="3x:0,0,0,0,0,0"/>
             <Option type="QString" name="average_angle_unit" value="MM"/>
             <Option type="QString" name="interval" value="3"/>

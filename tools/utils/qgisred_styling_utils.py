@@ -102,8 +102,18 @@ STYLE_VERSION_MISSING = "0.0.0"
 # it didn't exist (setStyle/setSavedStyle/resolveStylePath fall through to the next step
 # instead). Keyed the same way those methods normalize a family name: lowercase, no
 # underscores. Add an entry only when a release actually breaks that family's saved
-# files -- see INTERNALS.md §13. Starts empty.
-_FORCED_STYLE_RESET = {}
+# files -- see INTERNALS.md §13.
+# 0.19.4: the marker line of these families sits on the central point of the line and averaged
+# the angle over 4 mm, which makes QGIS draw a whole network of short pipes in 15-25 s when
+# zoomed out; the shipped files now say 0.
+_FORCED_STYLE_RESET = {
+    family: "0.19.4" for family in (
+        "pipes", "pumps", "valves", "isolatedsegmentslinks",
+        "linkage", "linkchemical", "linkchlorine", "linkflow", "linkfricfactor",
+        "linkheadlosssi", "linkheadlossus", "linknone", "linkreactrate", "linkstatus",
+        "linktrace", "linkunithdloss", "linkvelocitysi", "linkvelocityus",
+    )
+}
 
 # The layers the network checks write, one per element type ({Net}_{Element}_Issues). Each
 # ships a legend by the severity of its issues: the same three classes whatever the element.

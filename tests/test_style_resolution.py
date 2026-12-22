@@ -4,7 +4,13 @@ import os
 
 import pytest
 
+from QGISRed.tools.utils import qgisred_styling_utils
 from QGISRed.tools.utils.qgisred_styling_utils import QGISRedStylingUtils
+
+
+@pytest.fixture(autouse=True)
+def _emptyForcedResetTable(monkeypatch):
+    monkeypatch.setattr(qgisred_styling_utils, "_FORCED_STYLE_RESET", {})
 
 
 class _FakeLayer:

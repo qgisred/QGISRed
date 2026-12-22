@@ -63,7 +63,7 @@
         </layer>
         <layer class="MarkerLine" locked="0" id="{638f464e-7430-449f-bf5c-49303e177ecf}" pass="0" enabled="1">
           <Option type="Map">
-            <Option name="average_angle_length" value="4" type="QString"/>
+            <Option name="average_angle_length" value="0" type="QString"/>
             <Option name="average_angle_map_unit_scale" value="3x:0,0,0,0,0,0" type="QString"/>
             <Option name="average_angle_unit" value="MM" type="QString"/>
             <Option name="interval" value="3" type="QString"/>
@@ -134,7 +134,7 @@
         </layer>
         <layer class="MarkerLine" locked="0" id="{ce50f2f5-c231-4af1-a598-c3d85005b684}" pass="0" enabled="1">
           <Option type="Map">
-            <Option name="average_angle_length" value="4" type="QString"/>
+            <Option name="average_angle_length" value="0" type="QString"/>
             <Option name="average_angle_map_unit_scale" value="3x:0,0,0,0,0,0" type="QString"/>
             <Option name="average_angle_unit" value="MM" type="QString"/>
             <Option name="interval" value="3" type="QString"/>
@@ -205,7 +205,7 @@
         </layer>
         <layer class="MarkerLine" locked="0" id="{d4cded4e-c3b5-4201-9f03-76c733702221}" pass="0" enabled="1">
           <Option type="Map">
-            <Option name="average_angle_length" value="4" type="QString"/>
+            <Option name="average_angle_length" value="0" type="QString"/>
             <Option name="average_angle_map_unit_scale" value="3x:0,0,0,0,0,0" type="QString"/>
             <Option name="average_angle_unit" value="MM" type="QString"/>
             <Option name="interval" value="3" type="QString"/>
@@ -276,7 +276,7 @@
         </layer>
         <layer class="MarkerLine" locked="0" id="{d7e1f24a-40fb-4080-8731-101efe08dfcd}" pass="0" enabled="1">
           <Option type="Map">
-            <Option name="average_angle_length" value="4" type="QString"/>
+            <Option name="average_angle_length" value="0" type="QString"/>
             <Option name="average_angle_map_unit_scale" value="3x:0,0,0,0,0,0" type="QString"/>
             <Option name="average_angle_unit" value="MM" type="QString"/>
             <Option name="interval" value="3" type="QString"/>
@@ -394,7 +394,7 @@
         </layer>
         <layer class="MarkerLine" locked="0" id="{638f464e-7430-449f-bf5c-49303e177ecf}" pass="0" enabled="1">
           <Option type="Map">
-            <Option name="average_angle_length" value="4" type="QString"/>
+            <Option name="average_angle_length" value="0" type="QString"/>
             <Option name="average_angle_map_unit_scale" value="3x:0,0,0,0,0,0" type="QString"/>
             <Option name="average_angle_unit" value="MM" type="QString"/>
             <Option name="interval" value="3" type="QString"/>
@@ -465,7 +465,7 @@
         </layer>
         <layer class="MarkerLine" locked="0" id="{ce50f2f5-c231-4af1-a598-c3d85005b684}" pass="0" enabled="1">
           <Option type="Map">
-            <Option name="average_angle_length" value="4" type="QString"/>
+            <Option name="average_angle_length" value="0" type="QString"/>
             <Option name="average_angle_map_unit_scale" value="3x:0,0,0,0,0,0" type="QString"/>
             <Option name="average_angle_unit" value="MM" type="QString"/>
             <Option name="interval" value="3" type="QString"/>
@@ -536,7 +536,7 @@
         </layer>
         <layer class="MarkerLine" locked="0" id="{d4cded4e-c3b5-4201-9f03-76c733702221}" pass="0" enabled="1">
           <Option type="Map">
-            <Option name="average_angle_length" value="4" type="QString"/>
+            <Option name="average_angle_length" value="0" type="QString"/>
             <Option name="average_angle_map_unit_scale" value="3x:0,0,0,0,0,0" type="QString"/>
             <Option name="average_angle_unit" value="MM" type="QString"/>
             <Option name="interval" value="3" type="QString"/>
@@ -607,7 +607,7 @@
         </layer>
         <layer class="MarkerLine" locked="0" id="{d7e1f24a-40fb-4080-8731-101efe08dfcd}" pass="0" enabled="1">
           <Option type="Map">
-            <Option name="average_angle_length" value="4" type="QString"/>
+            <Option name="average_angle_length" value="0" type="QString"/>
             <Option name="average_angle_map_unit_scale" value="3x:0,0,0,0,0,0" type="QString"/>
             <Option name="average_angle_unit" value="MM" type="QString"/>
             <Option name="interval" value="3" type="QString"/>
@@ -725,7 +725,7 @@
         </layer>
         <layer class="MarkerLine" locked="0" id="{638f464e-7430-449f-bf5c-49303e177ecf}" pass="0" enabled="1">
           <Option type="Map">
-            <Option name="average_angle_length" value="4" type="QString"/>
+            <Option name="average_angle_length" value="0" type="QString"/>
             <Option name="average_angle_map_unit_scale" value="3x:0,0,0,0,0,0" type="QString"/>
             <Option name="average_angle_unit" value="MM" type="QString"/>
             <Option name="interval" value="3" type="QString"/>
@@ -796,7 +796,7 @@
         </layer>
         <layer class="MarkerLine" locked="0" id="{ce50f2f5-c231-4af1-a598-c3d85005b684}" pass="0" enabled="1">
           <Option type="Map">
-            <Option name="average_angle_length" value="4" type="QString"/>
+            <Option name="average_angle_length" value="0" type="QString"/>
             <Option name="average_angle_map_unit_scale" value="3x:0,0,0,0,0,0" type="QString"/>
             <Option name="average_angle_unit" value="MM" type="QString"/>
             <Option name="interval" value="3" type="QString"/>
@@ -867,7 +867,7 @@
         </layer>
         <layer class="MarkerLine" locked="0" id="{d4cded4e-c3b5-4201-9f03-76c733702221}" pass="0" enabled="1">
           <Option type="Map">
-            <Option name="average_angle_length" value="4" type="QString"/>
+            <Option name="average_angle_length" value="0" type="QString"/>
             <Option name="average_angle_map_unit_scale" value="3x:0,0,0,0,0,0" type="QString"/>
             <Option name="average_angle_unit" value="MM" type="QString"/>
             <Option name="interval" value="3" type="QString"/>
@@ -938,7 +938,7 @@
         </layer>
         <layer class="MarkerLine" locked="0" id="{d7e1f24a-40fb-4080-8731-101efe08dfcd}" pass="0" enabled="1">
           <Option type="Map">
-            <Option name="average_angle_length" value="4" type="QString"/>
+            <Option name="average_angle_length" value="0" type="QString"/>
             <Option name="average_angle_map_unit_scale" value="3x:0,0,0,0,0,0" type="QString"/>
             <Option name="average_angle_unit" value="MM" type="QString"/>
             <Option name="interval" value="3" type="QString"/>
@@ -1056,7 +1056,7 @@
         </layer>
         <layer class="MarkerLine" locked="0" id="{638f464e-7430-449f-bf5c-49303e177ecf}" pass="0" enabled="1">
           <Option type="Map">
-            <Option name="average_angle_length" value="4" type="QString"/>
+            <Option name="average_angle_length" value="0" type="QString"/>
             <Option name="average_angle_map_unit_scale" value="3x:0,0,0,0,0,0" type="QString"/>
             <Option name="average_angle_unit" value="MM" type="QString"/>
             <Option name="interval" value="3" type="QString"/>
@@ -1127,7 +1127,7 @@
         </layer>
         <layer class="MarkerLine" locked="0" id="{ce50f2f5-c231-4af1-a598-c3d85005b684}" pass="0" enabled="1">
           <Option type="Map">
-            <Option name="average_angle_length" value="4" type="QString"/>
+            <Option name="average_angle_length" value="0" type="QString"/>
             <Option name="average_angle_map_unit_scale" value="3x:0,0,0,0,0,0" type="QString"/>
             <Option name="average_angle_unit" value="MM" type="QString"/>
             <Option name="interval" value="3" type="QString"/>
@@ -1198,7 +1198,7 @@
         </layer>
         <layer class="MarkerLine" locked="0" id="{d4cded4e-c3b5-4201-9f03-76c733702221}" pass="0" enabled="1">
           <Option type="Map">
-            <Option name="average_angle_length" value="4" type="QString"/>
+            <Option name="average_angle_length" value="0" type="QString"/>
             <Option name="average_angle_map_unit_scale" value="3x:0,0,0,0,0,0" type="QString"/>
             <Option name="average_angle_unit" value="MM" type="QString"/>
             <Option name="interval" value="3" type="QString"/>
@@ -1269,7 +1269,7 @@
         </layer>
         <layer class="MarkerLine" locked="0" id="{d7e1f24a-40fb-4080-8731-101efe08dfcd}" pass="0" enabled="1">
           <Option type="Map">
-            <Option name="average_angle_length" value="4" type="QString"/>
+            <Option name="average_angle_length" value="0" type="QString"/>
             <Option name="average_angle_map_unit_scale" value="3x:0,0,0,0,0,0" type="QString"/>
             <Option name="average_angle_unit" value="MM" type="QString"/>
             <Option name="interval" value="3" type="QString"/>
@@ -1387,7 +1387,7 @@
         </layer>
         <layer class="MarkerLine" locked="0" id="{638f464e-7430-449f-bf5c-49303e177ecf}" pass="0" enabled="1">
           <Option type="Map">
-            <Option name="average_angle_length" value="4" type="QString"/>
+            <Option name="average_angle_length" value="0" type="QString"/>
             <Option name="average_angle_map_unit_scale" value="3x:0,0,0,0,0,0" type="QString"/>
             <Option name="average_angle_unit" value="MM" type="QString"/>
             <Option name="interval" value="3" type="QString"/>
@@ -1458,7 +1458,7 @@
         </layer>
         <layer class="MarkerLine" locked="0" id="{ce50f2f5-c231-4af1-a598-c3d85005b684}" pass="0" enabled="1">
           <Option type="Map">
-            <Option name="average_angle_length" value="4" type="QString"/>
+            <Option name="average_angle_length" value="0" type="QString"/>
             <Option name="average_angle_map_unit_scale" value="3x:0,0,0,0,0,0" type="QString"/>
             <Option name="average_angle_unit" value="MM" type="QString"/>
             <Option name="interval" value="3" type="QString"/>
@@ -1529,7 +1529,7 @@
         </layer>
         <layer class="MarkerLine" locked="0" id="{d4cded4e-c3b5-4201-9f03-76c733702221}" pass="0" enabled="1">
           <Option type="Map">
-            <Option name="average_angle_length" value="4" type="QString"/>
+            <Option name="average_angle_length" value="0" type="QString"/>
             <Option name="average_angle_map_unit_scale" value="3x:0,0,0,0,0,0" type="QString"/>
             <Option name="average_angle_unit" value="MM" type="QString"/>
             <Option name="interval" value="3" type="QString"/>
@@ -1600,7 +1600,7 @@
         </layer>
         <layer class="MarkerLine" locked="0" id="{d7e1f24a-40fb-4080-8731-101efe08dfcd}" pass="0" enabled="1">
           <Option type="Map">
-            <Option name="average_angle_length" value="4" type="QString"/>
+            <Option name="average_angle_length" value="0" type="QString"/>
             <Option name="average_angle_map_unit_scale" value="3x:0,0,0,0,0,0" type="QString"/>
             <Option name="average_angle_unit" value="MM" type="QString"/>
             <Option name="interval" value="3" type="QString"/>
