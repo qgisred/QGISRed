@@ -841,7 +841,9 @@ class ProjectManagementSection:
 
         Detection logic:
           - Inputs are restyled whenever the saved plugin_version differs from the current one
-            (covers both "no version" and "version outdated" cases).
+            (covers both "no version" and "version outdated" cases), all of them for a project
+            saved before SELECTIVE_RESTYLE_FROM_VERSION and, from then on, only the families
+            whose reset a later release forced (QGISRedStylingUtils.familiesToRestyle).
           - Results: if a version was previously saved, all results layers get null style applied;
             otherwise fall back to the per-layer identifier check (backward compatibility).
         """
@@ -852,6 +854,9 @@ class ProjectManagementSection:
         snapshot = {"inputs_to_restyle": [], "results_no_id": False, "results_with_id": []}
 
         if version_changed:
+            from ..tools.utils.qgisred_styling_utils import QGISRedStylingUtils
+
+            families = QGISRedStylingUtils.familiesToRestyle(saved_version)
             inputs_group = QGISRedLayerUtils.findGroupByIdentifier("qgisred_inputs")
             if inputs_group:
                 prefix_lower = (self.NetworkName + "_").lower()
@@ -863,7 +868,8 @@ class ProjectManagementSection:
                     filename = os.path.splitext(os.path.basename(uri.split("|")[0]))[0].lower()
                     if filename.startswith(prefix_lower):
                         element_name = filename[len(prefix_lower):]
-                        snapshot["inputs_to_restyle"].append((layer.id(), element_name))
+                        if families is None or element_name.replace("_", "") in families:
+                            snapshot["inputs_to_restyle"].append((layer.id(), element_name))
 
         results_group = QGISRedLayerUtils.findGroupByIdentifier("qgisred_results")
         if results_group:

@@ -115,6 +115,11 @@ _FORCED_STYLE_RESET = {
     )
 }
 
+# First release that restyles an opened .qgz only for the families of _FORCED_STYLE_RESET
+# newer than the version the project was saved with. A project saved before it still gets
+# every Inputs layer restyled whenever the version changes (see familiesToRestyle).
+SELECTIVE_RESTYLE_FROM_VERSION = "0.19.0"
+
 # The layers the network checks write, one per element type ({Net}_{Element}_Issues). Each
 # ships a legend by the severity of its issues: the same three classes whatever the element.
 ISSUE_LAYER_IDENTIFIERS = tuple(
@@ -399,6 +404,20 @@ class QGISRedStylingUtils:
             if partA != partB:
                 return -1 if partA < partB else 1
         return 0
+
+    @classmethod
+    def familiesToRestyle(cls, savedVersion):
+        """Families whose layers an opened .qgz must restyle, or None for all of them.
+
+        None for a project saved before SELECTIVE_RESTYLE_FROM_VERSION (or with no version
+        at all): it has always been restyled whole when the plugin version changed. From
+        then on only the families a later release forced a reset of are restyled, so the
+        look a user gave the rest inside the .qgz survives an update.
+        """
+        if cls._compareVersions(savedVersion, SELECTIVE_RESTYLE_FROM_VERSION) < 0:
+            return None
+        return {family for family, floor in _FORCED_STYLE_RESET.items()
+                if cls._compareVersions(savedVersion, floor) < 0}
 
     @classmethod
     def _isForcedObsolete(cls, qmlPath, floor):

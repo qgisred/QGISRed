@@ -569,6 +569,27 @@ table. **When a release breaks a family:**
 4. Never remove a published entry — once it ships it stays forever; whoever opens a
    project with a style from that era still needs the jump.
 
+### What an opened `.qgz` restyles
+
+The style a layer carries inside the `.qgz` is not a `.qml`, so the table above never sees
+it. When the plugin version stored in the project (`QGISRed/plugin_version`) differs from
+the running one, `_collectOpenSnapshot` lists the Inputs layers to restyle through
+`setStyle`, and what it lists depends on the version the project was saved with
+(`QGISRedStylingUtils.familiesToRestyle`):
+
+- Saved before `SELECTIVE_RESTYLE_FROM_VERSION` (0.19.0) or with no version: every Inputs
+  layer, as it always was.
+- Saved from that version on: only the families of `_FORCED_STYLE_RESET` whose floor is
+  newer than the saved version. The look a user gave any other family inside the `.qgz`
+  survives an update.
+
+**Consequence for whoever changes a shipped style:** from 0.19.0 on, a change to a
+`.qml.bak` only reaches the projects that already exist if its family is registered in
+`_FORCED_STYLE_RESET` with the release that ships it. An unregistered change reaches new
+projects and projects without a style of their own, not the layers already stored in a
+`.qgz`. A cosmetic change you do not want to push onto existing projects is exactly the
+one you leave unregistered.
+
 ### The project folder is the project **root**
 
 Tool outputs keep their data in a sub-folder (`Issues/Connectivity`, `Queries/Trees`, …) and
