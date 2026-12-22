@@ -63,6 +63,15 @@ def test_old_metadata_has_no_crs_beyond_the_epsg(tmp_path):
     assert QGISRedProjectUtils.readStoredCrs(str(tmp_path), "Net") == ("25830", 1.0, "", "")
 
 
+def test_the_utf16_declaration_of_the_dll_is_ignored_because_the_file_is_in_8_bits(tmp_path):
+    xml = ('<?xml version="1.0" encoding="utf-16"?>\r\n<GISRed><Notes>reacci\u00f3n</Notes><EPSG>4326</EPSG>'
+           '<CrsWkt>GEOGCS["GCS_WGS_1984"]</CrsWkt><CrsName>WGS 84</CrsName>'
+           '<MetersPerMapUnit>1</MetersPerMapUnit></GISRed>')
+    (tmp_path / "Net_Metadata.txt").write_bytes(xml.encode("cp1252"))
+
+    assert QGISRedProjectUtils.readStoredCrs(str(tmp_path), "Net") == ("4326", 1.0, 'GEOGCS["GCS_WGS_1984"]', "WGS 84")
+
+
 def test_missing_or_broken_metadata_means_nothing_stored(tmp_path):
     assert QGISRedProjectUtils.readStoredCrs(str(tmp_path), "Net") == ("", 1.0, "", "")
     (tmp_path / "Net_Metadata.txt").write_text("not xml", encoding="utf-8")

@@ -459,6 +459,7 @@ class QGISRedProjectManagerDialog(QDialog, FORM_CLASS):
                     self.parent._migrateLayersToSubfolders()
                     self.parent.removeOldResultLayers()
                 QGISRedIdentifierUtils(self.ProjectDirectory, self.NetworkName, self.iface).enforceAllIdentifiers()
+                self.parent.completeStoredCrs(self.ProjectDirectory, self.NetworkName)
             finally:
                 self.parent._loading_project = False
                 self.parent.layerOperationInProgress = False

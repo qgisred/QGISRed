@@ -1391,6 +1391,7 @@ class QGISRedImportDialog(ImportLayerListMixin, QDialog, FORM_CLASS):
         io = QGISRedProjectIO(self.ProjectDirectory, self.NetworkName, self.iface)
         io.openProjectInQgis()
         QGISRedIdentifierUtils(self.ProjectDirectory, self.NetworkName, self.iface).enforceAllIdentifiers()
+        self.parent.completeStoredCrs(self.ProjectDirectory, self.NetworkName)
 
         if inspection.leavesLayersMissing(includeExternal):
             # Hand over to QGIS's own "Handle unavailable layers" dialog rather than trying to

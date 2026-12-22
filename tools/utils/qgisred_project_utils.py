@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 import os
+import re
 from xml.etree import ElementTree
 
 from qgis.PyQt.QtCore import QCoreApplication
@@ -110,10 +111,50 @@ class QGISRedProjectUtils:
         )
 
     @staticmethod
+    def projectPrjText(projectDirectory, networkName):
+        """The CRS text of the shapefiles of the project, from the Pipes layer or else any other one."""
+        pipes = os.path.join(projectDirectory, networkName + "_Pipes.prj")
+        try:
+            others = sorted(
+                os.path.join(projectDirectory, name) for name in os.listdir(projectDirectory)
+                if name.startswith(networkName + "_") and name.lower().endswith(".prj")
+            )
+        except OSError:
+            others = []
+        for path in [pipes] + [other for other in others if other != pipes]:
+            try:
+                with open(path, encoding="utf-8", errors="replace") as f:
+                    text = f.read().strip()
+            except OSError:
+                continue
+            if text:
+                return text
+        return ""
+
+    @staticmethod
+    def crsOfProjectFiles(projectDirectory, networkName):
+        text = QGISRedProjectUtils.projectPrjText(projectDirectory, networkName)
+        if not text:
+            return None
+        crs = QgsCoordinateReferenceSystem.fromWkt(text)
+        return crs if crs.isValid() else None
+
+    @staticmethod
+    def _xmlText(raw):
+        """The metadata declares utf-16 but the DLL writes it in 8 bits, so the declaration must be ignored."""
+        try:
+            text = raw.decode("utf-8-sig")
+        except UnicodeDecodeError:
+            text = raw.decode("cp1252", errors="replace")
+        return re.sub(r"^\s*<\?xml[^>]*\?>", "", text)
+
+    @staticmethod
     def readStoredCrs(projectDirectory, networkName):
         path = os.path.join(projectDirectory, networkName + "_Metadata.txt")
         try:
-            root = ElementTree.parse(path).getroot()
+            with open(path, "rb") as f:
+                raw = f.read()
+            root = ElementTree.fromstring(QGISRedProjectUtils._xmlText(raw))
         except (OSError, ElementTree.ParseError):
             return "", 1.0, "", ""
 

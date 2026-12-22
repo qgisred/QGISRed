@@ -155,18 +155,17 @@ class ProjectManagementSection:
 
         return False
 
-    def completeStoredCrs(self):
-        stored = QGISRedProjectUtils.readStoredCrs(self.ProjectDirectory, self.NetworkName)
+    def completeStoredCrs(self, projectDirectory=None, networkName=None):
+        projectDirectory = projectDirectory or self.ProjectDirectory
+        networkName = networkName or self.NetworkName
+        stored = QGISRedProjectUtils.readStoredCrs(projectDirectory, networkName)
         if stored[2]:
             return
-        pipesPath = os.path.normcase(self.generatePath(self.ProjectDirectory, self.NetworkName + "_Pipes.shp"))
-        pipes = next(
-            (layer for layer in self.getLayers()
-             if isinstance(layer, QgsVectorLayer) and os.path.normcase(self.getLayerPath(layer)) == pipesPath),
-            None,
-        )
-        if pipes is not None:
-            GISRed.SetCrs(self.ProjectDirectory, self.NetworkName, *QGISRedProjectUtils.crsMetadata(pipes.crs()))
+        crs = QGISRedProjectUtils.crsOfProjectFiles(projectDirectory, networkName)
+        if crs is None:
+            return
+        epsg, *rest = QGISRedProjectUtils.crsMetadata(crs)
+        GISRed.SetCrs(projectDirectory, networkName, epsg or stored[0], *rest)
 
     def runOpenedQgisProject(self):
         if self._loading_project:
