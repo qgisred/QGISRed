@@ -39,7 +39,8 @@ def makeDialog():
     dialog.cbPipe_Diameter = FakeCombo("cbPipe_Diameter", fields)
     dialog.tabPipes = FakePage([dialog.cbPipeLayer, dialog.cbPipe_Id, dialog.cbPipe_Diameter])
     dialog._layerMappings = {}
-    dialog._shownLayer = None
+    dialog._shownByType = {}
+    dialog.noneLabel = "None"
     return dialog
 
 
@@ -61,7 +62,7 @@ class TestEveryTypeHasItsPanel:
                             "ui", "general", "qgisred_import_dialog.ui")
         with open(path, encoding="utf-8") as f:
             declared = set(re.findall(r'name="(\w+)"', f.read()))
-        needed = {"tab", "tabWidgetGIS"}
+        needed = {"tabWidget_2", "tabWidgetGIS", "tabWidgetGIS_2"}
         for layerType in LAYER_TYPES:
             needed.update((layerType.page, layerType.layerCombo, layerType.layerLabel))
         assert not needed - declared
@@ -70,11 +71,11 @@ class TestEveryTypeHasItsPanel:
 class TestTheFieldAssignmentBelongsToTheLayer:
     def test_the_assignment_comes_back_when_the_layer_is_shown_again(self):
         dialog = makeDialog()
-        dialog._shownLayer = ("layer", "Pipes")
+        dialog._shownByType = {"Pipes": "layer"}
         dialog.cbPipe_Id.setCurrentIndex(1)
         dialog.cbPipe_Diameter.setCurrentIndex(3)
 
-        dialog._saveShownMapping()
+        dialog._saveMapping("Pipes")
         dialog.cbPipe_Id.setCurrentIndex(0)
         dialog.cbPipe_Diameter.setCurrentIndex(0)
         dialog._restoreMapping("layer", LAYER_TYPE_BY_KEY["Pipes"])
@@ -84,9 +85,9 @@ class TestTheFieldAssignmentBelongsToTheLayer:
 
     def test_the_layer_combo_is_not_part_of_the_assignment(self):
         dialog = makeDialog()
-        dialog._shownLayer = ("layer", "Pipes")
+        dialog._shownByType = {"Pipes": "layer"}
 
-        dialog._saveShownMapping()
+        dialog._saveMapping("Pipes")
 
         assert "cbPipeLayer" not in dialog._layerMappings["layer"]
 
@@ -106,6 +107,95 @@ class TestTheFieldAssignmentBelongsToTheLayer:
         dialog._restoreMapping("layer", LAYER_TYPE_BY_KEY["Pipes"])
 
         assert dialog.cbPipe_Id.currentText() == "Id"
+
+
+class TestTheMatchedFieldsOfEachLayerAreCounted:
+    def test_only_the_fields_assigned_count(self):
+        dialog = makeDialog()
+        dialog._layerMappings["layer"] = {"cbPipe_Id": "Code", "cbPipe_Diameter": "None"}
+
+        assert dialog._matchedFields("layer", "Pipes") == (1, 2)
+
+    def test_the_meter_type_selector_is_not_a_field(self):
+        dialog = makeDialog()
+        dialog.cbMeterType = FakeCombo("cbMeterType", ["Field", "Flow meter"])
+        dialog.cbMeter_Id = FakeCombo("cbMeter_Id", ["None", "Id"])
+        dialog.cbMeterLayer = FakeCombo("cbMeterLayer", ["None", "layer"])
+        dialog.tabMeters = FakePage([dialog.cbMeterLayer, dialog.cbMeterType, dialog.cbMeter_Id])
+        dialog._layerMappings["layer"] = {"cbMeterType": "Flow meter", "cbMeter_Id": "Id"}
+
+        assert dialog._matchedFields("layer", "Meters") == (1, 1)
+
+    def test_a_layer_never_configured_has_no_fields_matched(self):
+        dialog = makeDialog()
+
+        assert dialog._matchedFields("other", "Pipes") == (0, 2)
+
+
+class TestLayersOfSeveralFolders:
+    def _dialog(self):
+        dialog = QGISRedImportDialog.__new__(QGISRedImportDialog)
+        dialog._layerFiles = {}
+        dialog.tbShpDirectory = type("Box", (), {"text": lambda self: "C:/one"})()
+        return dialog
+
+    def test_a_repeated_name_from_another_folder_is_told_apart(self):
+        dialog = self._dialog()
+        dialog._layerFiles = {"Pipes": "C:/one/Pipes.shp"}
+
+        assert dialog._uniqueName("Pipes", "C:/two/Pipes.shp") == "Pipes (two)"
+
+    def test_a_free_name_is_kept(self):
+        assert self._dialog()._uniqueName("Pipes", "C:/one/Pipes.shp") == "Pipes"
+
+    def test_the_file_of_a_layer_is_the_one_it_was_read_from(self):
+        dialog = self._dialog()
+        dialog._layerFiles = {"Pipes (two)": "C:/two/Pipes.shp"}
+
+        assert dialog.layerFilePath("Pipes (two)") == "C:/two/Pipes.shp"
+
+    def test_without_a_known_file_the_layer_is_looked_up_in_the_folder(self):
+        assert self._dialog().layerFilePath("Pipes").replace("\\", "/") == "C:/one/Pipes.shp"
+
+    def test_the_folders_default_to_the_text_of_the_box(self):
+        dialog = self._dialog()
+        dialog._layerFolders = []
+
+        assert dialog.layerFolders() == ["C:/one"]
+
+    def test_the_name_of_a_reprojected_copy_is_a_valid_file_name(self):
+        assert QGISRedImportDialog._safeFileName("Pipes (two)/x") == "Pipes__two__x"
+
+
+class TestTheFieldsAreFilledWhenAnTypeIsAssigned:
+    """Qt selects the first item by itself while the combo is filled with its signals blocked, so the
+    handler that reads the fields of the layer would never run unless the signal is emitted by hand."""
+
+    def _dialog(self, names):
+        from unittest.mock import MagicMock
+
+        dialog = makeDialog()
+        dialog.cbPipeLayer = MagicMock()
+        dialog.assignedLayers = lambda: [(name, "Pipes") for name in names]
+        dialog._enableTypeTab = lambda layerType, enabled: None
+        dialog._restoreMapping = lambda name, layerType: None
+        return dialog
+
+    def test_the_handler_of_the_combo_runs_for_the_layer_shown(self):
+        dialog = self._dialog(["a", "b"])
+
+        dialog._populateTypeCombo("Pipes", select="b")
+
+        dialog.cbPipeLayer.currentIndexChanged.emit.assert_called_once_with(1)
+        assert dialog._shownByType["Pipes"] == "b"
+
+    def test_a_type_without_layers_runs_the_handler_with_the_none_entry(self):
+        dialog = self._dialog([])
+
+        dialog._populateTypeCombo("Pipes")
+
+        dialog.cbPipeLayer.currentIndexChanged.emit.assert_called_once_with(0)
+        assert "Pipes" not in dialog._shownByType
 
 
 class FakeCrs:

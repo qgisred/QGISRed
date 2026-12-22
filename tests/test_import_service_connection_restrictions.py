@@ -116,7 +116,7 @@ class TestTheNoneSentinelIsConsistent:
         shapes = dialog.createShpsNames()
 
         def path(name):
-            return os.path.join("C:/shps", name)
+            return os.path.join("C:/shps", name + ".shp")
 
         assert shapes == "[PIPES]%s,[JUNCTIONS]%s,[PIPES]%s," % (path("old"), path("junctions"), path("new"))
 
@@ -124,10 +124,8 @@ class TestTheNoneSentinelIsConsistent:
         dialog = QGISRedImportDialog.__new__(QGISRedImportDialog)
         shown = []
         dialog.assignedLayers = lambda: [("old", "Pipes"), ("new", "Pipes")]
-        dialog._saveShownMapping = lambda: None
-        dialog._showLayerPanel = lambda name, key: shown.append(name)
-        dialog._showRowPanel = lambda row: None
-        dialog.twLayers = MagicMock()
+        dialog._shownByType = {}
+        dialog._populateTypeCombo = lambda key, select=None: shown.append(select)
         dialog._pipeFields = lambda: "[PIPES]%s;," % shown[-1]
 
         assert dialog.createShpFields() == "[PIPES]old;,[PIPES]new;,"

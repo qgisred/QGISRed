@@ -318,24 +318,23 @@ class QGISRedImportDialog(ImportLayerListMixin, QDialog, FORM_CLASS):
         if selected_directory == "":
             return
 
-        self.tbShpDirectory.setText(selected_directory)
-
         layers = []
         for file in sorted(os.listdir(selected_directory)):
             if ".shp" not in file:
                 continue
-            vlayer = QgsVectorLayer(os.path.join(selected_directory, file), "layer", "ogr")
+            path = os.path.join(selected_directory, file)
+            vlayer = QgsVectorLayer(path, "layer", "ogr")
             if not vlayer.isValid():
                 continue
             for feature in vlayer.getFeatures():
                 featureType = feature.geometry().type()
                 name = os.path.splitext(os.path.basename(file))[0]
                 if featureType == WKB_LINE_GEOMETRY:
-                    layers.append((name, "Line", vlayer.crs()))
+                    layers.append((name, "Line", vlayer.crs(), path))
                 elif featureType == WKB_POINT_GEOMETRY:
-                    layers.append((name, "Point", vlayer.crs()))
+                    layers.append((name, "Point", vlayer.crs(), path))
                 break
-        self._fillLayerList(layers)
+        self._loadLayerFolder(selected_directory, layers)
 
     def selectComboBoxItem(self, combobox, options):
         for i in range(combobox.count()):
@@ -364,7 +363,7 @@ class QGISRedImportDialog(ImportLayerListMixin, QDialog, FORM_CLASS):
 
         self.gbPipes.setEnabled(True)
 
-        pipeLayer = os.path.join(self.tbShpDirectory.text(), newItem + ".shp")
+        pipeLayer = self.layerFilePath(newItem)
         vlayer = QgsVectorLayer(pipeLayer, "Pipes layer", "ogr")
         if not vlayer.isValid():
             return
@@ -411,7 +410,7 @@ class QGISRedImportDialog(ImportLayerListMixin, QDialog, FORM_CLASS):
 
         self.gbValves.setEnabled(True)
 
-        valveLayer = os.path.join(self.tbShpDirectory.text(), newItem + ".shp")
+        valveLayer = self.layerFilePath(newItem)
         vlayer = QgsVectorLayer(valveLayer, "Valves layer", "ogr")
         if not vlayer.isValid():
             return
@@ -449,7 +448,7 @@ class QGISRedImportDialog(ImportLayerListMixin, QDialog, FORM_CLASS):
 
         self.gbPumps.setEnabled(True)
 
-        valveLayer = os.path.join(self.tbShpDirectory.text(), newItem + ".shp")
+        valveLayer = self.layerFilePath(newItem)
         vlayer = QgsVectorLayer(valveLayer, "Pumps layer", "ogr")
         if not vlayer.isValid():
             return
@@ -493,7 +492,7 @@ class QGISRedImportDialog(ImportLayerListMixin, QDialog, FORM_CLASS):
 
         self.gbTanks.setEnabled(True)
 
-        valveLayer = os.path.join(self.tbShpDirectory.text(), newItem + ".shp")
+        valveLayer = self.layerFilePath(newItem)
         vlayer = QgsVectorLayer(valveLayer, "Tanks layer", "ogr")
         if not vlayer.isValid():
             return
@@ -538,7 +537,7 @@ class QGISRedImportDialog(ImportLayerListMixin, QDialog, FORM_CLASS):
 
         self.gbReservoirs.setEnabled(True)
 
-        valveLayer = os.path.join(self.tbShpDirectory.text(), newItem + ".shp")
+        valveLayer = self.layerFilePath(newItem)
         vlayer = QgsVectorLayer(valveLayer, "Reservoirs layer", "ogr")
         if not vlayer.isValid():
             return
@@ -570,7 +569,7 @@ class QGISRedImportDialog(ImportLayerListMixin, QDialog, FORM_CLASS):
 
         self.gbJunctions.setEnabled(True)
 
-        valveLayer = os.path.join(self.tbShpDirectory.text(), newItem + ".shp")
+        valveLayer = self.layerFilePath(newItem)
         vlayer = QgsVectorLayer(valveLayer, "Juntions layer", "ogr")
         if not vlayer.isValid():
             return
@@ -660,7 +659,7 @@ class QGISRedImportDialog(ImportLayerListMixin, QDialog, FORM_CLASS):
         self.tbScLength.setEnabled(self.isPunctualConnection)
         self.updateServiceConnectionRestrictions()
 
-        valveLayer = os.path.join(self.tbShpDirectory.text(), newItem + ".shp")
+        valveLayer = self.layerFilePath(newItem)
         vlayer = QgsVectorLayer(valveLayer, "SC layer", "ogr")
         if not vlayer.isValid():
             return
@@ -707,7 +706,7 @@ class QGISRedImportDialog(ImportLayerListMixin, QDialog, FORM_CLASS):
 
         self.gbIsolationValve.setEnabled(True)
 
-        valveLayer = os.path.join(self.tbShpDirectory.text(), newItem + ".shp")
+        valveLayer = self.layerFilePath(newItem)
         vlayer = QgsVectorLayer(valveLayer, "IV layer", "ogr")
         if not vlayer.isValid():
             return
@@ -747,7 +746,7 @@ class QGISRedImportDialog(ImportLayerListMixin, QDialog, FORM_CLASS):
 
         self.gbMeter.setEnabled(True)
 
-        valveLayer = os.path.join(self.tbShpDirectory.text(), newItem + ".shp")
+        valveLayer = self.layerFilePath(newItem)
         vlayer = QgsVectorLayer(valveLayer, "IV layer", "ogr")
         if not vlayer.isValid():
             return
@@ -1196,7 +1195,7 @@ class QGISRedImportDialog(ImportLayerListMixin, QDialog, FORM_CLASS):
         isValid = self.validationsCreateProject()
         if isValid:
             # Validations SHP's
-            if not os.path.exists(self.tbShpDirectory.text()):
+            if not all(os.path.exists(folder) for folder in self.layerFolders()):
                 self.pushMessage(self.tr("Validations"), self.tr("The SHPs folder is not valid or does not exist"), level=1)
                 return
             # Tolerance

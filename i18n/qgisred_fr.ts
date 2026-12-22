@@ -3492,27 +3492,27 @@ Voulez-vous les vérifier à nouveau ?</translation>
         <translation>Aucun projet valide n'est ouvert</translation>
     </message>
     <message>
-        <location filename="../sections/project_management_section.py" line="727"/>
+        <location filename="../sections/project_management_section.py" line="715"/>
         <source>Some issues occurred in the process</source>
         <translation>Des problèmes sont survenus durant le processus</translation>
     </message>
     <message>
-        <location filename="../sections/project_management_section.py" line="502"/>
+        <location filename="../sections/project_management_section.py" line="490"/>
         <source>QGISRed: Open project</source>
         <translation>QGISRed : Ouvrir le projet</translation>
     </message>
     <message>
-        <location filename="../sections/project_management_section.py" line="679"/>
+        <location filename="../sections/project_management_section.py" line="667"/>
         <source>Project options updated</source>
         <translation>Options du projet mises à jour</translation>
     </message>
     <message>
-        <location filename="../sections/project_management_section.py" line="736"/>
+        <location filename="../sections/project_management_section.py" line="724"/>
         <source>Save QGIS project</source>
         <translation>Enregistrer le projet QGIS</translation>
     </message>
     <message>
-        <location filename="../sections/project_management_section.py" line="736"/>
+        <location filename="../sections/project_management_section.py" line="724"/>
         <source>QGIS projects (*.qgz *.qgs)</source>
         <translation>Projets QGIS (*.qgz *.qgs)</translation>
     </message>
@@ -3547,17 +3547,17 @@ Voulez-vous les vérifier à nouveau ?</translation>
         <translation>Voulez-vous fermer les couches actuelles et continuer ?</translation>
     </message>
     <message>
-        <location filename="../sections/project_management_section.py" line="225"/>
+        <location filename="../sections/project_management_section.py" line="213"/>
         <source>Map project saved</source>
         <translation>Projet QGIS enregistré</translation>
     </message>
     <message>
-        <location filename="../sections/project_management_section.py" line="909"/>
+        <location filename="../sections/project_management_section.py" line="897"/>
         <source>Old simulation results found</source>
         <translation>Anciens résultats de simulation trouvés</translation>
     </message>
     <message>
-        <location filename="../sections/project_management_section.py" line="909"/>
+        <location filename="../sections/project_management_section.py" line="897"/>
         <source>Result layers from a previous version of QGISRed have been detected.They will be removed from QGIS and you will need to run the simulation again.
 
 Do you also want to delete the result files from disk?</source>
@@ -3571,47 +3571,47 @@ Voulez-vous également supprimer les fichiers de résultats du disque ?</transla
         <translation>Veuillez ouvrir le projet depuis le gestionnaire de projets QGISRed</translation>
     </message>
     <message>
-        <location filename="../sections/project_management_section.py" line="760"/>
+        <location filename="../sections/project_management_section.py" line="748"/>
         <source>The QGIS project file is not in the project folder nor in its parent folder (%1). Use the Move option to relocate it before exporting.</source>
         <translation>Le fichier de projet QGIS ne se trouve ni dans le dossier du projet ni dans son dossier parent (%1). Utilisez l'option Déplacer pour le relocaliser avant d'exporter.</translation>
     </message>
     <message>
-        <location filename="../sections/project_management_section.py" line="1319"/>
+        <location filename="../sections/project_management_section.py" line="1307"/>
         <source>QGISRed</source>
         <translation>QGISRed</translation>
     </message>
     <message>
-        <location filename="../sections/project_management_section.py" line="793"/>
+        <location filename="../sections/project_management_section.py" line="781"/>
         <source>The project could not be exported:</source>
         <translation>Le projet n'a pas pu être exporté :</translation>
     </message>
     <message>
-        <location filename="../sections/project_management_section.py" line="798"/>
+        <location filename="../sections/project_management_section.py" line="786"/>
         <source>Zip file stored in:</source>
         <translation>Fichier ZIP enregistré dans :</translation>
     </message>
     <message>
-        <location filename="../sections/project_management_section.py" line="822"/>
+        <location filename="../sections/project_management_section.py" line="810"/>
         <source>The QGIS project has unsaved changes. Do you want to save it before exporting?</source>
         <translation>Le projet QGIS comporte des modifications non enregistrées. Voulez-vous l'enregistrer avant d'exporter ?</translation>
     </message>
     <message>
-        <location filename="../sections/project_management_section.py" line="1322"/>
+        <location filename="../sections/project_management_section.py" line="1310"/>
         <source>Do you want to save the map of the current project?</source>
         <translation>Voulez-vous enregistrer la carte du projet actuel ?</translation>
     </message>
     <message>
-        <location filename="../sections/project_management_section.py" line="1293"/>
+        <location filename="../sections/project_management_section.py" line="1281"/>
         <source>Open Project</source>
         <translation>Ouvrir un projet</translation>
     </message>
     <message>
-        <location filename="../sections/project_management_section.py" line="1293"/>
+        <location filename="../sections/project_management_section.py" line="1281"/>
         <source>QGIS files (*.qgz *.qgs *.QGZ *.QGS)</source>
         <translation>Fichiers QGIS (*.qgz *.qgs *.QGZ *.QGS)</translation>
     </message>
     <message>
-        <location filename="../sections/project_management_section.py" line="418"/>
+        <location filename="../sections/project_management_section.py" line="406"/>
         <source>The layers could not be reprojected: {}</source>
         <translation>Les couches n'ont pas pu être reprojetées : {}</translation>
     </message>
@@ -5599,7 +5599,7 @@ Continuer ?</translation>
         <translation>Aucun</translation>
     </message>
     <message>
-        <location filename="../ui/general/qgisred_import_dialog.ui" line="3846"/>
+        <location filename="../ui/general/qgisred_import_layer_list.py" line="62"/>
         <source>Fields</source>
         <translation>Champs</translation>
     </message>
@@ -5769,7 +5769,7 @@ Continuer ?</translation>
         <translation>Couche de vannes</translation>
     </message>
     <message>
-        <location filename="../ui/general/qgisred_import_layer_list.py" line="55"/>
+        <location filename="../ui/general/qgisred_import_layer_list.py" line="62"/>
         <source>Type</source>
         <translation>Type</translation>
     </message>
@@ -5939,37 +5939,37 @@ Continuer ?</translation>
         <translation>QGISRed : Ajouter des données</translation>
     </message>
     <message>
-        <location filename="../ui/general/qgisred_import_dialog.py" line="1200"/>
+        <location filename="../ui/general/qgisred_import_dialog.py" line="1199"/>
         <source>The SHPs folder is not valid or does not exist</source>
         <translation>Le dossier des SHP n'est pas valide ou n'existe pas</translation>
     </message>
     <message>
-        <location filename="../ui/general/qgisred_import_dialog.py" line="1356"/>
+        <location filename="../ui/general/qgisred_import_dialog.py" line="1355"/>
         <source>Validations</source>
         <translation>Validations</translation>
     </message>
     <message>
-        <location filename="../ui/general/qgisred_import_dialog.py" line="1207"/>
+        <location filename="../ui/general/qgisred_import_dialog.py" line="1206"/>
         <source>Not valid tolerance</source>
         <translation>Tolérance non valide</translation>
     </message>
     <message>
-        <location filename="../ui/general/qgisred_import_dialog.py" line="1210"/>
+        <location filename="../ui/general/qgisred_import_dialog.py" line="1209"/>
         <source>Not numeric tolerance</source>
         <translation>Tolérance non numérique</translation>
     </message>
     <message>
-        <location filename="../ui/general/qgisred_import_dialog.py" line="1218"/>
+        <location filename="../ui/general/qgisred_import_dialog.py" line="1217"/>
         <source>Not valid service connection length</source>
         <translation>Longueur de branchement non valide</translation>
     </message>
     <message>
-        <location filename="../ui/general/qgisred_import_dialog.py" line="1221"/>
+        <location filename="../ui/general/qgisred_import_dialog.py" line="1220"/>
         <source>Not numeric service connection length</source>
         <translation>Longueur de branchement non numérique</translation>
     </message>
     <message>
-        <location filename="../ui/general/qgisred_import_dialog.py" line="1241"/>
+        <location filename="../ui/general/qgisred_import_dialog.py" line="1240"/>
         <source>Any SHP selected for importing</source>
         <translation>Aucun SHP sélectionné pour l'importation</translation>
     </message>
@@ -5979,22 +5979,22 @@ Continuer ?</translation>
         <translation>Le dossier sélectionné contient des fichiers portant le même nom de projet.</translation>
     </message>
     <message>
-        <location filename="../ui/general/qgisred_import_dialog.py" line="1353"/>
+        <location filename="../ui/general/qgisred_import_dialog.py" line="1352"/>
         <source>ZIP file is not valid</source>
         <translation>Le fichier ZIP n'est pas valide</translation>
     </message>
     <message>
-        <location filename="../ui/general/qgisred_import_dialog.py" line="1356"/>
+        <location filename="../ui/general/qgisred_import_dialog.py" line="1355"/>
         <source>ZIP file does not exist</source>
         <translation>Le fichier ZIP n'existe pas</translation>
     </message>
     <message>
-        <location filename="../ui/general/qgisred_import_dialog.py" line="1303"/>
+        <location filename="../ui/general/qgisred_import_dialog.py" line="1302"/>
         <source>Warning</source>
         <translation>Avertissement</translation>
     </message>
     <message>
-        <location filename="../ui/general/qgisred_import_dialog.py" line="1324"/>
+        <location filename="../ui/general/qgisred_import_dialog.py" line="1323"/>
         <source>ZIP file does not contain a valid QGISRed project</source>
         <translation>Le fichier ZIP ne contient pas de projet QGISRed valide</translation>
     </message>
@@ -6014,77 +6014,77 @@ Continuer ?</translation>
         <translation>Importer les données complémentaires incluses dans le fichier ZIP</translation>
     </message>
     <message>
-        <location filename="../ui/general/qgisred_import_dialog.py" line="1284"/>
+        <location filename="../ui/general/qgisred_import_dialog.py" line="1283"/>
         <source>Select ZIP file</source>
         <translation>Sélectionner le fichier ZIP</translation>
     </message>
     <message>
-        <location filename="../ui/general/qgisred_import_dialog.py" line="1315"/>
+        <location filename="../ui/general/qgisred_import_dialog.py" line="1314"/>
         <source>The ZIP file already contains its own project folder.</source>
         <translation>Le fichier ZIP contient déjà son propre dossier de projet.</translation>
     </message>
     <message>
-        <location filename="../ui/general/qgisred_import_dialog.py" line="1326"/>
+        <location filename="../ui/general/qgisred_import_dialog.py" line="1325"/>
         <source>This ZIP file was created with a newer version of QGISRed. Please update the plugin.</source>
         <translation>Ce fichier ZIP a été créé avec une version plus récente de QGISRed. Veuillez mettre à jour le plugin.</translation>
     </message>
     <message>
-        <location filename="../ui/general/qgisred_import_dialog.py" line="1328"/>
+        <location filename="../ui/general/qgisred_import_dialog.py" line="1327"/>
         <source>The ZIP file contains unsafe file paths and will not be imported.</source>
         <translation>Le fichier ZIP contient des chemins de fichiers non sûrs et ne sera pas importé.</translation>
     </message>
     <message>
-        <location filename="../ui/general/qgisred_import_dialog.py" line="1329"/>
+        <location filename="../ui/general/qgisred_import_dialog.py" line="1328"/>
         <source>The ZIP file could not be read:</source>
         <translation>Le fichier ZIP n'a pas pu être lu :</translation>
     </message>
     <message>
-        <location filename="../ui/general/qgisred_import_dialog.py" line="1333"/>
+        <location filename="../ui/general/qgisred_import_dialog.py" line="1332"/>
         <source>Project: &lt;b&gt;%1&lt;/b&gt;</source>
         <translation>Projet : &lt;b&gt;%1&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../ui/general/qgisred_import_dialog.py" line="1335"/>
+        <location filename="../ui/general/qgisred_import_dialog.py" line="1334"/>
         <source>Includes the QGIS map project (%1)</source>
         <translation>Inclut le projet de carte QGIS (%1)</translation>
     </message>
     <message>
-        <location filename="../ui/general/qgisred_import_dialog.py" line="1337"/>
+        <location filename="../ui/general/qgisred_import_dialog.py" line="1336"/>
         <source>Does not include a QGIS map project: only the data will be imported.</source>
         <translation>N'inclut pas de projet de carte QGIS : seules les données seront importées.</translation>
     </message>
     <message>
-        <location filename="../ui/general/qgisred_import_dialog.py" line="1339"/>
+        <location filename="../ui/general/qgisred_import_dialog.py" line="1338"/>
         <source>Complementary data: %1 item(s), %2</source>
         <translation>Données complémentaires : %1 élément(s), %2</translation>
     </message>
     <message>
-        <location filename="../ui/general/qgisred_import_dialog.py" line="1399"/>
+        <location filename="../ui/general/qgisred_import_dialog.py" line="1398"/>
         <source>Some background layers are not in this file. QGIS will ask you to locate them.</source>
         <translation>Certaines couches de fond ne sont pas dans ce fichier. QGIS vous demandera de les localiser.</translation>
     </message>
     <message>
-        <location filename="../ui/general/qgisred_import_dialog.py" line="1419"/>
+        <location filename="../ui/general/qgisred_import_dialog.py" line="1418"/>
         <source>A project named &apos;%1&apos; already exists in the destination folder. Do you want to overwrite it?</source>
         <translation>Un projet nommé '%1' existe déjà dans le dossier de destination. Voulez-vous le remplacer ?</translation>
     </message>
     <message>
-        <location filename="../ui/general/qgisred_import_dialog.py" line="1423"/>
+        <location filename="../ui/general/qgisred_import_dialog.py" line="1422"/>
         <source>These files already exist in the destination folder:</source>
         <translation>Ces fichiers existent déjà dans le dossier de destination :</translation>
     </message>
     <message>
-        <location filename="../ui/general/qgisred_import_dialog.py" line="1426"/>
+        <location filename="../ui/general/qgisred_import_dialog.py" line="1425"/>
         <source>and %1 more</source>
         <translation>et %1 de plus</translation>
     </message>
     <message>
-        <location filename="../ui/general/qgisred_import_dialog.py" line="1427"/>
+        <location filename="../ui/general/qgisred_import_dialog.py" line="1426"/>
         <source>Do you want to overwrite them?</source>
         <translation>Voulez-vous les remplacer ?</translation>
     </message>
     <message>
-        <location filename="../ui/general/qgisred_import_dialog.py" line="1429"/>
+        <location filename="../ui/general/qgisred_import_dialog.py" line="1428"/>
         <source>QGISRed</source>
         <translation>QGISRed</translation>
     </message>
@@ -6119,17 +6119,17 @@ Continuer ?</translation>
         <translation>Seulement les conduites sélectionnées</translation>
     </message>
     <message>
-        <location filename="../ui/general/qgisred_import_dialog.py" line="1230"/>
+        <location filename="../ui/general/qgisred_import_dialog.py" line="1229"/>
         <source>Not valid max pipe diameter</source>
         <translation>Diamètre maximal de conduite non valide</translation>
     </message>
     <message>
-        <location filename="../ui/general/qgisred_import_dialog.py" line="1233"/>
+        <location filename="../ui/general/qgisred_import_dialog.py" line="1232"/>
         <source>Not numeric max pipe diameter</source>
         <translation>Diamètre maximal de conduite non numérique</translation>
     </message>
     <message>
-        <location filename="../ui/general/qgisred_import_dialog.py" line="628"/>
+        <location filename="../ui/general/qgisred_import_dialog.py" line="627"/>
         <source>{} selected</source>
         <translation>{} sélectionnées</translation>
     </message>
@@ -6194,57 +6194,57 @@ Continuer ?</translation>
         <translation>Unité de longueur du projet : mètres ou pieds, selon l'unité de débit</translation>
     </message>
     <message>
-        <location filename="../ui/general/qgisred_import_layer_list.py" line="55"/>
+        <location filename="../ui/general/qgisred_import_layer_list.py" line="62"/>
         <source>Layer</source>
         <translation type="unfinished">Couche</translation>
     </message>
     <message>
-        <location filename="../ui/general/qgisred_import_layer_list.py" line="55"/>
+        <location filename="../ui/general/qgisred_import_layer_list.py" line="62"/>
         <source>Geometry</source>
         <translation>Géométrie</translation>
     </message>
     <message>
-        <location filename="../ui/general/qgisred_import_layer_list.py" line="86"/>
+        <location filename="../ui/general/qgisred_import_layer_list.py" line="103"/>
         <source>Line</source>
         <translation type="unfinished">Ligne</translation>
     </message>
     <message>
-        <location filename="../ui/general/qgisred_import_layer_list.py" line="87"/>
+        <location filename="../ui/general/qgisred_import_layer_list.py" line="104"/>
         <source>Point</source>
         <translation>Point</translation>
     </message>
     <message>
-        <location filename="../ui/general/qgisred_import_layer_list.py" line="55"/>
+        <location filename="../ui/general/qgisred_import_layer_list.py" line="62"/>
         <source>CRS</source>
         <translation>SRC</translation>
     </message>
     <message>
-        <location filename="../ui/general/qgisred_import_layer_list.py" line="137"/>
+        <location filename="../ui/general/qgisred_import_layer_list.py" line="212"/>
         <source>Not defined</source>
         <translation>Non défini</translation>
     </message>
     <message>
-        <location filename="../ui/general/qgisred_import_layer_list.py" line="139"/>
+        <location filename="../ui/general/qgisred_import_layer_list.py" line="214"/>
         <source>The layer has no coordinate system: it is taken as the one of the project</source>
         <translation>La couche n'a pas de système de coordonnées : celui du projet est utilisé</translation>
     </message>
     <message>
-        <location filename="../ui/general/qgisred_import_layer_list.py" line="144"/>
+        <location filename="../ui/general/qgisred_import_layer_list.py" line="219"/>
         <source>The layer is reprojected to the coordinate system of the project</source>
         <translation>La couche est reprojetée dans le système de coordonnées du projet</translation>
     </message>
     <message>
-        <location filename="../ui/general/qgisred_import_layer_list.py" line="272"/>
+        <location filename="../ui/general/qgisred_import_layer_list.py" line="372"/>
         <source>Coordinate system</source>
         <translation>Système de coordonnées</translation>
     </message>
     <message>
-        <location filename="../ui/general/qgisred_import_layer_list.py" line="128"/>
+        <location filename="../ui/general/qgisred_import_layer_list.py" line="203"/>
         <source>The coordinate system of the project is now {}, the one most layers use</source>
         <translation>Le système de coordonnées du projet est maintenant {}, celui que la plupart des couches utilisent</translation>
     </message>
     <message>
-        <location filename="../ui/general/qgisred_import_layer_list.py" line="257"/>
+        <location filename="../ui/general/qgisred_import_layer_list.py" line="357"/>
         <source>These layers have no coordinate system and will be taken as {}:
 
 {}
@@ -6257,9 +6257,29 @@ Continue?</source>
 Continuer ?</translation>
     </message>
     <message>
-        <location filename="../ui/general/qgisred_import_layer_list.py" line="273"/>
+        <location filename="../ui/general/qgisred_import_layer_list.py" line="373"/>
         <source>The layer {} could not be reprojected: {}</source>
         <translation>La couche {} n'a pas pu être reprojetée : {}</translation>
+    </message>
+    <message>
+        <location filename="../ui/general/qgisred_import_layer_list.py" line="116"/>
+        <source>Layers</source>
+        <translation type="unfinished">Couches</translation>
+    </message>
+    <message>
+        <location filename="../ui/general/qgisred_import_layer_list.py" line="117"/>
+        <source>The table already has layers. Do you want to add the ones of this folder or replace them?</source>
+        <translation type="unfinished">Le tableau contient déjà des couches. Voulez-vous ajouter celles de ce dossier ou les remplacer ?</translation>
+    </message>
+    <message>
+        <location filename="../ui/general/qgisred_import_layer_list.py" line="120"/>
+        <source>Add</source>
+        <translation type="unfinished">Ajouter</translation>
+    </message>
+    <message>
+        <location filename="../ui/general/qgisred_import_layer_list.py" line="122"/>
+        <source>Replace</source>
+        <translation type="unfinished">Remplacer</translation>
     </message>
 </context>
 <context>
