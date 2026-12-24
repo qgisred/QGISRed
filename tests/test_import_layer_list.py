@@ -1,5 +1,8 @@
 # -*- coding: utf-8 -*-
 """The import dialog assigns a type and a field assignment to every layer of the folder."""
+import pytest
+
+from QGISRed.ui.general import qgisred_import_layer_list as layer_list
 from QGISRed.ui.general.qgisred_import_dialog import QGISRedImportDialog
 from QGISRed.ui.general.qgisred_import_layer_list import LAYER_TYPES, LAYER_TYPE_BY_KEY
 
@@ -62,7 +65,7 @@ class TestEveryTypeHasItsPanel:
                             "ui", "general", "qgisred_import_dialog.ui")
         with open(path, encoding="utf-8") as f:
             declared = set(re.findall(r'name="(\w+)"', f.read()))
-        needed = {"tabWidget_2", "tabWidgetGIS", "tabWidgetGIS_2", "tab", "tab_2"}
+        needed = {"tabWidget_2", "tabWidgetGIS", "tabWidgetGIS_2"}
         for layerType in LAYER_TYPES:
             needed.update((layerType.page, layerType.layerCombo, layerType.layerLabel))
         assert not needed - declared
@@ -177,7 +180,7 @@ class TestTheFieldsAreFilledWhenAnTypeIsAssigned:
         dialog = makeDialog()
         dialog.cbPipeLayer = MagicMock()
         dialog.assignedLayers = lambda: [(name, "Pipes") for name in names]
-        dialog._showTypeTab = lambda layerType, visible: None
+        dialog._enableTypeTab = lambda layerType, enabled: None
         dialog._restoreMapping = lambda name, layerType: None
         return dialog
 
@@ -381,75 +384,88 @@ class TestReprojectingBeforeTheImport:
 class FakeTabs:
     def __init__(self, pages):
         self.pages = list(pages)
-        self.visible = {id(page): True for page in pages}
+        self.enabled = {id(page): True for page in pages}
+        self.tooltips = {}
 
     def indexOf(self, page):
         return next((i for i, p in enumerate(self.pages) if p is page), -1)
 
-    def setTabVisible(self, index, visible):
-        self.visible[id(self.pages[index])] = visible
+    def setTabEnabled(self, index, enabled):
+        self.enabled[id(self.pages[index])] = enabled
 
-    def isShown(self, page):
-        return self.visible[id(page)]
+    def setTabToolTip(self, index, text):
+        self.tooltips[id(self.pages[index])] = text
 
 
-class TestOnlyTheTabsOfTheAssignedTypesAreShown:
-    def _dialog(self, assigned, rows):
+class FakeWidget:
+    def __init__(self):
+        self.shown = True
+        self.content = ""
+
+    def setVisible(self, visible):
+        self.shown = visible
+
+    def setText(self, text):
+        self.content = text
+
+
+@pytest.fixture(autouse=True)
+def untranslated(monkeypatch):
+    monkeypatch.setattr(layer_list, "QCoreApplication", type("App", (), {"translate": staticmethod(lambda _c, text: text)}))
+
+
+class TestTheTabsOfTypesWithoutLayersExplainWhyTheyAreDisabled:
+    def _dialog(self):
         dialog = makeDialog()
-        dialog._layersPage = object()
-        dialog.tab = object()
-        dialog.tab_2 = object()
-        dialog.tabWidget_2 = FakeTabs([dialog._layersPage, dialog.tab, dialog.tab_2])
         dialog.tabWidgetGIS = FakeTabs([dialog.tabPipes])
-        dialog.twLayers = type("Table", (), {"rowCount": lambda self: rows})()
-        dialog.assignedLayers = lambda: assigned
         return dialog
 
-    def test_without_a_folder_no_tab_is_shown(self):
-        dialog = self._dialog([], 0)
+    def test_a_type_without_layers_is_disabled_with_a_tooltip(self):
+        dialog = self._dialog()
 
-        dialog._refreshOuterTabs()
+        dialog._enableTypeTab(LAYER_TYPE_BY_KEY["Pipes"], False)
 
-        assert not any(dialog.tabWidget_2.visible.values())
+        assert not dialog.tabWidgetGIS.enabled[id(dialog.tabPipes)]
+        assert "link a layer" in dialog.tabWidgetGIS.tooltips[id(dialog.tabPipes)]
 
-    def test_with_layers_but_no_type_only_the_layers_tab_is_shown(self):
-        dialog = self._dialog([], 3)
+    def test_a_type_with_layers_is_enabled_without_tooltip(self):
+        dialog = self._dialog()
+        dialog._enableTypeTab(LAYER_TYPE_BY_KEY["Pipes"], False)
 
-        dialog._refreshOuterTabs()
+        dialog._enableTypeTab(LAYER_TYPE_BY_KEY["Pipes"], True)
 
-        assert dialog.tabWidget_2.isShown(dialog._layersPage)
-        assert not dialog.tabWidget_2.isShown(dialog.tab)
-        assert not dialog.tabWidget_2.isShown(dialog.tab_2)
+        assert dialog.tabWidgetGIS.enabled[id(dialog.tabPipes)]
+        assert dialog.tabWidgetGIS.tooltips[id(dialog.tabPipes)] == ""
 
-    def test_a_general_type_shows_the_general_tab_only(self):
-        dialog = self._dialog([("layer", "Pipes")], 3)
 
-        dialog._refreshOuterTabs()
+class TestTheLayersTabSaysWhyItIsEmpty:
+    def _dialog(self, rows, folders):
+        dialog = makeDialog()
+        dialog.twLayers = FakeWidget()
+        dialog.twLayers.rowCount = lambda: rows
+        dialog.lbLayersMessage = FakeWidget()
+        dialog._layerFolders = folders
+        return dialog
 
-        assert dialog.tabWidget_2.isShown(dialog.tab)
-        assert not dialog.tabWidget_2.isShown(dialog.tab_2)
+    def test_without_a_folder_it_asks_to_select_one(self):
+        dialog = self._dialog(0, [])
 
-    def test_a_digital_twin_type_shows_the_digital_twin_tab_only(self):
-        dialog = self._dialog([("layer", "Meters")], 3)
+        dialog._refreshLayersMessage()
 
-        dialog._refreshOuterTabs()
+        assert dialog.lbLayersMessage.shown and not dialog.twLayers.shown
+        assert "Select a folder" in dialog.lbLayersMessage.content
 
-        assert dialog.tabWidget_2.isShown(dialog.tab_2)
-        assert not dialog.tabWidget_2.isShown(dialog.tab)
+    def test_a_folder_without_layers_says_so(self):
+        dialog = self._dialog(0, ["C:/one"])
 
-    def test_both_kinds_of_type_show_both_tabs(self):
-        dialog = self._dialog([("a", "Pipes"), ("b", "Meters")], 3)
+        dialog._refreshLayersMessage()
 
-        dialog._refreshOuterTabs()
+        assert dialog.lbLayersMessage.shown and not dialog.twLayers.shown
+        assert "no layers" in dialog.lbLayersMessage.content
 
-        assert dialog.tabWidget_2.isShown(dialog.tab) and dialog.tabWidget_2.isShown(dialog.tab_2)
+    def test_with_layers_the_table_replaces_the_message(self):
+        dialog = self._dialog(2, ["C:/one"])
 
-    def test_the_tab_of_a_type_follows_its_layers(self):
-        dialog = self._dialog([("layer", "Pipes")], 3)
-        layerType = LAYER_TYPE_BY_KEY["Pipes"]
+        dialog._refreshLayersMessage()
 
-        dialog._showTypeTab(layerType, True)
-        assert dialog.tabWidgetGIS.isShown(dialog.tabPipes)
-
-        dialog._showTypeTab(layerType, False)
-        assert not dialog.tabWidgetGIS.isShown(dialog.tabPipes)
+        assert dialog.twLayers.shown and not dialog.lbLayersMessage.shown

@@ -3552,12 +3552,12 @@ Do you want to check them again?</source>
         <translation>Mapa del proyecto guardado</translation>
     </message>
     <message>
-        <location filename="../sections/project_management_section.py" line="896"/>
+        <location filename="../sections/project_management_section.py" line="902"/>
         <source>Old simulation results found</source>
         <translation>Encontrados resultados de simulación viejos</translation>
     </message>
     <message>
-        <location filename="../sections/project_management_section.py" line="896"/>
+        <location filename="../sections/project_management_section.py" line="902"/>
         <source>Result layers from a previous version of QGISRed have been detected.They will be removed from QGIS and you will need to run the simulation again.
 
 Do you also want to delete the result files from disk?</source>
@@ -3576,7 +3576,7 @@ Do you also want to delete the result files from disk?</source>
         <translation>El archivo de proyecto de QGIS no está en la carpeta del proyecto ni en su carpeta superior (%1). Use la opción Mover para reubicarlo antes de exportar.</translation>
     </message>
     <message>
-        <location filename="../sections/project_management_section.py" line="1306"/>
+        <location filename="../sections/project_management_section.py" line="1312"/>
         <source>QGISRed</source>
         <translation>QGISRed</translation>
     </message>
@@ -3596,17 +3596,17 @@ Do you also want to delete the result files from disk?</source>
         <translation>El proyecto de QGIS tiene cambios sin guardar. ¿Desea guardarlo antes de exportar?</translation>
     </message>
     <message>
-        <location filename="../sections/project_management_section.py" line="1309"/>
+        <location filename="../sections/project_management_section.py" line="1315"/>
         <source>Do you want to save the map of the current project?</source>
         <translation>¿Quiere guardar el mapa del proyecto actual?</translation>
     </message>
     <message>
-        <location filename="../sections/project_management_section.py" line="1280"/>
+        <location filename="../sections/project_management_section.py" line="1286"/>
         <source>Open Project</source>
         <translation>Abrir proyecto</translation>
     </message>
     <message>
-        <location filename="../sections/project_management_section.py" line="1280"/>
+        <location filename="../sections/project_management_section.py" line="1286"/>
         <source>QGIS files (*.qgz *.qgs *.QGZ *.QGS)</source>
         <translation>Archivos de QGIS (*.qgz *.qgs *.QGZ *.QGS)</translation>
     </message>
@@ -4463,12 +4463,12 @@ La información de sectores existente podría ser reemplazada.
 <context>
     <name>QGISRedEditLinksGeometryTool</name>
     <message>
-        <location filename="../tools/map_tools/qgisred_editLinksGeometry.py" line="226"/>
+        <location filename="../tools/map_tools/qgisred_editLinksGeometry.py" line="241"/>
         <source>QGISRed: Drag to move vertex · Right-click to delete</source>
         <translation>QGISRed: Arrastra para mover el vértice · botón derecho para borrarlo</translation>
     </message>
     <message>
-        <location filename="../tools/map_tools/qgisred_editLinksGeometry.py" line="224"/>
+        <location filename="../tools/map_tools/qgisred_editLinksGeometry.py" line="239"/>
         <source>QGISRed: Drag to move the end point</source>
         <translation>QGISRed: Arrastra para mover el extremo</translation>
     </message>
@@ -5604,7 +5604,7 @@ La información de sectores existente podría ser reemplazada.
         <translation>Ninguna</translation>
     </message>
     <message>
-        <location filename="../ui/general/qgisred_import_layer_list.py" line="62"/>
+        <location filename="../ui/general/qgisred_import_layer_list.py" line="63"/>
         <source>Fields</source>
         <translation>Campos</translation>
     </message>
@@ -5774,7 +5774,7 @@ La información de sectores existente podría ser reemplazada.
         <translation>Capa de válvulas</translation>
     </message>
     <message>
-        <location filename="../ui/general/qgisred_import_layer_list.py" line="62"/>
+        <location filename="../ui/general/qgisred_import_layer_list.py" line="63"/>
         <source>Type</source>
         <translation>Tipo</translation>
     </message>
@@ -6199,57 +6199,57 @@ La información de sectores existente podría ser reemplazada.
         <translation>Unidad de longitud del proyecto: metros o pies, según la unidad de caudal</translation>
     </message>
     <message>
-        <location filename="../ui/general/qgisred_import_layer_list.py" line="62"/>
+        <location filename="../ui/general/qgisred_import_layer_list.py" line="63"/>
         <source>Layer</source>
         <translation type="unfinished">Capa</translation>
     </message>
     <message>
-        <location filename="../ui/general/qgisred_import_layer_list.py" line="62"/>
+        <location filename="../ui/general/qgisred_import_layer_list.py" line="63"/>
         <source>Geometry</source>
         <translation>Geometría</translation>
     </message>
     <message>
-        <location filename="../ui/general/qgisred_import_layer_list.py" line="104"/>
+        <location filename="../ui/general/qgisred_import_layer_list.py" line="124"/>
         <source>Line</source>
         <translation type="unfinished">Línea</translation>
     </message>
     <message>
-        <location filename="../ui/general/qgisred_import_layer_list.py" line="105"/>
+        <location filename="../ui/general/qgisred_import_layer_list.py" line="125"/>
         <source>Point</source>
         <translation>Punto</translation>
     </message>
     <message>
-        <location filename="../ui/general/qgisred_import_layer_list.py" line="62"/>
+        <location filename="../ui/general/qgisred_import_layer_list.py" line="63"/>
         <source>CRS</source>
         <translation>SRC</translation>
     </message>
     <message>
-        <location filename="../ui/general/qgisred_import_layer_list.py" line="214"/>
+        <location filename="../ui/general/qgisred_import_layer_list.py" line="235"/>
         <source>Not defined</source>
         <translation>No definido</translation>
     </message>
     <message>
-        <location filename="../ui/general/qgisred_import_layer_list.py" line="216"/>
+        <location filename="../ui/general/qgisred_import_layer_list.py" line="237"/>
         <source>The layer has no coordinate system: it is taken as the one of the project</source>
         <translation>La capa no tiene sistema de coordenadas: se toma el del proyecto</translation>
     </message>
     <message>
-        <location filename="../ui/general/qgisred_import_layer_list.py" line="221"/>
+        <location filename="../ui/general/qgisred_import_layer_list.py" line="242"/>
         <source>The layer is reprojected to the coordinate system of the project</source>
         <translation>La capa se reproyecta al sistema de coordenadas del proyecto</translation>
     </message>
     <message>
-        <location filename="../ui/general/qgisred_import_layer_list.py" line="375"/>
+        <location filename="../ui/general/qgisred_import_layer_list.py" line="396"/>
         <source>Coordinate system</source>
         <translation>Sistema de coordenadas</translation>
     </message>
     <message>
-        <location filename="../ui/general/qgisred_import_layer_list.py" line="205"/>
+        <location filename="../ui/general/qgisred_import_layer_list.py" line="226"/>
         <source>The coordinate system of the project is now {}, the one most layers use</source>
         <translation>El sistema de coordenadas del proyecto es ahora {}, el que usan más capas</translation>
     </message>
     <message>
-        <location filename="../ui/general/qgisred_import_layer_list.py" line="360"/>
+        <location filename="../ui/general/qgisred_import_layer_list.py" line="381"/>
         <source>These layers have no coordinate system and will be taken as {}:
 
 {}
@@ -6262,29 +6262,44 @@ Continue?</source>
 ¿Continuar?</translation>
     </message>
     <message>
-        <location filename="../ui/general/qgisred_import_layer_list.py" line="376"/>
+        <location filename="../ui/general/qgisred_import_layer_list.py" line="397"/>
         <source>The layer {} could not be reprojected: {}</source>
         <translation>No se pudo reproyectar la capa {}: {}</translation>
     </message>
     <message>
-        <location filename="../ui/general/qgisred_import_layer_list.py" line="117"/>
+        <location filename="../ui/general/qgisred_import_layer_list.py" line="137"/>
         <source>Layers</source>
         <translation type="unfinished">Capas</translation>
     </message>
     <message>
-        <location filename="../ui/general/qgisred_import_layer_list.py" line="118"/>
+        <location filename="../ui/general/qgisred_import_layer_list.py" line="138"/>
         <source>The table already has layers. Do you want to add the ones of this folder or replace them?</source>
         <translation type="unfinished">La tabla ya tiene capas. ¿Quiere añadir las de esta carpeta o reemplazarlas?</translation>
     </message>
     <message>
-        <location filename="../ui/general/qgisred_import_layer_list.py" line="121"/>
+        <location filename="../ui/general/qgisred_import_layer_list.py" line="141"/>
         <source>Add</source>
         <translation type="unfinished">Añadir</translation>
     </message>
     <message>
-        <location filename="../ui/general/qgisred_import_layer_list.py" line="123"/>
+        <location filename="../ui/general/qgisred_import_layer_list.py" line="143"/>
         <source>Replace</source>
         <translation type="unfinished">Reemplazar</translation>
+    </message>
+    <message>
+        <location filename="../ui/general/qgisred_import_layer_list.py" line="105"/>
+        <source>First link a layer to this element type in the Layers tab.</source>
+        <translation>Primero vincule una capa a este tipo de elemento en la pestaña Capas.</translation>
+    </message>
+    <message>
+        <location filename="../ui/general/qgisred_import_layer_list.py" line="111"/>
+        <source>The selected folder has no layers that can be imported.</source>
+        <translation>La carpeta seleccionada no contiene capas que se puedan importar.</translation>
+    </message>
+    <message>
+        <location filename="../ui/general/qgisred_import_layer_list.py" line="111"/>
+        <source>Select a folder to list its layers here.</source>
+        <translation>Seleccione una carpeta para listar aquí sus capas.</translation>
     </message>
 </context>
 <context>
@@ -9843,72 +9858,72 @@ No se pueden aplicar los cambios.</translation>
 <context>
     <name>QGISRedStylingUtils</name>
     <message>
-        <location filename="../tools/utils/qgisred_styling_utils.py" line="1391"/>
+        <location filename="../tools/utils/qgisred_styling_utils.py" line="1420"/>
         <source>Errors</source>
         <translation>Errores</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_styling_utils.py" line="1392"/>
+        <location filename="../tools/utils/qgisred_styling_utils.py" line="1421"/>
         <source>Warnings</source>
         <translation>Advertencias</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_styling_utils.py" line="1393"/>
+        <location filename="../tools/utils/qgisred_styling_utils.py" line="1422"/>
         <source>Information</source>
         <translation>Información</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_styling_utils.py" line="2266"/>
+        <location filename="../tools/utils/qgisred_styling_utils.py" line="2295"/>
         <source>%1 field not found in layer %2</source>
         <translation>Campo %1 no encontrado en capa %2</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_styling_utils.py" line="1421"/>
+        <location filename="../tools/utils/qgisred_styling_utils.py" line="1450"/>
         <source>Branches</source>
         <translation>Ramas</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_styling_utils.py" line="1423"/>
+        <location filename="../tools/utils/qgisred_styling_utils.py" line="1452"/>
         <source>Chords</source>
         <translation>Cuerdas</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_styling_utils.py" line="498"/>
+        <location filename="../tools/utils/qgisred_styling_utils.py" line="527"/>
         <source>Failed to apply legend strategy for layer %1: %2</source>
         <translation>Fallo al aplicar la estrategia de leyenda para la capa %1: %2</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_styling_utils.py" line="530"/>
+        <location filename="../tools/utils/qgisred_styling_utils.py" line="559"/>
         <source>Unsupported legend strategy schema: %1</source>
         <translation>Esquema de estrategia de leyenda no soportado: %1</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_styling_utils.py" line="543"/>
+        <location filename="../tools/utils/qgisred_styling_utils.py" line="572"/>
         <source>Legend strategy field &apos;%1&apos; not found on layer &apos;%2&apos;</source>
         <translation>Campo de estrategia de leyenda '%1' no encontrado en la capa '%2'</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_styling_utils.py" line="941"/>
+        <location filename="../tools/utils/qgisred_styling_utils.py" line="970"/>
         <source>Color ramp &apos;%1&apos; not found; falling back to random colors</source>
         <translation>Rampa de color '%1' no encontrada; volviendo a colores aleatorios</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_styling_utils.py" line="630"/>
+        <location filename="../tools/utils/qgisred_styling_utils.py" line="659"/>
         <source>Unsupported classification mode: %1</source>
         <translation>Modo de clasificación no compatible: %1</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_styling_utils.py" line="978"/>
+        <location filename="../tools/utils/qgisred_styling_utils.py" line="1007"/>
         <source>Color ramp &apos;%1&apos; not found; colors strategy skipped</source>
         <translation>Rampa de colores '%1' no encontrada; se omite la estrategia de colores</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_styling_utils.py" line="1591"/>
+        <location filename="../tools/utils/qgisred_styling_utils.py" line="1620"/>
         <source>Closed links</source>
         <translation>Líneas cerradas</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_styling_utils.py" line="1405"/>
+        <location filename="../tools/utils/qgisred_styling_utils.py" line="1434"/>
         <source>Uncategorized</source>
         <translation>Sin categoría</translation>
     </message>
@@ -9963,72 +9978,72 @@ No se pueden aplicar los cambios.</translation>
         <translation>Acometida</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_styling_utils.py" line="1373"/>
+        <location filename="../tools/utils/qgisred_styling_utils.py" line="1402"/>
         <source>Now closed</source>
         <translation>Ya cerrado</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_styling_utils.py" line="1374"/>
+        <location filename="../tools/utils/qgisred_styling_utils.py" line="1403"/>
         <source>To close</source>
         <translation>A cerrar</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_styling_utils.py" line="1375"/>
+        <location filename="../tools/utils/qgisred_styling_utils.py" line="1404"/>
         <source>To open</source>
         <translation>A abrir</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_styling_utils.py" line="1376"/>
+        <location filename="../tools/utils/qgisred_styling_utils.py" line="1405"/>
         <source>Isolated</source>
         <translation>Aislado</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_styling_utils.py" line="1377"/>
+        <location filename="../tools/utils/qgisred_styling_utils.py" line="1406"/>
         <source>To recover</source>
         <translation>A recuperar</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_styling_utils.py" line="1378"/>
+        <location filename="../tools/utils/qgisred_styling_utils.py" line="1407"/>
         <source>Incidence point</source>
         <translation>Punto de incidencia</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_styling_utils.py" line="1384"/>
+        <location filename="../tools/utils/qgisred_styling_utils.py" line="1413"/>
         <source>Junctions</source>
         <translation>Uniones</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_styling_utils.py" line="1385"/>
+        <location filename="../tools/utils/qgisred_styling_utils.py" line="1414"/>
         <source>Service Connections</source>
         <translation>Acometidas</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_styling_utils.py" line="1595"/>
+        <location filename="../tools/utils/qgisred_styling_utils.py" line="1624"/>
         <source>Unknown</source>
         <translation>Desconocido</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_styling_utils.py" line="1428"/>
+        <location filename="../tools/utils/qgisred_styling_utils.py" line="1457"/>
         <source>Open</source>
         <translation>Abierta</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_styling_utils.py" line="1428"/>
+        <location filename="../tools/utils/qgisred_styling_utils.py" line="1457"/>
         <source>Closed</source>
         <translation>Cerrada</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_styling_utils.py" line="1429"/>
+        <location filename="../tools/utils/qgisred_styling_utils.py" line="1458"/>
         <source>Ignored</source>
         <translation>Ignorada</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_styling_utils.py" line="1431"/>
+        <location filename="../tools/utils/qgisred_styling_utils.py" line="1460"/>
         <source>Undeclared</source>
         <translation>Sin declarar</translation>
     </message>
     <message>
-        <location filename="../tools/utils/qgisred_styling_utils.py" line="1431"/>
+        <location filename="../tools/utils/qgisred_styling_utils.py" line="1460"/>
         <source>Frontier</source>
         <translation>Frontera</translation>
     </message>

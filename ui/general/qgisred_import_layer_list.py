@@ -7,7 +7,8 @@ from collections import Counter, namedtuple
 from qgis.PyQt.QtCore import QCoreApplication, Qt
 from qgis.PyQt.QtGui import QBrush, QColor
 from qgis.PyQt.QtWidgets import (
-    QAbstractItemView, QComboBox, QHeaderView, QMessageBox, QTableWidget, QTableWidgetItem, QVBoxLayout, QWidget,
+    QAbstractItemView, QComboBox, QHeaderView, QLabel, QMessageBox, QTableWidget, QTableWidgetItem, QVBoxLayout,
+    QWidget,
 )
 
 from ...tools.utils.qgisred_reprojection_utils import QGISRedReprojectionUtils
@@ -75,8 +76,13 @@ class ImportLayerListMixin:
         header.setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
         header.setSectionResizeMode(COLUMN_FIELDS, QHeaderView.ResizeMode.ResizeToContents)
 
+        self.lbLayersMessage = QLabel()
+        self.lbLayersMessage.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.lbLayersMessage.setWordWrap(True)
         self._layersPage = QWidget()
-        QVBoxLayout(self._layersPage).addWidget(self.twLayers)
+        layersLayout = QVBoxLayout(self._layersPage)
+        layersLayout.addWidget(self.lbLayersMessage)
+        layersLayout.addWidget(self.twLayers)
         self.tabWidget_2.insertTab(0, self._layersPage, QCoreApplication.translate("QGISRedImportDialog", "Layers"))
         self.tabWidget_2.setCurrentIndex(0)
 
@@ -85,26 +91,29 @@ class ImportLayerListMixin:
                 lambda _index, key=layerType.key: self._onTypeLayerPicked(key))
             for combo in self._mappingCombos(layerType):
                 combo.activated.connect(lambda _index, key=layerType.key: self._onMappingEdited(key))
-            self._showTypeTab(layerType, False)
+            self._enableTypeTab(layerType, False)
+        self._refreshLayersMessage()
 
     def _typeTabs(self, layerType):
         page = getattr(self, layerType.page)
         return self.tabWidgetGIS if self.tabWidgetGIS.indexOf(page) >= 0 else self.tabWidgetGIS_2
 
-    def _showTypeTab(self, layerType, visible):
+    def _enableTypeTab(self, layerType, enabled):
         tabs = self._typeTabs(layerType)
-        tabs.setTabVisible(tabs.indexOf(getattr(self, layerType.page)), visible)
-        self._refreshOuterTabs()
+        index = tabs.indexOf(getattr(self, layerType.page))
+        tabs.setTabEnabled(index, enabled)
+        tabs.setTabToolTip(index, "" if enabled else QCoreApplication.translate(
+            "QGISRedImportDialog", "First link a layer to this element type in the Layers tab."))
 
-    def _refreshOuterTabs(self):
-        assigned = {key for _name, key in self.assignedLayers()}
-        shown = (
-            (self._layersPage, self.twLayers.rowCount() > 0),
-            (self.tab, any(key not in COMPLEMENTARY_KEYS for key in assigned)),
-            (self.tab_2, any(key in COMPLEMENTARY_KEYS for key in assigned)),
-        )
-        for page, visible in shown:
-            self.tabWidget_2.setTabVisible(self.tabWidget_2.indexOf(page), visible)
+    def _refreshLayersMessage(self):
+        hasLayers = self.twLayers.rowCount() > 0
+        if not hasLayers:
+            self.lbLayersMessage.setText(QCoreApplication.translate(
+                "QGISRedImportDialog", "The selected folder has no layers that can be imported.")
+                if self._layerFolders else QCoreApplication.translate(
+                "QGISRedImportDialog", "Select a folder to list its layers here."))
+        self.lbLayersMessage.setVisible(not hasLayers)
+        self.twLayers.setVisible(hasLayers)
 
     def _typeLabel(self, layerType):
         tabs = self._typeTabs(layerType)
@@ -196,7 +205,7 @@ class ImportLayerListMixin:
             combo.currentIndexChanged.connect(lambda _index, layerName=name: self._onLayerTypeChanged(layerName))
             self.twLayers.setCellWidget(row, COLUMN_TYPE, combo)
             self.twLayers.setRowHeight(row, combo.sizeHint().height())
-        self._refreshOuterTabs()
+        self._refreshLayersMessage()
         self._suggestProjectCrs()
         self._refreshCrsMarks()
         self._refreshFieldCounts()
@@ -283,7 +292,7 @@ class ImportLayerListMixin:
         combo.addItems(names or [self.noneLabel])
         combo.setCurrentIndex(index)
         combo.blockSignals(False)
-        self._showTypeTab(layerType, bool(names))
+        self._enableTypeTab(layerType, bool(names))
         combo.currentIndexChanged.emit(index)
         if current is None:
             self._shownByType.pop(key, None)
