@@ -92,6 +92,7 @@ class ImportLayerListMixin:
             for combo in self._mappingCombos(layerType):
                 combo.activated.connect(lambda _index, key=layerType.key: self._onMappingEdited(key))
             self._enableTypeTab(layerType, False)
+        self._selectFirstTypeTabs()
         self._refreshLayersMessage()
 
     def _typeTabs(self, layerType):
@@ -100,10 +101,20 @@ class ImportLayerListMixin:
 
     def _enableTypeTab(self, layerType, enabled):
         tabs = self._typeTabs(layerType)
-        index = tabs.indexOf(getattr(self, layerType.page))
+        page = getattr(self, layerType.page)
+        index = tabs.indexOf(page)
+        reason = "" if enabled else QCoreApplication.translate(
+            "QGISRedImportDialog", "First link a layer to this element type in the Layers tab.")
         tabs.setTabEnabled(index, enabled)
-        tabs.setTabToolTip(index, "" if enabled else QCoreApplication.translate(
-            "QGISRedImportDialog", "First link a layer to this element type in the Layers tab."))
+        tabs.setTabToolTip(index, reason)
+        page.setEnabled(enabled)
+        page.setToolTip(reason)
+
+    def _selectFirstTypeTabs(self):
+        # Qt moves the current tab to the next enabled one whenever the current one is disabled, so after
+        # disabling them all the selected tab would be whichever was disabled last.
+        for tabs in (self.tabWidgetGIS, self.tabWidgetGIS_2):
+            tabs.setCurrentIndex(0)
 
     def _refreshLayersMessage(self):
         hasLayers = self.twLayers.rowCount() > 0
@@ -177,6 +188,7 @@ class ImportLayerListMixin:
             self.twLayers.setRowCount(0)
             for layerType in LAYER_TYPES:
                 self._populateTypeCombo(layerType.key)
+            self._selectFirstTypeTabs()
         known = set(self._layerFiles.values())
         for name, geometry, crs, path in layers:
             if path in known:

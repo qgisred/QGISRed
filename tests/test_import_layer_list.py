@@ -29,6 +29,14 @@ class FakeCombo:
 class FakePage:
     def __init__(self, combos):
         self.combos = combos
+        self.enabled = True
+        self.tooltip = ""
+
+    def setEnabled(self, enabled):
+        self.enabled = enabled
+
+    def setToolTip(self, text):
+        self.tooltip = text
 
     def findChildren(self, _type):
         return self.combos
@@ -396,6 +404,9 @@ class FakeTabs:
     def setTabToolTip(self, index, text):
         self.tooltips[id(self.pages[index])] = text
 
+    def setCurrentIndex(self, index):
+        self.current = index
+
 
 class FakeWidget:
     def __init__(self):
@@ -428,6 +439,14 @@ class TestTheTabsOfTypesWithoutLayersExplainWhyTheyAreDisabled:
         assert not dialog.tabWidgetGIS.enabled[id(dialog.tabPipes)]
         assert "link a layer" in dialog.tabWidgetGIS.tooltips[id(dialog.tabPipes)]
 
+    def test_the_whole_content_of_a_type_without_layers_is_disabled_with_the_tooltip(self):
+        dialog = self._dialog()
+
+        dialog._enableTypeTab(LAYER_TYPE_BY_KEY["Pipes"], False)
+
+        assert not dialog.tabPipes.enabled
+        assert "link a layer" in dialog.tabPipes.tooltip
+
     def test_a_type_with_layers_is_enabled_without_tooltip(self):
         dialog = self._dialog()
         dialog._enableTypeTab(LAYER_TYPE_BY_KEY["Pipes"], False)
@@ -436,6 +455,16 @@ class TestTheTabsOfTypesWithoutLayersExplainWhyTheyAreDisabled:
 
         assert dialog.tabWidgetGIS.enabled[id(dialog.tabPipes)]
         assert dialog.tabWidgetGIS.tooltips[id(dialog.tabPipes)] == ""
+        assert dialog.tabPipes.enabled and dialog.tabPipes.tooltip == ""
+
+    def test_the_first_tab_of_each_group_is_the_one_selected(self):
+        dialog = self._dialog()
+        dialog.tabWidgetGIS_2 = FakeTabs([])
+        dialog.tabWidgetGIS.current = dialog.tabWidgetGIS_2.current = 2
+
+        dialog._selectFirstTypeTabs()
+
+        assert dialog.tabWidgetGIS.current == 0 and dialog.tabWidgetGIS_2.current == 0
 
 
 class TestTheLayersTabSaysWhyItIsEmpty:
