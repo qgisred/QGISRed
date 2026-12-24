@@ -75,9 +75,9 @@ class ImportLayerListMixin:
         header.setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
         header.setSectionResizeMode(COLUMN_FIELDS, QHeaderView.ResizeMode.ResizeToContents)
 
-        page = QWidget()
-        QVBoxLayout(page).addWidget(self.twLayers)
-        self.tabWidget_2.insertTab(0, page, QCoreApplication.translate("QGISRedImportDialog", "Layers"))
+        self._layersPage = QWidget()
+        QVBoxLayout(self._layersPage).addWidget(self.twLayers)
+        self.tabWidget_2.insertTab(0, self._layersPage, QCoreApplication.translate("QGISRedImportDialog", "Layers"))
         self.tabWidget_2.setCurrentIndex(0)
 
         for layerType in LAYER_TYPES:
@@ -85,15 +85,26 @@ class ImportLayerListMixin:
                 lambda _index, key=layerType.key: self._onTypeLayerPicked(key))
             for combo in self._mappingCombos(layerType):
                 combo.activated.connect(lambda _index, key=layerType.key: self._onMappingEdited(key))
-            self._enableTypeTab(layerType, False)
+            self._showTypeTab(layerType, False)
 
     def _typeTabs(self, layerType):
         page = getattr(self, layerType.page)
         return self.tabWidgetGIS if self.tabWidgetGIS.indexOf(page) >= 0 else self.tabWidgetGIS_2
 
-    def _enableTypeTab(self, layerType, enabled):
+    def _showTypeTab(self, layerType, visible):
         tabs = self._typeTabs(layerType)
-        tabs.setTabEnabled(tabs.indexOf(getattr(self, layerType.page)), enabled)
+        tabs.setTabVisible(tabs.indexOf(getattr(self, layerType.page)), visible)
+        self._refreshOuterTabs()
+
+    def _refreshOuterTabs(self):
+        assigned = {key for _name, key in self.assignedLayers()}
+        shown = (
+            (self._layersPage, self.twLayers.rowCount() > 0),
+            (self.tab, any(key not in COMPLEMENTARY_KEYS for key in assigned)),
+            (self.tab_2, any(key in COMPLEMENTARY_KEYS for key in assigned)),
+        )
+        for page, visible in shown:
+            self.tabWidget_2.setTabVisible(self.tabWidget_2.indexOf(page), visible)
 
     def _typeLabel(self, layerType):
         tabs = self._typeTabs(layerType)
@@ -185,6 +196,7 @@ class ImportLayerListMixin:
             combo.currentIndexChanged.connect(lambda _index, layerName=name: self._onLayerTypeChanged(layerName))
             self.twLayers.setCellWidget(row, COLUMN_TYPE, combo)
             self.twLayers.setRowHeight(row, combo.sizeHint().height())
+        self._refreshOuterTabs()
         self._suggestProjectCrs()
         self._refreshCrsMarks()
         self._refreshFieldCounts()
@@ -271,7 +283,7 @@ class ImportLayerListMixin:
         combo.addItems(names or [self.noneLabel])
         combo.setCurrentIndex(index)
         combo.blockSignals(False)
-        self._enableTypeTab(layerType, bool(names))
+        self._showTypeTab(layerType, bool(names))
         combo.currentIndexChanged.emit(index)
         if current is None:
             self._shownByType.pop(key, None)

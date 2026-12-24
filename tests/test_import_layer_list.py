@@ -62,7 +62,7 @@ class TestEveryTypeHasItsPanel:
                             "ui", "general", "qgisred_import_dialog.ui")
         with open(path, encoding="utf-8") as f:
             declared = set(re.findall(r'name="(\w+)"', f.read()))
-        needed = {"tabWidget_2", "tabWidgetGIS", "tabWidgetGIS_2"}
+        needed = {"tabWidget_2", "tabWidgetGIS", "tabWidgetGIS_2", "tab", "tab_2"}
         for layerType in LAYER_TYPES:
             needed.update((layerType.page, layerType.layerCombo, layerType.layerLabel))
         assert not needed - declared
@@ -177,7 +177,7 @@ class TestTheFieldsAreFilledWhenAnTypeIsAssigned:
         dialog = makeDialog()
         dialog.cbPipeLayer = MagicMock()
         dialog.assignedLayers = lambda: [(name, "Pipes") for name in names]
-        dialog._enableTypeTab = lambda layerType, enabled: None
+        dialog._showTypeTab = lambda layerType, visible: None
         dialog._restoreMapping = lambda name, layerType: None
         return dialog
 
@@ -376,3 +376,80 @@ class TestReprojectingBeforeTheImport:
 
         assert dialog.prepareLayersCrs() is False
         assert asked
+
+
+class FakeTabs:
+    def __init__(self, pages):
+        self.pages = list(pages)
+        self.visible = {id(page): True for page in pages}
+
+    def indexOf(self, page):
+        return next((i for i, p in enumerate(self.pages) if p is page), -1)
+
+    def setTabVisible(self, index, visible):
+        self.visible[id(self.pages[index])] = visible
+
+    def isShown(self, page):
+        return self.visible[id(page)]
+
+
+class TestOnlyTheTabsOfTheAssignedTypesAreShown:
+    def _dialog(self, assigned, rows):
+        dialog = makeDialog()
+        dialog._layersPage = object()
+        dialog.tab = object()
+        dialog.tab_2 = object()
+        dialog.tabWidget_2 = FakeTabs([dialog._layersPage, dialog.tab, dialog.tab_2])
+        dialog.tabWidgetGIS = FakeTabs([dialog.tabPipes])
+        dialog.twLayers = type("Table", (), {"rowCount": lambda self: rows})()
+        dialog.assignedLayers = lambda: assigned
+        return dialog
+
+    def test_without_a_folder_no_tab_is_shown(self):
+        dialog = self._dialog([], 0)
+
+        dialog._refreshOuterTabs()
+
+        assert not any(dialog.tabWidget_2.visible.values())
+
+    def test_with_layers_but_no_type_only_the_layers_tab_is_shown(self):
+        dialog = self._dialog([], 3)
+
+        dialog._refreshOuterTabs()
+
+        assert dialog.tabWidget_2.isShown(dialog._layersPage)
+        assert not dialog.tabWidget_2.isShown(dialog.tab)
+        assert not dialog.tabWidget_2.isShown(dialog.tab_2)
+
+    def test_a_general_type_shows_the_general_tab_only(self):
+        dialog = self._dialog([("layer", "Pipes")], 3)
+
+        dialog._refreshOuterTabs()
+
+        assert dialog.tabWidget_2.isShown(dialog.tab)
+        assert not dialog.tabWidget_2.isShown(dialog.tab_2)
+
+    def test_a_digital_twin_type_shows_the_digital_twin_tab_only(self):
+        dialog = self._dialog([("layer", "Meters")], 3)
+
+        dialog._refreshOuterTabs()
+
+        assert dialog.tabWidget_2.isShown(dialog.tab_2)
+        assert not dialog.tabWidget_2.isShown(dialog.tab)
+
+    def test_both_kinds_of_type_show_both_tabs(self):
+        dialog = self._dialog([("a", "Pipes"), ("b", "Meters")], 3)
+
+        dialog._refreshOuterTabs()
+
+        assert dialog.tabWidget_2.isShown(dialog.tab) and dialog.tabWidget_2.isShown(dialog.tab_2)
+
+    def test_the_tab_of_a_type_follows_its_layers(self):
+        dialog = self._dialog([("layer", "Pipes")], 3)
+        layerType = LAYER_TYPE_BY_KEY["Pipes"]
+
+        dialog._showTypeTab(layerType, True)
+        assert dialog.tabWidgetGIS.isShown(dialog.tabPipes)
+
+        dialog._showTypeTab(layerType, False)
+        assert not dialog.tabWidgetGIS.isShown(dialog.tabPipes)
