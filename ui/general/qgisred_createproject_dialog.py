@@ -70,7 +70,7 @@ class QGISRedCreateProjectDialog(QDialog, FORM_CLASS):
         # self.tbProjectDirectory.setCursorPosition(0)
 
     def selectDirectory(self):
-        selected_directory = QFileDialog.getExistingDirectory(self, "Select folder", self.ProjectDirectory)
+        selected_directory = QFileDialog.getExistingDirectory(self, self.tr("Select folder"), self.ProjectDirectory)
         if not selected_directory == "":
             self.tbProjectDirectory.setText(selected_directory)
             # self.tbProjectDirectory.setCursorPosition(0)

@@ -3968,6 +3968,11 @@ Deseja também excluir os arquivos de resultados do disco?</translation>
         <source>Factory</source>
         <translation>De fábrica</translation>
     </message>
+    <message>
+        <location filename="../ui/general/qgisred_createproject_dialog.py" line="0"/>
+        <source>Select folder</source>
+        <translation>Selecionar pasta</translation>
+    </message>
 </context>
 <context>
     <name>QGISRedDemandSectorBuilderDialog</name>
@@ -6300,6 +6305,11 @@ Continuar?</translation>
         <location filename="../ui/general/qgisred_import_layer_list.py" line="111"/>
         <source>Select a folder to list its layers here.</source>
         <translation>Selecione uma pasta para listar aqui as suas camadas.</translation>
+    </message>
+    <message>
+        <location filename="../ui/general/qgisred_import_dialog.py" line="0"/>
+        <source>Select folder</source>
+        <translation>Selecionar pasta</translation>
     </message>
 </context>
 <context>

@@ -3954,6 +3954,11 @@ Do you also want to delete the result files from disk?</source>
         <source>Factory</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <location filename="../ui/general/qgisred_createproject_dialog.py" line="0"/>
+        <source>Select folder</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>QGISRedDemandSectorBuilderDialog</name>
@@ -6271,6 +6276,11 @@ Continue?</source>
     <message>
         <location filename="../ui/general/qgisred_import_layer_list.py" line="111"/>
         <source>Select a folder to list its layers here.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/general/qgisred_import_dialog.py" line="0"/>
+        <source>Select folder</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
