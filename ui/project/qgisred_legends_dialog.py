@@ -5679,6 +5679,11 @@ class QGISRedLegendsDialog(QDialog, formClass):
         if value in [self.tr("Other Values"), "Other Values"] or (
                 value == "" and label in [self.tr("Other Values"), "Other Values"]):
             return ""
+        # The table holds text, but QGIS does not draw a "150.0" category for a numeric 150
+        fieldIndex = self.currentLayer.fields().indexOf(self.currentFieldName)
+        if fieldIndex >= 0 and self.currentLayer.fields().field(fieldIndex).isNumeric():
+            with suppress(ValueError):
+                return int(value) if value.lstrip("-").isdigit() else float(value)
         return value
 
     # ============================================================

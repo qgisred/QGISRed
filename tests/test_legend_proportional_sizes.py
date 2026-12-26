@@ -6,6 +6,8 @@ column has to show, per class, what that expression yields for the value the
 class stands for (a range midpoint on graduated legends, the category itself on
 categorized ones). Both legend types must write and drop that expression on Apply.
 """
+from unittest.mock import MagicMock
+
 import pytest
 
 import QGISRed.ui.project.qgisred_legends_dialog as legendsModule
@@ -263,6 +265,11 @@ class FakeLayer:
 
     def customProperty(self, key):
         return None
+
+    def fields(self):
+        fields = MagicMock()
+        fields.indexOf.return_value = -1
+        return fields
 
 
 def _dialog(monkeypatch, fieldType, rows, values, minSize=1.0, maxSize=5.0, invert=False,
