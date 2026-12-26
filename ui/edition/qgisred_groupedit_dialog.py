@@ -617,7 +617,13 @@ class QGISRedGroupEditDialog(QGISRedHighlightOwnerMixin, QDialog, FORM_CLASS):
         if currentDate is None:
             currentDate = self._defaultDateValue()
         self.dateCalendar.setSelectedDate(currentDate)
-        self.dateCalendar.move(self.btDateCalendar.mapToGlobal(self.btDateCalendar.rect().bottomLeft()))
+        position = self.btDateCalendar.mapToGlobal(self.btDateCalendar.rect().bottomLeft())
+        # The dialog is usually at the right edge of the screen: keep the calendar inside it
+        available = self.btDateCalendar.screen().availableGeometry()
+        size = self.dateCalendar.sizeHint()
+        position.setX(max(available.left(), min(position.x(), available.right() - size.width())))
+        position.setY(max(available.top(), min(position.y(), available.bottom() - size.height())))
+        self.dateCalendar.move(position)
         self.dateCalendar.show()
 
     def _onCalendarDateClicked(self, date):
