@@ -6206,7 +6206,7 @@ La información de sectores existente podría ser reemplazada.
     <message>
         <location filename="../ui/general/qgisred_import_layer_list.py" line="63"/>
         <source>Layer</source>
-        <translation type="unfinished">Capa</translation>
+        <translation>Capa</translation>
     </message>
     <message>
         <location filename="../ui/general/qgisred_import_layer_list.py" line="63"/>
@@ -6216,7 +6216,7 @@ La información de sectores existente podría ser reemplazada.
     <message>
         <location filename="../ui/general/qgisred_import_layer_list.py" line="124"/>
         <source>Line</source>
-        <translation type="unfinished">Línea</translation>
+        <translation>Línea</translation>
     </message>
     <message>
         <location filename="../ui/general/qgisred_import_layer_list.py" line="125"/>
@@ -6274,22 +6274,22 @@ Continue?</source>
     <message>
         <location filename="../ui/general/qgisred_import_layer_list.py" line="137"/>
         <source>Layers</source>
-        <translation type="unfinished">Capas</translation>
+        <translation>Capas</translation>
     </message>
     <message>
         <location filename="../ui/general/qgisred_import_layer_list.py" line="138"/>
         <source>The table already has layers. Do you want to add the ones of this folder or replace them?</source>
-        <translation type="unfinished">La tabla ya tiene capas. ¿Quiere añadir las de esta carpeta o reemplazarlas?</translation>
+        <translation>La tabla ya tiene capas. ¿Quiere añadir las de esta carpeta o reemplazarlas?</translation>
     </message>
     <message>
         <location filename="../ui/general/qgisred_import_layer_list.py" line="141"/>
         <source>Add</source>
-        <translation type="unfinished">Añadir</translation>
+        <translation>Añadir</translation>
     </message>
     <message>
         <location filename="../ui/general/qgisred_import_layer_list.py" line="143"/>
         <source>Replace</source>
-        <translation type="unfinished">Reemplazar</translation>
+        <translation>Reemplazar</translation>
     </message>
     <message>
         <location filename="../ui/general/qgisred_import_layer_list.py" line="105"/>
