@@ -6,7 +6,7 @@ from qgis.PyQt.QtCore import Qt, QTimer, pyqtSignal
 from qgis.PyQt.QtGui import QColor, QIcon, QPixmap
 from qgis.PyQt.QtWidgets import (
     QAbstractItemView, QButtonGroup, QComboBox, QDockWidget, QFileDialog, QFormLayout, QGroupBox, QHBoxLayout,
-    QHeaderView, QLabel, QPushButton, QRadioButton, QStyledItemDelegate, QToolButton, QTreeWidget,
+    QHeaderView, QLabel, QPushButton, QStyledItemDelegate, QToolButton, QTreeWidget,
     QTreeWidgetItem, QVBoxLayout, QWidget
 )
 
@@ -54,6 +54,7 @@ class QGISRedCriticalityDock(QGISRedHighlightOwnerMixin, QDockWidget):
         self.units = {}
         self.segmentColors = {}
         self.hydraulic = False
+        self.totals = {}
         self.pickTool = None
         self._outdatedCheck = None
         self._current = 0
@@ -155,14 +156,27 @@ class QGISRedCriticalityDock(QGISRedHighlightOwnerMixin, QDockWidget):
         self.kindLabel = QLabel(self.tr("Show"))
         self.kindLabel.setMinimumWidth(70)
         row.addWidget(self.kindLabel)
-        self.showSegments = QRadioButton(self.tr("Segments"))
-        self.showPipes = QRadioButton(self.tr("Pipes"))
-        self.showSegments.setChecked(True)
-        self.showSegments.toggled.connect(self._onKindChanged)
-        row.addWidget(self.showSegments)
-        row.addWidget(self.showPipes)
-        row.addStretch(1)
+        self.kind = QComboBox()
+        self.kind.currentIndexChanged.connect(self._onKindChanged)
+        row.addWidget(self.kind, 1)
         return row
+
+    def kindNames(self):
+        return {
+            "SEGMENT": self.tr("Segments"),
+            "PIPE": self.tr("Pipes"),
+            "VALVE": self.tr("Valves that fail"),
+            "SOURCE": self.tr("Pumps and sources out of service"),
+            "FIRE": self.tr("Fire flows"),
+        }
+
+    def currentKind(self):
+        return self.kind.currentData() or "SEGMENT"
+
+    def setKind(self, kind):
+        index = self.kind.findData(kind)
+        if index >= 0:
+            self.kind.setCurrentIndex(index)
 
     def _card(self):
         self.card = QGroupBox()
@@ -173,7 +187,8 @@ class QGISRedCriticalityDock(QGISRedHighlightOwnerMixin, QDockWidget):
         form.addRow(self.hint)
         self.cardLabels = {}
         self.cardValues = {}
-        for key in data.INDICATORS + ("ToClose", "Controls", "Sources", "ToOpen"):
+        for key in data.INDICATORS + data.FRACTION_INDICATORS + (
+                "FireLack", "FirePress", "Joined", "ToClose", "Controls", "Sources", "ToOpen"):
             label, value = QLabel(), QLabel()
             value.setWordWrap(True)
             value.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
@@ -195,20 +210,33 @@ class QGISRedCriticalityDock(QGISRedHighlightOwnerMixin, QDockWidget):
             "NoServ": self.tr("Nodes without service"),
             "LowPress": self.tr("Nodes with insufficient pressure"),
             "Unserved": self.tr("Unserved demand"),
+            "DemInc": self.tr("Demand growth of the segment"),
+            "LenInc": self.tr("Length growth of the segment"),
+            "FireLack": self.tr("Fire flow not delivered"),
         }
 
     def indicatorUnit(self, key):
-        kind = {"Demand": "flow", "Unserved": "flow", "Length": "length", "Volume": "volume"}.get(key)
+        if key in data.FRACTION_INDICATORS:
+            return "%"
+        kind = {"Demand": "flow", "Unserved": "flow", "FireLack": "flow", "Length": "length", "Volume": "volume",
+                "FirePress": "pressure"}.get(key)
         return self.units.get(kind, "")
 
     def caseName(self, row):
-        if row.get("Unit") == "PIPE":
-            return self.tr("Pipe %1").replace("%1", str(row.get("PipeId", "")))
-        return self.tr("Segment %1").replace("%1", str(int(row["Segment"])))
+        unit = row.get("Unit")
+        if unit == "SEGMENT":
+            return self.tr("Segment %1").replace("%1", str(int(row["Segment"])))
+        text = {
+            "PIPE": self.tr("Pipe %1"), "VALVE": self.tr("Valve %1"), "PUMP": self.tr("Pump %1"),
+            "TANK": self.tr("Tank %1"), "RESERVOIR": self.tr("Reservoir %1"), "FIRE": self.tr("Junction %1"),
+        }.get(unit, "%1")
+        return text.replace("%1", str(row.get("ElemId", "")))
 
     def formatValue(self, key, value, withUnit=False):
         value = float(value or 0)
-        if key in data.COUNT_INDICATORS:
+        if key in data.FRACTION_INDICATORS:
+            text = "{:.0f}".format(value * 100)
+        elif key in data.COUNT_INDICATORS:
             text = str(int(value))
         else:
             text = "{:.{}f}".format(value, 1 if key == "Length" else 2)
@@ -221,28 +249,23 @@ class QGISRedCriticalityDock(QGISRedHighlightOwnerMixin, QDockWidget):
         self.units = units
         self.segmentColors = segmentColors
         self.hydraulic = options.get("hydraulic") == "1"
+        self.totals = {"Demand": options.get("totalDemand"), "Unserved": options.get("normalDelivered")}
         self._outdatedCheck = outdatedCheck
         self.summary.setText(self._summaryText(rows, options))
 
-        selected = self.indicator.currentData()
-        self.indicator.blockSignals(True)
-        self.indicator.clear()
-        names = self.indicatorNames()
-        for key in data.INDICATORS:
-            if self.hydraulic or key not in data.HYDRAULIC_INDICATORS:
-                unit = self.indicatorUnit(key)
-                self.indicator.addItem("{} ({})".format(names[key], unit) if unit else names[key], key)
-        self.indicator.setCurrentIndex(max(self.indicator.findData(selected), 0))
-        self.indicator.blockSignals(False)
-
-        kinds = {row.get("Unit") for row in rows}
-        both = kinds == {"SEGMENT", "PIPE"}
-        for widget in (self.kindLabel, self.showSegments, self.showPipes):
-            widget.setVisible(both)
-        if not both:
-            self.showSegments.blockSignals(True)
-            (self.showPipes if kinds == {"PIPE"} else self.showSegments).setChecked(True)
-            self.showSegments.blockSignals(False)
+        kinds = {data.kind_of(row) for row in rows}
+        selected = self.currentKind()
+        names = self.kindNames()
+        self.kind.blockSignals(True)
+        self.kind.clear()
+        for kind in data.KINDS:
+            if kind in kinds:
+                self.kind.addItem(names[kind], kind)
+        self.kind.setCurrentIndex(max(self.kind.findData(selected), 0))
+        self.kind.blockSignals(False)
+        for widget in (self.kindLabel, self.kind):
+            widget.setVisible(len(kinds) > 1)
+        self._fillIndicators()
         # Each pipe alone has no neighbouring segments to tell apart
         self.mapSegments.setEnabled("SEGMENT" in kinds)
         if "SEGMENT" not in kinds:
@@ -251,14 +274,37 @@ class QGISRedCriticalityDock(QGISRedHighlightOwnerMixin, QDockWidget):
         self.refreshList(redraw=True)
         self.checkOutdated()
 
+    def indicators(self):
+        """The indicators of the kind of case the list shows, in the order they are offered."""
+        return [key for key in data.KIND_INDICATORS[self.currentKind()]
+                if self.hydraulic or key not in data.SIMULATED_INDICATORS]
+
+    def mapIndicator(self):
+        """The indicator the segments are colored by: the one of the list when it is one of theirs."""
+        key = self.indicator.currentData()
+        return key if key in data.INDICATORS else "Demand"
+
+    def _fillIndicators(self):
+        selected = self.indicator.currentData()
+        self.indicator.blockSignals(True)
+        self.indicator.clear()
+        names = self.indicatorNames()
+        for key in self.indicators():
+            unit = self.indicatorUnit(key)
+            self.indicator.addItem("{} ({})".format(names[key], unit) if unit else names[key], key)
+        self.indicator.setCurrentIndex(max(self.indicator.findData(selected), 0))
+        self.indicator.blockSignals(False)
+
     def _summaryText(self, rows, options):
-        segments = sum(1 for row in rows if row.get("Unit") == "SEGMENT")
-        pipes = len(rows) - segments
         parts = [options.get("date", "")]
-        if segments:
-            parts.append(self.tr("%1 segments").replace("%1", str(segments)))
-        if pipes:
-            parts.append(self.tr("%1 pipes").replace("%1", str(pipes)))
+        texts = {
+            "SEGMENT": self.tr("%1 segments"), "PIPE": self.tr("%1 pipes"), "VALVE": self.tr("%1 valves"),
+            "SOURCE": self.tr("%1 pumps and sources"), "FIRE": self.tr("%1 fire flows"),
+        }
+        for kind in data.KINDS:
+            count = sum(1 for row in rows if data.kind_of(row) == kind)
+            if count:
+                parts.append(texts[kind].replace("%1", str(count)))
         parts.append(self.tr("with hydraulic simulation") if self.hydraulic
                      else self.tr("without hydraulic simulation"))
         return " · ".join(part for part in parts if part)
@@ -269,17 +315,17 @@ class QGISRedCriticalityDock(QGISRedHighlightOwnerMixin, QDockWidget):
         if not self.mapCriticality.isChecked():
             return {segment: data.SEGMENT_COLORS[index % len(data.SEGMENT_COLORS)]
                     for segment, index in self.segmentColors.items()}
-        key = self.indicator.currentData()
+        key = self.mapIndicator()
         classes = data.criticality_classes({int(row["Segment"]): float(row.get(key) or 0) for row in segments})
         return {segment: data.RANK_COLORS[number] for segment, number in classes.items()}
 
     def refreshList(self, redraw=False):
         """Fills the ranking again. The selected case stays selected, without drawing it again unless asked."""
         key = self.indicator.currentData()
-        pipes = self.showPipes.isChecked()
-        shown = [row for row in self.rows if (row.get("Unit") == "PIPE") == pipes]
+        kind = self.currentKind()
+        shown = [row for row in self.rows if data.kind_of(row) == kind]
         children = {}
-        if not pipes:
+        if kind == "SEGMENT":
             for row in self.rows:
                 if row.get("Unit") == "PIPE" and int(row.get("Parent") or 0):
                     children.setdefault(int(row["Parent"]), []).append(row)
@@ -298,7 +344,8 @@ class QGISRedCriticalityDock(QGISRedHighlightOwnerMixin, QDockWidget):
             for child in data.ranking(children.get(int(row["Segment"]), []), key)[0]:
                 self._item(item, child, key, highest, colors, "")
         if harmless:
-            text = (self.tr("%1 pipes that affect nothing") if pipes else self.tr("%1 segments that affect nothing"))
+            text = {"SEGMENT": self.tr("%1 segments that affect nothing"),
+                    "PIPE": self.tr("%1 pipes that affect nothing")}.get(kind, self.tr("%1 that affect nothing"))
             group = QTreeWidgetItem(self.list, [text.replace("%1", str(len(harmless)))])
             group.setFirstColumnSpanned(True)
             group.setFlags(Qt.ItemFlag.ItemIsEnabled)
@@ -326,7 +373,8 @@ class QGISRedCriticalityDock(QGISRedHighlightOwnerMixin, QDockWidget):
         item = QTreeWidgetItem(parent, ["{}  {}".format(position, name) if position else name, "",
                                         self.formatValue(key, value)])
         case = int(row["Segment"])
-        color = colors.get(case if row.get("Unit") == "SEGMENT" or not int(row.get("Parent") or 0) else -1)
+        color = colors.get(case if row.get("Unit") in ("SEGMENT", "PIPE") and not (
+            row.get("Unit") == "PIPE" and int(row.get("Parent") or 0)) else -1)
         if color:
             chip = QPixmap(12, 12)
             chip.fill(QColor(color))
@@ -351,10 +399,21 @@ class QGISRedCriticalityDock(QGISRedHighlightOwnerMixin, QDockWidget):
         if row is None:
             return
         names = self.indicatorNames()
-        for key in data.INDICATORS:
-            if not self.hydraulic and key in data.HYDRAULIC_INDICATORS:
+        kind = data.kind_of(row)
+        if kind == "VALVE":
+            self._setCardRow("Joined", self.tr("Segments it joins"), self.tr("%1 and %2").replace(
+                "%1", str(int(row.get("Parent") or 0))).replace("%2", str(int(row.get("Second") or 0))))
+        for key in data.KIND_INDICATORS[kind]:
+            if not self.hydraulic and key in data.SIMULATED_INDICATORS:
                 continue
-            self._setCardRow(key, names[key], self.formatValue(key, row.get(key), withUnit=True))
+            text = self.formatValue(key, row.get(key), withUnit=True)
+            part = data.share(row.get(key), self.totals.get(key))
+            if part is not None and float(row.get(key) or 0) > 0:
+                text += "  ({:.0f} %)".format(part) if part >= 1 else "  (< 1 %)"
+            self._setCardRow(key, names[key], text)
+        if kind == "FIRE":
+            self._setCardRow("FirePress", self.tr("Pressure left at the junction"),
+                             self.formatValue("FirePress", row.get("FirePress"), withUnit=True))
         operations = data.operations(self.affected, int(row["Segment"]))
         if operations["close"]:
             self._setCardRow("ToClose", self.tr("Valves to close"), ", ".join(operations["close"]))
@@ -392,14 +451,14 @@ class QGISRedCriticalityDock(QGISRedHighlightOwnerMixin, QDockWidget):
         """Selects the case of a pipe clicked on the map: the pipe itself when the pipes are listed and it was
         analysed alone, its segment otherwise. False when it belongs to no case."""
         pipeCase = next((int(row["Segment"]) for row in self.rows
-                         if row.get("Unit") == "PIPE" and str(row.get("PipeId")) == str(pipeId)), 0)
+                         if row.get("Unit") == "PIPE" and str(row.get("ElemId")) == str(pipeId)), 0)
         segmentCase = next((int(row["Segment"]) for row in self.rows
                             if row.get("Unit") == "SEGMENT" and int(row["Segment"]) == segment), 0)
-        if pipeCase and (self.showPipes.isChecked() or not segmentCase):
-            self.showPipes.setChecked(True)
+        if pipeCase and (self.currentKind() == "PIPE" or not segmentCase):
+            self.setKind("PIPE")
             return self.selectCase(pipeCase)
         if segmentCase:
-            self.showSegments.setChecked(True)
+            self.setKind("SEGMENT")
             return self.selectCase(segmentCase)
         return False
 
@@ -408,7 +467,7 @@ class QGISRedCriticalityDock(QGISRedHighlightOwnerMixin, QDockWidget):
         self.list.clearSelection()
 
     def _emitMapStyle(self):
-        self.mapStyleChanged.emit(self.indicator.currentData() if self.mapCriticality.isChecked() else "")
+        self.mapStyleChanged.emit(self.mapIndicator() if self.mapCriticality.isChecked() else "")
 
     def _onMapModeChanged(self, _checked):
         self.refreshList()
@@ -419,8 +478,12 @@ class QGISRedCriticalityDock(QGISRedHighlightOwnerMixin, QDockWidget):
         if self.mapCriticality.isChecked():
             self._emitMapStyle()
 
-    def _onKindChanged(self, _checked):
+    def _onKindChanged(self, _index):
+        before = self.mapIndicator()
+        self._fillIndicators()
         self.refreshList()
+        if self.mapCriticality.isChecked() and self.mapIndicator() != before:
+            self._emitMapStyle()
 
     def _onExpandClicked(self, _checked=False):
         self.expandRequested.emit(self._current)
@@ -447,7 +510,12 @@ class QGISRedCriticalityDock(QGISRedHighlightOwnerMixin, QDockWidget):
     def csvTable(self):
         """Every case with all its indicators, whatever the panel is showing."""
         names = self.indicatorNames()
-        keys = [key for key in data.INDICATORS if self.hydraulic or key not in data.HYDRAULIC_INDICATORS]
+        kinds = {data.kind_of(row) for row in self.rows}
+        keys = [key for key in data.INDICATORS + data.FRACTION_INDICATORS + ("FireLack", "FirePress")
+                if (self.hydraulic or key not in data.SIMULATED_INDICATORS + ("FirePress",))
+                and (key in data.INDICATORS or any(key in data.KIND_INDICATORS[kind] for kind in kinds)
+                     or key == "FirePress" and "FIRE" in kinds)]
+        names["FirePress"] = self.tr("Pressure left at the junction")
         headers = [self.tr("Case"), self.tr("Segment")]
         for key in keys:
             unit = self.indicatorUnit(key)
@@ -457,8 +525,10 @@ class QGISRedCriticalityDock(QGISRedHighlightOwnerMixin, QDockWidget):
         table = []
         for row in sorted(self.rows, key=lambda row: int(row["Segment"])):
             operations = data.operations(self.affected, int(row["Segment"]))
-            parent = int(row.get("Parent") or 0) if row.get("Unit") == "PIPE" else int(row["Segment"])
-            table.append([self.caseName(row), parent or ""] + [self.formatValue(key, row.get(key)) for key in keys]
+            unit = row.get("Unit")
+            parent = {"SEGMENT": str(int(row["Segment"])), "PIPE": str(int(row.get("Parent") or 0) or ""),
+                      "VALVE": "{} {}".format(int(row.get("Parent") or 0), int(row.get("Second") or 0))}.get(unit, "")
+            table.append([self.caseName(row), parent] + [self.formatValue(key, row.get(key)) for key in keys]
                          + [" ".join(operations[key]) for key in ("close", "controls", "sources", "open")])
         return headers, table
 

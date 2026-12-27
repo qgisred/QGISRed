@@ -283,47 +283,47 @@
 <context>
     <name>CriticalitySection</name>
     <message>
-        <location filename="../sections/criticality_section.py" line="269"/>
+        <location filename="../sections/criticality_section.py" line="273"/>
         <source>Pumps and valves</source>
         <translation>Bombas y válvulas</translation>
     </message>
     <message>
-        <location filename="../sections/criticality_section.py" line="270"/>
+        <location filename="../sections/criticality_section.py" line="274"/>
         <source>Out of the analysis</source>
         <translation>Fuera del análisis</translation>
     </message>
     <message>
-        <location filename="../sections/criticality_section.py" line="271"/>
+        <location filename="../sections/criticality_section.py" line="275"/>
         <source>Isolation valves</source>
         <translation>Válvulas de seccionamiento</translation>
     </message>
     <message>
-        <location filename="../sections/criticality_section.py" line="272"/>
+        <location filename="../sections/criticality_section.py" line="276"/>
         <source>Tanks and reservoirs</source>
         <translation>Depósitos y embalses</translation>
     </message>
     <message>
-        <location filename="../sections/criticality_section.py" line="279"/>
+        <location filename="../sections/criticality_section.py" line="283"/>
         <source>Segments</source>
         <translation>Polígonos de corte</translation>
     </message>
     <message>
-        <location filename="../sections/criticality_section.py" line="307"/>
+        <location filename="../sections/criticality_section.py" line="311"/>
         <source>Closure</source>
         <translation>Cierre</translation>
     </message>
     <message>
-        <location filename="../sections/criticality_section.py" line="307"/>
+        <location filename="../sections/criticality_section.py" line="311"/>
         <source>links</source>
         <translation>líneas</translation>
     </message>
     <message>
-        <location filename="../sections/criticality_section.py" line="307"/>
+        <location filename="../sections/criticality_section.py" line="311"/>
         <source>nodes</source>
         <translation>nudos</translation>
     </message>
     <message>
-        <location filename="../sections/criticality_section.py" line="215"/>
+        <location filename="../sections/criticality_section.py" line="219"/>
         <source>There is no analysed pipe at that point.</source>
         <translation>No hay ninguna tubería analizada en ese punto.</translation>
     </message>
@@ -4045,297 +4045,447 @@ Do you also want to delete the result files from disk?</source>
         <translation>Análisis de criticidad</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="70"/>
+        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="71"/>
         <source>The network has changed since this analysis: run it again.</source>
         <translation>La red ha cambiado desde este análisis: vuelva a ejecutarlo.</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="182"/>
+        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="197"/>
         <source>Analyse by pipes</source>
         <translation>Analizar por tuberías</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="183"/>
+        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="198"/>
         <source>Add the result of closing each pipe of the selected segment</source>
         <translation>Añade el resultado de cerrar cada tubería del polígono de corte seleccionado</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="101"/>
+        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="102"/>
         <source>New analysis...</source>
         <translation>Nuevo análisis...</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="192"/>
+        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="207"/>
         <source>Length</source>
         <translation>Longitud</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="193"/>
+        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="208"/>
         <source>Volume</source>
         <translation>Volumen</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="197"/>
+        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="212"/>
         <source>Unserved demand</source>
         <translation>Demanda no servida</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="190"/>
+        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="205"/>
         <source>Affected demand</source>
         <translation>Demanda afectada</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="158"/>
+        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="166"/>
         <source>Segments</source>
         <translation>Polígonos de corte</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="340"/>
+        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="388"/>
         <source>This closure could not be simulated.</source>
         <translation>No se ha podido simular este cierre.</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="259"/>
+        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="301"/>
         <source>%1 segments</source>
         <translation>%1 polígonos de corte</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="261"/>
+        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="301"/>
         <source>%1 pipes</source>
         <translation>%1 tuberías</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="262"/>
+        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="308"/>
         <source>with hydraulic simulation</source>
         <translation>con simulación hidráulica</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="262"/>
+        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="308"/>
         <source>without hydraulic simulation</source>
         <translation>sin simulación hidráulica</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="206"/>
+        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="230"/>
         <source>Pipe %1</source>
         <translation>Tubería %1</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="451"/>
+        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="519"/>
         <source>Segment</source>
         <translation>Polígono de corte</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="467"/>
+        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="537"/>
         <source>Export CSV</source>
         <translation>Exportar CSV</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="96"/>
+        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="97"/>
         <source>Select on the map</source>
         <translation>Seleccionar en el mapa</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="98"/>
+        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="99"/>
         <source>Click a pipe on the map to see what closing it implies</source>
         <translation>Pinche una tubería en el mapa para ver qué supone cerrarla</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="99"/>
+        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="100"/>
         <source>CSV...</source>
         <translation>CSV...</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="100"/>
+        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="101"/>
         <source>Export every case with all its indicators</source>
         <translation>Exporta todos los casos con todos sus indicadores</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="126"/>
+        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="127"/>
         <source>Map</source>
         <translation>Mapa</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="132"/>
+        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="133"/>
         <source>Criticality</source>
         <translation>Criticidad</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="146"/>
+        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="147"/>
         <source>Indicator</source>
         <translation>Indicador</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="155"/>
+        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="156"/>
         <source>Show</source>
         <translation>Mostrar</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="159"/>
+        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="167"/>
         <source>Pipes</source>
         <translation>Tuberías</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="171"/>
+        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="185"/>
         <source>Select a case in the list or on the map.</source>
         <translation>Seleccione un caso en la lista o en el mapa.</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="191"/>
+        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="206"/>
         <source>Service connections</source>
         <translation>Acometidas</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="207"/>
+        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="228"/>
         <source>Segment %1</source>
         <translation>Polígono %1</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="301"/>
+        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="348"/>
         <source>%1 pipes that affect nothing</source>
         <translation>%1 tuberías sin afección</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="301"/>
+        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="347"/>
         <source>%1 segments that affect nothing</source>
         <translation>%1 polígonos de corte sin afección</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="456"/>
+        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="524"/>
         <source>To open to recover</source>
         <translation>A abrir para recuperar</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="451"/>
+        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="519"/>
         <source>Case</source>
         <translation>Caso</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="455"/>
+        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="523"/>
         <source>Tanks to isolate</source>
         <translation>Depósitos a aislar</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="194"/>
+        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="209"/>
         <source>Isolation valves to close</source>
         <translation>Válvulas de seccionamiento a cerrar</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="195"/>
+        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="210"/>
         <source>Nodes without service</source>
         <translation>Nudos sin servicio</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="196"/>
+        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="211"/>
         <source>Nodes with insufficient pressure</source>
         <translation>Nudos con presión insuficiente</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="455"/>
+        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="523"/>
         <source>Valves to close</source>
         <translation>Válvulas a cerrar</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="455"/>
+        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="523"/>
         <source>Pumps and valves to close</source>
         <translation>Bombas y válvulas a cerrar</translation>
+    </message>
+    <message>
+        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="168"/>
+        <source>Valves that fail</source>
+        <translation>Válvulas que fallan</translation>
+    </message>
+    <message>
+        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="169"/>
+        <source>Pumps and sources out of service</source>
+        <translation>Bombas y fuentes fuera de servicio</translation>
+    </message>
+    <message>
+        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="170"/>
+        <source>Fire flows</source>
+        <translation>Caudales de incendio</translation>
+    </message>
+    <message>
+        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="213"/>
+        <source>Demand growth of the segment</source>
+        <translation>Aumento de demanda del polígono</translation>
+    </message>
+    <message>
+        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="214"/>
+        <source>Length growth of the segment</source>
+        <translation>Aumento de longitud del polígono</translation>
+    </message>
+    <message>
+        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="215"/>
+        <source>Fire flow not delivered</source>
+        <translation>Caudal de incendio no entregado</translation>
+    </message>
+    <message>
+        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="230"/>
+        <source>Valve %1</source>
+        <translation>Válvula %1</translation>
+    </message>
+    <message>
+        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="230"/>
+        <source>Pump %1</source>
+        <translation>Bomba %1</translation>
+    </message>
+    <message>
+        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="231"/>
+        <source>Tank %1</source>
+        <translation>Depósito %1</translation>
+    </message>
+    <message>
+        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="231"/>
+        <source>Reservoir %1</source>
+        <translation>Embalse %1</translation>
+    </message>
+    <message>
+        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="231"/>
+        <source>Junction %1</source>
+        <translation>Nudo %1</translation>
+    </message>
+    <message>
+        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="301"/>
+        <source>%1 valves</source>
+        <translation>%1 válvulas</translation>
+    </message>
+    <message>
+        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="302"/>
+        <source>%1 pumps and sources</source>
+        <translation>%1 bombas y fuentes</translation>
+    </message>
+    <message>
+        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="302"/>
+        <source>%1 fire flows</source>
+        <translation>%1 caudales de incendio</translation>
+    </message>
+    <message>
+        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="348"/>
+        <source>%1 that affect nothing</source>
+        <translation>%1 sin afección</translation>
+    </message>
+    <message>
+        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="404"/>
+        <source>Segments it joins</source>
+        <translation>Polígonos que une</translation>
+    </message>
+    <message>
+        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="404"/>
+        <source>%1 and %2</source>
+        <translation>%1 y %2</translation>
+    </message>
+    <message>
+        <location filename="../ui/analysis/qgisred_criticality_dock.py" line="518"/>
+        <source>Pressure left at the junction</source>
+        <translation>Presión que queda en el nudo</translation>
     </message>
 </context>
 <context>
     <name>QGISRedCriticalityOptionsDialog</name>
     <message>
-        <location filename="../ui/analysis/qgisred_criticality_options_dialog.py" line="15"/>
+        <location filename="../ui/analysis/qgisred_criticality_options_dialog.py" line="16"/>
         <source>Criticality analysis</source>
         <translation>Análisis de criticidad</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_criticality_options_dialog.py" line="28"/>
+        <location filename="../ui/analysis/qgisred_criticality_options_dialog.py" line="32"/>
         <source>What to close each time</source>
         <translation>Qué se cierra cada vez</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_criticality_options_dialog.py" line="31"/>
+        <location filename="../ui/analysis/qgisred_criticality_options_dialog.py" line="35"/>
         <source>Each segment bounded by isolation valves</source>
         <translation>Cada polígono de corte delimitado por válvulas de seccionamiento</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_criticality_options_dialog.py" line="32"/>
+        <location filename="../ui/analysis/qgisred_criticality_options_dialog.py" line="36"/>
         <source>Each pipe</source>
         <translation>Cada tubería</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_criticality_options_dialog.py" line="33"/>
+        <location filename="../ui/analysis/qgisred_criticality_options_dialog.py" line="37"/>
         <source>Each segment, and each pipe of the big ones</source>
         <translation>Cada polígono de corte y, en los grandes, cada tubería</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_criticality_options_dialog.py" line="46"/>
+        <location filename="../ui/analysis/qgisred_criticality_options_dialog.py" line="50"/>
         <source>Big: longer than</source>
         <translation>Grande: longitud mayor de</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_criticality_options_dialog.py" line="47"/>
+        <location filename="../ui/analysis/qgisred_criticality_options_dialog.py" line="51"/>
         <source>or with more pipes than</source>
         <translation>o con más tuberías de</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_criticality_options_dialog.py" line="58"/>
+        <location filename="../ui/analysis/qgisred_criticality_options_dialog.py" line="62"/>
         <source>Scope</source>
         <translation>Alcance</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_criticality_options_dialog.py" line="60"/>
+        <location filename="../ui/analysis/qgisred_criticality_options_dialog.py" line="64"/>
         <source>Whole network</source>
         <translation>Toda la red</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_criticality_options_dialog.py" line="61"/>
+        <location filename="../ui/analysis/qgisred_criticality_options_dialog.py" line="65"/>
         <source>Selected pipes (%1)</source>
         <translation>Tuberías seleccionadas (%1)</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_criticality_options_dialog.py" line="69"/>
+        <location filename="../ui/analysis/qgisred_criticality_options_dialog.py" line="73"/>
         <source>Simulate each closure (pressure driven demands)</source>
         <translation>Simular cada cierre (demandas dependientes de la presión)</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_criticality_options_dialog.py" line="76"/>
+        <location filename="../ui/analysis/qgisred_criticality_options_dialog.py" line="81"/>
         <source>Peak demand instant</source>
         <translation>Instante de máxima demanda</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_criticality_options_dialog.py" line="77"/>
+        <location filename="../ui/analysis/qgisred_criticality_options_dialog.py" line="82"/>
         <source>A given instant</source>
         <translation>Un instante dado</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_criticality_options_dialog.py" line="78"/>
+        <location filename="../ui/analysis/qgisred_criticality_options_dialog.py" line="83"/>
         <source>Whole simulation period (slower)</source>
         <translation>Todo el periodo de simulación (más lento)</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_criticality_options_dialog.py" line="91"/>
+        <location filename="../ui/analysis/qgisred_criticality_options_dialog.py" line="106"/>
         <source>Time</source>
         <translation>Instante</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_criticality_options_dialog.py" line="92"/>
+        <location filename="../ui/analysis/qgisred_criticality_options_dialog.py" line="108"/>
         <source>Day</source>
         <translation>Día</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_criticality_options_dialog.py" line="93"/>
+        <location filename="../ui/analysis/qgisred_criticality_options_dialog.py" line="109"/>
         <source>Hour</source>
         <translation>Hora</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_criticality_options_dialog.py" line="94"/>
+        <location filename="../ui/analysis/qgisred_criticality_options_dialog.py" line="111"/>
         <source>Required pressure</source>
         <translation>Presión requerida</translation>
     </message>
     <message>
-        <location filename="../ui/analysis/qgisred_criticality_options_dialog.py" line="95"/>
+        <location filename="../ui/analysis/qgisred_criticality_options_dialog.py" line="112"/>
         <source>Minimum pressure</source>
         <translation>Presión mínima</translation>
+    </message>
+    <message>
+        <location filename="../ui/analysis/qgisred_criticality_options_dialog.py" line="100"/>
+        <source>Until the end</source>
+        <translation>Hasta el final</translation>
+    </message>
+    <message>
+        <location filename="../ui/analysis/qgisred_criticality_options_dialog.py" line="110"/>
+        <source>Closure duration</source>
+        <translation>Duración del corte</translation>
+    </message>
+    <message>
+        <location filename="../ui/analysis/qgisred_criticality_options_dialog.py" line="125"/>
+        <source>Analyse also</source>
+        <translation>Analizar también</translation>
+    </message>
+    <message>
+        <location filename="../ui/analysis/qgisred_criticality_options_dialog.py" line="127"/>
+        <source>Each isolation valve that cannot be closed</source>
+        <translation>Cada válvula de seccionamiento que no se puede cerrar</translation>
+    </message>
+    <message>
+        <location filename="../ui/analysis/qgisred_criticality_options_dialog.py" line="128"/>
+        <source>The two segments it separates have to be closed together</source>
+        <translation>Los dos polígonos de corte que separa hay que cerrarlos juntos</translation>
+    </message>
+    <message>
+        <location filename="../ui/analysis/qgisred_criticality_options_dialog.py" line="129"/>
+        <source>Each pump, tank and reservoir out of service</source>
+        <translation>Cada bomba, depósito y embalse fuera de servicio</translation>
+    </message>
+    <message>
+        <location filename="../ui/analysis/qgisred_criticality_options_dialog.py" line="130"/>
+        <source>A fire flow at each junction (needs the simulation)</source>
+        <translation>Un caudal de incendio en cada nudo (requiere la simulación)</translation>
+    </message>
+    <message>
+        <location filename="../ui/analysis/qgisred_criticality_options_dialog.py" line="143"/>
+        <source>Fire flow</source>
+        <translation>Caudal de incendio</translation>
+    </message>
+    <message>
+        <location filename="../ui/analysis/qgisred_criticality_options_dialog.py" line="144"/>
+        <source>On pipes of at least</source>
+        <translation>En tuberías de al menos</translation>
+    </message>
+    <message>
+        <location filename="../ui/analysis/qgisred_criticality_options_dialog.py" line="163"/>
+        <source>Each closure is solved once, with the network as it is at its busiest moment.</source>
+        <translation>Cada cierre se resuelve una vez, con la red tal como está en su momento de mayor demanda.</translation>
+    </message>
+    <message>
+        <location filename="../ui/analysis/qgisred_criticality_options_dialog.py" line="163"/>
+        <source>Each closure is solved once, with the network as it is at this day and hour.</source>
+        <translation>Cada cierre se resuelve una vez, con la red tal como está en este día y hora.</translation>
+    </message>
+    <message>
+        <location filename="../ui/analysis/qgisred_criticality_options_dialog.py" line="163"/>
+        <source>The closure starts at this day and hour and lasts what is said; the tanks empty and fill meanwhile.</source>
+        <translation>El corte empieza en este día y hora y dura lo indicado; los depósitos se vacían y se llenan mientras tanto.</translation>
     </message>
 </context>
 <context>

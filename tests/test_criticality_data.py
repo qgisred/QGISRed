@@ -132,11 +132,11 @@ def test_ranking_puts_the_most_critical_first_and_sets_apart_what_affects_nothin
 
 def test_ranking_orders_ties_by_pipe_id_in_natural_order():
     rows = [
-        {"Segment": 7, "Unit": "PIPE", "PipeId": "P10", "Demand": 1},
-        {"Segment": 8, "Unit": "PIPE", "PipeId": "P2", "Demand": 1},
+        {"Segment": 7, "Unit": "PIPE", "ElemId": "P10", "Demand": 1},
+        {"Segment": 8, "Unit": "PIPE", "ElemId": "P2", "Demand": 1},
     ]
     ranked, _harmless = data.ranking(rows, "Demand")
-    assert [row["PipeId"] for row in ranked] == ["P2", "P10"]
+    assert [row["ElemId"] for row in ranked] == ["P2", "P10"]
 
 
 def test_operations_lists_what_to_close_and_what_to_open_for_a_case():
@@ -152,3 +152,16 @@ def test_operations_lists_what_to_close_and_what_to_open_for_a_case():
     ]
     assert data.operations(affected, 1) == {
         "close": ["IV2", "IV10"], "controls": ["PU1"], "sources": ["T1"], "open": ["IV1"]}
+
+
+def test_the_kind_groups_pumps_and_sources_and_knows_its_indicators():
+    assert data.kind_of({"Unit": "TANK"}) == data.kind_of({"Unit": "PUMP"}) == "SOURCE"
+    assert data.kind_of({"Unit": "SEGMENT"}) == "SEGMENT"
+    assert "Length" not in data.KIND_INDICATORS["SOURCE"]
+    assert data.KIND_INDICATORS["FIRE"][0] == "FireLack"
+
+
+def test_share_is_a_percentage_of_the_total_when_there_is_one():
+    assert data.share(5, 20) == 25.0
+    assert data.share(5, 0) is None
+    assert data.share(5, None) is None

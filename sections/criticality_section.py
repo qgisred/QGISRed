@@ -10,7 +10,7 @@ from qgis.PyQt.QtCore import Qt
 from qgis.PyQt.QtGui import QColor
 from qgis.PyQt.QtWidgets import QApplication
 
-from ..compat import sip
+from ..compat import WKB_POINT_GEOMETRY, sip
 from ..tools.qgisred_dependencies import QGISRedDependencies as GISRed
 from ..tools.utils import qgisred_criticality_data as data
 from ..tools.utils.qgisred_filesystem_utils import LAYER_TYPE_CONFIG
@@ -27,7 +27,10 @@ _DIMMED_OPACITY = 0.3
 
 
 # Nodes the simulation finds harmed outside what is closed: ringed on the map
-_MARKER_COLORS = {"LOW PRESSURE": (255, 128, 0), "NO SERVICE": (215, 25, 28)}
+_MARKER_COLORS = {"LOW PRESSURE": (255, 128, 0), "NO SERVICE": (215, 25, 28), "FAILED": (200, 0, 200),
+                  "FIRE": (215, 25, 28)}
+# What the case is about is boxed instead
+_BOXED = ("FAILED", "FIRE")
 
 
 class _PickTool(QgsMapTool):
@@ -68,7 +71,8 @@ class CriticalitySection:
         selected = [str(feature["Id"]) for feature in pipes.selectedFeatures()] if pipes else []
         dialog = QGISRedCriticalityOptionsDialog(
             self.iface.mainWindow(), data.read_options(self._criticalityFolder(), self.NetworkName),
-            selected, "ft" if us else "m", "psi" if us else "m")
+            selected, "ft" if us else "m", "psi" if us else "m", QGISRedProjectUtils.getFlowUnitSymbol(),
+            data.FIRE_FLOW.get(QGISRedProjectUtils.getFlowUnit().upper(), 16.67), "in" if us else "mm")
         if dialog.exec():
             self.computeCriticality(dialog.options())
 
@@ -132,11 +136,11 @@ class CriticalitySection:
         dock = self._criticalityDock()
         us = QGISRedProjectUtils.getUnits() == "US"
         units = {"flow": QGISRedProjectUtils.getFlowUnitSymbol(), "length": "ft" if us else "m",
-                 "volume": "ft³" if us else "m³"}
+                 "volume": "ft³" if us else "m³", "pressure": "psi" if us else "m"}
         project, network = self.ProjectDirectory, self.NetworkName
         dock.load(self._criticalityRows, self._criticalityAffected, options, units,
                   data.segment_colors(self._criticalityNeighbours), lambda: data.is_outdated(project, network, folder))
-        self.colorCriticality(dock.indicator.currentData() if dock.mapCriticality.isChecked() else "")
+        self.colorCriticality(dock.mapIndicator() if dock.mapCriticality.isChecked() else "")
         dock.show()
         dock.raise_()
 
@@ -346,16 +350,22 @@ class CriticalitySection:
         canvas = self.iface.mapCanvas()
         for shape, status in marked:
             marker = QgsVertexMarker(canvas)
-            marker.setCenter(canvas.mapSettings().layerToMapCoordinates(nodes, shape.asPoint()))
-            marker.setIconType(QgsVertexMarker.ICON_CIRCLE)
+            # A pump is a line: it is marked at its middle
+            point = shape if shape.type() == WKB_POINT_GEOMETRY else shape.interpolate(shape.length() / 2)
+            point = point.asPoint()
+            marker.setCenter(canvas.mapSettings().layerToMapCoordinates(nodes, point))
+            marker.setIconType(QgsVertexMarker.ICON_BOX if status in _BOXED else QgsVertexMarker.ICON_CIRCLE)
             marker.setColor(QColor(*_MARKER_COLORS[status]))
-            marker.setIconSize(16)
+            marker.setIconSize(22 if status in _BOXED else 16)
             marker.setPenWidth(3)
             self._criticalityMarkers.append(marker)
             extent.combineExtentWith(shape.boundingBox())
 
         if not extent.isNull() and not getattr(self, "_criticalityKeepExtent", False):
             zoom = canvas.mapSettings().layerExtentToOutputExtent(links, extent)
+            if zoom.width() < 1e-6 and zoom.height() < 1e-6:
+                # A single node: some room around it
+                zoom = zoom.buffered(canvas.mapUnitsPerPixel() * 250)
             zoom.scale(1.3)
             canvas.setExtent(zoom)
         canvas.refresh()

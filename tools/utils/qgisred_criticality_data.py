@@ -13,6 +13,36 @@ CLASS_COUNT = 5
 INDICATORS = ("Demand", "Connects", "Length", "Volume", "Valves", "Unserved", "NoServ", "LowPress")
 HYDRAULIC_INDICATORS = ("Unserved", "NoServ", "LowPress")
 COUNT_INDICATORS = ("Connects", "Valves", "NoServ", "LowPress")
+# As a fraction in the table, shown as a percentage
+FRACTION_INDICATORS = ("DemInc", "LenInc")
+
+# What a row of the table can be, as the panel groups them, and the indicators that make sense for each
+KIND_OF_UNIT = {"SEGMENT": "SEGMENT", "PIPE": "PIPE", "VALVE": "VALVE", "PUMP": "SOURCE", "TANK": "SOURCE",
+                "RESERVOIR": "SOURCE", "FIRE": "FIRE"}
+KINDS = ("SEGMENT", "PIPE", "VALVE", "SOURCE", "FIRE")
+KIND_INDICATORS = {
+    "SEGMENT": INDICATORS,
+    "PIPE": INDICATORS,
+    "VALVE": INDICATORS + FRACTION_INDICATORS,
+    "SOURCE": ("Demand", "Connects") + HYDRAULIC_INDICATORS,
+    "FIRE": ("FireLack",) + HYDRAULIC_INDICATORS,
+}
+SIMULATED_INDICATORS = HYDRAULIC_INDICATORS + ("FireLack",)
+
+# 1000 l/min, the usual flow of a hydrant, in each flow unit of EPANET
+FIRE_FLOW = {"LPS": 16.67, "LPM": 1000, "MLD": 1.44, "CMS": 0.0167, "CMH": 60, "CMD": 1440, "CFS": 0.59, "GPM": 264,
+             "MGD": 0.38, "IMGD": 0.317, "AFD": 1.17}
+
+
+def kind_of(row):
+    return KIND_OF_UNIT.get(row.get("Unit"), "SEGMENT")
+
+
+def share(value, total):
+    """Percentage of a total; None when there is no total to refer it to."""
+    total = float(total or 0)
+    return None if total <= 0 else 100.0 * float(value or 0) / total
+
 
 # The colors of the default styles (scripts/build_criticality_styles.py), for the panel to show the same ones
 SEGMENT_COLORS = ("#1f78b4", "#ff7f00", "#33a02c", "#6a3d9a", "#b15928", "#e7298a", "#1b9e9e", "#a6761d")
@@ -30,7 +60,7 @@ def ranking(rows, indicator):
         return float(row.get(indicator) or 0)
 
     def order(row):
-        return natural_key(row.get("PipeId") or "") + [int(row["Segment"])]
+        return natural_key(row.get("ElemId") or "") + [int(row["Segment"])]
 
     ranked = sorted((row for row in rows if value(row) > 0), key=lambda row: (-value(row), order(row)))
     return ranked, sorted((row for row in rows if value(row) <= 0), key=order)
