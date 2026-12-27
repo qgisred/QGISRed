@@ -111,6 +111,7 @@ class LifecycleSection:
         "ToolsSection",
         "UtilsSection",
         "ProfileSection",
+        "CriticalitySection",
         "FlowPathsSection",
         "FeaturedValuesSection",
     ]
@@ -356,6 +357,12 @@ class LifecycleSection:
         self._profiles = []
         self._activeProfile = None
         self._profileTimeConnected = False
+
+        if getattr(self, 'criticalityDock', None) is not None:
+            with suppress(Exception):
+                self._removeCriticalitySelection()
+            docks_to_clean.append(('criticalityDock', self.criticalityDock))
+            self.criticalityDock = None
 
         if hasattr(self, 'statisticsDock') and self.statisticsDock is not None:
             docks_to_clean.append(('statisticsDock', self.statisticsDock))

@@ -19,6 +19,7 @@ DIR_HYDRAULIC_SECTORS = "HydraulicSectors"
 DIR_DEMAND_SECTORS    = "DemandSectors"
 DIR_SECTORS           = "Sectors"
 DIR_ISOLATED_SEGMENTS = "IsolatedSegments"
+DIR_CRITICALITY       = "Criticality"
 DIR_AUXILIARY_LAYERS  = "Auxiliary Layers"
 DIR_DEMAND_BUILDER     = "DemandBuilder"
 DIR_BACKUPS           = "backups"
@@ -75,6 +76,11 @@ LAYER_TYPE_CONFIG = {
     "Connectivity": {
         "subdir":    os.path.join(DIR_ISSUES, DIR_CONNECTIVITY),
         "tree_path": ["Issues", "Connectivity"],
+        "flags":     {},
+    },
+    "Criticality": {
+        "subdir":    os.path.join(DIR_QUERIES, DIR_CRITICALITY),
+        "tree_path": ["Queries", "Criticality"],
         "flags":     {},
     },
     "IsolatedSegments": {

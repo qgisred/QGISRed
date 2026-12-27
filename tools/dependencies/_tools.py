@@ -189,6 +189,19 @@ class QGISRedToolsMixin:
 
     @staticmethod
     @freezesCanvases
+    def Criticality(projectFolder, networkName, options):
+        projectFolder = _encode(projectFolder)
+        networkName = _encode(networkName)
+        options = _encode(options)
+
+        mydll = _load_dll()
+        mydll.Criticality.argtypes = (c_char_p, c_char_p, c_char_p)
+        mydll.Criticality.restype = c_char_p
+        b = mydll.Criticality(projectFolder, networkName, options)
+        return _to_string(b)
+
+    @staticmethod
+    @freezesCanvases
     def IsolatedSegments(mydll, projectFolder, networkName, point):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)

@@ -14,6 +14,7 @@ from .sections.digital_twin_section import DigitalTwinSection
 from .sections.queries_section import QueriesSection
 
 from .sections.profile_section import ProfileSection
+from .sections.criticality_section import CriticalitySection
 from .sections.flow_paths_section import FlowPathsSection
 from .sections.featured_values_section import FeaturedValuesSection
 from .sections.pending_select_section import PendingSelectSection
@@ -32,6 +33,7 @@ class QGISRed(
     DigitalTwinSection,
     QueriesSection,
     ProfileSection,
+    CriticalitySection,
     FlowPathsSection,
     FeaturedValuesSection,
     PendingSelectSection,

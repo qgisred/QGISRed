@@ -37,7 +37,7 @@ from ..ui.analysis.timeseries_actions import clear_all_timeseries
 
 _TOOL_LAYER_IDENTIFIER_PREFIXES = (
     "qgisred_connectivity", "qgisred_hydraulicsectors", "qgisred_demandsectors",
-    "qgisred_isolatedsegments", "qgisred_tree", "qgisred_demandbuilder",
+    "qgisred_isolatedsegments", "qgisred_criticality", "qgisred_tree", "qgisred_demandbuilder",
     "qgisred_query_pipes_age", "qgisred_query_pipes_installyear",
 )
 

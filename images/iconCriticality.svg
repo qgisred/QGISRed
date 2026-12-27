@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Network whose pipes are ranked from harmless (green) to critical (red) -->
+  <path d="M 10 14 L 32 30" fill="none" stroke="#7fa828" stroke-width="5" stroke-linecap="round" />
+  <path d="M 54 14 L 32 30" fill="none" stroke="#f2b134" stroke-width="5" stroke-linecap="round" />
+  <path d="M 32 30 L 32 56" fill="none" stroke="#e15554" stroke-width="7" stroke-linecap="round" />
+  <circle cx="32" cy="30" r="5" fill="#60bcd3" />
+  <circle cx="10" cy="14" r="4" fill="#60bcd3" />
+  <circle cx="54" cy="14" r="4" fill="#60bcd3" />
+
+  <!-- Ranking bars -->
+  <g transform="translate(42, 36)">
+    <rect x="0" y="12" width="5" height="8" fill="#7fa828" />
+    <rect x="7" y="6" width="5" height="14" fill="#f2b134" />
+    <rect x="14" y="0" width="5" height="20" fill="#e15554" />
+  </g>
+</svg>

@@ -14,6 +14,9 @@ SOURCES = qgisred.py \
           sections/profile_section.py \
           sections/flow_paths_section.py \
           sections/featured_values_section.py \
+          sections/criticality_section.py \
+          ui/analysis/qgisred_criticality_dock.py \
+          ui/analysis/qgisred_criticality_options_dialog.py \
           ui/analysis/qgisred_featuredvalues_dialog.py \
           ui/analysis/qgisred_profile_dock.py \
           ui/analysis/qgisred_profile_plot.py \

@@ -54,6 +54,8 @@ class QGISRedIdentifierUtils:
             'qgisred_demandsectors_multinodes': 'DemSec_Multinodes',
             'qgisred_demandsectors_multilinks': 'DemSec_Multilinks',
             'qgisred_demandsectors_polygons': 'DemSec_Polygons',
+            'qgisred_criticality_links': 'Crit_Links',
+            'qgisred_criticality_nodes': 'Crit_Nodes',
             'qgisred_isolatedsegments_links': 'IsolSeg_Links',
             'qgisred_isolatedsegments_nodes': 'IsolSeg_Nodes',
             'qgisred_isolatedsegments_isolateddemands': 'IsolSeg_Isolated Demands',
