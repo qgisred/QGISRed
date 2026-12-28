@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Options of the criticality analysis."""
 from qgis.PyQt.QtCore import QTime
+from qgis.PyQt.QtGui import QIcon
 from qgis.PyQt.QtWidgets import (
     QButtonGroup, QCheckBox, QComboBox, QDialog, QDialogButtonBox, QDoubleSpinBox, QFormLayout,
     QGroupBox, QLabel, QRadioButton, QSpinBox, QTimeEdit, QVBoxLayout
@@ -14,6 +15,7 @@ class QGISRedCriticalityOptionsDialog(QDialog):
         previous = previous or {}
         self._selectedPipes = list(selectedPipes)
         self.setWindowTitle(self.tr("Criticality analysis"))
+        self.setWindowIcon(QIcon(":/images/iconCriticality.svg"))
         layout = QVBoxLayout(self)
 
         layout.addWidget(self._unitBox(previous, lengthUnit))

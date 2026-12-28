@@ -5,12 +5,13 @@ import os
 from contextlib import suppress
 
 from qgis.core import QgsExpressionContextUtils, QgsFeature, QgsGeometry, QgsProject, QgsRectangle, QgsVectorLayer
-from qgis.gui import QgsMapTool, QgsVertexMarker
+from qgis.gui import QgsVertexMarker
 from qgis.PyQt.QtCore import Qt
 from qgis.PyQt.QtGui import QColor
 from qgis.PyQt.QtWidgets import QApplication
 
 from ..compat import WKB_POINT_GEOMETRY, sip
+from ..tools.map_tools.qgisred_selectPoint import QGISRedSelectPointTool, SelectPointType
 from ..tools.qgisred_dependencies import QGISRedDependencies as GISRed
 from ..tools.utils import qgisred_criticality_data as data
 from ..tools.utils.qgisred_filesystem_utils import LAYER_TYPE_CONFIG
@@ -20,6 +21,7 @@ from ..tools.utils.qgisred_styling_utils import QGISRedStylingUtils
 from ..ui.analysis.qgisred_criticality_dock import QGISRedCriticalityDock
 from ..ui.analysis.qgisred_criticality_options_dialog import QGISRedCriticalityOptionsDialog
 
+_ICON = ":/images/iconCriticality.svg"
 _VARIABLE = "qgisred_criticality_classes"
 _SELECTION_PROPERTY = "qgisred_criticality_selection"
 _LAYERS = ("Links", "Nodes")
@@ -31,18 +33,6 @@ _MARKER_COLORS = {"LOW PRESSURE": (255, 128, 0), "NO SERVICE": (215, 25, 28), "F
                   "FIRE": (215, 25, 28)}
 # What the case is about is boxed instead
 _BOXED = ("FAILED", "FIRE")
-
-
-class _PickTool(QgsMapTool):
-    """Reports the point of the map the user clicks."""
-
-    def __init__(self, canvas, onPicked):
-        super().__init__(canvas)
-        self._onPicked = onPicked
-        self.setCursor(Qt.CursorShape.PointingHandCursor)
-
-    def canvasReleaseEvent(self, event):
-        self._onPicked(event.mapPoint())
 
 
 class CriticalitySection:
@@ -182,14 +172,18 @@ class CriticalitySection:
                 canvas.unsetMapTool(dock.pickTool)
             return
         if dock.pickTool is None:
-            dock.pickTool = _PickTool(canvas, self.pickCriticalityCase)
-            # Another tool taking the canvas ends the selection
-            dock.pickTool.deactivated.connect(self._onCriticalityPickDeactivated)
+            dock.pickTool = QGISRedSelectPointTool(
+                None, self, self.pickCriticalityCase, SelectPointType.Line, cursor=_ICON)
+            if not getattr(self, "_criticalityPickWatched", False):
+                # The tool restarts itself after each click, so its own signal cannot tell
+                # when another tool takes the canvas: the canvas does
+                canvas.mapToolSet.connect(self._onCriticalityMapToolSet)
+                self._criticalityPickWatched = True
         canvas.setMapTool(dock.pickTool)
 
-    def _onCriticalityPickDeactivated(self):
+    def _onCriticalityMapToolSet(self, tool, _old=None):
         dock = getattr(self, "criticalityDock", None)
-        if dock is not None and not sip.isdeleted(dock):
+        if dock is not None and not sip.isdeleted(dock) and tool is not dock.pickTool:
             dock.pickButton.setChecked(False)
 
     def pickCriticalityCase(self, mapPoint):

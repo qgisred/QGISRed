@@ -363,6 +363,10 @@ class LifecycleSection:
                 self._removeCriticalitySelection()
             docks_to_clean.append(('criticalityDock', self.criticalityDock))
             self.criticalityDock = None
+        if getattr(self, '_criticalityPickWatched', False):
+            with suppress(Exception):
+                self.iface.mapCanvas().mapToolSet.disconnect(self._onCriticalityMapToolSet)
+            self._criticalityPickWatched = False
 
         if hasattr(self, 'statisticsDock') and self.statisticsDock is not None:
             docks_to_clean.append(('statisticsDock', self.statisticsDock))
