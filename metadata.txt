@@ -23,7 +23,45 @@ homepage=https://qgisred.upv.es/
 
 hasProcessingProvider=no
 # Uncomment the following line and add your changelog:
-changelog=version 0.19.2 (beta):
+changelog=version 0.19.4 (beta):
+      Improvements in the coordinate system (CRS):
+      * Full compatibility when working in geographic coordinates (degrees) or in any other coordinate system, including user-defined ones: lengths and tolerances are computed correctly in the project units.
+      * The global coordinate system (CRS), shared by all the layers, is now stored in full with the project.
+      * Changing the coordinate system of the project reprojects all its layers.
+      * The automatic pipe lengths are measured on the ellipsoid from their vertices, and tolerances are given in the project units.
+      * When importing shapefiles, the CRS of each layer is taken into account and the layer is reprojected to the project CRS if it differs.
+      * The Properties editor shows and accepts the X and Y coordinates of the nodes in the project units.
+      Default values:
+      * You can now define your own default value tables, save them, reuse them and choose them when creating or importing a project. The user's default values can be edited without an open project.
+      * The decimals tab now lets you choose the decimals shown for each quantity, with separate settings for the flows in the pipes, the demands at the nodes and the small demands.
+      * Each property shows its unit next to its name. New prefix and initial Id for the consumption points, and the default prefix of the demand sectors is now "DS".
+      * In the Scenario builder, the "Reset" option is now called "Default values" and states in each case which values are restored.
+      Shapefile import:
+      * New Layers tab to identify and classify in a table the layers of the chosen folder, showing the coordinate system (CRS) stored in the .prj file.
+      * When the imported layers are in a coordinate system other than the single CRS of the project, they are reprojected to it.
+      * In the layer table each layer can be associated with the type of element it represents, and the identified fields are counted.
+      * The tab of each element now only offers the layers previously associated with it in the Layers tab.
+      * When importing .shp files you can choose the user's default values defined beforehand, to fill in the blank or unidentified fields.
+      * The Demand Builder also warns when a layer has a CRS other than the project CRS, or none.
+      Results and tools:
+      * The result legends include a first class in grey to highlight the cases where the quantity shown is exactly zero.
+      * Meters and isolation valves are now always drawn above the result layers to make them easier to see.
+      * Field data can now also be overlaid on the longitudinal profiles, interpolated for the calculation time.
+      * The vertex tool highlights, inserts and deletes vertices correctly again.
+      * Trying to split a pipe or create a crossing on a point off the pipe layout is rejected with a warning. Crossings are now placed at the exact intersection.
+      * The option to uninstall the plugin dependencies is now only offered when the plugin is removed, not when it is disabled.
+      version 0.19.3 (beta):
+      More stable on macOS and Linux:
+      * macOS: QGIS keeps its name and menus when the QGISRed dialogs are opened, and the missing graphics library is included.
+      * Linux: The dependencies are built for older systems, the conflict with the text library QGIS already has loaded is avoided, and layers are read correctly even if the capitalisation of their name changes.
+      * If the dependencies installer is not published for your operating system, the plugin tells you so.
+      Improvements and fixes:
+      * QGISRed messages are readable even when your system uses the dark theme.
+      * Paths with accented characters are no longer corrupted on Windows.
+      * Highlighted values: They contrast field data with simulated values over the calculation interval.
+      Languages:
+      * Revised Brazilian Portuguese terminology, and window and column texts that adapt to longer translations.
+      version 0.19.2 (beta):
       Cross-platform support:
       * QGISRed now works on Windows, macOS and Linux.
       New analysis tools:
