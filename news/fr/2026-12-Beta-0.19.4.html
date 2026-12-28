@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Nouveautés de QGISRed 0.19.4 bêta</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      font-size: 13px;
+      color: #222222;
+      margin: 0;
+      padding: 0;
+      background-color: #ffffff;
+    }
+
+    .page {
+      padding: 16px 32px;
+    }
+
+    h1 {
+      font-size: 17px;
+      color: #2a7fa8;
+      border-bottom: 2px solid #60bcd3;
+      padding-bottom: 6px;
+      margin-top: 0;
+      margin-bottom: 14px;
+    }
+
+    h2 {
+      font-size: 13px;
+      color: #5a8a18;
+      margin-top: 0;
+      margin-bottom: 8px;
+    }
+
+    p {
+      margin: 0 0 8px 10px;
+      line-height: 1.2;
+    }
+
+    ul {
+      margin: 0 0 4px 10px;
+      padding-left: 16px;
+      line-height: 1.3;
+    }
+
+    li {
+      margin-bottom: 2px;
+    }
+
+    .item li::marker {
+      color: #60bcd3;
+    }
+
+    .teaser li::marker {
+      color: #e08b1d;
+    }
+
+    .version-badge {
+      display: inline-block;
+      background-color: #7fa828;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 2px 10px;
+      border-radius: 10px;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+
+    .item {
+      border-left: 3px solid #60bcd3;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      background-color: #f7fcfe;
+    }
+
+    .teaser {
+      border-left: 3px solid #e08b1d;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      background-color: #fff8ee;
+    }
+
+    .teaser h2 {
+      color: #b5680f;
+    }
+
+    .platform-badge {
+      display: inline-block;
+      background-color: #e08b1d;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: bold;
+      padding: 1px 8px;
+      border-radius: 10px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    .more {
+      margin-top: 16px;
+      border-top: 1px solid #dddddd;
+      padding-top: 10px;
+      font-size: 12px;
+      color: #555555;
+    }
+
+    a {
+      color: #2a7fa8;
+    }
+
+    .hero-grid {
+      width: 100%;
+      margin-bottom: 16px;
+    }
+
+    .hero-grid td.tile {
+      width: 210px;
+      height: 210px;
+      padding: 20px;
+      border-radius: 10px;
+      vertical-align: top;
+    }
+
+    .tile a {
+      text-decoration: none;
+    }
+
+    .tile-title {
+      font-size: 15px;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    .tile-desc {
+      font-size: 12px;
+      color: #444444;
+      line-height: 1.35;
+    }
+
+    .tile-novedades {
+      background-color: #f7fcfe;
+      border: 2px solid #60bcd3;
+    }
+
+    .tile-novedades .tile-title {
+      color: #2a7fa8;
+    }
+
+    .tile-idiomas {
+      background-color: #f5faec;
+      border: 2px solid #7fa828;
+    }
+
+    .tile-idiomas .tile-title {
+      color: #5a8a18;
+    }
+
+    .tile-proxima {
+      background-color: #fff8ee;
+      border: 2px solid #e08b1d;
+    }
+
+    .tile-proxima .tile-title {
+      color: #b5680f;
+    }
+
+    .tile-registro {
+      background-color: #eef7fb;
+      border: 2px solid #2a7fa8;
+    }
+
+    .tile-registro .tile-title {
+      color: #2a7fa8;
+    }
+
+    .lang-box {
+      border-left: 3px solid #7fa828;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      background-color: #f5faec;
+    }
+
+    .registro-box {
+      border-left: 3px solid #2a7fa8;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      background-color: #eef7fb;
+    }
+
+    .registro-box h1 {
+      border-bottom: none;
+      padding-bottom: 0;
+      margin-bottom: 8px;
+    }
+
+    .back-top {
+      margin: 14px 0 22px 0;
+    }
+
+    .back-top a {
+      color: #2a7fa8;
+      font-weight: bold;
+      font-size: 11px;
+      text-decoration: none;
+    }
+  
+    .download {
+      width: 100%;
+      margin: 18px 0 18px 0;
+    }
+
+    .download td {
+      background-color: #7fa828;
+      border: 2px solid #5a8a18;
+      padding: 14px 20px;
+      text-align: center;
+    }
+
+    .download a {
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .version-block {
+      border-top: 2px solid #dddddd;
+      margin-top: 18px;
+      padding-top: 12px;
+    }
+
+    .version-block h1 {
+      font-size: 15px;
+      border-bottom: none;
+      margin-bottom: 4px;
+    }
+
+    .version-date {
+      font-size: 11px;
+      color: #777777;
+      margin: 0 0 10px 10px;
+    }
+
+    .new-badge {
+      background-color: #e08b1d;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+  <h1>Nouveautés de QGISRed <span class="version-badge">bêta 0.19.4</span></h1>
+
+  <p>Merci d'utiliser QGISRed. Depuis la version officielle 0.19, nous avons publié trois versions bêta téléchargeables. Voici ce qui a changé dans chacune, en commençant par la plus récente.</p>
+
+  <div class="registro-box">
+    <h2>📬 Nous avons commencé à publier des newsletters</h2>
+    <p>À la mi-décembre, nous avons envoyé la première newsletter pour fêter les 50 000 téléchargements, et nous prévoyons d'envoyer la suivante <b>à la mi-janvier</b> : vous y découvrirez ce qu'est QGISRed, pourquoi il est né et quels objectifs il poursuit. Si vous n'êtes pas encore inscrit, profitez-en maintenant et <a href="https://qgisred.upv.es/fr/#newsletter"><b>abonnez-vous ici</b></a> pour recevoir les nouveautés, les versions et les actualités de QGISRed dans votre boîte mail.</p>
+    <p>Si vous êtes déjà inscrit sur la <b>liste des testeurs bêta</b>, vous avez dû recevoir un e-mail avec le lien de téléchargement de la version 0.19.4. Si vous la téléchargez depuis le bouton ci-dessous, vous devrez remplir de nouveau le formulaire.</p>
+  </div>
+
+  <!-- ===================== 0.19.4 ===================== -->
+  <div class="version-block">
+    <h1>Beta 0.19.4 <span class="version-badge new-badge">NOUVELLE</span></h1>
+    <p class="version-date">29 décembre 2026</p>
+
+    <div class="lang-box">
+      <h2>🌐 Améliorations du système de coordonnées (CRS)</h2>
+      <ul>
+        <li><b>Compatibilité totale</b> pour travailler en <b>coordonnées géographiques (degrés)</b> ou dans tout autre système de coordonnées, y compris ceux définis par l'utilisateur : les longueurs et les tolérances sont calculées correctement dans les unités du projet.</li>
+        <li>Le système de coordonnées global (CRS), commun à toutes les couches, est désormais enregistré en entier avec le projet.</li>
+        <li>Lorsque le système de coordonnées du projet est modifié, toutes ses couches sont reprojetées.</li>
+        <li>Les longueurs automatiques des conduites sont mesurées sur l'ellipsoïde à partir de leurs sommets, et les tolérances sont exprimées dans les unités du projet.</li>
+        <li>Lors de l'import de shapes, le CRS de chaque couche est pris en compte et la couche est reprojetée vers celui du projet s'il est différent.</li>
+        <li>L'Éditeur de propriétés affiche et accepte les coordonnées X et Y des nœuds dans les unités du projet.</li>
+      </ul>
+    </div>
+
+    <div class="item">
+      <h2>🗂️ Valeurs par défaut</h2>
+      <ul>
+        <li>Il est désormais possible de déclarer des <b>tables de valeurs par défaut propres à l'utilisateur</b>, de les enregistrer, de les réutiliser et de les choisir lors de la création ou de l'import d'un projet. Les valeurs par défaut de l'utilisateur peuvent être modifiées sans projet ouvert.</li>
+        <li>L'<b>onglet des décimales</b> permet désormais de choisir les décimales à afficher pour chaque grandeur, en distinguant les débits dans les conduites, les demandes aux nœuds et les petites consommations.</li>
+        <li>Chaque propriété affiche son unité à côté de son nom. Nouveaux préfixe et Id initial pour les consommations ponctuelles, et le préfixe par défaut des secteurs de demande devient « DS ».</li>
+        <li>Dans le Constructeur de scénarios, l'option « Réinitialiser » s'appelle désormais « Valeurs par défaut » et indique dans chaque cas les valeurs à rétablir.</li>
+      </ul>
+    </div>
+
+    <div class="item">
+      <h2>📥 Import de shapes</h2>
+      <ul>
+        <li>Nouvel <b>onglet Couches</b> pour identifier et classer dans un tableau les couches du dossier choisi, en affichant le système de coordonnées (CRS) contenu dans le fichier .prj.</li>
+        <li>Lorsque les couches importées sont référencées dans un système de coordonnées différent du CRS unique du projet, elles sont reprojetées vers celui-ci.</li>
+        <li>Dans le tableau des couches, chaque couche peut être associée au type d'élément représenté, et les champs identifiés sont comptabilisés.</li>
+        <li>Dans les onglets de chaque élément, seules les couches préalablement associées à celui-ci dans l'onglet Couches peuvent désormais être choisies.</li>
+        <li>Lors de l'import des fichiers .shp, il est possible de choisir les valeurs par défaut de l'utilisateur préalablement déclarées, pour remplir les champs vides ou non identifiés.</li>
+        <li>Le Constructeur de Demandes avertit également lorsqu'une couche a un CRS différent de celui du projet, ou n'en a aucun.</li>
+      </ul>
+    </div>
+
+    <div class="item">
+      <h2>🎨 Résultats et outils</h2>
+      <ul>
+        <li>Les légendes de résultats intègrent une première classe en gris pour mettre en évidence les cas où la grandeur représentée vaut exactement zéro.</li>
+        <li>Les compteurs et les vannes d'isolement sont désormais toujours représentés au-dessus des couches de résultats pour améliorer leur visibilité.</li>
+        <li>Les données de terrain peuvent aussi être superposées aux <b>profils en long</b>, interpolées pour l'instant de calcul.</li>
+        <li>L'outil de sommets met de nouveau en évidence, insère et supprime correctement les sommets.</li>
+        <li>La tentative de scinder une conduite ou de créer un croisement sur un point hors du tracé est refusée avec un avertissement. Les croisements sont désormais placés à l'intersection exacte.</li>
+        <li>L'option de désinstallation des dépendances du plugin n'est désormais proposée que lors de la suppression du plugin, et non lors de sa désactivation.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ===================== 0.19.3 ===================== -->
+  <div class="version-block">
+    <h1>Beta 0.19.3</h1>
+    <p class="version-date">13 décembre 2026</p>
+
+    <div class="lang-box">
+      <h2>🖥️ Plus stable sous macOS et Linux</h2>
+      <ul>
+        <li><b>macOS :</b> QGIS conserve son nom et ses menus à l'ouverture des boîtes de dialogue de QGISRed, et la bibliothèque graphique manquante est incluse.</li>
+        <li><b>Linux :</b> les dépendances sont compilées pour des systèmes plus anciens, le conflit avec la bibliothèque de texte déjà chargée par QGIS est évité et les couches sont lues correctement même si la casse de leur nom change.</li>
+        <li>Si l'installateur des dépendances n'est pas publié pour votre système d'exploitation, le plugin vous l'indique.</li>
+      </ul>
+    </div>
+
+    <div class="item">
+      <h2>🔧 Améliorations et corrections</h2>
+      <ul>
+        <li>Les messages de QGISRed restent lisibles même si votre système utilise le thème sombre.</li>
+        <li>Les chemins contenant des accents ne sont plus altérés sous Windows.</li>
+        <li><b>Valeurs mises en évidence :</b> elles confrontent les données de terrain aux valeurs simulées sur l'intervalle de calcul.</li>
+      </ul>
+    </div>
+
+    <div class="lang-box">
+      <h2>🌍 Langues</h2>
+      <ul>
+        <li>Terminologie du portugais du Brésil révisée, et textes de fenêtres et de colonnes qui s'adaptent aux traductions plus longues.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ===================== 0.19.2 ===================== -->
+  <div class="version-block">
+    <h1>Beta 0.19.2</h1>
+    <p class="version-date">8 décembre 2026 · nouveautés par rapport à la version officielle 0.19</p>
+
+    <div class="lang-box">
+      <h2>🖥️ Prise en charge multiplateforme</h2>
+      <p>QGISRed fonctionne désormais sur trois systèmes d'exploitation : <span class="platform-badge" style="background-color:#2a7fa8;">Windows</span> <span class="platform-badge" style="background-color:#2a7fa8;">macOS</span> <span class="platform-badge" style="background-color:#2a7fa8;">Linux</span></p>
+    </div>
+
+    <div class="item">
+      <h2>📈 Nouveaux outils d'analyse</h2>
+      <ul>
+        <li><b>📐 Profils en long :</b> trace les cotes, la charge piézométrique, la pression, les pertes cumulées ou la qualité le long d'un tracé défini sur le réseau, avec branches et enveloppe des maxima et minima.</li>
+        <li><b>🔀 Amont/aval :</b> montre sur la carte d'où vient l'eau qui passe par un nœud et où elle se dirige, ainsi que les itinéraires possibles entre deux nœuds et l'itinéraire optimal selon le débit, le temps, l'énergie ou la longueur.</li>
+        <li><b>📌 Valeurs mises en évidence :</b> affiche sur la carte les valeurs sélectionnées dans des étiquettes fixes mais déplaçables, avec contraste entre valeurs simulées et mesurées (le cas échéant).</li>
+        <li><b>📊 Courbes d'évolution temporelle :</b> copie du graphique dans le presse-papiers, conservation ou non des graphiques à la fermeture du panneau, date et heure sur l'axe pour le jumeau numérique et données de terrain (le cas échéant) superposées aux courbes simulées.</li>
+      </ul>
+    </div>
+
+    <div class="teaser">
+      <h2>🧬 Jumeau numérique <span class="platform-badge">EN DÉVELOPPEMENT</span></h2>
+      <ul>
+        <li><b>Secteurs de demande :</b> outil amélioré pour identifier les secteurs de demande à partir des débitmètres, compteurs et capteurs de niveau, avec un rapport par secteur et un avertissement pour les secteurs obsolètes.</li>
+        <li><b>Signaux et données de terrain :</b> nouvelles propriétés des signaux, déclaration de plusieurs signaux par compteur et nouvel éditeur des données des signaux avec statistiques et filtrage. Import et export des valeurs de terrain depuis des fichiers CSV et .dat d'EPANET.</li>
+        <li><b>Gestionnaire de données de terrain :</b> liste des signaux, couverture des données par année, mois, jour ou heure, recherche de périodes complètes et localisation des compteurs liés sur la carte.</li>
+        <li><b>Période de simulation avec dates :</b> la période de simulation se choisit par dates et celle-ci s'affiche dans tous les résultats.</li>
+      </ul>
+    </div>
+
+    <div class="item">
+      <h2>🎨 Résultats et légendes</h2>
+      <ul>
+        <li>Nouvelle option pour n'afficher sur la carte que les étiquettes les plus pertinentes, qui s'ajoutent au fil du zoom.</li>
+        <li>Les légendes utilisent les noms des méthodes de classification de QGIS pour établir les plages, avec des messages plus clairs lors de leur édition.</li>
+      </ul>
+    </div>
+
+    <div class="item">
+      <h2>✏️ Édition</h2>
+      <ul>
+        <li><b>Constructeur de scénarios repensé :</b> une nouvelle boîte de dialogue liste les grandeurs à modifier dans un formulaire unique avec des onglets pour les opérations d'import, d'export et de réinitialisation, ainsi que d'autres options.</li>
+        <li>L'éditeur de propriétés ne propose désormais que les profils et courbes du type correspondant à chaque propriété.</li>
+      </ul>
+    </div>
+
+    <div class="item">
+      <h2>⚡ Performance</h2>
+      <ul>
+        <li>La lecture et l'écriture des fichiers shape et INP sont plus rapides, et les outils réutilisent le scénario résident en mémoire au lieu de relire les fichiers.</li>
+      </ul>
+    </div>
+
+    <div class="lang-box">
+      <h2>🌍 Langues</h2>
+      <ul>
+        <li>Textes révisés et terminologie unifiée en espagnol, anglais, français et portugais du Brésil.</li>
+      </ul>
+    </div>
+  </div>
+
+  <table class="download" cellspacing="0" cellpadding="0">
+    <tr>
+      <td bgcolor="#7fa828" align="center"><a href="https://qgisred.upv.es/fr/beta/"><font color="#ffffff">⬇️ Téléchargez la version bêta</font></a></td>
+    </tr>
+  </table>
+
+  <div class="registro-box">
+    <h2>🐙 <a href="https://github.com/qgisred/QGISRed/issues/new">Donnez-nous votre avis sur GitHub</a></h2>
+    <p><b>Merci de nous aider à améliorer QGISRed !</b></p>
+  </div>
+
+</div>
+
+</body>
+</html>
