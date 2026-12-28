@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
 """Results panel of the criticality analysis: a ranking and the card of the selected case."""
+import os
 from contextlib import suppress
 
-from qgis.PyQt.QtCore import Qt, QTimer, pyqtSignal
+from qgis.PyQt.QtCore import QSize, Qt, QTimer, pyqtSignal
 from qgis.PyQt.QtGui import QColor, QIcon, QPixmap
 from qgis.PyQt.QtWidgets import (
     QAbstractItemView, QButtonGroup, QComboBox, QDockWidget, QFileDialog, QFormLayout, QGroupBox, QHBoxLayout,
@@ -34,6 +35,14 @@ class _BarDelegate(QStyledItemDelegate):
         painter.fillRect(rect, QColor(color))
 
 
+_BUTTON_STYLE = (
+    "QToolButton { border: 1px solid #c8c8c8; border-radius: 3px; background-color: #f8f8f8; padding: 1px; }"
+    "QToolButton:hover { background-color: #f0f0f0; border-color: #bdbdbd; }"
+    "QToolButton:pressed { background-color: #e6e6e6; border-color: #b4b4b4; }"
+    "QToolButton:checked { background-color: #d0e4f7; border: 1px solid #3399ff; }"
+)
+
+
 class QGISRedCriticalityDock(QGISRedHighlightOwnerMixin, QDockWidget):
     highlightOwnerKey = "criticality"
 
@@ -56,6 +65,9 @@ class QGISRedCriticalityDock(QGISRedHighlightOwnerMixin, QDockWidget):
         self.hydraulic = False
         self.totals = {}
         self.pickTool = None
+        # Where the CSV export is proposed: the folder of the project
+        self.exportFolder = ""
+        self.exportName = "criticality.csv"
         self._outdatedCheck = None
         self._current = 0
         self._items = {}
@@ -94,12 +106,12 @@ class QGISRedCriticalityDock(QGISRedHighlightOwnerMixin, QDockWidget):
         layout.addWidget(self._card())
 
         buttons = QHBoxLayout()
-        self.pickButton = QPushButton(self.tr("Select on the map"))
-        self.pickButton.setCheckable(True)
-        self.pickButton.setToolTip(self.tr("Click a pipe on the map to see what closing it implies"))
-        exportButton = QPushButton(self.tr("CSV..."))
-        exportButton.setToolTip(self.tr("Export every case with all its indicators"))
-        newButton = QPushButton(self.tr("New analysis..."))
+        self.pickButton = self._iconButton(
+            ":/images/iconMultipleSelection.svg",
+            self.tr("Select on the map: click a pipe to see what closing it implies"), checkable=True)
+        exportButton = self._iconButton(
+            ":/images/iconTsExportCsv.svg", self.tr("Export every case with all its indicators to CSV..."))
+        newButton = self._iconButton(":/images/iconCriticality.svg", self.tr("New analysis..."))
         buttons.addWidget(self.pickButton)
         buttons.addStretch(1)
         buttons.addWidget(exportButton)
@@ -177,6 +189,16 @@ class QGISRedCriticalityDock(QGISRedHighlightOwnerMixin, QDockWidget):
         index = self.kind.findData(kind)
         if index >= 0:
             self.kind.setCurrentIndex(index)
+
+    def _iconButton(self, icon, tooltip, checkable=False):
+        button = QToolButton()
+        button.setIcon(QIcon(icon))
+        button.setToolTip(tooltip)
+        button.setCheckable(checkable)
+        button.setIconSize(QSize(18, 18))
+        button.setFixedSize(QSize(26, 26))
+        button.setStyleSheet(_BUTTON_STYLE)
+        return button
 
     def _card(self):
         self.card = QGroupBox()
@@ -534,7 +556,8 @@ class QGISRedCriticalityDock(QGISRedHighlightOwnerMixin, QDockWidget):
 
     def exportCsv(self, path=""):
         if not path:
-            path, _filter = QFileDialog.getSaveFileName(self, self.tr("Export CSV"), "criticality.csv", "CSV (*.csv)")
+            path, _filter = QFileDialog.getSaveFileName(
+                self, self.tr("Export CSV"), os.path.join(self.exportFolder, self.exportName), "CSV (*.csv)")
         if not path:
             return
         headers, table = self.csvTable()

@@ -128,6 +128,7 @@ class CriticalitySection:
         units = {"flow": QGISRedProjectUtils.getFlowUnitSymbol(), "length": "ft" if us else "m",
                  "volume": "ft³" if us else "m³", "pressure": "psi" if us else "m"}
         project, network = self.ProjectDirectory, self.NetworkName
+        dock.exportFolder, dock.exportName = project, network + "_Criticality.csv"
         dock.load(self._criticalityRows, self._criticalityAffected, options, units,
                   data.segment_colors(self._criticalityNeighbours), lambda: data.is_outdated(project, network, folder))
         self.colorCriticality(dock.mapIndicator() if dock.mapCriticality.isChecked() else "")
