@@ -682,14 +682,14 @@ class MenuSection:
         self.add_to_group(action, self.toolsMenu, self.toolsToolbar)
         self.add_to_dropdown(action, toolDropButton)
 
-        action = self._make_action(
+        self.scenarioManagerButton = self._make_action(
             ":/images/iconScenarioBuilder.svg",
             self.tr("Scenario manager..."),
             self.runScenarioManager,
             parent=self.iface.mainWindow(),
         )
-        self.add_to_group(action, self.toolsMenu, self.toolsToolbar)
-        self.add_to_dropdown(action, toolDropButton)
+        self.add_to_group(self.scenarioManagerButton, self.toolsMenu, self.toolsToolbar)
+        self.add_to_dropdown(self.scenarioManagerButton, toolDropButton)
 
         self.isolatedSegmentsButton = self._make_action(
             ":/images/iconIsolatedSegments.svg",

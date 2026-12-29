@@ -177,3 +177,84 @@ def test_propertiesAndTreeBeginThePickAndEndItWhenTheyRunAgain():
 def test_thePluginClassCarriesTheSection():
     assert "PendingSelectSection," in _source("qgisred.py")
     assert "self.endPendingSelect()" in _source("sections", "lifecycle_section.py")
+
+
+class FakeMessageBar:
+    def __init__(self):
+        self.shown = []
+
+    def createMessage(self, title, text):
+        return {"title": title, "text": text, "layout": FakeLayout()}
+
+    def pushWidget(self, widget, level, duration):
+        self.shown.append(widget)
+
+    def popWidget(self, widget):
+        self.shown.remove(widget)
+
+
+class FakeLayout:
+    def __init__(self):
+        self.widgets = []
+
+    def addWidget(self, widget):
+        self.widgets.append(widget)
+
+
+class FakeButton:
+    def __init__(self, text, parent):
+        self.text = text
+        self.clicked = FakeSignal()
+
+
+@pytest.fixture
+def noticePlugin(plugin, monkeypatch):
+    bar = FakeMessageBar()
+    plugin.iface.messageBar = lambda: bar
+    monkeypatch.setattr(pending_select_section, "QPushButton", FakeButton)
+    # The fake message is a dict; the section asks a widget for its layout.
+    original = bar.createMessage
+
+    class Message(dict):
+        def layout(self):
+            return self["layout"]
+
+    bar.createMessage = lambda title, text: Message(original(title, text))
+    return plugin
+
+
+def test_anActionCanStayEnabledToGoBackToItsDialog(plugin):
+    plugin.beginPendingSelect("pointElement", lambda: None, alsoKeep=[plugin.otherAction])
+
+    assert plugin.propertiesAction.enabled
+    assert plugin.otherAction.enabled
+
+    plugin.endPendingSelect()
+    assert plugin.otherAction.enabled
+
+
+def test_aPickOfSeveralElementsShowsANoticeThatEndsWithIt(noticePlugin):
+    bar = noticePlugin.iface.messageBar()
+
+    noticePlugin.beginPendingSelect("pointElement", lambda: None, notice=("Select and go back", "Back"))
+
+    assert [message["text"] for message in bar.shown] == ["Select and go back"]
+    assert bar.shown[0]["layout"].widgets[0].text == "Back"
+
+    noticePlugin.endPendingSelect()
+    assert bar.shown == []
+
+
+def test_theButtonOfTheNoticeGoesBackToTheDialog(noticePlugin, scheduled):
+    bar = noticePlugin.iface.messageBar()
+    reopened = []
+    noticePlugin.beginPendingSelect(
+        "pointElement", lambda: reopened.append(True), notice=("Select and go back", "Back"))
+
+    bar.shown[0]["layout"].widgets[0].clicked.emit(False)
+    scheduled.pop()()
+
+    assert reopened == [True]
+    assert bar.shown == []
+    assert noticePlugin.otherAction.enabled
+    assert noticePlugin.iface.canvas.mapToolSet.slots == []

@@ -11622,6 +11622,16 @@ Não é possível aplicar as alterações.</translation>
         <source>Error</source>
         <translation>Erro</translation>
     </message>
+    <message>
+        <location filename="../sections/tools_section.py" line="390"/>
+        <source>Select the elements on the map and go back to the Scenario manager when you are done.</source>
+        <translation>Selecione os elementos no mapa e volte ao Gerenciador de cenários quando terminar.</translation>
+    </message>
+    <message>
+        <location filename="../sections/tools_section.py" line="390"/>
+        <source>Back to the Scenario manager</source>
+        <translation>Voltar ao Gerenciador de cenários</translation>
+    </message>
 </context>
 <context>
     <name>UnitAbbreviations</name>

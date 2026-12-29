@@ -20,6 +20,7 @@ from ..tools.utils.qgisred_filesystem_utils import (
 )
 from ..tools.utils.qgisred_auxiliary_layers import deleteTheme
 from ..tools.qgisred_dependencies import QGISRedDependencies as GISRed
+from ..tools.map_tools.qgisred_multilayerSelection import QGISRedMultiLayerSelection
 from ..tools.map_tools.qgisred_selectPoint import QGISRedSelectPointTool, SelectPointType
 from ..compat import LAYER_TYPE_VECTOR
 
@@ -348,6 +349,12 @@ class ToolsSection:
         self.processCsharpResult(resMessage, "", layerType="demandBuilder")
 
     def runScenarioManager(self):
+        # It may be coming back from selecting on the map: the pick ends and its select tool is put away.
+        self.endPendingSelect()
+        selectTool = self.myMapTools.get("selectElements")
+        if self._scenarioManagerSelecting and selectTool is not None and self.iface.mapCanvas().mapTool() is selectTool:
+            self.iface.mapCanvas().unsetMapTool(selectTool)
+        self._scenarioManagerSelecting = False
         if not self.checkDependencies():
             return
         # Validations
@@ -369,7 +376,33 @@ class ToolsSection:
         resMessage = GISRed.ScenarioManager(self.ProjectDirectory, self.NetworkName, ids)
         QApplication.restoreOverrideCursor()
 
+        if resMessage == "Select":
+            self._selectForScenarioManager()
+            return
+        if self._scenarioManagerBlockedLayers:
+            self._scenarioManagerBlockedLayers = False
+            self.blockLayers(False)
         self.processCsharpResult(resMessage, "")
+
+    _scenarioManagerSelecting = False
+    _scenarioManagerBlockedLayers = False
+
+    def _selectForScenarioManager(self):
+        """The dialog stays alive in the DLL while the user selects; its layers must not be edited meanwhile."""
+        self._scenarioManagerBlockedLayers = True
+        self.blockLayers(True)
+        tool = "selectElements"
+        canvas = self.iface.mapCanvas()
+        self.myMapTools[tool] = QGISRedMultiLayerSelection(self.iface, canvas, self.selectElementsButton)
+        canvas.setMapTool(self.myMapTools[tool])
+        self._scenarioManagerSelecting = True
+        self.beginPendingSelect(
+            tool, self.runScenarioManager, alsoKeep=[self.scenarioManagerButton],
+            notice=(
+                self.tr("Select the elements on the map and go back to the Scenario manager when you are done."),
+                self.tr("Back to the Scenario manager"),
+            ),
+        )
 
     def runDemandSectors(self):
         if not self.checkDependencies():
