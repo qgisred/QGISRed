@@ -701,15 +701,14 @@ class MenuSection:
         self.add_to_group(self.isolatedSegmentsButton, self.toolsMenu, self.toolsToolbar)
         self.add_to_dropdown(self.isolatedSegmentsButton, toolDropButton)
 
-        # Criticality analysis: hidden in the beta 0.19.4 until it is validated and documented
-        # action = self._make_action(
-        #     ":/images/iconCriticality.svg",
-        #     self.tr("Criticality analysis..."),
-        #     self.runCriticality,
-        #     parent=self.iface.mainWindow(),
-        # )
-        # self.add_to_group(action, self.toolsMenu, self.toolsToolbar)
-        # self.add_to_dropdown(action, toolDropButton)
+        action = self._make_action(
+            ":/images/iconCriticality.svg",
+            self.tr("Criticality analysis..."),
+            self.runCriticality,
+            parent=self.iface.mainWindow(),
+        )
+        self.add_to_group(action, self.toolsMenu, self.toolsToolbar)
+        self.add_to_dropdown(action, toolDropButton)
 
         toolDropButton.menu().addSeparator()
         self.toolsToolbar.addSeparator()
