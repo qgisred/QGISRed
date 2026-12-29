@@ -3059,7 +3059,7 @@ Do you want to check them again?</source>
     </message>
     <message>
         <location filename="../sections/menu_section.py" line="685"/>
-        <source>Scenario builder...</source>
+        <source>Scenario manager...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

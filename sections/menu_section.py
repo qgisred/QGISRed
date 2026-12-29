@@ -684,7 +684,7 @@ class MenuSection:
 
         action = self._make_action(
             ":/images/iconScenarioBuilder.svg",
-            self.tr("Scenario builder..."),
+            self.tr("Scenario manager..."),
             self.runScenarioManager,
             parent=self.iface.mainWindow(),
         )

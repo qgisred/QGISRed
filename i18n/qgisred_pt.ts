@@ -3076,8 +3076,8 @@ Deseja verificá-los novamente?</translation>
     </message>
     <message>
         <location filename="../sections/menu_section.py" line="685"/>
-        <source>Scenario builder...</source>
-        <translation>Construtor de cenários...</translation>
+        <source>Scenario manager...</source>
+        <translation>Gerenciador de cenários...</translation>
     </message>
     <message>
         <location filename="../sections/menu_section.py" line="942"/>
