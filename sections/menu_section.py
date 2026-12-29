@@ -714,23 +714,23 @@ class MenuSection:
         self.toolsToolbar.addSeparator()
         self.toolsMenu.addSeparator()
 
-        # action = self._make_action(
-        #     ":/images/iconDemandSectors.svg",
-        #     self.tr("Demand sector builder (new version)..."),
-        #     self.runDemandSectorBuilder,
-        #     parent=self.iface.mainWindow(),
-        # )
-        # self.add_to_group(action, self.toolsMenu, self.toolsToolbar)
-        # self.add_to_dropdown(action, toolDropButton)
+        action = self._make_action(
+            ":/images/iconDemandSectors.svg",
+            self.tr("Demand sector builder (new version)..."),
+            self.runDemandSectorBuilder,
+            parent=self.iface.mainWindow(),
+        )
+        self.add_to_group(action, self.toolsMenu, self.toolsToolbar)
+        self.add_to_dropdown(action, toolDropButton)
 
-        # action = self._make_action(
-        #     ":/images/iconDemandSectors.svg",
-        #     "Demand sector builder (Python)...",
-        #     self.runDemandSectorBuilderPython,
-        #     parent=self.iface.mainWindow(),
-        # )
-        # self.add_to_group(action, self.toolsMenu, self.toolsToolbar)
-        # self.add_to_dropdown(action, toolDropButton)
+        action = self._make_action(
+            ":/images/iconDemandSectors.svg",
+            "Demand sector builder (Python)...",
+            self.runDemandSectorBuilderPython,
+            parent=self.iface.mainWindow(),
+        )
+        self.add_to_group(action, self.toolsMenu, self.toolsToolbar)
+        self.add_to_dropdown(action, toolDropButton)
 
         action = self._make_action(
             ":/images/iconGraphTree.svg",
