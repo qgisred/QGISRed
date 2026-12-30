@@ -2567,6 +2567,11 @@ Do you want to check them again?</source>
         <translation>Pincha para cambiar</translation>
     </message>
     <message>
+        <location filename="../sections/project_management_section.py" line="305"/>
+        <source>Scenario: {}</source>
+        <translation>Escenario: {}</translation>
+    </message>
+    <message>
         <location filename="../sections/lifecycle_section.py" line="899"/>
         <source>QGISRed news</source>
         <translation>Noticias QGISRed</translation>

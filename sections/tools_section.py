@@ -383,6 +383,10 @@ class ToolsSection:
             self._scenarioManagerBlockedLayers = False
             self.blockLayers(False)
         self.processCsharpResult(resMessage, "")
+        self.setActiveScenario()
+        if resMessage == "commit^reopen":
+            # The dialog closed only for the project to take another scenario: it comes back with the layers reloaded.
+            QTimer.singleShot(0, self.runScenarioManager)
 
     _scenarioManagerSelecting = False
     _scenarioManagerBlockedLayers = False

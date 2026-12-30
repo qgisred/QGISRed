@@ -2557,6 +2557,11 @@ Voulez-vous les vérifier à nouveau ?</translation>
         <translation>Cliquez pour le changer</translation>
     </message>
     <message>
+        <location filename="../sections/project_management_section.py" line="305"/>
+        <source>Scenario: {}</source>
+        <translation>Scénario : {}</translation>
+    </message>
+    <message>
         <location filename="../sections/lifecycle_section.py" line="278"/>
         <source>Loaded sucssesfully</source>
         <translation>Chargé avec succès</translation>

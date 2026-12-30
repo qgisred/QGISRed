@@ -23,6 +23,7 @@ from ..tools.utils.qgisred_filesystem_utils import (
 from ..tools.utils.qgisred_identifier_utils import QGISRedIdentifierUtils
 from ..tools.utils.qgisred_project_io import QGISRedProjectIO
 from ..tools.utils.qgisred_project_utils import QGISRedProjectUtils
+from ..tools.utils.qgisred_scenario_repository import activeScenarioName
 from ..tools.utils.qgisred_reprojection_utils import QGISRedReprojectionUtils
 from ..tools.utils.qgisred_close_guard import QGISRedCloseGuard
 from ..tools.qgisred_dependencies import QGISRedDependencies as GISRed
@@ -253,6 +254,7 @@ class ProjectManagementSection:
         chemicalLabel = ""
         traceNode = ""
         if self.ProjectDirectory == "Temporal Folder":
+            self.setActiveScenario()
             return
         dbf = QgsVectorLayer(os.path.join(self.ProjectDirectory, self.NetworkName + "_Options.dbf"), "Options", "ogr")
         for feature in dbf.getFeatures():
@@ -298,6 +300,15 @@ class ProjectManagementSection:
         units = QgsProject.instance().readEntry("QGISRed", "project_units", "LPS")[0]
         headloss = QgsProject.instance().readEntry("QGISRed", "project_headloss", "D-W")[0]
         self.unitsAction.setText("QGISRed: " + units + " | " + headloss)
+        self.setActiveScenario()
+
+    def setActiveScenario(self):
+        """Shows in the status bar the scenario of the repository that the project holds, if it has one."""
+        name = ""
+        if getattr(self, "ProjectDirectory", "") not in ("", "Temporal Folder"):
+            name = activeScenarioName(self.ProjectDirectory, self.NetworkName)
+        self.scenarioLabel.setText(self.tr("Scenario: {}").format(name))
+        self.scenarioLabel.setVisible(name != "")
 
     def updateMetadata(self, layersNames="", project="", net=""):
         if not self.checkDependencies():

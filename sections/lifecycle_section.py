@@ -13,7 +13,7 @@ import ssl
 
 from qgis.core import Qgis, QgsProject, QgsMessageLog, QgsApplication, QgsTask, QgsSettings
 from qgis.PyQt.QtGui import QIcon
-from qgis.PyQt.QtWidgets import QMessageBox, QMenu, QToolButton, QProgressDialog
+from qgis.PyQt.QtWidgets import QLabel, QMessageBox, QMenu, QToolButton, QProgressDialog
 from qgis.PyQt.QtCore import Qt, QTranslator, qVersion, QCoreApplication, QTimer
 from ..compat import QAction, QGIS_INFO
 
@@ -89,6 +89,10 @@ class LifecycleSection:
         self.actions.append(self.unitsAction)
         self.unitsButton.setDefaultAction(self.unitsAction)
         self.iface.mainWindow().statusBar().addWidget(self.unitsButton)
+        # The scenario of the repository that the project holds; hidden while the project has none
+        self.scenarioLabel = QLabel()
+        self.iface.mainWindow().statusBar().addWidget(self.scenarioLabel)
+        self.scenarioLabel.hide()
 
         # News system state (populated by checkForNews, reused by runNewsDialog)
         self._latestNewsId = None
@@ -503,6 +507,7 @@ class LifecycleSection:
 
         # remove statusbar label
         self.iface.mainWindow().statusBar().removeWidget(self.unitsButton)
+        self.iface.mainWindow().statusBar().removeWidget(self.scenarioLabel)
 
         # remove menus
         if self.generalMenu:
