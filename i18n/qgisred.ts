@@ -12412,5 +12412,15 @@ Cannot apply changes.</source>
         <source>Air release valve</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <location filename="../sections/scenario_comparison_section.py" line="1"/>
+        <source>Run the model and compare the scenarios again to compare their results too.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sections/scenario_comparison_section.py" line="1"/>
+        <source>The results of «{}» are in the Results group: check its group to see them.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 </TS>

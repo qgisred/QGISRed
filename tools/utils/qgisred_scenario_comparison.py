@@ -10,6 +10,8 @@ import shutil
 PENDING = "_new"
 LAYERS = ("Links", "Nodes")
 
+PROJECT_RESULTS = "Base"
+
 ADD, REMOVE, CHANGE = "Add", "Remove", "Change"
 COLORS = {ADD: "#1a9641", REMOVE: "#d7191c", CHANGE: "#ff8c00"}
 
@@ -59,6 +61,32 @@ def scenarioNames(folder, network):
         return "", ""
     lines += ["", ""]
     return lines[0], lines[1]
+
+
+def resultsScenario(folder, network):
+    """The name of the compared scenario and the one of its result files, or two empty names if it has none."""
+    path = os.path.join(folder, network + "_ScenarioComparison.txt")
+    try:
+        with open(path, encoding="utf-8-sig") as names:
+            lines = [line.strip() for line in names.read().splitlines()]
+    except OSError:
+        return "", ""
+    if len(lines) < 4 or not lines[3] or not os.path.exists(os.path.join(folder, network + "_ScenarioComparison.bin")):
+        return "", ""
+    return lines[2], lines[3]
+
+
+def removeResultFiles(resultsFolder, network, key):
+    """Deletes the result files of a compared scenario. Never the ones of the project."""
+    if not key or key == PROJECT_RESULTS or not os.path.isdir(resultsFolder):
+        return
+    prefix = "{}_{}".format(network, key)
+    for name in os.listdir(resultsFolder):
+        if name.startswith(prefix + ".") or name.startswith(prefix + "_"):
+            try:
+                os.remove(os.path.join(resultsFolder, name))
+            except OSError:
+                pass
 
 
 def caseExpression(field, values, default):

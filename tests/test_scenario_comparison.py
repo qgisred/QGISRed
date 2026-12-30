@@ -57,3 +57,34 @@ def test_the_map_tip_names_the_element_and_lists_what_changes():
 
 def test_a_quote_in_a_translation_does_not_break_the_expression():
     assert comparison.quoted("vanne d'isolement") == "'vanne d''isolement'"
+
+
+def test_the_compared_scenario_has_results_only_with_its_content(tmp_path):
+    folder = str(tmp_path)
+    write(folder, "net_ScenarioComparison.txt", "Root\nSummer 2030\nSummer 2030\nSummer2030\n")
+
+    assert comparison.resultsScenario(folder, "net") == ("", ""), "its content is missing"
+
+    write(folder, "net_ScenarioComparison.bin")
+    assert comparison.resultsScenario(folder, "net") == ("Summer 2030", "Summer2030")
+
+
+def test_a_comparison_of_two_scenarios_out_of_the_project_has_no_results(tmp_path):
+    folder = str(tmp_path)
+    write(folder, "net_ScenarioComparison.txt", "A\nB\n")
+
+    assert comparison.resultsScenario(folder, "net") == ("", "")
+
+
+def test_removing_the_results_of_a_compared_scenario_leaves_the_ones_of_the_project(tmp_path):
+    folder = str(tmp_path)
+    for name in ("net_Base.out", "net_Base_Node.shp", "net_Summer.out", "net_Summer_Node.shp", "net_Summer_Link.dbf",
+                 "net_Summer2.out"):
+        write(folder, name)
+
+    comparison.removeResultFiles(folder, "net", "Summer")
+    assert sorted(os.listdir(folder)) == ["net_Base.out", "net_Base_Node.shp", "net_Summer2.out"]
+
+    comparison.removeResultFiles(folder, "net", "Base")
+    comparison.removeResultFiles(folder, "net", "")
+    assert sorted(os.listdir(folder)) == ["net_Base.out", "net_Base_Node.shp", "net_Summer2.out"]

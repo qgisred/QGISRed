@@ -1101,6 +1101,30 @@ class QGISRedResultsDock(
         self.Scenario = "Base"
         self.outPath = os.path.join(self.getResultsPath(), f"{self.NetworkName}_{self.Scenario}.out")
 
+    def showScenarioResults(self, scenario):
+        """Makes the dock work on the results another scenario has in the Results folder.
+
+        "Base" is the scenario of the project; any other one is a scenario compared with it,
+        simulated on its own. False when that scenario has no results there.
+        """
+        outPath = os.path.join(self.getResultsPath(), f"{self.NetworkName}_{scenario}.out")
+        if not os.path.exists(outPath):
+            return False
+        if scenario == self.Scenario and self.TimeLabels:
+            return True
+        timeIndex = self.cbTimes.currentIndex()
+        self.Scenario = scenario
+        self.outPath = outPath
+        self.clearRenderCache()
+        self.loadReportFile()
+        self.updateQualityOptions()
+        self.updateQualityItemComboboxes()
+        self.openBaseResults(self._readTimeLabelsFromOut())
+        # Both scenarios are simulated for the same period: the comparison stays at the same instant
+        if 0 < timeIndex < self.cbTimes.count():
+            self.cbTimes.setCurrentIndex(timeIndex)
+        return True
+
     def loadExistingResults(self, projectDir, networkName):
         """Load results from an existing .out file without running GISRed.Compute."""
         self.setProjectInfo(projectDir, networkName)
@@ -1846,7 +1870,6 @@ class QGISRedResultsDock(
         if not self.isCurrentProject():
             return False
 
-        self.Scenario = "Base"
         resultsPath = self.getResultsPath()
         resultLayersName = ["Node", "Link"]
         for layerName in resultLayersName:
@@ -1864,7 +1887,6 @@ class QGISRedResultsDock(
         if not self.isCurrentProject():
             return
 
-        self.Scenario = "Base"
         for nameLayer in ["Node", "Link"]:
             self.openOrReloadLayerResults(self.Scenario, nameLayer)
 

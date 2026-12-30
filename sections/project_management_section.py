@@ -310,6 +310,7 @@ class ProjectManagementSection:
             name = activeScenarioName(self.ProjectDirectory, self.NetworkName)
         self.scenarioLabel.setText(self.tr("Scenario: {}").format(name))
         self.scenarioLabel.setVisible(name != "")
+        self.watchScenarioResultGroups()
 
     def updateMetadata(self, layersNames="", project="", net=""):
         if not self.checkDependencies():

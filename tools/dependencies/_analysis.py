@@ -30,6 +30,17 @@ class QGISRedAnalysisMixin:
         return _to_string(b)
 
     @staticmethod
+    def ComputeComparedScenario(projectFolder, networkName):
+        projectFolder = _encode(projectFolder)
+        networkName = _encode(networkName)
+
+        mydll = _load_dll()
+        mydll.ComputeComparedScenario.argtypes = (c_char_p, c_char_p)
+        mydll.ComputeComparedScenario.restype = c_char_p
+        b = mydll.ComputeComparedScenario(projectFolder, networkName)
+        return _to_string(b)
+
+    @staticmethod
     def ExportToInp(projectFolder, networkName):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)

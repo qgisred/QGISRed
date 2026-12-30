@@ -4,12 +4,16 @@ import gc
 import os
 
 from qgis.core import (
-    QgsCategorizedSymbolRenderer, QgsLineSymbol, QgsMarkerSymbol, QgsProject, QgsProperty, QgsRendererCategory
+    QgsCategorizedSymbolRenderer, QgsLayerTreeGroup, QgsLineSymbol, QgsMarkerSymbol, QgsProject, QgsProperty,
+    QgsRendererCategory
 )
+from qgis.PyQt.QtCore import Qt
+from qgis.PyQt.QtWidgets import QApplication
 
 from ..compat import SL_PROP_NAME, SL_PROP_SIZE, SL_PROP_STROKE_WIDTH
+from ..tools.qgisred_dependencies import QGISRedDependencies as GISRed
 from ..tools.utils import qgisred_scenario_comparison as comparison
-from ..tools.utils.qgisred_filesystem_utils import LAYER_TYPE_CONFIG
+from ..tools.utils.qgisred_filesystem_utils import DIR_RESULTS, LAYER_TYPE_CONFIG
 from ..tools.utils.qgisred_layer_utils import QGISRedLayerUtils
 
 
@@ -27,6 +31,7 @@ class ScenarioComparisonSection:
             return
         # The files of the previous comparison are replaced: their layers must let go of them
         self._removeScenarioComparisonLayers()
+        self._removeComparedResults(comparison.resultsScenario(folder, self.NetworkName)[1])
         comparison.takePending(folder)
         opened = self._openScenarioComparisonLayers()
         reference, second = comparison.scenarioNames(folder, self.NetworkName)
@@ -34,6 +39,117 @@ class ScenarioComparisonSection:
             self.pushMessage(
                 self.tr("The elements that «{}» changes with respect to «{}» are in the Queries group.").format(second, reference),
                 level=0, duration=8)
+        self._compareScenarioResults()
+
+    # -- Results -----------------------------------------------------------
+    def _resultsDockWithResults(self):
+        dock = getattr(self, "ResultDockwidget", None)
+        if dock is None or not getattr(dock, "outPath", "") or not dock.TimeLabels:
+            return None
+        return dock if dock.isCurrentProject() else None
+
+    def _scenarioResultsGroup(self, key):
+        utils = QGISRedLayerUtils(self.ProjectDirectory, self.NetworkName, self.iface)
+        results = utils.getOrCreateGroup("Results")
+        for child in results.children():
+            if isinstance(child, QgsLayerTreeGroup) and child.name() == key:
+                return child
+        return None
+
+    def _removeComparedResults(self, key):
+        """Takes from the map and from the Results folder the results of the scenario compared before."""
+        if not key or key == comparison.PROJECT_RESULTS:
+            return
+        dock = getattr(self, "ResultDockwidget", None)
+        if dock is not None and dock.Scenario == key:
+            dock.showScenarioResults(comparison.PROJECT_RESULTS)
+        resultsFolder = os.path.join(self.ProjectDirectory, DIR_RESULTS)
+        for name in ("Node", "Link"):
+            layer = self._layerOfFile(os.path.join(resultsFolder, "{}_{}_{}.shp".format(self.NetworkName, key, name)))
+            if layer is not None:
+                QgsProject.instance().removeMapLayer(layer.id())
+        group = self._scenarioResultsGroup(key)
+        if group is not None and not group.children():
+            group.parent().removeChildNode(group)
+        gc.collect()
+        comparison.removeResultFiles(resultsFolder, self.NetworkName, key)
+
+    def _compareScenarioResults(self):
+        """Simulates the compared scenario and opens its results next to the ones of the project."""
+        name, key = comparison.resultsScenario(self._scenarioComparisonFolder(), self.NetworkName)
+        if not key:
+            return
+        dock = self._resultsDockWithResults()
+        if dock is None:
+            # Without the results of the project there is nothing to compare the ones of the other scenario with
+            self.pushMessage(
+                self.tr("Run the model and compare the scenarios again to compare their results too."), level=0, duration=8)
+            return
+        dock.freezeCanvases()
+        QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
+        try:
+            result = GISRed.ComputeComparedScenario(self.ProjectDirectory, self.NetworkName)
+        finally:
+            QApplication.restoreOverrideCursor()
+            dock.unfreezeCanvases()
+        if result == "Cancelled":
+            return
+        if result != "True":
+            if result != "False":
+                self.pushMessage(result, level=2, duration=8)
+            return
+        dock.openOrReloadLayerResults(key)
+        group = self._scenarioResultsGroup(key)
+        if group is not None:
+            # The dock stays on the results of the project until the user turns to the other group
+            group.setCustomProperty("qgisred_scenario_results", name)
+            group.setItemVisibilityChecked(False)
+        self.watchScenarioResultGroups()
+        self.pushMessage(
+            self.tr("The results of «{}» are in the Results group: check its group to see them.").format(name),
+            level=0, duration=8)
+
+    def watchScenarioResultGroups(self):
+        """The results panel works on the group of results that is checked: only one of them at a time."""
+        if getattr(self, "ProjectDirectory", "") in ("", "Temporal Folder"):
+            return
+        utils = QGISRedLayerUtils(self.ProjectDirectory, self.NetworkName, self.iface)
+        root = QgsProject.instance().layerTreeRoot()
+        results = next((group for group in root.findGroups(True)
+                        if group.customProperty("qgisred_identifier") == utils.groupIdentifiers.get("Results")), None)
+        if results is None:
+            return
+        watched = getattr(self, "_watchedResultGroups", None)
+        if watched is None:
+            watched = self._watchedResultGroups = set()
+        for child in results.children():
+            if isinstance(child, QgsLayerTreeGroup) and id(child) not in watched:
+                watched.add(id(child))
+                child.visibilityChanged.connect(self._onScenarioResultsGroupToggled)
+
+    def _onScenarioResultsGroupToggled(self, node):
+        if getattr(self, "_switchingScenarioResults", False) or not isinstance(node, QgsLayerTreeGroup):
+            return
+        results = node.parent()
+        if results is None:
+            return
+        groups = [child for child in results.children() if isinstance(child, QgsLayerTreeGroup)]
+        if len(groups) < 2 or node not in groups:
+            return
+        dock = self._resultsDockWithResults()
+        if dock is None:
+            return
+        # Checking a group turns to its results; unchecking it turns back to the ones of the project
+        wanted = node if node.itemVisibilityChecked() else next(
+            (group for group in groups if group.name() == comparison.PROJECT_RESULTS), node)
+        self._switchingScenarioResults = True
+        try:
+            if not dock.showScenarioResults(wanted.name()):
+                wanted = next((group for group in groups if group.name() == dock.Scenario), wanted)
+            for group in groups:
+                group.setItemVisibilityChecked(group is wanted)
+        finally:
+            self._switchingScenarioResults = False
 
     def _removeScenarioComparisonLayers(self):
         for name in comparison.LAYERS:

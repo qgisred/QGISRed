@@ -12451,5 +12451,15 @@ Impossible d'appliquer les modifications.</translation>
         <source>Air release valve</source>
         <translation>Ventouse</translation>
     </message>
+    <message>
+        <location filename="../sections/scenario_comparison_section.py" line="1"/>
+        <source>Run the model and compare the scenarios again to compare their results too.</source>
+        <translation>Exécutez le modèle et comparez à nouveau les scénarios pour comparer aussi leurs résultats.</translation>
+    </message>
+    <message>
+        <location filename="../sections/scenario_comparison_section.py" line="1"/>
+        <source>The results of «{}» are in the Results group: check its group to see them.</source>
+        <translation>Les résultats de « {} » se trouvent dans le groupe Résultats : cochez son groupe pour les voir.</translation>
+    </message>
 </context>
 </TS>
