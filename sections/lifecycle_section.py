@@ -116,6 +116,7 @@ class LifecycleSection:
         "UtilsSection",
         "ProfileSection",
         "CriticalitySection",
+        "ScenarioComparisonSection",
         "FlowPathsSection",
         "FeaturedValuesSection",
     ]

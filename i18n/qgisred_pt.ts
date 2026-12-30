@@ -2461,6 +2461,16 @@
         <source>Crit_Nodes</source>
         <translation>Crit_Nós</translation>
     </message>
+    <message>
+        <location filename="../tools/qgisred_translatable_strings.py" line="1"/>
+        <source>ScenCmp_Links</source>
+        <translation>CompCen_Linhas</translation>
+    </message>
+    <message>
+        <location filename="../tools/qgisred_translatable_strings.py" line="1"/>
+        <source>ScenCmp_Nodes</source>
+        <translation>CompCen_Nós</translation>
+    </message>
 </context>
 <context>
     <name>LayerManagementSection</name>
@@ -5928,6 +5938,11 @@ Continuar?</translation>
         <location filename="../tools/utils/qgisred_layer_utils.py" line="142"/>
         <source>Criticality</source>
         <translation>Criticidade</translation>
+    </message>
+    <message>
+        <location filename="../tools/utils/qgisred_layer_utils.py" line="1"/>
+        <source>Scenario Comparison</source>
+        <translation>Comparação de cenários</translation>
     </message>
 </context>
 <context>
@@ -12347,6 +12362,94 @@ Não é possível aplicar as alterações.</translation>
         <location filename="../ui/analysis/results_distribution_renderer.py" line="429"/>
         <source>Cumulative</source>
         <translation>Acumulada</translation>
+    </message>
+</context>
+<context>
+    <name>ScenarioComparisonSection</name>
+    <message>
+        <location filename="../sections/scenario_comparison_section.py" line="1"/>
+        <source>The elements that «{}» changes with respect to «{}» are in the Queries group.</source>
+        <translation>Os elementos que «{}» altera em relação a «{}» estão no grupo Consultas.</translation>
+    </message>
+    <message>
+        <location filename="../sections/scenario_comparison_section.py" line="1"/>
+        <source>Added</source>
+        <translation>Adicionado</translation>
+    </message>
+    <message>
+        <location filename="../sections/scenario_comparison_section.py" line="1"/>
+        <source>Removed</source>
+        <translation>Removido</translation>
+    </message>
+    <message>
+        <location filename="../sections/scenario_comparison_section.py" line="1"/>
+        <source>Modified</source>
+        <translation>Modificado</translation>
+    </message>
+    <message>
+        <location filename="../sections/scenario_comparison_section.py" line="1"/>
+        <source>Layout modified</source>
+        <translation>Traçado modificado</translation>
+    </message>
+    <message>
+        <location filename="../sections/scenario_comparison_section.py" line="1"/>
+        <source>Pipe</source>
+        <translation>Tubulação</translation>
+    </message>
+    <message>
+        <location filename="../sections/scenario_comparison_section.py" line="1"/>
+        <source>Valve</source>
+        <translation>Válvula</translation>
+    </message>
+    <message>
+        <location filename="../sections/scenario_comparison_section.py" line="1"/>
+        <source>Pump</source>
+        <translation>Bomba</translation>
+    </message>
+    <message>
+        <location filename="../sections/scenario_comparison_section.py" line="1"/>
+        <source>Service connection</source>
+        <translation>Ligação de serviço</translation>
+    </message>
+    <message>
+        <location filename="../sections/scenario_comparison_section.py" line="1"/>
+        <source>Junction</source>
+        <translation>Nó de demanda</translation>
+    </message>
+    <message>
+        <location filename="../sections/scenario_comparison_section.py" line="1"/>
+        <source>Tank</source>
+        <translation>Tanque</translation>
+    </message>
+    <message>
+        <location filename="../sections/scenario_comparison_section.py" line="1"/>
+        <source>Reservoir</source>
+        <translation>Reservatório</translation>
+    </message>
+    <message>
+        <location filename="../sections/scenario_comparison_section.py" line="1"/>
+        <source>Isolation valve</source>
+        <translation>Válvula de isolamento</translation>
+    </message>
+    <message>
+        <location filename="../sections/scenario_comparison_section.py" line="1"/>
+        <source>Meter</source>
+        <translation>Medidor</translation>
+    </message>
+    <message>
+        <location filename="../sections/scenario_comparison_section.py" line="1"/>
+        <source>Hydrant</source>
+        <translation>Hidrante</translation>
+    </message>
+    <message>
+        <location filename="../sections/scenario_comparison_section.py" line="1"/>
+        <source>Washout valve</source>
+        <translation>Válvula de purga</translation>
+    </message>
+    <message>
+        <location filename="../sections/scenario_comparison_section.py" line="1"/>
+        <source>Air release valve</source>
+        <translation>Ventosa</translation>
     </message>
 </context>
 </TS>

@@ -56,6 +56,8 @@ class QGISRedIdentifierUtils:
             'qgisred_demandsectors_polygons': 'DemSec_Polygons',
             'qgisred_criticality_links': 'Crit_Links',
             'qgisred_criticality_nodes': 'Crit_Nodes',
+            'qgisred_scenariocomparison_links': 'ScenCmp_Links',
+            'qgisred_scenariocomparison_nodes': 'ScenCmp_Nodes',
             'qgisred_isolatedsegments_links': 'IsolSeg_Links',
             'qgisred_isolatedsegments_nodes': 'IsolSeg_Nodes',
             'qgisred_isolatedsegments_isolateddemands': 'IsolSeg_Isolated Demands',

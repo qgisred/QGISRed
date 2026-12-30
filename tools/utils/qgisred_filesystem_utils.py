@@ -20,6 +20,7 @@ DIR_DEMAND_SECTORS    = "DemandSectors"
 DIR_SECTORS           = "Sectors"
 DIR_ISOLATED_SEGMENTS = "IsolatedSegments"
 DIR_CRITICALITY       = "Criticality"
+DIR_SCENARIO_COMPARISON = "ScenarioComparison"
 DIR_AUXILIARY_LAYERS  = "Auxiliary Layers"
 DIR_DEMAND_BUILDER     = "DemandBuilder"
 DIR_BACKUPS           = "backups"
@@ -81,6 +82,11 @@ LAYER_TYPE_CONFIG = {
     "Criticality": {
         "subdir":    os.path.join(DIR_QUERIES, DIR_CRITICALITY),
         "tree_path": ["Queries", "Criticality"],
+        "flags":     {},
+    },
+    "ScenarioComparison": {
+        "subdir":    os.path.join(DIR_QUERIES, DIR_SCENARIO_COMPARISON),
+        "tree_path": ["Queries", "Scenario Comparison"],
         "flags":     {},
     },
     "IsolatedSegments": {

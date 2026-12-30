@@ -2461,6 +2461,16 @@
         <source>Crit_Nodes</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <location filename="../tools/qgisred_translatable_strings.py" line="1"/>
+        <source>ScenCmp_Links</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../tools/qgisred_translatable_strings.py" line="1"/>
+        <source>ScenCmp_Nodes</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>LayerManagementSection</name>
@@ -5903,6 +5913,11 @@ Continue?</source>
     <message>
         <location filename="../tools/utils/qgisred_layer_utils.py" line="142"/>
         <source>Criticality</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../tools/utils/qgisred_layer_utils.py" line="1"/>
+        <source>Scenario Comparison</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -12308,6 +12323,94 @@ Cannot apply changes.</source>
         <location filename="../ui/analysis/results_distribution_renderer.py" line="429"/>
         <source>Cumulative</source>
         <translation type="unfinished">Cumulative</translation>
+    </message>
+</context>
+<context>
+    <name>ScenarioComparisonSection</name>
+    <message>
+        <location filename="../sections/scenario_comparison_section.py" line="1"/>
+        <source>The elements that «{}» changes with respect to «{}» are in the Queries group.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sections/scenario_comparison_section.py" line="1"/>
+        <source>Added</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sections/scenario_comparison_section.py" line="1"/>
+        <source>Removed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sections/scenario_comparison_section.py" line="1"/>
+        <source>Modified</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sections/scenario_comparison_section.py" line="1"/>
+        <source>Layout modified</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sections/scenario_comparison_section.py" line="1"/>
+        <source>Pipe</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sections/scenario_comparison_section.py" line="1"/>
+        <source>Valve</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sections/scenario_comparison_section.py" line="1"/>
+        <source>Pump</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sections/scenario_comparison_section.py" line="1"/>
+        <source>Service connection</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sections/scenario_comparison_section.py" line="1"/>
+        <source>Junction</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sections/scenario_comparison_section.py" line="1"/>
+        <source>Tank</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sections/scenario_comparison_section.py" line="1"/>
+        <source>Reservoir</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sections/scenario_comparison_section.py" line="1"/>
+        <source>Isolation valve</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sections/scenario_comparison_section.py" line="1"/>
+        <source>Meter</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sections/scenario_comparison_section.py" line="1"/>
+        <source>Hydrant</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sections/scenario_comparison_section.py" line="1"/>
+        <source>Washout valve</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sections/scenario_comparison_section.py" line="1"/>
+        <source>Air release valve</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 </TS>

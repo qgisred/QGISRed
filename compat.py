@@ -363,6 +363,11 @@ except AttributeError:
     SL_PROP_SIZE = _QgsSymbolLayer.Property.Size
 
 try:
+    SL_PROP_NAME = _QgsSymbolLayer.PropertyName
+except AttributeError:
+    SL_PROP_NAME = _QgsSymbolLayer.Property.Name
+
+try:
     SL_PROP_FILL_COLOR = _QgsSymbolLayer.PropertyFillColor
 except AttributeError:
     SL_PROP_FILL_COLOR = _QgsSymbolLayer.Property.FillColor
