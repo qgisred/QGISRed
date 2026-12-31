@@ -78,6 +78,7 @@ def dialog(module, tmp_path):
                    "btCheckTheme", "btUpdateThemes"):
         setattr(dialog, widget, MagicMock())
     dialog.twCurrentThemes.selectedItems.return_value = []
+    dialog.twCurrentThemes.topLevelItemCount.return_value = 0
     dialog._showWarning = MagicMock()
     dialog._showError = MagicMock()
     dialog._showInfo = MagicMock()
@@ -322,3 +323,43 @@ def test_checking_asks_the_dll_about_the_selected_theme_and_shows_its_answer(dia
     title, result = dialog._showOperationResult.call_args.args
     assert result == dll.CheckDemandSectorTheme.return_value
     assert dialog._showOperationResult.call_args.kwargs["errorByDefault"] is True
+
+
+# ----------------------------------------------------------
+# Regressions
+# ----------------------------------------------------------
+def test_an_error_reading_the_themes_leaves_them_all_as_missing(dialog, dll):
+    dialog.cbSectorization.addItem("Zones")
+    dll.GetDemandSectorThemes.return_value = "Error^No se ha podido cargar la red."
+
+    assert dialog._extractThemeStatuses(dll.GetDemandSectorThemes.return_value) == {}
+    dialog._refreshCurrentThemes()
+
+    assert dialog.cbToTheme.texts() == ["Frontiers", "Links", "Nodes", "MultiLinks", "MultiNodes", "Polygons"]
+    assert dialog.cbFromTheme.texts() == []
+
+
+def selectedTheme(module, dialog, theme, status, translatedStatus):
+    item = MagicMock()
+    item.text.side_effect = lambda column: theme if column == 0 else translatedStatus
+    item.data.side_effect = lambda column, role: status if (column, role) == (1, module.Qt.ItemDataRole.UserRole) else None
+    dialog.twCurrentThemes.selectedItems.return_value = [item]
+    dialog.cbSectorization.addItem("Zones")
+
+
+def test_a_missing_theme_can_be_created_whatever_the_language_of_its_status(module, dialog):
+    selectedTheme(module, dialog, "Links", "missing", "Ausente")
+
+    dialog._updateControls()
+
+    dialog.btCreateTheme.setEnabled.assert_called_once_with(True)
+    dialog.btDeleteTheme.setEnabled.assert_called_once_with(False)
+
+
+def test_an_existing_theme_can_be_deleted_whatever_the_language_of_its_status(module, dialog):
+    selectedTheme(module, dialog, "Links", "empty", "Vacío")
+
+    dialog._updateControls()
+
+    dialog.btCreateTheme.setEnabled.assert_called_once_with(False)
+    dialog.btDeleteTheme.setEnabled.assert_called_once_with(True)

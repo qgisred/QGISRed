@@ -280,7 +280,7 @@ class QGISRedSectorBuilderDialog(QDialog, FORM_CLASS):
                             themeName.strip().lower()
                         ] = "filled"
 
-                return statuses
+        return statuses
 
     def _refreshCombos(
             self,
@@ -1234,7 +1234,8 @@ class QGISRedSectorBuilderDialog(QDialog, FORM_CLASS):
         if item is None:
             return ""
 
-        return item.text(1).strip()
+        # The text of the column is translated: the status itself is kept as data
+        return str(item.data(1, Qt.ItemDataRole.UserRole) or "").strip()
 
     # ----------------------------------------------------------
     # Selection helpers
