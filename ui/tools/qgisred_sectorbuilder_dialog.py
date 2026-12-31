@@ -1564,6 +1564,12 @@ class QGISRedSectorBuilderDialog(QDialog, FORM_CLASS):
             if not text:
                 return True
 
+            # The DLL answers "Status^message", with the message in the language of the user
+            status, separator, _ = text.partition("^")
+
+            if separator:
+                return status != "error"
+
             failureWords = (
                 "error",
                 "failed",
