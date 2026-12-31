@@ -374,9 +374,15 @@ class ImportLayerListMixin:
 
     def createShpsNames(self):
         return "".join(
-            LAYER_TYPE_BY_KEY[key].tag + self._importPaths.get(name, self.layerFilePath(name)) + ","
+            LAYER_TYPE_BY_KEY[key].tag + self.layerImportPath(name) + ","
             for name, key in self.assignedLayers()
         )
+
+    def layerImportPath(self, name):
+        """The path the DLL reads the layer from: it adds the .shp extension itself."""
+        if name in self._importPaths:
+            return self._importPaths[name]
+        return os.path.splitext(self.layerFilePath(name))[0]
 
     def prepareLayersCrs(self):
         """Reproject into a temporary folder the layers that are not in the project CRS.

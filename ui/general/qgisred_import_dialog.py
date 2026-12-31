@@ -320,7 +320,7 @@ class QGISRedImportDialog(ImportLayerListMixin, QDialog, FORM_CLASS):
 
         layers = []
         for file in sorted(os.listdir(selected_directory)):
-            if ".shp" not in file:
+            if not file.lower().endswith(".shp"):
                 continue
             path = os.path.join(selected_directory, file)
             vlayer = QgsVectorLayer(path, "layer", "ogr")

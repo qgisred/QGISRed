@@ -116,7 +116,7 @@ class TestTheNoneSentinelIsConsistent:
         shapes = dialog.createShpsNames()
 
         def path(name):
-            return os.path.join("C:/shps", name + ".shp")
+            return os.path.join("C:/shps", name)
 
         assert shapes == "[PIPES]%s,[JUNCTIONS]%s,[PIPES]%s," % (path("old"), path("junctions"), path("new"))
 

@@ -168,6 +168,22 @@ class TestLayersOfSeveralFolders:
     def test_without_a_known_file_the_layer_is_looked_up_in_the_folder(self):
         assert self._dialog().layerFilePath("Pipes").replace("\\", "/") == "C:/one/Pipes.shp"
 
+    def test_the_dll_gets_the_file_without_its_extension(self):
+        dialog = self._dialog()
+        dialog._layerFiles = {"Pipes": "C:/one/C_DIST.S05.shp"}
+        dialog._importPaths = {}
+        dialog.assignedLayers = lambda: [("Pipes", "Pipes")]
+
+        assert dialog.createShpsNames() == "[PIPES]C:/one/C_DIST.S05,"
+
+    def test_a_reprojected_layer_is_read_from_its_copy(self):
+        dialog = self._dialog()
+        dialog._layerFiles = {"Pipes": "C:/one/Pipes.shp"}
+        dialog._importPaths = {"Pipes": "C:/temp/Pipes"}
+        dialog.assignedLayers = lambda: [("Pipes", "Pipes")]
+
+        assert dialog.createShpsNames() == "[PIPES]C:/temp/Pipes,"
+
     def test_the_folders_default_to_the_text_of_the_box(self):
         dialog = self._dialog()
         dialog._layerFolders = []
