@@ -3206,8 +3206,8 @@ Do you want to check them again?</source>
     </message>
     <message>
         <location filename="../sections/menu_section.py" line="717"/>
-        <source>Demand sector builder (new version)...</source>
-        <translation>Constructor de sectores de demanda (nueva versión)...</translation>
+        <source>Sector builder...</source>
+        <translation>Constructor de sectores...</translation>
     </message>
     <message>
         <location filename="../sections/menu_section.py" line="880"/>

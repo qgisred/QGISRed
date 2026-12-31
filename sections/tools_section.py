@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Tools section for QGISRed (lengths, roughness, elevation, demands, scenarios, isolated segments, tree)."""
 
-from qgis.PyQt.QtWidgets import QApplication, QFileDialog, QMessageBox
+from qgis.PyQt.QtWidgets import QApplication, QFileDialog
 from qgis.PyQt.QtCore import Qt, QTimer
 from qgis.PyQt.QtGui import QColor
 from qgis.core import (
@@ -519,45 +519,6 @@ class ToolsSection:
             self.pushMessage(self.tr("Error"), error, level=2)
         done()
 
-    def _openDemandSectorThemes(self, resMessage):
-        if not (resMessage and resMessage.startswith("commit/demandSectorBuilder^")):
-            return False
-        payload = resMessage.split("^")[1:]
-
-        createdSectorizations = []
-        createdThemes = []
-
-        for part in payload:
-            if part.startswith("sectorizations="):
-                createdSectorizations = [
-                    s.strip()
-                    for s in part.split("=", 1)[1].split(";")
-                    if s.strip()
-                ]
-
-            elif part.startswith("themes="):
-                createdThemes = [
-                    s.strip()
-                    for s in part.split("=", 1)[1].split("|")
-                    if s.strip()
-                ]
-
-        for sectorizationName in createdSectorizations:
-            self.getDemandSectorizationGroup(sectorizationName)
-
-        for theme in createdThemes:
-            parts = theme.split(";", 1)
-
-            if len(parts) != 2:
-                continue
-
-            sectorizationName = parts[0].strip()
-            themeName = parts[1].strip()
-
-            if sectorizationName and themeName:
-                self.openDemandSectorTheme(sectorizationName, themeName)
-        return True
-
     def _openIdentifiedDemandSectors(self, onlyThemes=None):
         auxFolder = os.path.join(self.ProjectDirectory, "_aux_DemandSectors")
         if not os.path.isdir(auxFolder):
@@ -612,36 +573,6 @@ class ToolsSection:
             QApplication.restoreOverrideCursor()
 
     def runDemandSectorBuilder(self):
-        if not self.checkDependencies():
-            return
-
-        self.defineCurrentProject()
-
-        if not self.isValidProject():
-            return
-
-        if self.isLayerOnEdition():
-            return
-
-        QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
-
-        resMessage = GISRed.DemandSectorBuilder(self.ProjectDirectory, self.NetworkName)
-
-        QApplication.restoreOverrideCursor()
-
-        if resMessage:
-            resMessage = resMessage.replace("\x00", "").strip()
-
-        if self._openDemandSectorThemes(resMessage):
-            return
-
-        if resMessage in ("Cancelled", "True", "commit"):
-            return
-
-        if resMessage:
-            QMessageBox.warning(None, "QGISRed", resMessage)
-
-    def runDemandSectorBuilderPython(self):
 
         if not self.checkDependencies():
             return

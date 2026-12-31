@@ -125,18 +125,6 @@ class QGISRedToolsMixin:
         return _to_string(b)
 
     @staticmethod
-    @freezesCanvases
-    def DemandSectorBuilder(projectFolder, networkName):
-        projectFolder = _encode(projectFolder)
-        networkName = _encode(networkName)
-
-        mydll = _load_dll()
-        mydll.DemandSectorBuilder.argtypes = (c_char_p, c_char_p)
-        mydll.DemandSectorBuilder.restype = c_char_p
-        b = mydll.DemandSectorBuilder(projectFolder, networkName)
-        return _to_string(b)
-
-    @staticmethod
     def DemandSectorsIdentify(projectFolder, networkName, options):
         projectFolder = _encode(projectFolder)
         networkName = _encode(networkName)

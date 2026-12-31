@@ -3209,7 +3209,7 @@ Do you want to check them again?</source>
     </message>
     <message>
         <location filename="../sections/menu_section.py" line="717"/>
-        <source>Demand sector builder (new version)...</source>
+        <source>Sector builder...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
