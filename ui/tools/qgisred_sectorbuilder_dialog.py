@@ -122,54 +122,6 @@ class QGISRedSectorBuilderDialog(QDialog, FORM_CLASS):
     # Loading
     # ----------------------------------------------------------
 
-    def _extractCollection(
-            self,
-            result,
-            possibleKeys):
-
-        if result is None:
-            return []
-
-        if isinstance(result, (list, tuple, set)):
-            return list(result)
-
-        if isinstance(result, dict):
-
-            for key in possibleKeys:
-
-                value = result.get(key)
-
-                if isinstance(
-                    value,
-                    (list, tuple, set)
-                ):
-                    return list(value)
-
-            return []
-
-        for attributeName in possibleKeys:
-
-            value = getattr(
-                result,
-                attributeName,
-                None
-            )
-
-            if isinstance(
-                value,
-                (list, tuple, set)
-            ):
-                return list(value)
-
-        try:
-            if not isinstance(result, str):
-                return list(result)
-
-        except TypeError:
-            pass
-
-        return []
-
     def _loadSectorizations(self):
 
         previousSectorization = (
@@ -203,43 +155,7 @@ class QGISRedSectorBuilderDialog(QDialog, FORM_CLASS):
                 key=str.lower
             )
 
-        names = []
-
-        for sectorization in sectorizations:
-
-            if isinstance(sectorization, str):
-                name = sectorization.strip()
-
-            elif isinstance(sectorization, dict):
-                name = str(
-                    sectorization.get(
-                        "name",
-                        sectorization.get(
-                            "Name",
-                            ""
-                        )
-                    )
-                ).strip()
-
-            else:
-                name = str(
-                    getattr(
-                        sectorization,
-                        "Name",
-                        getattr(
-                            sectorization,
-                            "name",
-                            ""
-                        )
-                    )
-                ).strip()
-
-            if name and name not in names:
-                names.append(name)
-
-        names.sort(key=str.lower)
-
-        self.cbSectorization.addItems(names)
+        self.cbSectorization.addItems(sectorizations)
         self.cbSectorization.blockSignals(False)
 
         if previousSectorization:
@@ -1892,13 +1808,6 @@ class QGISRedSectorBuilderDialog(QDialog, FORM_CLASS):
     def _callBuilderMethod(self, methodName, **arguments):
 
         try:
-
-            if methodName == "GetDemandSectorizations":
-
-                return GISRed.GetDemandSectorizations(
-                    self.ProjectDirectory,
-                    self.NetworkName
-                )
 
             if methodName == "CreateDemandSectorization":
 
