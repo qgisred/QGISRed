@@ -68,7 +68,7 @@ SOURCES = qgisred.py \
           ui/queries/qgisred_statistics_manual_breaks_dialog.py \
           ui/queries/statistics_histogram_renderer.py \
           ui/queries/qgisred_thematicmaps_dialog.py \
-          ui/tools/qgisred_demandsectorbuilder_dialog.py \
+          ui/tools/qgisred_sectorbuilder_dialog.py \
           ui/analysis/qgisred_results_dock.py \
           ui/analysis/qgisred_results_data.py \
           ui/analysis/qgisred_results_appearance.py \
@@ -108,7 +108,7 @@ FORMS = ui/general/qgisred_about_dialog.ui \
         ui/queries/qgisred_statisticsandgraphs_dock.ui \
         ui/queries/qgisred_statistics_manual_breaks_dialog.ui \
         ui/queries/qgisred_thematicmaps_dialog.ui \
-        ui/tools/qgisred_demandsectorbuilder_dialog.ui \
+        ui/tools/qgisred_sectorbuilder_dialog.ui \
         ui/analysis/qgisred_results_dock.ui \
         ui/analysis/qgisred_timeseries_dock.ui \
         ui/analysis/qgisred_export_csv_dialog.ui \

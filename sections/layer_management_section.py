@@ -512,7 +512,7 @@ class LayerManagementSection:
         )
 
         if reloaded_layer is not None:
-            self._applyDemandSectorBuilderStyle(
+            self._applySectorBuilderStyle(
                 reloaded_layer,
                 themeName
             )
@@ -540,7 +540,7 @@ class LayerManagementSection:
         if not vlayer.isValid():
             return
 
-        self._applyDemandSectorBuilderStyle(
+        self._applySectorBuilderStyle(
             vlayer,
             themeName
         )

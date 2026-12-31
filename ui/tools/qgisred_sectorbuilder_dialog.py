@@ -29,7 +29,7 @@ from ...tools.utils.qgisred_ui_utils import (
 FORM_CLASS, _ = uic.loadUiType(
     os.path.join(
         os.path.dirname(__file__),
-        "qgisred_demandsectorbuilder_dialog.ui"
+        "qgisred_sectorbuilder_dialog.ui"
     )
 )
 
@@ -44,14 +44,14 @@ _themeOrder = [
 ]
 
 
-class QGISRedDemandSectorBuilderDialog(QDialog, FORM_CLASS):
+class QGISRedSectorBuilderDialog(QDialog, FORM_CLASS):
 
     def __init__(self, parent=None):
-        super(QGISRedDemandSectorBuilderDialog, self).__init__(parent)
+        super(QGISRedSectorBuilderDialog, self).__init__(parent)
 
         self.setupUi(self)
 
-        self.setWindowIcon(QIcon(":/images/iconDemandSectorBuilder.svg"))
+        self.setWindowIcon(QIcon(":/images/iconDemandSectors.svg"))
 
         self.setWindowFlags(
             Qt.WindowType.Window |

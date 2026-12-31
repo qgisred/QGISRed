@@ -717,7 +717,7 @@ class MenuSection:
         action = self._make_action(
             ":/images/iconDemandSectors.svg",
             self.tr("Sector builder..."),
-            self.runDemandSectorBuilder,
+            self.runSectorBuilder,
             parent=self.iface.mainWindow(),
         )
         self.add_to_group(action, self.toolsMenu, self.toolsToolbar)

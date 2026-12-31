@@ -24,7 +24,7 @@ from ..tools.map_tools.qgisred_multilayerSelection import QGISRedMultiLayerSelec
 from ..tools.map_tools.qgisred_selectPoint import QGISRedSelectPointTool, SelectPointType
 from ..compat import LAYER_TYPE_VECTOR
 
-from ..ui.tools.qgisred_demandsectorbuilder_dialog import (QGISRedDemandSectorBuilderDialog)
+from ..ui.tools.qgisred_sectorbuilder_dialog import (QGISRedSectorBuilderDialog)
 from ..ui.digitaltwin.qgisred_demandsectors_dialog import QGISRedDemandSectorsDialog
 from ..ui.digitaltwin import demand_sectors_data as ds_data
 from ..ui.digitaltwin.demand_sectors_flows import flows_option
@@ -572,7 +572,7 @@ class ToolsSection:
         finally:
             QApplication.restoreOverrideCursor()
 
-    def runDemandSectorBuilder(self):
+    def runSectorBuilder(self):
 
         if not self.checkDependencies():
             return
@@ -585,20 +585,20 @@ class ToolsSection:
         if self.isLayerOnEdition():
             return
 
-        self.demandSectorBuilderPythonDialog = (
-            QGISRedDemandSectorBuilderDialog(
+        self.sectorBuilderDialog = (
+            QGISRedSectorBuilderDialog(
                 self.iface.mainWindow()
             )
         )
 
-        self.demandSectorBuilderPythonDialog.config(
+        self.sectorBuilderDialog.config(
             self.iface,
             self.ProjectDirectory,
             self.NetworkName,
-            self._applyDemandSectorBuilderStyle
+            self._applySectorBuilderStyle
         )
 
-        self.demandSectorBuilderPythonDialog.exec()
+        self.sectorBuilderDialog.exec()
 
     """Isolated Segments"""
 
@@ -734,7 +734,7 @@ class ToolsSection:
 
         return color
 
-    def _applyDemandSectorBuilderStyle(
+    def _applySectorBuilderStyle(
         self,
         vlayer,
         themeName=None

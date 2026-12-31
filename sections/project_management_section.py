@@ -1235,7 +1235,7 @@ class ProjectManagementSection:
             ):
                 continue
 
-            self._applyDemandSectorBuilderStyle(
+            self._applySectorBuilderStyle(
                 layer,
                 theme_name
             )

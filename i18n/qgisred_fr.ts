@@ -774,102 +774,102 @@
         <translation>Réinitialiser à intervalle égal</translation>
     </message>
     <message>
-        <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.ui" line="20"/>
+        <location filename="../ui/tools/qgisred_sectorbuilder_dialog.ui" line="20"/>
         <source>QGISRed: Sector builder</source>
         <translation>QGISRed : Constructeur de secteurs</translation>
     </message>
     <message>
-        <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.ui" line="49"/>
+        <location filename="../ui/tools/qgisred_sectorbuilder_dialog.ui" line="49"/>
         <source>Sectorization</source>
         <translation>Sectorisation</translation>
     </message>
     <message>
-        <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.ui" line="61"/>
+        <location filename="../ui/tools/qgisred_sectorbuilder_dialog.ui" line="61"/>
         <source>Sectorization</source>
         <translation>Sectorisation</translation>
     </message>
     <message>
-        <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.ui" line="90"/>
+        <location filename="../ui/tools/qgisred_sectorbuilder_dialog.ui" line="90"/>
         <source>Create</source>
         <translation>Créer</translation>
     </message>
     <message>
-        <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.ui" line="103"/>
+        <location filename="../ui/tools/qgisred_sectorbuilder_dialog.ui" line="103"/>
         <source>Delete</source>
         <translation>Supprimer</translation>
     </message>
     <message>
-        <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.ui" line="113"/>
+        <location filename="../ui/tools/qgisred_sectorbuilder_dialog.ui" line="113"/>
         <source>Current themes</source>
         <translation>Thèmes actuels</translation>
     </message>
     <message>
-        <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.ui" line="291"/>
+        <location filename="../ui/tools/qgisred_sectorbuilder_dialog.ui" line="291"/>
         <source>Theme</source>
         <translation>Thème</translation>
     </message>
     <message>
-        <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.ui" line="152"/>
+        <location filename="../ui/tools/qgisred_sectorbuilder_dialog.ui" line="152"/>
         <source>Status</source>
         <translation>État</translation>
     </message>
     <message>
-        <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.ui" line="175"/>
+        <location filename="../ui/tools/qgisred_sectorbuilder_dialog.ui" line="175"/>
         <source>Create empty theme</source>
         <translation>Créer un thème vide</translation>
     </message>
     <message>
-        <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.ui" line="182"/>
+        <location filename="../ui/tools/qgisred_sectorbuilder_dialog.ui" line="182"/>
         <source>Delete theme</source>
         <translation>Supprimer le thème</translation>
     </message>
     <message>
-        <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.ui" line="194"/>
+        <location filename="../ui/tools/qgisred_sectorbuilder_dialog.ui" line="194"/>
         <source>Create / complete theme</source>
         <translation>Créer / compléter le thème</translation>
     </message>
     <message>
-        <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.ui" line="206"/>
+        <location filename="../ui/tools/qgisred_sectorbuilder_dialog.ui" line="206"/>
         <source>From theme</source>
         <translation>Du thème</translation>
     </message>
     <message>
-        <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.ui" line="226"/>
+        <location filename="../ui/tools/qgisred_sectorbuilder_dialog.ui" line="226"/>
         <source>To theme</source>
         <translation>Vers le thème</translation>
     </message>
     <message>
-        <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.ui" line="267"/>
+        <location filename="../ui/tools/qgisred_sectorbuilder_dialog.ui" line="267"/>
         <source>Create / complete</source>
         <translation>Créer / compléter</translation>
     </message>
     <message>
-        <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.ui" line="279"/>
+        <location filename="../ui/tools/qgisred_sectorbuilder_dialog.ui" line="279"/>
         <source>Check theme</source>
         <translation>Vérifier le thème</translation>
     </message>
     <message>
-        <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.ui" line="317"/>
+        <location filename="../ui/tools/qgisred_sectorbuilder_dialog.ui" line="317"/>
         <source>Check</source>
         <translation>Vérifier</translation>
     </message>
     <message>
-        <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.ui" line="327"/>
+        <location filename="../ui/tools/qgisred_sectorbuilder_dialog.ui" line="327"/>
         <source>Update themes</source>
         <translation>Mettre à jour les thèmes</translation>
     </message>
     <message>
-        <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.ui" line="339"/>
+        <location filename="../ui/tools/qgisred_sectorbuilder_dialog.ui" line="339"/>
         <source>Source theme</source>
         <translation>Thème source</translation>
     </message>
     <message>
-        <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.ui" line="365"/>
+        <location filename="../ui/tools/qgisred_sectorbuilder_dialog.ui" line="365"/>
         <source>Update remaining themes</source>
         <translation>Mettre à jour les thèmes restants</translation>
     </message>
     <message>
-        <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.ui" line="409"/>
+        <location filename="../ui/tools/qgisred_sectorbuilder_dialog.ui" line="409"/>
         <source>Close</source>
         <translation>Fermer</translation>
     </message>
@@ -4494,39 +4494,39 @@ Voulez-vous également supprimer les fichiers de résultats du disque ?</transla
     </message>
 </context>
 <context>
-    <name>QGISRedDemandSectorBuilderDialog</name>
+    <name>QGISRedSectorBuilderDialog</name>
     <message>
-        <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.py" line="577"/>
+        <location filename="../ui/tools/qgisred_sectorbuilder_dialog.py" line="577"/>
         <source>Create sectorization</source>
         <translation>Créer une sectorisation</translation>
     </message>
     <message>
-        <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.py" line="525"/>
+        <location filename="../ui/tools/qgisred_sectorbuilder_dialog.py" line="525"/>
         <source>Sectorization name:</source>
         <translation>Nom de la sectorisation :</translation>
     </message>
     <message>
-        <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.py" line="537"/>
+        <location filename="../ui/tools/qgisred_sectorbuilder_dialog.py" line="537"/>
         <source>The sectorization name cannot be empty.</source>
         <translation>Le nom de la sectorisation ne peut pas être vide.</translation>
     </message>
     <message>
-        <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.py" line="552"/>
+        <location filename="../ui/tools/qgisred_sectorbuilder_dialog.py" line="552"/>
         <source>A sectorization with this name already exists.</source>
         <translation>Une sectorisation portant ce nom existe déjà.</translation>
     </message>
     <message>
-        <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.py" line="693"/>
+        <location filename="../ui/tools/qgisred_sectorbuilder_dialog.py" line="693"/>
         <source>Delete sectorization</source>
         <translation>Supprimer la sectorisation</translation>
     </message>
     <message>
-        <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.py" line="1220"/>
+        <location filename="../ui/tools/qgisred_sectorbuilder_dialog.py" line="1220"/>
         <source>Select a sectorization first.</source>
         <translation>Sélectionnez d'abord une sectorisation.</translation>
     </message>
     <message>
-        <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.py" line="616"/>
+        <location filename="../ui/tools/qgisred_sectorbuilder_dialog.py" line="616"/>
         <source>The sectorization &quot;%s&quot; and all its themes will be deleted.
 
 Continue?</source>
@@ -4535,62 +4535,62 @@ Continue?</source>
 Continuer ?</translation>
     </message>
     <message>
-        <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.py" line="650"/>
+        <location filename="../ui/tools/qgisred_sectorbuilder_dialog.py" line="650"/>
         <source>Invalid sectorization folder.</source>
         <translation>Le dossier de sectorisation n'est pas valide.</translation>
     </message>
     <message>
-        <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.py" line="678"/>
+        <location filename="../ui/tools/qgisred_sectorbuilder_dialog.py" line="678"/>
         <source>The sectorization folder &quot;%s&quot; does not exist.</source>
         <translation>Le dossier de sectorisation « %s » n'existe pas.</translation>
     </message>
     <message>
-        <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.py" line="693"/>
+        <location filename="../ui/tools/qgisred_sectorbuilder_dialog.py" line="693"/>
         <source>The sectorization &quot;%s&quot; was deleted successfully.</source>
         <translation>La sectorisation « %s » a été supprimée avec succès.</translation>
     </message>
     <message>
-        <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.py" line="839"/>
+        <location filename="../ui/tools/qgisred_sectorbuilder_dialog.py" line="839"/>
         <source>Create sector theme</source>
         <translation>Créer un thème de secteurs</translation>
     </message>
     <message>
-        <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.py" line="869"/>
+        <location filename="../ui/tools/qgisred_sectorbuilder_dialog.py" line="869"/>
         <source>Select a theme in the current themes list.</source>
         <translation>Sélectionnez un thème dans la liste des thèmes actuels.</translation>
     </message>
     <message>
-        <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.py" line="728"/>
+        <location filename="../ui/tools/qgisred_sectorbuilder_dialog.py" line="728"/>
         <source>The theme &quot;%s&quot; already exists in the selected sectorization.</source>
         <translation>Le thème « %s » existe déjà dans la sectorisation sélectionnée.</translation>
     </message>
     <message>
-        <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.py" line="765"/>
+        <location filename="../ui/tools/qgisred_sectorbuilder_dialog.py" line="765"/>
         <source>The sector theme was created, but its file path could not be obtained.</source>
         <translation>Le thème de secteurs a été créé, mais le chemin de son fichier n'a pas pu être obtenu.</translation>
     </message>
     <message>
-        <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.py" line="809"/>
+        <location filename="../ui/tools/qgisred_sectorbuilder_dialog.py" line="809"/>
         <source>The theme &quot;%s&quot; was created, but it could not be loaded into the QGIS project.</source>
         <translation>Le thème « %s » a été créé, mais il n'a pas pu être chargé dans le projet QGIS.</translation>
     </message>
     <message>
-        <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.py" line="839"/>
+        <location filename="../ui/tools/qgisred_sectorbuilder_dialog.py" line="839"/>
         <source>The theme &quot;%s&quot; was created successfully.</source>
         <translation>Le thème « %s » a été créé avec succès.</translation>
     </message>
     <message>
-        <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.py" line="997"/>
+        <location filename="../ui/tools/qgisred_sectorbuilder_dialog.py" line="997"/>
         <source>Delete sector theme</source>
         <translation>Supprimer le thème de secteurs</translation>
     </message>
     <message>
-        <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.py" line="878"/>
+        <location filename="../ui/tools/qgisred_sectorbuilder_dialog.py" line="878"/>
         <source>The theme &quot;%s&quot; does not exist in the selected sectorization.</source>
         <translation>Le thème « %s » n'existe pas dans la sectorisation sélectionnée.</translation>
     </message>
     <message>
-        <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.py" line="887"/>
+        <location filename="../ui/tools/qgisred_sectorbuilder_dialog.py" line="887"/>
         <source>The theme &quot;%s&quot; will be removed from the sectorization &quot;%s&quot;.
 
 Continue?</source>
@@ -4599,32 +4599,32 @@ Continue?</source>
 Continuer ?</translation>
     </message>
     <message>
-        <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.py" line="930"/>
+        <location filename="../ui/tools/qgisred_sectorbuilder_dialog.py" line="930"/>
         <source>The sector theme could not be deleted because its file path could not be obtained.</source>
         <translation>Le thème de secteurs n'a pas pu être supprimé car le chemin de son fichier n'a pas pu être obtenu.</translation>
     </message>
     <message>
-        <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.py" line="997"/>
+        <location filename="../ui/tools/qgisred_sectorbuilder_dialog.py" line="997"/>
         <source>The theme &quot;%s&quot; was deleted successfully.</source>
         <translation>Le thème « %s » a été supprimé avec succès.</translation>
     </message>
     <message>
-        <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.py" line="1152"/>
+        <location filename="../ui/tools/qgisred_sectorbuilder_dialog.py" line="1152"/>
         <source>Create or complete sector theme</source>
         <translation>Créer ou compléter le thème de secteurs</translation>
     </message>
     <message>
-        <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.py" line="1034"/>
+        <location filename="../ui/tools/qgisred_sectorbuilder_dialog.py" line="1034"/>
         <source>Select both the source and destination themes.</source>
         <translation>Sélectionnez le thème source et le thème de destination.</translation>
     </message>
     <message>
-        <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.py" line="1041"/>
+        <location filename="../ui/tools/qgisred_sectorbuilder_dialog.py" line="1041"/>
         <source>The source and destination themes must be different.</source>
         <translation>Le thème source et le thème de destination doivent être différents.</translation>
     </message>
     <message>
-        <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.py" line="1049"/>
+        <location filename="../ui/tools/qgisred_sectorbuilder_dialog.py" line="1049"/>
         <source>The theme &quot;%s&quot; will be created or completed using &quot;%s&quot; as the source theme.
 
 Continue?</source>
@@ -4633,42 +4633,42 @@ Continue?</source>
 Continuer ?</translation>
     </message>
     <message>
-        <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.py" line="1090"/>
+        <location filename="../ui/tools/qgisred_sectorbuilder_dialog.py" line="1090"/>
         <source>The sector theme was generated, but its file path could not be obtained.</source>
         <translation>Le thème de secteurs a été généré, mais le chemin de son fichier n'a pas pu être obtenu.</translation>
     </message>
     <message>
-        <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.py" line="1133"/>
+        <location filename="../ui/tools/qgisred_sectorbuilder_dialog.py" line="1133"/>
         <source>The theme &quot;%s&quot; was generated, but it could not be loaded into the QGIS project.</source>
         <translation>Le thème « %s » a été généré, mais il n'a pas pu être chargé dans le projet QGIS.</translation>
     </message>
     <message>
-        <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.py" line="1152"/>
+        <location filename="../ui/tools/qgisred_sectorbuilder_dialog.py" line="1152"/>
         <source>The theme &quot;%s&quot; was created or completed successfully.</source>
         <translation>Le thème « %s » a été créé ou complété avec succès.</translation>
     </message>
     <message>
-        <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.py" line="1197"/>
+        <location filename="../ui/tools/qgisred_sectorbuilder_dialog.py" line="1197"/>
         <source>Check sector theme</source>
         <translation>Vérifier le thème de secteurs</translation>
     </message>
     <message>
-        <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.py" line="1185"/>
+        <location filename="../ui/tools/qgisred_sectorbuilder_dialog.py" line="1185"/>
         <source>Select a theme to check.</source>
         <translation>Sélectionnez un thème à vérifier.</translation>
     </message>
     <message>
-        <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.py" line="1264"/>
+        <location filename="../ui/tools/qgisred_sectorbuilder_dialog.py" line="1264"/>
         <source>Update sector themes</source>
         <translation>Mettre à jour les thèmes de secteurs</translation>
     </message>
     <message>
-        <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.py" line="1227"/>
+        <location filename="../ui/tools/qgisred_sectorbuilder_dialog.py" line="1227"/>
         <source>Select a source theme.</source>
         <translation>Sélectionnez un thème source.</translation>
     </message>
     <message>
-        <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.py" line="1233"/>
+        <location filename="../ui/tools/qgisred_sectorbuilder_dialog.py" line="1233"/>
         <source>The remaining sector themes will be updated using &quot;%s&quot; as the source theme.
 
 Existing sector information may be replaced.
@@ -4681,32 +4681,32 @@ Les informations de secteur existantes pourraient être remplacées.
 Continuer ?</translation>
     </message>
     <message>
-        <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.py" line="1504"/>
+        <location filename="../ui/tools/qgisred_sectorbuilder_dialog.py" line="1504"/>
         <source>Filled</source>
         <translation>Rempli</translation>
     </message>
     <message>
-        <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.py" line="1507"/>
+        <location filename="../ui/tools/qgisred_sectorbuilder_dialog.py" line="1507"/>
         <source>Empty</source>
         <translation>Vide</translation>
     </message>
     <message>
-        <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.py" line="1510"/>
+        <location filename="../ui/tools/qgisred_sectorbuilder_dialog.py" line="1510"/>
         <source>Missing</source>
         <translation>Manquant</translation>
     </message>
     <message>
-        <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.py" line="1699"/>
+        <location filename="../ui/tools/qgisred_sectorbuilder_dialog.py" line="1699"/>
         <source>The operation was completed successfully.</source>
         <translation>L'opération s'est terminée avec succès.</translation>
     </message>
     <message>
-        <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.py" line="1704"/>
+        <location filename="../ui/tools/qgisred_sectorbuilder_dialog.py" line="1704"/>
         <source>The operation could not be completed.</source>
         <translation>L'opération n'a pas pu être terminée.</translation>
     </message>
     <message>
-        <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.py" line="1967"/>
+        <location filename="../ui/tools/qgisred_sectorbuilder_dialog.py" line="1967"/>
         <source>The Sector Builder method &quot;%s&quot; is not available.</source>
         <translation>La méthode « %s » du constructeur de secteurs n'est pas disponible.</translation>
     </message>
