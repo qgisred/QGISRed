@@ -775,12 +775,12 @@
     </message>
     <message>
         <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.ui" line="20"/>
-        <source>QGISRed: Demand sector builder</source>
+        <source>QGISRed: Sector builder</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.ui" line="49"/>
-        <source>Demand sectorization</source>
+        <source>Sectorization</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -4483,7 +4483,7 @@ Do you also want to delete the result files from disk?</source>
     <name>QGISRedDemandSectorBuilderDialog</name>
     <message>
         <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.py" line="577"/>
-        <source>Create demand sectorization</source>
+        <source>Create sectorization</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -4498,22 +4498,22 @@ Do you also want to delete the result files from disk?</source>
     </message>
     <message>
         <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.py" line="552"/>
-        <source>A demand sectorization with this name already exists.</source>
+        <source>A sectorization with this name already exists.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.py" line="693"/>
-        <source>Delete demand sectorization</source>
+        <source>Delete sectorization</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.py" line="1220"/>
-        <source>Select a demand sectorization first.</source>
+        <source>Select a sectorization first.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.py" line="616"/>
-        <source>The demand sectorization &quot;%s&quot; and all its themes will be deleted.
+        <source>The sectorization &quot;%s&quot; and all its themes will be deleted.
 
 Continue?</source>
         <translation type="unfinished"></translation>
@@ -4530,12 +4530,12 @@ Continue?</source>
     </message>
     <message>
         <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.py" line="693"/>
-        <source>The demand sectorization &quot;%s&quot; was deleted successfully.</source>
+        <source>The sectorization &quot;%s&quot; was deleted successfully.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.py" line="839"/>
-        <source>Create demand sector theme</source>
+        <source>Create sector theme</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -4565,7 +4565,7 @@ Continue?</source>
     </message>
     <message>
         <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.py" line="997"/>
-        <source>Delete demand sector theme</source>
+        <source>Delete sector theme</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -4575,7 +4575,7 @@ Continue?</source>
     </message>
     <message>
         <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.py" line="887"/>
-        <source>The theme &quot;%s&quot; will be removed from the demand sectorization &quot;%s&quot;.
+        <source>The theme &quot;%s&quot; will be removed from the sectorization &quot;%s&quot;.
 
 Continue?</source>
         <translation type="unfinished"></translation>
@@ -4592,7 +4592,7 @@ Continue?</source>
     </message>
     <message>
         <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.py" line="1152"/>
-        <source>Create or complete demand sector theme</source>
+        <source>Create or complete sector theme</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -4629,7 +4629,7 @@ Continue?</source>
     </message>
     <message>
         <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.py" line="1197"/>
-        <source>Check demand sector theme</source>
+        <source>Check sector theme</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -4639,7 +4639,7 @@ Continue?</source>
     </message>
     <message>
         <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.py" line="1264"/>
-        <source>Update demand sector themes</source>
+        <source>Update sector themes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -4649,7 +4649,7 @@ Continue?</source>
     </message>
     <message>
         <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.py" line="1233"/>
-        <source>The remaining demand sector themes will be updated using &quot;%s&quot; as the source theme.
+        <source>The remaining sector themes will be updated using &quot;%s&quot; as the source theme.
 
 Existing sector information may be replaced.
 
@@ -4683,7 +4683,7 @@ Continue?</source>
     </message>
     <message>
         <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.py" line="1967"/>
-        <source>The Demand Sector Builder method &quot;%s&quot; is not available.</source>
+        <source>The Sector Builder method &quot;%s&quot; is not available.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

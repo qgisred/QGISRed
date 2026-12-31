@@ -524,7 +524,7 @@ class QGISRedDemandSectorBuilderDialog(QDialog, FORM_CLASS):
 
         name, accepted = QInputDialog.getText(
             self,
-            self.tr("Create demand sectorization"),
+            self.tr("Create sectorization"),
             self.tr("Sectorization name:")
         )
 
@@ -535,7 +535,7 @@ class QGISRedDemandSectorBuilderDialog(QDialog, FORM_CLASS):
 
         if not name:
             self._showWarning(
-                self.tr("Create demand sectorization"),
+                self.tr("Create sectorization"),
                 self.tr("The sectorization name cannot be empty.")
             )
             return
@@ -550,9 +550,9 @@ class QGISRedDemandSectorBuilderDialog(QDialog, FORM_CLASS):
             for existing in existingNames
         ):
             self._showWarning(
-                self.tr("Create demand sectorization"),
+                self.tr("Create sectorization"),
                 self.tr(
-                    "A demand sectorization with this name already exists."
+                    "A sectorization with this name already exists."
                 )
             )
             return
@@ -575,7 +575,7 @@ class QGISRedDemandSectorBuilderDialog(QDialog, FORM_CLASS):
             )
 
             self._showError(
-                self.tr("Create demand sectorization"),
+                self.tr("Create sectorization"),
                 errorMessage
             )
             return
@@ -608,16 +608,16 @@ class QGISRedDemandSectorBuilderDialog(QDialog, FORM_CLASS):
 
         if not sectorization:
             self._showWarning(
-                self.tr("Delete demand sectorization"),
-                self.tr("Select a demand sectorization first.")
+                self.tr("Delete sectorization"),
+                self.tr("Select a sectorization first.")
             )
             return
 
         reply = QMessageBox.question(
             self,
-            self.tr("Delete demand sectorization"),
+            self.tr("Delete sectorization"),
             self.tr(
-                'The demand sectorization "%s" and all its themes '
+                'The sectorization "%s" and all its themes '
                 "will be deleted.\n\nContinue?"
             ) % sectorization,
             QMessageBox.StandardButton.Yes |
@@ -685,15 +685,15 @@ class QGISRedDemandSectorBuilderDialog(QDialog, FORM_CLASS):
 
         except Exception as exception:
             self._showError(
-                self.tr("Delete demand sectorization"),
+                self.tr("Delete sectorization"),
                 str(exception)
             )
             return
 
         self._showInfo(
-            self.tr("Delete demand sectorization"),
+            self.tr("Delete sectorization"),
             self.tr(
-                'The demand sectorization "%s" was deleted successfully.'
+                'The sectorization "%s" was deleted successfully.'
             ) % sectorization
         )
 
@@ -710,14 +710,14 @@ class QGISRedDemandSectorBuilderDialog(QDialog, FORM_CLASS):
 
         if not sectorization:
             self._showWarning(
-                self.tr("Create demand sector theme"),
-                self.tr("Select a demand sectorization first.")
+                self.tr("Create sector theme"),
+                self.tr("Select a sectorization first.")
             )
             return
 
         if not theme:
             self._showWarning(
-                self.tr("Create demand sector theme"),
+                self.tr("Create sector theme"),
                 self.tr("Select a theme in the current themes list.")
             )
             return
@@ -726,7 +726,7 @@ class QGISRedDemandSectorBuilderDialog(QDialog, FORM_CLASS):
 
         if status and status.lower() != "missing":
             self._showWarning(
-                self.tr("Create demand sector theme"),
+                self.tr("Create sector theme"),
                 self.tr(
                     'The theme "%s" already exists in the selected '
                     "sectorization."
@@ -743,7 +743,7 @@ class QGISRedDemandSectorBuilderDialog(QDialog, FORM_CLASS):
 
         if not self._operationSucceeded(result):
             self._showOperationResult(
-                self.tr("Create demand sector theme"),
+                self.tr("Create sector theme"),
                 result,
                 errorByDefault=True
             )
@@ -763,7 +763,7 @@ class QGISRedDemandSectorBuilderDialog(QDialog, FORM_CLASS):
             not shpPath
         ):
             self._showError(
-                self.tr("Create demand sector theme"),
+                self.tr("Create sector theme"),
                 self.tr(
                     "The sector theme was created, but its file path "
                     "could not be obtained."
@@ -807,7 +807,7 @@ class QGISRedDemandSectorBuilderDialog(QDialog, FORM_CLASS):
 
             if not layer.isValid():
                 self._showError(
-                    self.tr("Create demand sector theme"),
+                    self.tr("Create sector theme"),
                     self.tr(
                         'The theme "%s" was created, but it could not '
                         "be loaded into the QGIS project."
@@ -837,7 +837,7 @@ class QGISRedDemandSectorBuilderDialog(QDialog, FORM_CLASS):
                 )
 
         self._showInfo(
-            self.tr("Create demand sector theme"),
+            self.tr("Create sector theme"),
             self.tr(
                 'The theme "%s" was created successfully.'
             ) % theme
@@ -860,14 +860,14 @@ class QGISRedDemandSectorBuilderDialog(QDialog, FORM_CLASS):
 
         if not sectorization:
             self._showWarning(
-                self.tr("Delete demand sector theme"),
-                self.tr("Select a demand sectorization first.")
+                self.tr("Delete sector theme"),
+                self.tr("Select a sectorization first.")
             )
             return
 
         if not theme:
             self._showWarning(
-                self.tr("Delete demand sector theme"),
+                self.tr("Delete sector theme"),
                 self.tr("Select a theme in the current themes list.")
             )
             return
@@ -876,7 +876,7 @@ class QGISRedDemandSectorBuilderDialog(QDialog, FORM_CLASS):
 
         if not status or status.lower() == "missing":
             self._showWarning(
-                self.tr("Delete demand sector theme"),
+                self.tr("Delete sector theme"),
                 self.tr(
                     'The theme "%s" does not exist in the selected '
                     "sectorization."
@@ -886,9 +886,9 @@ class QGISRedDemandSectorBuilderDialog(QDialog, FORM_CLASS):
 
         reply = QMessageBox.question(
             self,
-            self.tr("Delete demand sector theme"),
+            self.tr("Delete sector theme"),
             self.tr(
-                'The theme "%s" will be removed from the demand '
+                'The theme "%s" will be removed from the '
                 'sectorization "%s".\n\nContinue?'
             ) % (theme, sectorization),
             QMessageBox.StandardButton.Yes |
@@ -908,7 +908,7 @@ class QGISRedDemandSectorBuilderDialog(QDialog, FORM_CLASS):
 
         if not self._operationSucceeded(result):
             self._showOperationResult(
-                self.tr("Delete demand sector theme"),
+                self.tr("Delete sector theme"),
                 result,
                 errorByDefault=True
             )
@@ -928,7 +928,7 @@ class QGISRedDemandSectorBuilderDialog(QDialog, FORM_CLASS):
             not basePath
         ):
             self._showError(
-                self.tr("Delete demand sector theme"),
+                self.tr("Delete sector theme"),
                 self.tr(
                     "The sector theme could not be deleted because "
                     "its file path could not be obtained."
@@ -989,13 +989,13 @@ class QGISRedDemandSectorBuilderDialog(QDialog, FORM_CLASS):
 
         except Exception as exception:
             self._showError(
-                self.tr("Delete demand sector theme"),
+                self.tr("Delete sector theme"),
                 str(exception)
             )
             return
 
         self._showInfo(
-            self.tr("Delete demand sector theme"),
+            self.tr("Delete sector theme"),
             self.tr(
                 'The theme "%s" was deleted successfully.'
             ) % theme
@@ -1019,8 +1019,8 @@ class QGISRedDemandSectorBuilderDialog(QDialog, FORM_CLASS):
 
         if not sectorization:
             self._showWarning(
-                self.tr("Create or complete demand sector theme"),
-                self.tr("Select a demand sectorization first.")
+                self.tr("Create or complete sector theme"),
+                self.tr("Select a sectorization first.")
             )
             return
 
@@ -1032,14 +1032,14 @@ class QGISRedDemandSectorBuilderDialog(QDialog, FORM_CLASS):
 
         if not fromTheme or not toTheme:
             self._showWarning(
-                self.tr("Create or complete demand sector theme"),
+                self.tr("Create or complete sector theme"),
                 self.tr("Select both the source and destination themes.")
             )
             return
 
         if fromTheme.lower() == toTheme.lower():
             self._showWarning(
-                self.tr("Create or complete demand sector theme"),
+                self.tr("Create or complete sector theme"),
                 self.tr(
                     "The source and destination themes must be different."
                 )
@@ -1048,7 +1048,7 @@ class QGISRedDemandSectorBuilderDialog(QDialog, FORM_CLASS):
 
         reply = QMessageBox.question(
             self,
-            self.tr("Create or complete demand sector theme"),
+            self.tr("Create or complete sector theme"),
             self.tr(
                 'The theme "%s" will be created or completed using '
                 '"%s" as the source theme.\n\nContinue?'
@@ -1070,7 +1070,7 @@ class QGISRedDemandSectorBuilderDialog(QDialog, FORM_CLASS):
 
         if not self._operationSucceeded(result):
             self._showOperationResult(
-                self.tr("Create or complete demand sector theme"),
+                self.tr("Create or complete sector theme"),
                 result,
                 errorByDefault=True
             )
@@ -1088,7 +1088,7 @@ class QGISRedDemandSectorBuilderDialog(QDialog, FORM_CLASS):
             not shpPath
         ):
             self._showError(
-                self.tr("Create or complete demand sector theme"),
+                self.tr("Create or complete sector theme"),
                 self.tr(
                     "The sector theme was generated, but its file path "
                     "could not be obtained."
@@ -1132,7 +1132,7 @@ class QGISRedDemandSectorBuilderDialog(QDialog, FORM_CLASS):
         if layer is None:
             self._showError(
                 self.tr(
-                    "Create or complete demand sector theme"
+                    "Create or complete sector theme"
                 ),
                 self.tr(
                     'The theme "%s" was generated, but it could not '
@@ -1150,7 +1150,7 @@ class QGISRedDemandSectorBuilderDialog(QDialog, FORM_CLASS):
             )
 
         self._showInfo(
-            self.tr("Create or complete demand sector theme"),
+            self.tr("Create or complete sector theme"),
             self.tr(
                 'The theme "%s" was created or completed successfully.'
             ) % toTheme
@@ -1176,14 +1176,14 @@ class QGISRedDemandSectorBuilderDialog(QDialog, FORM_CLASS):
 
         if not sectorization:
             self._showWarning(
-                self.tr("Check demand sector theme"),
-                self.tr("Select a demand sectorization first.")
+                self.tr("Check sector theme"),
+                self.tr("Select a sectorization first.")
             )
             return
 
         if not theme:
             self._showWarning(
-                self.tr("Check demand sector theme"),
+                self.tr("Check sector theme"),
                 self.tr("Select a theme to check.")
             )
             return
@@ -1195,7 +1195,7 @@ class QGISRedDemandSectorBuilderDialog(QDialog, FORM_CLASS):
         )
 
         self._showOperationResult(
-            self.tr("Check demand sector theme"),
+            self.tr("Check sector theme"),
             result,
             errorByDefault=not self._operationSucceeded(result),
             alwaysShow=True
@@ -1218,23 +1218,23 @@ class QGISRedDemandSectorBuilderDialog(QDialog, FORM_CLASS):
 
         if not sectorization:
             self._showWarning(
-                self.tr("Update demand sector themes"),
-                self.tr("Select a demand sectorization first.")
+                self.tr("Update sector themes"),
+                self.tr("Select a sectorization first.")
             )
             return
 
         if not sourceTheme:
             self._showWarning(
-                self.tr("Update demand sector themes"),
+                self.tr("Update sector themes"),
                 self.tr("Select a source theme.")
             )
             return
 
         reply = QMessageBox.question(
             self,
-            self.tr("Update demand sector themes"),
+            self.tr("Update sector themes"),
             self.tr(
-                'The remaining demand sector themes will be updated '
+                'The remaining sector themes will be updated '
                 'using "%s" as the source theme.\n\n'
                 "Existing sector information may be replaced.\n\n"
                 "Continue?"
@@ -1255,14 +1255,14 @@ class QGISRedDemandSectorBuilderDialog(QDialog, FORM_CLASS):
 
         if not self._operationSucceeded(result):
             self._showOperationResult(
-                self.tr("Update demand sector themes"),
+                self.tr("Update sector themes"),
                 result,
                 errorByDefault=True
             )
             return
 
         self._showOperationResult(
-            self.tr("Update demand sector themes"),
+            self.tr("Update sector themes"),
             result
         )
 
@@ -1880,7 +1880,7 @@ class QGISRedDemandSectorBuilderDialog(QDialog, FORM_CLASS):
     # ----------------------------------------------------------
 
     # ----------------------------------------------------------
-    # Demand Sector Builder API
+    # Sector Builder API
     # ----------------------------------------------------------
 
     def _callBuilderMethod(self, methodName, **arguments):
@@ -1965,7 +1965,7 @@ class QGISRedDemandSectorBuilderDialog(QDialog, FORM_CLASS):
             return {
                 "success": False,
                 "message": self.tr(
-                    'The Demand Sector Builder method "%s" '
+                    'The Sector Builder method "%s" '
                     "is not available."
                 ) % methodName,
             }

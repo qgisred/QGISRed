@@ -775,13 +775,13 @@
     </message>
     <message>
         <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.ui" line="20"/>
-        <source>QGISRed: Demand sector builder</source>
-        <translation>QGISRed: Construtor de setores de consumo</translation>
+        <source>QGISRed: Sector builder</source>
+        <translation>QGISRed: Construtor de setores</translation>
     </message>
     <message>
         <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.ui" line="49"/>
-        <source>Demand sectorization</source>
-        <translation>Setorização de consumo</translation>
+        <source>Sectorization</source>
+        <translation>Setorização</translation>
     </message>
     <message>
         <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.ui" line="61"/>
@@ -4497,8 +4497,8 @@ Deseja também excluir os arquivos de resultados do disco?</translation>
     <name>QGISRedDemandSectorBuilderDialog</name>
     <message>
         <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.py" line="577"/>
-        <source>Create demand sectorization</source>
-        <translation>Criar setorização de consumo</translation>
+        <source>Create sectorization</source>
+        <translation>Criar setorização</translation>
     </message>
     <message>
         <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.py" line="525"/>
@@ -4512,25 +4512,25 @@ Deseja também excluir os arquivos de resultados do disco?</translation>
     </message>
     <message>
         <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.py" line="552"/>
-        <source>A demand sectorization with this name already exists.</source>
-        <translation>Já existe uma setorização de consumo com este nome.</translation>
+        <source>A sectorization with this name already exists.</source>
+        <translation>Já existe uma setorização com este nome.</translation>
     </message>
     <message>
         <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.py" line="693"/>
-        <source>Delete demand sectorization</source>
-        <translation>Excluir setorização de consumo</translation>
+        <source>Delete sectorization</source>
+        <translation>Excluir setorização</translation>
     </message>
     <message>
         <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.py" line="1220"/>
-        <source>Select a demand sectorization first.</source>
-        <translation>Selecione primeiro uma setorização de consumo.</translation>
+        <source>Select a sectorization first.</source>
+        <translation>Selecione primeiro uma setorização.</translation>
     </message>
     <message>
         <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.py" line="616"/>
-        <source>The demand sectorization &quot;%s&quot; and all its themes will be deleted.
+        <source>The sectorization &quot;%s&quot; and all its themes will be deleted.
 
 Continue?</source>
-        <translation>A setorização de consumo &quot;%s&quot; e todos os seus temas serão excluídos.
+        <translation>A setorização &quot;%s&quot; e todos os seus temas serão excluídos.
 
 Continuar?</translation>
     </message>
@@ -4546,13 +4546,13 @@ Continuar?</translation>
     </message>
     <message>
         <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.py" line="693"/>
-        <source>The demand sectorization &quot;%s&quot; was deleted successfully.</source>
-        <translation>A setorização de consumo &quot;%s&quot; foi excluída com sucesso.</translation>
+        <source>The sectorization &quot;%s&quot; was deleted successfully.</source>
+        <translation>A setorização &quot;%s&quot; foi excluída com sucesso.</translation>
     </message>
     <message>
         <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.py" line="839"/>
-        <source>Create demand sector theme</source>
-        <translation>Criar tema de setores de consumo</translation>
+        <source>Create sector theme</source>
+        <translation>Criar tema de setores</translation>
     </message>
     <message>
         <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.py" line="869"/>
@@ -4581,8 +4581,8 @@ Continuar?</translation>
     </message>
     <message>
         <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.py" line="997"/>
-        <source>Delete demand sector theme</source>
-        <translation>Excluir tema de setores de consumo</translation>
+        <source>Delete sector theme</source>
+        <translation>Excluir tema de setores</translation>
     </message>
     <message>
         <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.py" line="878"/>
@@ -4591,10 +4591,10 @@ Continuar?</translation>
     </message>
     <message>
         <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.py" line="887"/>
-        <source>The theme &quot;%s&quot; will be removed from the demand sectorization &quot;%s&quot;.
+        <source>The theme &quot;%s&quot; will be removed from the sectorization &quot;%s&quot;.
 
 Continue?</source>
-        <translation>O tema &quot;%s&quot; será removido da setorização de consumo &quot;%s&quot;.
+        <translation>O tema &quot;%s&quot; será removido da setorização &quot;%s&quot;.
 
 Continuar?</translation>
     </message>
@@ -4610,8 +4610,8 @@ Continuar?</translation>
     </message>
     <message>
         <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.py" line="1152"/>
-        <source>Create or complete demand sector theme</source>
-        <translation>Criar ou completar tema de setores de consumo</translation>
+        <source>Create or complete sector theme</source>
+        <translation>Criar ou completar tema de setores</translation>
     </message>
     <message>
         <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.py" line="1034"/>
@@ -4649,8 +4649,8 @@ Continuar?</translation>
     </message>
     <message>
         <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.py" line="1197"/>
-        <source>Check demand sector theme</source>
-        <translation>Verificar tema de setores de consumo</translation>
+        <source>Check sector theme</source>
+        <translation>Verificar tema de setores</translation>
     </message>
     <message>
         <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.py" line="1185"/>
@@ -4659,8 +4659,8 @@ Continuar?</translation>
     </message>
     <message>
         <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.py" line="1264"/>
-        <source>Update demand sector themes</source>
-        <translation>Atualizar temas de setores de consumo</translation>
+        <source>Update sector themes</source>
+        <translation>Atualizar temas de setores</translation>
     </message>
     <message>
         <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.py" line="1227"/>
@@ -4669,12 +4669,12 @@ Continuar?</translation>
     </message>
     <message>
         <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.py" line="1233"/>
-        <source>The remaining demand sector themes will be updated using &quot;%s&quot; as the source theme.
+        <source>The remaining sector themes will be updated using &quot;%s&quot; as the source theme.
 
 Existing sector information may be replaced.
 
 Continue?</source>
-        <translation>Os temas de setores de consumo restantes serão atualizados usando &quot;%s&quot; como tema de origem.
+        <translation>Os temas de setores restantes serão atualizados usando &quot;%s&quot; como tema de origem.
 
 As informações de setor existentes poderão ser substituídas.
 
@@ -4707,8 +4707,8 @@ Continuar?</translation>
     </message>
     <message>
         <location filename="../ui/tools/qgisred_demandsectorbuilder_dialog.py" line="1967"/>
-        <source>The Demand Sector Builder method &quot;%s&quot; is not available.</source>
-        <translation>O método &quot;%s&quot; do construtor de setores de consumo não está disponível.</translation>
+        <source>The Sector Builder method &quot;%s&quot; is not available.</source>
+        <translation>O método &quot;%s&quot; do construtor de setores não está disponível.</translation>
     </message>
 </context>
 <context>

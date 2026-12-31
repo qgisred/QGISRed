@@ -17,7 +17,7 @@
    </size>
   </property>
   <property name="windowTitle">
-   <string>QGISRed: Demand sector builder</string>
+   <string>QGISRed: Sector builder</string>
   </property>
   <layout class="QGridLayout" name="rootLayout">
    <property name="leftMargin">
@@ -46,7 +46,7 @@
      <item>
       <widget class="QGroupBox" name="gbSectorization">
        <property name="title">
-        <string>Demand sectorization</string>
+        <string>Sectorization</string>
        </property>
        <layout class="QGridLayout" name="sectorizationGrid">
         <property name="horizontalSpacing">
