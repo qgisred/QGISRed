@@ -1,0 +1,324 @@
+# -*- coding: utf-8 -*-
+"""Logic of the sector builder dialog, with the widgets and the DLL replaced by fakes."""
+import os
+from unittest.mock import MagicMock
+
+import pytest
+
+
+class FakeCombo:
+    """The part of a QComboBox that the dialog uses."""
+
+    def __init__(self, items=()):
+        self.items = [(item, item) for item in items]
+        self.index = 0 if self.items else -1
+        self.enabled = None
+
+    def blockSignals(self, block):
+        return False
+
+    def clear(self):
+        self.items = []
+        self.index = -1
+
+    def addItem(self, text, data=None):
+        self.items.append((text, data))
+        if self.index < 0:
+            self.index = 0
+
+    def addItems(self, texts):
+        for text in texts:
+            self.addItem(text)
+
+    def count(self):
+        return len(self.items)
+
+    def itemText(self, index):
+        return self.items[index][0]
+
+    def itemData(self, index):
+        return self.items[index][1]
+
+    def currentIndex(self):
+        return self.index
+
+    def setCurrentIndex(self, index):
+        self.index = index
+
+    def currentText(self):
+        return self.items[self.index][0] if 0 <= self.index < len(self.items) else ""
+
+    def currentData(self):
+        return self.items[self.index][1] if 0 <= self.index < len(self.items) else None
+
+    def setEnabled(self, enabled):
+        self.enabled = enabled
+
+    def texts(self):
+        return [text for text, _ in self.items]
+
+
+@pytest.fixture
+def module():
+    # Imported here, not at module level: see the same note in test_auto_tree_info.py.
+    from QGISRed.ui.tools import qgisred_sectorbuilder_dialog
+
+    return qgisred_sectorbuilder_dialog
+
+
+@pytest.fixture
+def dialog(module, tmp_path):
+    dialog = module.QGISRedSectorBuilderDialog.__new__(module.QGISRedSectorBuilderDialog)
+    dialog.tr = lambda text: text
+    dialog.ProjectDirectory = str(tmp_path)
+    dialog.NetworkName = "Network"
+    for combo in ("cbSectorization", "cbFromTheme", "cbToTheme", "cbCheckTheme", "cbSourceTheme"):
+        setattr(dialog, combo, FakeCombo())
+    for widget in ("twCurrentThemes", "btDeleteSectorization", "btCreateTheme", "btDeleteTheme", "btCreateComplete",
+                   "btCheckTheme", "btUpdateThemes"):
+        setattr(dialog, widget, MagicMock())
+    dialog.twCurrentThemes.selectedItems.return_value = []
+    dialog._showWarning = MagicMock()
+    dialog._showError = MagicMock()
+    dialog._showInfo = MagicMock()
+    return dialog
+
+
+@pytest.fixture
+def dll(module, monkeypatch):
+    dll = MagicMock()
+    monkeypatch.setattr(module, "GISRed", dll)
+    return dll
+
+
+def sectorizationFolder(dialog, name):
+    folder = os.path.join(dialog.ProjectDirectory, "Auxiliary Layers", "DemandSectors", name)
+    os.makedirs(folder)
+    return folder
+
+
+# ----------------------------------------------------------
+# Sectorizations of the project
+# ----------------------------------------------------------
+def test_the_sectorizations_are_the_folders_of_the_project_in_alphabetical_order(dialog):
+    for name in ("zones", "Alpha", "beta"):
+        sectorizationFolder(dialog, name)
+    open(os.path.join(dialog.ProjectDirectory, "Auxiliary Layers", "DemandSectors", "notes.txt"), "w").close()
+    dialog._refreshCurrentThemes = MagicMock()
+
+    dialog._loadSectorizations()
+
+    assert dialog.cbSectorization.texts() == ["Alpha", "beta", "zones"]
+    assert dialog.cbSectorization.currentText() == "Alpha"
+
+
+def test_a_project_without_sectorizations_leaves_the_list_empty(dialog):
+    dialog._refreshCurrentThemes = MagicMock()
+
+    dialog._loadSectorizations()
+
+    assert dialog.cbSectorization.texts() == []
+    assert dialog._currentSectorization() == ""
+
+
+def test_reloading_keeps_the_sectorization_that_was_selected(dialog):
+    for name in ("Alpha", "Beta"):
+        sectorizationFolder(dialog, name)
+    dialog._refreshCurrentThemes = MagicMock()
+    dialog._loadSectorizations()
+    dialog.cbSectorization.setCurrentIndex(1)
+
+    dialog._loadSectorizations()
+
+    assert dialog.cbSectorization.currentText() == "Beta"
+
+
+# ----------------------------------------------------------
+# Themes and their status
+# ----------------------------------------------------------
+def test_the_status_of_each_theme_is_read_from_the_answer_of_the_dll(dialog):
+    statuses = dialog._extractThemeStatuses("Success^Frontiers=filled|Links=empty|Nodes=missing")
+
+    assert statuses == {"frontiers": "filled", "links": "empty", "nodes": "missing"}
+
+
+@pytest.mark.parametrize("status, expected", [
+    ("filled", "filled"), ("FILLED", "filled"), (" empty ", "empty"), ("missing", "missing"), ("", "missing"),
+    (None, "missing"), ("other", "other"),
+])
+def test_the_status_is_normalised(dialog, status, expected):
+    assert dialog._normaliseThemeStatus(status) == expected
+
+
+def test_only_the_filled_themes_are_offered_as_origin_and_only_the_unfilled_ones_as_destination(dialog):
+    dialog._refreshCombos({"frontiers": "filled", "links": "empty", "nodes": "filled"})
+
+    assert dialog.cbFromTheme.texts() == ["Frontiers", "Nodes"]
+    assert dialog.cbSourceTheme.texts() == ["Frontiers", "Nodes"]
+    assert dialog.cbToTheme.texts() == ["Links", "MultiLinks", "MultiNodes", "Polygons"]
+    assert dialog.cbCheckTheme.texts() == ["Frontiers", "Links", "Nodes"]
+
+
+def test_refreshing_the_combos_keeps_the_theme_that_was_selected(dialog):
+    dialog._refreshCombos({"frontiers": "filled", "nodes": "filled"})
+    dialog.cbFromTheme.setCurrentIndex(1)
+
+    dialog._refreshCombos({"frontiers": "filled", "nodes": "filled", "links": "filled"})
+
+    assert dialog.cbFromTheme.currentText() == "Nodes"
+
+
+def test_without_a_sectorization_nothing_can_be_done(dialog):
+    dialog._updateControls()
+
+    for button in (dialog.btDeleteSectorization, dialog.btCreateTheme, dialog.btDeleteTheme, dialog.btCreateComplete,
+                   dialog.btCheckTheme, dialog.btUpdateThemes):
+        button.setEnabled.assert_called_once_with(False)
+
+
+def test_creating_or_completing_needs_an_origin_and_a_destination(dialog):
+    dialog.cbSectorization.addItem("Zones")
+    dialog._refreshCombos({"links": "empty"})
+
+    dialog._updateControls()
+
+    dialog.btCreateComplete.setEnabled.assert_called_once_with(False)
+    dialog.btCheckTheme.setEnabled.assert_called_once_with(True)
+    dialog.btUpdateThemes.setEnabled.assert_called_once_with(False)
+
+
+# ----------------------------------------------------------
+# Calls to the DLL
+# ----------------------------------------------------------
+def test_each_operation_reaches_its_export_with_the_project_and_its_arguments(dialog, dll):
+    dialog._callBuilderMethod("CreateDemandSectorization", sectorizationName="Zones")
+    dialog._callBuilderMethod("GetDemandSectorThemes", sectorizationName="Zones")
+    dialog._callBuilderMethod("CreateRemoveDemandSectorTheme", sectorizationName="Zones", themeType="Links")
+    dialog._callBuilderMethod("CheckDemandSectorTheme", sectorizationName="Zones", themeType="Nodes")
+    dialog._callBuilderMethod("CreateCompleteDemandSectorTheme", sectorizationName="Zones", sourceThemeType="Frontiers",
+                              destinationThemeType="Links")
+    dialog._callBuilderMethod("UpdateDemandSectorThemesFromSource", sectorizationName="Zones", sourceThemeType="Links")
+
+    project = (dialog.ProjectDirectory, "Network")
+    dll.CreateDemandSectorization.assert_called_once_with(*project, "Zones")
+    dll.GetDemandSectorThemes.assert_called_once_with(*project, "Zones")
+    dll.CreateRemoveDemandSectorTheme.assert_called_once_with(*project, "Zones", "Links")
+    dll.CheckDemandSectorTheme.assert_called_once_with(*project, "Zones", "Nodes")
+    dll.CreateCompleteDemandSectorTheme.assert_called_once_with(*project, "Zones", "Frontiers", "Links")
+    dll.UpdateDemandSectorThemesFromSource.assert_called_once_with(*project, "Zones", "Links")
+
+
+def test_an_unknown_operation_is_a_failure_with_its_message(dialog, dll):
+    result = dialog._callBuilderMethod("Unknown")
+
+    assert not dialog._operationSucceeded(result)
+    assert "Unknown" in dialog._resultMessage(result)
+
+
+def test_an_exception_of_the_dll_is_a_failure_with_its_message(dialog, dll):
+    dll.CheckDemandSectorTheme.side_effect = RuntimeError("the library is not loaded")
+
+    result = dialog._callBuilderMethod("CheckDemandSectorTheme", sectorizationName="Zones", themeType="Links")
+
+    assert not dialog._operationSucceeded(result)
+    assert dialog._resultMessage(result) == "the library is not loaded"
+
+
+@pytest.mark.parametrize("result, message", [
+    ("Error^La sectorización 'Zones' no existe.", "La sectorización 'Zones' no existe."),
+    ("Success^ No se han encontrado incoherencias. ", "No se han encontrado incoherencias."),
+    ("A text without status", "A text without status"),
+    (None, ""),
+])
+def test_the_message_is_what_follows_the_status(dialog, result, message):
+    assert dialog._resultMessage(result) == message
+
+
+# ----------------------------------------------------------
+# Create a sectorization
+# ----------------------------------------------------------
+def askingFor(module, monkeypatch, name, accepted=True):
+    inputDialog = MagicMock()
+    inputDialog.getText.return_value = (name, accepted)
+    monkeypatch.setattr(module, "QInputDialog", inputDialog)
+
+
+def test_cancelling_the_name_creates_nothing(dialog, dll, module, monkeypatch):
+    askingFor(module, monkeypatch, "Zones", accepted=False)
+
+    dialog._onCreateSectorization()
+
+    dll.CreateDemandSectorization.assert_not_called()
+
+
+def test_an_empty_name_is_refused_without_calling_the_dll(dialog, dll, module, monkeypatch):
+    askingFor(module, monkeypatch, "   ")
+
+    dialog._onCreateSectorization()
+
+    dll.CreateDemandSectorization.assert_not_called()
+    dialog._showWarning.assert_called_once()
+
+
+def test_a_name_already_used_is_refused_whatever_its_case(dialog, dll, module, monkeypatch):
+    dialog.cbSectorization.addItem("Zones")
+    askingFor(module, monkeypatch, "zones")
+
+    dialog._onCreateSectorization()
+
+    dll.CreateDemandSectorization.assert_not_called()
+    dialog._showWarning.assert_called_once()
+
+
+def test_the_error_of_the_dll_is_shown_as_it_comes(dialog, dll, module, monkeypatch):
+    askingFor(module, monkeypatch, "Zones")
+    dll.CreateDemandSectorization.return_value = "Error^Este nombre de sectorización está reservado."
+
+    dialog._onCreateSectorization()
+
+    dialog._showError.assert_called_once_with("Create sectorization", "Este nombre de sectorización está reservado.")
+
+
+def test_a_created_sectorization_is_selected_and_opened(dialog, dll, module, monkeypatch):
+    askingFor(module, monkeypatch, " Zones ")
+    dialog._openSectorizationGroup = MagicMock()
+    dialog._refreshCurrentThemes = MagicMock()
+
+    def create(directory, network, name):
+        sectorizationFolder(dialog, name)
+        return "Success^" + name
+
+    dll.CreateDemandSectorization.side_effect = create
+
+    dialog._onCreateSectorization()
+
+    dll.CreateDemandSectorization.assert_called_once_with(dialog.ProjectDirectory, "Network", "Zones")
+    assert dialog.cbSectorization.currentText() == "Zones"
+    dialog._openSectorizationGroup.assert_called_once_with("Zones")
+    dialog._showError.assert_not_called()
+
+
+# ----------------------------------------------------------
+# Check a theme
+# ----------------------------------------------------------
+def test_checking_without_a_sectorization_only_warns(dialog, dll):
+    dialog._onCheck()
+
+    dll.CheckDemandSectorTheme.assert_not_called()
+    dialog._showWarning.assert_called_once()
+
+
+def test_checking_asks_the_dll_about_the_selected_theme_and_shows_its_answer(dialog, dll):
+    dialog.cbSectorization.addItem("Zones")
+    dialog.cbCheckTheme.addItem("Links", "Links")
+    dialog._refreshCurrentThemes = MagicMock()
+    dialog._selectTreeTheme = MagicMock()
+    dialog._showOperationResult = MagicMock()
+    dll.CheckDemandSectorTheme.return_value = "Error^[Error] (P1): La línea 'P1' no tiene una geometría válida."
+
+    dialog._onCheck()
+
+    dll.CheckDemandSectorTheme.assert_called_once_with(dialog.ProjectDirectory, "Network", "Zones", "Links")
+    title, result = dialog._showOperationResult.call_args.args
+    assert result == dll.CheckDemandSectorTheme.return_value
+    assert dialog._showOperationResult.call_args.kwargs["errorByDefault"] is True
