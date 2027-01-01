@@ -5,16 +5,31 @@ import shutil
 import gc
 
 from qgis.PyQt import uic
-from qgis.PyQt.QtCore import Qt
-from qgis.core import QgsProject, QgsVectorLayer
+from contextlib import suppress
+
+from qgis.PyQt.QtCore import Qt, QSize
+from qgis.core import (
+    QgsCoordinateTransform,
+    QgsFeatureRequest,
+    QgsGeometry,
+    QgsProject,
+    QgsRectangle,
+    QgsVectorLayer
+)
+from qgis.gui import QgsRubberBand
+from ...compat import WKB_POINT_GEOMETRY
 from ...tools.utils.qgisred_layer_utils import QGISRedLayerUtils
-from qgis.PyQt.QtGui import QColor
+from qgis.PyQt.QtGui import QColor, QIcon, QPainter, QPixmap
 from ...tools.qgisred_dependencies import (
     QGISRedDependencies as GISRed
 )
 from qgis.PyQt.QtWidgets import (
     QDockWidget,
     QInputDialog,
+    QLabel,
+    QListView,
+    QListWidget,
+    QListWidgetItem,
     QMessageBox,
     QTreeWidgetItem,
     QApplication
@@ -29,6 +44,14 @@ from ...tools.utils.qgisred_ui_utils import (
 )
 
 
+from .sector_builder_issues import (
+    countBySeverity,
+    idsFilter,
+    onlyInformation,
+    parseIssues,
+)
+
+
 FORM_CLASS, _ = uic.loadUiType(
     os.path.join(
         os.path.dirname(__file__),
@@ -36,6 +59,27 @@ FORM_CLASS, _ = uic.loadUiType(
     )
 )
 
+
+_ACCENT = "#3949AB"
+
+_severityColors = {
+    "Error": "#C62828",
+    "Warning": "#EF6C00",
+    "Information": "#1565C0",
+}
+
+# Where the element of an issue is looked for: first in the network, then in the theme itself
+_networkLayers = {
+    "Link": ("qgisred_pipes", "qgisred_valves", "qgisred_pumps"),
+    "Node": ("qgisred_junctions", "qgisred_tanks", "qgisred_reservoirs"),
+}
+
+_themeFields = {
+    "Link": ("LinkID",),
+    "Node": ("NodeID",),
+    "Frontier": ("FrontID",),
+    "Sector": ("SectorID", "Sector1ID", "Sector2ID"),
+}
 
 _themeOrder = [
     "Frontiers",
@@ -51,7 +95,7 @@ class QGISRedSectorBuilderDock(
         QGISRedHighlightOwnerMixin, QDockWidget, FORM_CLASS):
 
     highlightOwnerKey = "sectorBuilder"
-    highlightActiveAccent = "#3949AB"
+    highlightActiveAccent = _ACCENT
 
     def __init__(self, parent=None):
         super(QGISRedSectorBuilderDock, self).__init__(parent)
@@ -67,8 +111,16 @@ class QGISRedSectorBuilderDock(
         self.applyThemeStyle = None
         self.isLayerOnEdition = None
 
+        # The issues of the last check, and what is drawn on the map for the chosen one
+        self._issuesSectorization = ""
+        self._issuesTheme = ""
+        self._highlighted = []
+        self._bands = []
+        self._skipClick = None
+
         self.banner = QGISRedBanner.inject(self, self.rootLayout)
 
+        self._buildIssuesPanel()
         self._applyStyle()
 
         self._connectSignals()
@@ -97,11 +149,37 @@ class QGISRedSectorBuilderDock(
         # The dock stays open while the user works: every action asks again
         self.isLayerOnEdition = isLayerOnEdition
 
+        self._clearIssues()
         self._loadSectorizations()
 
     # ----------------------------------------------------------
     # Setup
     # ----------------------------------------------------------
+
+    def _buildIssuesPanel(self):
+
+        self.lblIssues = QLabel(self.gbCheckTheme)
+        self.lblIssues.setWordWrap(True)
+
+        self.lwIssues = QListWidget(self.gbCheckTheme)
+        self.lwIssues.setWordWrap(True)
+        self.lwIssues.setTextElideMode(Qt.TextElideMode.ElideNone)
+        self.lwIssues.setResizeMode(QListView.ResizeMode.Adjust)
+        self.lwIssues.setAlternatingRowColors(True)
+        self.lwIssues.setHorizontalScrollBarPolicy(
+            Qt.ScrollBarPolicy.ScrollBarAlwaysOff
+        )
+        self.lwIssues.setIconSize(QSize(10, 10))
+        self.lwIssues.setMinimumHeight(120)
+        self.lwIssues.setToolTip(
+            self.tr("Click an issue to see it on the map.")
+        )
+
+        self.checkThemeGrid.addWidget(self.lblIssues, 1, 0, 1, 3)
+        self.checkThemeGrid.addWidget(self.lwIssues, 2, 0, 1, 3)
+
+        self.lblIssues.hide()
+        self.lwIssues.hide()
 
     def _applyStyle(self):
 
@@ -410,6 +488,14 @@ class QGISRedSectorBuilderDock(
             self._onThemeSelectionChanged
         )
 
+        self.lwIssues.currentItemChanged.connect(
+            self._onIssueChanged
+        )
+
+        self.lwIssues.itemClicked.connect(
+            self._onIssueClicked
+        )
+
     def _unlessEditing(self, handler):
 
         def run(*_):
@@ -426,6 +512,7 @@ class QGISRedSectorBuilderDock(
 
     def _onSectorizationChanged(self, index=-1):
 
+        self._clearIssues()
         self._refreshCurrentThemes()
         self._updateControls()
 
@@ -985,7 +1072,8 @@ class QGISRedSectorBuilderDock(
             self._showOperationResult(
                 self.tr("Create or complete sector theme"),
                 result,
-                errorByDefault=True
+                errorByDefault=True,
+                theme=fromTheme
             )
             return
 
@@ -1111,7 +1199,7 @@ class QGISRedSectorBuilderDock(
             self.tr("Check sector theme"),
             result,
             errorByDefault=not self._operationSucceeded(result),
-            alwaysShow=True
+            theme=theme
         )
 
         self._refreshCurrentThemes()
@@ -1170,7 +1258,8 @@ class QGISRedSectorBuilderDock(
             self._showOperationResult(
                 self.tr("Update sector themes"),
                 result,
-                errorByDefault=True
+                errorByDefault=True,
+                theme=sourceTheme
             )
             return
 
@@ -1608,7 +1697,16 @@ class QGISRedSectorBuilderDock(
             title,
             result,
             errorByDefault=False,
-            alwaysShow=False):
+            theme=""):
+
+        issues = parseIssues(result)
+
+        if issues is not None:
+            self._presentIssues(title, theme, issues)
+            return
+
+        if theme:
+            self._clearIssues()
 
         success = self._operationSucceeded(result)
         message = self._resultMessage(result)
@@ -1626,19 +1724,367 @@ class QGISRedSectorBuilderDock(
                 )
 
         if success and not errorByDefault:
-
-            if alwaysShow:
-                QMessageBox.information(
-                    self,
-                    title,
-                    message
-                )
-            else:
-                self._showInfo(title, message)
-
+            self._showInfo(title, message)
             return
 
         self._showError(title, message)
+
+    # ----------------------------------------------------------
+    # Issues of a theme
+    # ----------------------------------------------------------
+
+    def _presentIssues(self, title, theme, issues):
+
+        if not issues or onlyInformation(issues):
+            self._clearIssues()
+            self._showInfo(
+                title,
+                " ".join(issue["description"] for issue in issues) or
+                self.tr("The operation was completed successfully.")
+            )
+            return
+
+        self._showIssues(theme, issues)
+
+        if title != self.tr("Check sector theme"):
+            self._showError(
+                title,
+                self.tr(
+                    'The theme "%s" has issues: they are listed '
+                    'under "Check theme".'
+                ) % theme
+            )
+
+    def _showIssues(self, theme, issues):
+
+        self._clearIssues()
+
+        self._issuesSectorization = self._currentSectorization()
+        self._issuesTheme = theme
+
+        counts = countBySeverity(issues)
+
+        self.lblIssues.setText(
+            "<b>%s</b>: %s" % (theme, self._issuesSummary(counts))
+        )
+
+        for issue in issues:
+
+            item = QListWidgetItem(self._issueText(issue))
+            item.setIcon(self._severityIcon(issue["severity"]))
+            item.setToolTip(issue["description"])
+            item.setData(Qt.ItemDataRole.UserRole, issue)
+
+            self.lwIssues.addItem(item)
+
+        self.lblIssues.show()
+        self.lwIssues.show()
+
+        # The list takes the room left in the dock
+        self.rootLayout.setStretchFactor(self.gbCheckTheme, 1)
+
+    def _clearIssues(self):
+
+        self._removeHighlights()
+
+        self._issuesSectorization = ""
+        self._issuesTheme = ""
+        self._skipClick = None
+
+        self.lwIssues.blockSignals(True)
+        self.lwIssues.clear()
+        self.lwIssues.blockSignals(False)
+
+        self.lwIssues.hide()
+        self.lblIssues.hide()
+
+        self.rootLayout.setStretchFactor(self.gbCheckTheme, 0)
+
+    def _issuesSummary(self, counts):
+
+        parts = []
+
+        for severity, one, many in (
+            ("Error", self.tr("1 error"), self.tr("%d errors")),
+            ("Warning", self.tr("1 warning"), self.tr("%d warnings")),
+            ("Information", self.tr("1 note"), self.tr("%d notes")),
+        ):
+            count = counts.get(severity, 0)
+
+            if not count:
+                continue
+
+            parts.append(
+                '<span style="color:%s">%s</span>' % (
+                    _severityColors[severity],
+                    one if count == 1 else many % count
+                )
+            )
+
+        return ", ".join(parts)
+
+    def _issueText(self, issue):
+
+        ids = ", ".join(issue["ids"])
+
+        if not ids:
+            return issue["description"]
+
+        if issue["element"] == "Record":
+            ids = self.tr("Record %s") % ids
+
+        return "%s: %s" % (ids, issue["description"])
+
+    def _severityIcon(self, severity):
+
+        pixmap = QPixmap(10, 10)
+        pixmap.fill(QColor(0, 0, 0, 0))
+
+        painter = QPainter(pixmap)
+        painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+        painter.setPen(Qt.PenStyle.NoPen)
+        painter.setBrush(QColor(_severityColors[severity]))
+        painter.drawEllipse(1, 1, 8, 8)
+        painter.end()
+
+        return QIcon(pixmap)
+
+    def _onIssueChanged(self, current, previous=None):
+
+        # A click on another issue also arrives as a click: it is answered here
+        self._skipClick = current
+
+        if current is not None:
+            self._locateIssue(current)
+
+    def _onIssueClicked(self, item):
+
+        if self._skipClick is item:
+            self._skipClick = None
+            return
+
+        # A click on the issue that was already the current one
+        self._locateIssue(item)
+
+    def _locateIssue(self, item):
+
+        issue = item.data(Qt.ItemDataRole.UserRole)
+
+        self._removeHighlights()
+
+        geometries = self._issueGeometries(issue)
+
+        if not geometries:
+
+            if issue["ids"]:
+                self._showWarning(
+                    self.tr("Check sector theme"),
+                    self.tr("The element could not be found on the map.")
+                )
+
+            return
+
+        self._highlighted = geometries
+        self.redrawMapHighlights()
+        self.notifyHighlightDrawn()
+        self._showOnMap(geometries)
+
+    def _issueGeometries(self, issue):
+
+        element = issue["element"]
+        ids = issue["ids"]
+
+        if not element or not ids or self.canvas is None:
+            return []
+
+        geometries = []
+
+        for layer in self._networkLayersOf(element):
+            geometries.extend(
+                self._geometriesOf(layer, idsFilter(("Id",), ids))
+            )
+
+        if geometries:
+            return geometries
+
+        layer, loaded = self._themeLayer()
+
+        if layer is None:
+            return []
+
+        if element == "Record":
+            numbers = [int(number) - 1 for number in ids if number.isdigit()]
+            request = QgsFeatureRequest().setFilterFids(numbers)
+        else:
+            fields = [
+                field
+                for field in _themeFields[element]
+                if layer.fields().indexFromName(field) >= 0
+            ]
+
+            if not fields:
+                return []
+
+            request = QgsFeatureRequest().setFilterExpression(
+                idsFilter(fields, ids)
+            )
+
+        geometries = self._geometriesOf(layer, request)
+
+        if not loaded:
+            # Opened only to read it: the files must not stay in use
+            del layer
+
+        return geometries
+
+    def _networkLayersOf(self, element):
+
+        identifiers = _networkLayers.get(element, ())
+
+        return [
+            layer
+            for layer in QgsProject.instance().mapLayers().values()
+            if layer.customProperty("qgisred_identifier") in identifiers
+        ]
+
+    def _themeLayer(self):
+        """The layer of the theme the issues are about, and whether it is one of the project."""
+
+        path = os.path.join(
+            self.ProjectDirectory,
+            "Auxiliary Layers",
+            "DemandSectors",
+            self._issuesSectorization,
+            "%s_%s.shp" % (self._issuesSectorization, self._issuesTheme)
+        )
+
+        wanted = os.path.normcase(os.path.abspath(path))
+
+        for layer in QgsProject.instance().mapLayers().values():
+
+            source = layer.source().split("|")[0]
+
+            if os.path.normcase(os.path.abspath(source)) == wanted:
+                return layer, True
+
+        if not os.path.isfile(path):
+            return None, False
+
+        layer = QgsVectorLayer(path, "issues", "ogr")
+
+        if not layer.isValid():
+            return None, False
+
+        return layer, False
+
+    def _geometriesOf(self, layer, request):
+        """The geometries of the features picked by the request (or expression), in the CRS of the map."""
+
+        if isinstance(request, str):
+            request = QgsFeatureRequest().setFilterExpression(request)
+
+        transform = QgsCoordinateTransform(
+            layer.crs(),
+            self.canvas.mapSettings().destinationCrs(),
+            QgsProject.instance()
+        )
+
+        geometries = []
+
+        for feature in layer.getFeatures(request):
+
+            if not feature.hasGeometry():
+                continue
+
+            geometry = QgsGeometry(feature.geometry())
+
+            with suppress(Exception):
+                geometry.transform(transform)
+
+            geometries.append(geometry)
+
+        return geometries
+
+    def _showOnMap(self, geometries):
+
+        extent = QgsRectangle()
+        extent.setNull()
+
+        for geometry in geometries:
+            extent.combineExtentWith(geometry.boundingBox())
+
+        if extent.isNull():
+            return
+
+        current = self.canvas.extent()
+        size = max(extent.width(), extent.height())
+        currentSize = max(current.width(), current.height())
+
+        if size <= 0:
+            # A single point: bring it to the middle, at the scale the user has
+            if not current.contains(extent.center()):
+                self.canvas.setCenter(extent.center())
+
+        elif not current.contains(extent) or size < currentSize / 8:
+            extent.scale(1.6)
+            self.canvas.setExtent(extent)
+
+        self.canvas.refresh()
+
+    # ----------------------------------------------------------
+    # Highlights on the map
+    # ----------------------------------------------------------
+
+    def canActivate(self):
+        return bool(self._highlighted)
+
+    def clearMapHighlights(self):
+
+        for band in self._bands:
+            with suppress(Exception):
+                band.reset()
+                self.canvas.scene().removeItem(band)
+
+        self._bands = []
+
+    def redrawMapHighlights(self):
+
+        self.clearMapHighlights()
+
+        if self.canvas is None:
+            return
+
+        for geometry in self._highlighted:
+
+            band = QgsRubberBand(self.canvas, geometry.type())
+
+            colour = QColor(_ACCENT)
+            colour.setAlpha(210)
+            band.setColor(colour)
+
+            fill = QColor(_ACCENT)
+            fill.setAlpha(60)
+            band.setFillColor(fill)
+
+            band.setWidth(5)
+
+            if geometry.type() == WKB_POINT_GEOMETRY:
+                band.setIcon(QgsRubberBand.IconType.ICON_CIRCLE)
+                band.setIconSize(16)
+
+            band.setToGeometry(geometry, None)
+
+            self._bands.append(band)
+
+    def _removeHighlights(self):
+
+        self._highlighted = []
+        self.clearMapHighlights()
+
+    def closeEvent(self, event):
+
+        self._removeHighlights()
+        super(QGISRedSectorBuilderDock, self).closeEvent(event)
 
     # ----------------------------------------------------------
     # Messages

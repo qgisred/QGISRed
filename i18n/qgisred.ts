@@ -4676,6 +4676,56 @@ Continue?</source>
         <source>The Sector Builder method &quot;%s&quot; is not available.</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <location filename="../ui/tools/qgisred_sectorbuilder_dock.py" line="1"/>
+        <source>Click an issue to see it on the map.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/tools/qgisred_sectorbuilder_dock.py" line="1"/>
+        <source>The theme &quot;%s&quot; has issues: they are listed under &quot;Check theme&quot;.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/tools/qgisred_sectorbuilder_dock.py" line="1"/>
+        <source>1 error</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/tools/qgisred_sectorbuilder_dock.py" line="1"/>
+        <source>%d errors</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/tools/qgisred_sectorbuilder_dock.py" line="1"/>
+        <source>1 warning</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/tools/qgisred_sectorbuilder_dock.py" line="1"/>
+        <source>%d warnings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/tools/qgisred_sectorbuilder_dock.py" line="1"/>
+        <source>1 note</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/tools/qgisred_sectorbuilder_dock.py" line="1"/>
+        <source>%d notes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/tools/qgisred_sectorbuilder_dock.py" line="1"/>
+        <source>Record %s</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/tools/qgisred_sectorbuilder_dock.py" line="1"/>
+        <source>The element could not be found on the map.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>QGISRedDemandSectorsDialog</name>

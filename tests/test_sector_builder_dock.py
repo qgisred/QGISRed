@@ -315,7 +315,7 @@ def test_checking_asks_the_dll_about_the_selected_theme_and_shows_its_answer(dia
     dialog._refreshCurrentThemes = MagicMock()
     dialog._selectTreeTheme = MagicMock()
     dialog._showOperationResult = MagicMock()
-    dll.CheckDemandSectorTheme.return_value = "Error^[Error] (P1): La línea 'P1' no tiene una geometría válida."
+    dll.CheckDemandSectorTheme.return_value = "Error^Issues^Error\tLink\tP1\tLa línea 'P1' no tiene geometría."
 
     dialog._onCheck()
 
@@ -323,6 +323,75 @@ def test_checking_asks_the_dll_about_the_selected_theme_and_shows_its_answer(dia
     title, result = dialog._showOperationResult.call_args.args
     assert result == dll.CheckDemandSectorTheme.return_value
     assert dialog._showOperationResult.call_args.kwargs["errorByDefault"] is True
+    assert dialog._showOperationResult.call_args.kwargs["theme"] == "Links"
+
+
+ISSUES = "Error^Issues^Error\tLink\tP1\tSin sector.\nWarning\tRecord\t3\tSin geometría."
+
+
+@pytest.fixture
+def panel(dialog):
+    dialog._showIssues = MagicMock()
+    dialog._clearIssues = MagicMock()
+    return dialog
+
+
+def test_the_issues_of_a_check_go_to_the_list_without_any_other_message(panel):
+    panel._showOperationResult("Check sector theme", ISSUES, errorByDefault=True, theme="Links")
+
+    theme, issues = panel._showIssues.call_args.args
+    assert theme == "Links"
+    assert [issue["ids"] for issue in issues] == [["P1"], ["3"]]
+    panel._showError.assert_not_called()
+    panel._showInfo.assert_not_called()
+
+
+def test_an_action_stopped_by_the_issues_of_its_source_theme_lists_them_and_says_where(panel):
+    panel._showOperationResult("Update sector themes", ISSUES, errorByDefault=True, theme="Links")
+
+    assert panel._showIssues.call_args.args[0] == "Links"
+    title, message = panel._showError.call_args.args
+    assert title == "Update sector themes"
+    assert "Links" in message
+
+
+def test_a_theme_with_nothing_wrong_says_so_and_empties_the_list(panel):
+    panel._showOperationResult("Check sector theme", "Success^Issues^Information\tNone\t\tSin incoherencias.",
+                               theme="Links")
+
+    panel._showIssues.assert_not_called()
+    panel._clearIssues.assert_called_once()
+    panel._showInfo.assert_called_once_with("Check sector theme", "Sin incoherencias.")
+
+
+def test_a_plain_error_of_a_check_empties_the_list_of_the_previous_one(panel):
+    panel._showOperationResult("Check sector theme", "Error^La sectorización 'Zonas' no existe.",
+                               errorByDefault=True, theme="Links")
+
+    panel._clearIssues.assert_called_once()
+    panel._showError.assert_called_once_with("Check sector theme", "La sectorización 'Zonas' no existe.")
+
+
+def test_the_summary_counts_each_severity_with_its_singular(dialog):
+    summary = dialog._issuesSummary({"Error": 1, "Warning": 3, "Information": 0})
+
+    assert "1 error" in summary and "3 warnings" in summary and "note" not in summary
+
+
+@pytest.mark.parametrize("issue,text", [
+    ({"element": "Link", "ids": ["P1", "P2"], "description": "Se tocan."}, "P1, P2: Se tocan."),
+    ({"element": "Record", "ids": ["3"], "description": "Sin geometría."}, "Record 3: Sin geometría."),
+    ({"element": "", "ids": [], "description": "El tema no tiene registros."}, "El tema no tiene registros."),
+])
+def test_an_issue_is_written_with_the_element_it_is_about(dialog, issue, text):
+    assert dialog._issueText(issue) == text
+
+
+def test_an_issue_without_element_draws_nothing(dialog):
+    dialog.canvas = MagicMock()
+
+    assert dialog._issueGeometries({"element": "", "ids": [], "description": ""}) == []
+    assert dialog._issueGeometries({"element": "Link", "ids": [], "description": ""}) == []
 
 
 # ----------------------------------------------------------
