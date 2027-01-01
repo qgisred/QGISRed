@@ -3669,6 +3669,23 @@ Do you also want to delete the result files from disk?</source>
         <source>The layers could not be reprojected: {}</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <location filename="../sections/project_management_section.py" line="1"/>
+        <source>Obsolete sector layers found</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sections/project_management_section.py" line="1"/>
+        <source>This project has sector layers written by a previous version of QGISRed, which are obsolete. You can generate them again with the sector builder or with the demand sectors tool.
+
+Do you want to remove them from the project and move their files to the recycle bin?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sections/project_management_section.py" line="1"/>
+        <source>The obsolete sector layers could not be moved to the recycle bin.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>QGISRedAboutDialog</name>

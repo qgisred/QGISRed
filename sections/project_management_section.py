@@ -17,8 +17,8 @@ from ..tools.utils.qgisred_filesystem_utils import (
     DIR_ISSUES, DIR_QUERIES, DIR_RESULTS,
     DIR_CONNECTIVITY, DIR_HYDRAULIC_SECTORS,
     DIR_DEMAND_SECTORS, DIR_ISOLATED_SEGMENTS,
-    DIR_AUXILIARY_LAYERS, DIR_DEMAND_BUILDER, PLANNING_DEMAND_SECTORS_SUBDIR,
-    QGISRedFileSystemUtils,
+    DIR_AUXILIARY_LAYERS, DIR_DEMAND_BUILDER, OBSOLETE_SECTORS_SUBDIR, SECTORIZATIONS_SUBDIR,
+    QGISRedFileSystemUtils, moveToRecycleBin,
 )
 from ..tools.utils.qgisred_identifier_utils import QGISRedIdentifierUtils
 from ..tools.utils.qgisred_project_io import QGISRedProjectIO
@@ -957,6 +957,75 @@ class ProjectManagementSection:
                 with suppress(OSError):
                     os.remove(os.path.join(results_dir, fname))
 
+    def _obsoleteSectorsFolder(self):
+        return os.path.join(self.ProjectDirectory, OBSOLETE_SECTORS_SUBDIR)
+
+    def _hasObsoleteSectorLayers(self):
+        """True when the folder the sectorizations were written to before still holds a shapefile."""
+        if not self.ProjectDirectory or self.ProjectDirectory == self.TemporalFolder:
+            return False
+        for _, _, files in os.walk(self._obsoleteSectorsFolder()):
+            if any(name.lower().endswith(".shp") for name in files):
+                return True
+        return False
+
+    def removeObsoleteSectorLayers(self):
+        """Offers to take the sector layers of a previous version out of the project and into the recycle bin."""
+        if getattr(self, "isUnloading", False) or not self._hasObsoleteSectorLayers():
+            return
+
+        reply = QMessageBox.question(
+            self.iface.mainWindow(),
+            self.tr("Obsolete sector layers found"),
+            self.tr(
+                "This project has sector layers written by a previous version of QGISRed, which are obsolete. "
+                "You can generate them again with the sector builder or with the demand sectors tool.\n\n"
+                "Do you want to remove them from the project and move their files to the recycle bin?"
+            ),
+            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+            QMessageBox.StandardButton.No,
+        )
+        if reply != QMessageBox.StandardButton.Yes:
+            return
+
+        folder = os.path.normcase(os.path.normpath(self._obsoleteSectorsFolder()))
+        project = QgsProject.instance()
+        root = project.layerTreeRoot()
+        layerIds = []
+        groups = []
+        for layer in project.mapLayers().values():
+            source = layer.source().split("|")[0]
+            if not source or not self._isUnderFolder(os.path.normcase(os.path.normpath(source)), folder):
+                continue
+            layerIds.append(layer.id())
+            node = root.findLayer(layer.id())
+            if node is not None and node.parent() is not None:
+                groups.append(node.parent())
+
+        if layerIds:
+            QGISRedLayerUtils.stopRenderingForRemoval(self.iface)
+        for layerId in layerIds:
+            project.removeMapLayer(layerId)
+        for group in groups:
+            self._removeGroupWhileEmpty(group, root)
+
+        # The files stay open until the event loop destroys the layers.
+        QTimer.singleShot(0, self._recycleObsoleteSectorFiles)
+
+    @staticmethod
+    def _removeGroupWhileEmpty(group, root):
+        while group is not None and group is not root and not group.children():
+            parent = group.parent()
+            if parent is None:
+                return
+            parent.removeChildNode(group)
+            group = parent
+
+    def _recycleObsoleteSectorFiles(self):
+        if moveToRecycleBin([self._obsoleteSectorsFolder()]):
+            self.pushMessage(
+                self.tr("The obsolete sector layers could not be moved to the recycle bin."), level=1, duration=10)
+
     def _migrateLayersToSubfolders(self):
         """Silently migrate layers that are not yet in their correct deep subfolder.
 
@@ -1131,6 +1200,7 @@ class ProjectManagementSection:
         # to be fully restored before they are reconciled.
         QTimer.singleShot(500, self._restyle_demand_builder_layers_after_project_load)
         QTimer.singleShot(500, self._restyle_demand_sector_layers_after_project_load)
+        QTimer.singleShot(500, self.removeObsoleteSectorLayers)
 
     def _restyle_demand_builder_layers_after_project_load(self):
         """Reapply styles only to DemandBuilder layers already loaded in QGIS."""
@@ -1201,7 +1271,7 @@ class ProjectManagementSection:
 
         demand_sectors_folders = [
             os.path.normcase(os.path.normpath(os.path.join(self.ProjectDirectory, subdir)))
-            for subdir in (os.path.join(DIR_AUXILIARY_LAYERS, DIR_DEMAND_SECTORS), PLANNING_DEMAND_SECTORS_SUBDIR)
+            for subdir in (SECTORIZATIONS_SUBDIR,)
         ]
 
         for layer in QgsProject.instance().mapLayers().values():

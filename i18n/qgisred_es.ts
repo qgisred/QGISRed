@@ -3683,6 +3683,25 @@ Do you also want to delete the result files from disk?</source>
         <source>The layers could not be reprojected: {}</source>
         <translation>No se pudieron reproyectar las capas: {}</translation>
     </message>
+    <message>
+        <location filename="../sections/project_management_section.py" line="1"/>
+        <source>Obsolete sector layers found</source>
+        <translation>Se han encontrado capas de sectores obsoletas</translation>
+    </message>
+    <message>
+        <location filename="../sections/project_management_section.py" line="1"/>
+        <source>This project has sector layers written by a previous version of QGISRed, which are obsolete. You can generate them again with the sector builder or with the demand sectors tool.
+
+Do you want to remove them from the project and move their files to the recycle bin?</source>
+        <translation>Este proyecto tiene capas de sectores escritas por una versión anterior de QGISRed, que están obsoletas. Puede volver a generarlas con el constructor de sectores o con la herramienta de sectores de demanda.
+
+¿Desea quitarlas del proyecto y mover sus ficheros a la papelera de reciclaje?</translation>
+    </message>
+    <message>
+        <location filename="../sections/project_management_section.py" line="1"/>
+        <source>The obsolete sector layers could not be moved to the recycle bin.</source>
+        <translation>No se han podido mover a la papelera de reciclaje las capas de sectores obsoletas.</translation>
+    </message>
 </context>
 <context>
     <name>QGISRedAboutDialog</name>
