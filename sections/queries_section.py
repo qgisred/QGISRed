@@ -11,7 +11,6 @@ from ..ui.queries.qgisred_queriesbyproperties_dock import QGISRedQueriesByProper
 from ..ui.queries.qgisred_statisticsandgraphs_dock import QGISRedStatisticsDock
 from ..ui.edition.qgisred_groupedit_dialog import QGISRedGroupEditDialog
 from ..tools.map_tools.qgisred_identifyFeature import QGISRedIdentifyFeature
-from ..tools.utils.qgisred_ui_utils import QGISRedUIUtils
 
 
 class QueriesSection:
@@ -184,13 +183,7 @@ class QueriesSection:
                 self.openFindElementsDialog.setChecked(False)
                 return
 
-        QGISRedUIUtils.arrangeDockOrder(
-            self.iface.mainWindow(),
-            self.ResultDockwidget,
-            QGISRedElementExplorerDock._instance,
-            getattr(self, 'queriesByPropertiesDock', None),
-            getattr(self, 'statisticsDock', None)
-        )
+        self.arrangeRightDocks()
         self.connectElementExplorerToResultsDock()
         self.switchToIdentifyTool(tool, self.openFindElementsDialog, False, dock)
 
@@ -238,13 +231,7 @@ class QueriesSection:
                 self.openElementsPropertyDialog.setChecked(False)
                 return
 
-        QGISRedUIUtils.arrangeDockOrder(
-            self.iface.mainWindow(),
-            self.ResultDockwidget,
-            QGISRedElementExplorerDock._instance,
-            getattr(self, 'queriesByPropertiesDock', None),
-            getattr(self, 'statisticsDock', None)
-        )
+        self.arrangeRightDocks()
         self.connectElementExplorerToResultsDock()
         self.switchToIdentifyTool(tool, self.openElementsPropertyDialog, True, dock)
 
@@ -262,13 +249,7 @@ class QueriesSection:
         if existing is not None:
             with suppress(RuntimeError):
                 existing.raise_()
-                QGISRedUIUtils.arrangeDockOrder(
-                    self.iface.mainWindow(),
-                    self.ResultDockwidget,
-                    QGISRedElementExplorerDock._instance,
-                    getattr(self, 'queriesByPropertiesDock', None),
-                    getattr(self, 'statisticsDock', None)
-                )
+                self.arrangeRightDocks()
                 return
         self.queriesByPropertiesDock = QGISRedQueriesByPropertiesDock(self.iface)
         self.queriesByPropertiesDock.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
@@ -277,13 +258,7 @@ class QueriesSection:
         )
         self.highlightManager.register(self.queriesByPropertiesDock)
         self.iface.addDockWidget(Qt.DockWidgetArea.RightDockWidgetArea, self.queriesByPropertiesDock)
-        QGISRedUIUtils.arrangeDockOrder(
-            self.iface.mainWindow(),
-            self.ResultDockwidget,
-            QGISRedElementExplorerDock._instance,
-            getattr(self, 'queriesByPropertiesDock', None),
-            getattr(self, 'statisticsDock', None)
-        )
+        self.arrangeRightDocks()
 
     def runStatistics(self):
         if not self.checkDependencies():
@@ -304,10 +279,4 @@ class QueriesSection:
         self.statisticsDock = QGISRedStatisticsDock(self.iface)
         self.highlightManager.register(self.statisticsDock)
         self.iface.addDockWidget(Qt.DockWidgetArea.RightDockWidgetArea, self.statisticsDock)
-        QGISRedUIUtils.arrangeDockOrder(
-            self.iface.mainWindow(),
-            self.ResultDockwidget,
-            QGISRedElementExplorerDock._instance,
-            getattr(self, 'queriesByPropertiesDock', None),
-            getattr(self, 'statisticsDock', None)
-        )
+        self.arrangeRightDocks()

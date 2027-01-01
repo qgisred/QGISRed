@@ -271,16 +271,20 @@ class AnalysisSection:
             return getOut_TimesTankSpill(source["out_path"], project_directory, network_name, tank_id)
         return getHyd_TimesTankSpill(source["hyd_path"], source["out_path"], project_directory, network_name, tank_id)
 
-    def _arrangeDocksIfVisible(self, visible):
-        if not visible:
-            return
-        QGISRedUIUtils.arrangeDockOrder(
-            self.iface.mainWindow(),
+    def arrangeRightDocks(self):
+        """Stack the docks of the right column in their fixed order, from top to bottom."""
+        QGISRedUIUtils.arrangeDockOrder(self.iface.mainWindow(), [
+            getattr(self, 'criticalityDock', None),
             self.ResultDockwidget,
             QGISRedElementExplorerDock._instance,
             getattr(self, 'queriesByPropertiesDock', None),
-            getattr(self, 'statisticsDock', None)
-        )
+            getattr(self, 'statisticsDock', None),
+        ])
+
+    def _arrangeDocksIfVisible(self, visible):
+        if not visible:
+            return
+        self.arrangeRightDocks()
 
     def _onStatisticsModeChanged(self, _stat):
         self.updateMetadata()
@@ -525,13 +529,7 @@ class AnalysisSection:
 
         self._initResultsDock()
         self.ResultDockwidget.simulate(self.ProjectDirectory, self.NetworkName)
-        QGISRedUIUtils.arrangeDockOrder(
-            self.iface.mainWindow(),
-            self.ResultDockwidget,
-            QGISRedElementExplorerDock._instance,
-            getattr(self, 'queriesByPropertiesDock', None),
-            getattr(self, 'statisticsDock', None)
-        )
+        self.arrangeRightDocks()
         self.connectElementExplorerToResultsDock()
 
     def runShowResultsDock(self):
@@ -542,13 +540,7 @@ class AnalysisSection:
             return
 
         self._initResultsDock()
-        QGISRedUIUtils.arrangeDockOrder(
-            self.iface.mainWindow(),
-            self.ResultDockwidget,
-            QGISRedElementExplorerDock._instance,
-            getattr(self, 'queriesByPropertiesDock', None),
-            getattr(self, 'statisticsDock', None)
-        )
+        self.arrangeRightDocks()
         if not getattr(self.ResultDockwidget, 'outPath', '') or not self.ResultDockwidget.TimeLabels:
             if os.path.exists(self._outFilePath()):
                 self.ResultDockwidget.loadExistingResults(self.ProjectDirectory, self.NetworkName)
@@ -571,13 +563,7 @@ class AnalysisSection:
             return
 
         self._initResultsDock()
-        QGISRedUIUtils.arrangeDockOrder(
-            self.iface.mainWindow(),
-            self.ResultDockwidget,
-            QGISRedElementExplorerDock._instance,
-            getattr(self, 'queriesByPropertiesDock', None),
-            getattr(self, 'statisticsDock', None)
-        )
+        self.arrangeRightDocks()
         if not getattr(self.ResultDockwidget, 'outPath', '') or not self.ResultDockwidget.TimeLabels:
             if os.path.exists(self._outFilePath()):
                 self.ResultDockwidget.loadExistingResults(self.ProjectDirectory, self.NetworkName)

@@ -125,8 +125,8 @@ class QGISRedUIUtils:
             size /= 1024.0
 
     @staticmethod
-    def arrangeDockOrder(mainWindow, resultsDock, explorerDock, queriesDock, statisticsDock):
-        """Enforce dock vertical order: Results > Element Explorer > Queries by Properties > Statistics.
+    def arrangeDockOrder(mainWindow, docks):
+        """Stack the given docks vertically, in the order they come.
 
         Skips floating and tabified docks — only repositions docks anchored to the main window.
         """
@@ -137,21 +137,9 @@ class QGISRedUIUtils:
                 return False
             return not mainWindow.tabifiedDockWidgets(dock)
 
-        results = resultsDock if _docked(resultsDock) else None
-        explorer = explorerDock if _docked(explorerDock) else None
-        queries = queriesDock if _docked(queriesDock) else None
-        statistics = statisticsDock if _docked(statisticsDock) else None
-
-        if results and explorer:
-            mainWindow.splitDockWidget(results, explorer, Qt.Orientation.Vertical)
-        if explorer and queries:
-            mainWindow.splitDockWidget(explorer, queries, Qt.Orientation.Vertical)
-        elif results and queries:
-            mainWindow.splitDockWidget(results, queries, Qt.Orientation.Vertical)
-
-        last = queries or explorer or results
-        if last and statistics:
-            mainWindow.splitDockWidget(last, statistics, Qt.Orientation.Vertical)
+        anchored = [dock for dock in docks if _docked(dock)]
+        for upper, lower in zip(anchored, anchored[1:]):
+            mainWindow.splitDockWidget(upper, lower, Qt.Orientation.Vertical)
 
     @staticmethod
     def applyDockStyle(dock, accentColor, backgroundColor=None):

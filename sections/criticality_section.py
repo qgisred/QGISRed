@@ -134,6 +134,7 @@ class CriticalitySection:
         self.colorCriticality(dock.mapIndicator() if dock.mapCriticality.isChecked() else "")
         dock.show()
         dock.raise_()
+        self.arrangeRightDocks()
 
     def _criticalityDock(self):
         dock = getattr(self, "criticalityDock", None)
