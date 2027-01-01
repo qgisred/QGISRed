@@ -153,3 +153,19 @@ def test_the_groups_left_empty_are_removed_up_to_the_first_one_with_content(modu
     sectors.removeChildNode.assert_called_once_with(zones)
     auxiliary.removeChildNode.assert_called_once_with(sectors)
     root.removeChildNode.assert_not_called()
+
+
+@pytest.mark.parametrize("saved, asked", [("", True), ("0.18", True), ("0.19.3", True), ("0.19.4", False), ("0.20", False)])
+def test_only_a_project_saved_by_a_version_before_the_move_is_asked(section, module, monkeypatch, saved, asked):
+    timer = MagicMock()
+    monkeypatch.setattr(module, "QTimer", timer)
+    monkeypatch.setattr(module, "QGISRedProjectIO", MagicMock())
+    monkeypatch.setattr(module, "QGISRedIdentifierUtils", MagicMock())
+    monkeypatch.setattr(module, "QgsProject", MagicMock())
+    section._writePluginVersionToProject = MagicMock()
+    section._migrateLayersToSubfolders = MagicMock()
+
+    section._post_qgz_open({"inputs_to_restyle": [], "results_no_id": False, "results_with_id": [], "saved_version": saved})
+
+    scheduled = [call.args[1] for call in timer.singleShot.call_args_list]
+    assert (section.removeObsoleteSectorLayers in scheduled) is asked

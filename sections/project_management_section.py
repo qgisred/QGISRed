@@ -43,6 +43,9 @@ _TOOL_LAYER_IDENTIFIER_PREFIXES = (
     "qgisred_query_pipes_age", "qgisred_query_pipes_installyear",
 )
 
+# The sectorizations moved to Auxiliary Layers/Sectors in this version
+SECTORS_MOVED_IN_VERSION = "0.19.4"
+
 
 class ProjectManagementSection:
     """Define/validate project, open/create/import/close project, settings, CRS, backup."""
@@ -864,7 +867,8 @@ class ProjectManagementSection:
         current_version = self._getPluginVersion()
         has_version = bool(saved_version)
         version_changed = saved_version != current_version
-        snapshot = {"inputs_to_restyle": [], "results_no_id": False, "results_with_id": []}
+        snapshot = {"inputs_to_restyle": [], "results_no_id": False, "results_with_id": [],
+                    "saved_version": saved_version}
 
         if version_changed:
             from ..tools.utils.qgisred_styling_utils import QGISRedStylingUtils
@@ -956,6 +960,12 @@ class ProjectManagementSection:
             if pattern.match(base):
                 with suppress(OSError):
                     os.remove(os.path.join(results_dir, fname))
+
+    @staticmethod
+    def _savedBeforeSectorsMoved(savedVersion):
+        """A project is asked about its old sector layers once: saving it stamps the current version."""
+        from ..tools.utils.qgisred_styling_utils import QGISRedStylingUtils
+        return not savedVersion or QGISRedStylingUtils._compareVersions(savedVersion, SECTORS_MOVED_IN_VERSION) < 0
 
     def _obsoleteSectorsFolder(self):
         return os.path.join(self.ProjectDirectory, OBSOLETE_SECTORS_SUBDIR)
@@ -1200,7 +1210,8 @@ class ProjectManagementSection:
         # to be fully restored before they are reconciled.
         QTimer.singleShot(500, self._restyle_demand_builder_layers_after_project_load)
         QTimer.singleShot(500, self._restyle_demand_sector_layers_after_project_load)
-        QTimer.singleShot(500, self.removeObsoleteSectorLayers)
+        if self._savedBeforeSectorsMoved(snapshot.get("saved_version", "")):
+            QTimer.singleShot(500, self.removeObsoleteSectorLayers)
 
     def _restyle_demand_builder_layers_after_project_load(self):
         """Reapply styles only to DemandBuilder layers already loaded in QGIS."""
