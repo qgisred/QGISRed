@@ -503,6 +503,9 @@ class QGISRedSectorBuilderDock(
             if callable(self.isLayerOnEdition) and self.isLayerOnEdition():
                 return
 
+            # The message of the previous action is no longer news
+            self.banner.hide()
+
             handler()
 
         return run
@@ -1047,21 +1050,6 @@ class QGISRedSectorBuilderDock(
             )
             return
 
-        reply = QMessageBox.question(
-            self,
-            self.tr("Create or complete sector theme"),
-            self.tr(
-                'The theme "%s" will be created or completed using '
-                '"%s" as the source theme.\n\nContinue?'
-            ) % (toTheme, fromTheme),
-            QMessageBox.StandardButton.Yes |
-            QMessageBox.StandardButton.No,
-            QMessageBox.StandardButton.Yes
-        )
-
-        if reply != QMessageBox.StandardButton.Yes:
-            return
-
         result = self._callBuilderMethod(
             "CreateCompleteDemandSectorTheme",
             sectorizationName=sectorization,
@@ -1264,13 +1252,33 @@ class QGISRedSectorBuilderDock(
             )
             return
 
-        self._showOperationResult(
+        self._showInfo(
             self.tr("Update sector themes"),
-            result
+            self._updatedThemesMessage(result)
         )
 
         self._refreshProjectLayers()
         self._refreshCurrentThemes()
+
+    def _updatedThemesMessage(self, result):
+        """The DLL answers with the themes it has written, separated by bars."""
+
+        message = self._resultMessage(result)
+
+        themes = [
+            theme.strip()
+            for theme in message.split("|")
+            if theme.strip()
+        ]
+
+        if not themes:
+            return self.tr("The operation was completed successfully.")
+
+        if any(theme not in _themeOrder for theme in themes):
+            # Not a list of themes: a sentence, such as that there was nothing to update
+            return message
+
+        return self.tr("Updated themes: %s.") % ", ".join(themes)
 
     # ----------------------------------------------------------
     # Theme selection
@@ -2109,115 +2117,22 @@ class QGISRedSectorBuilderDock(
             title,
             message):
 
-        if self.banner is not None:
-
-            for methodName in (
-                "showInfo",
-                "showMessage",
-                "info",
-            ):
-
-                method = getattr(
-                    self.banner,
-                    methodName,
-                    None
-                )
-
-                if not callable(method):
-                    continue
-
-                try:
-                    method(message)
-                    return
-
-                except TypeError:
-                    try:
-                        method(title, message)
-                        return
-                    except TypeError:
-                        pass
-
-        QMessageBox.information(
-            self,
-            title,
-            message
-        )
+        self.banner.pushMessage(title, message, level=0, duration=6)
 
     def _showWarning(
             self,
             title,
             message):
 
-        if self.banner is not None:
-
-            for methodName in (
-                "showWarning",
-                "warning",
-            ):
-
-                method = getattr(
-                    self.banner,
-                    methodName,
-                    None
-                )
-
-                if not callable(method):
-                    continue
-
-                try:
-                    method(message)
-                    return
-
-                except TypeError:
-                    try:
-                        method(title, message)
-                        return
-                    except TypeError:
-                        pass
-
-        QMessageBox.warning(
-            self,
-            title,
-            message
-        )
+        self.banner.pushMessage(title, message, level=1, duration=10)
 
     def _showError(
             self,
             title,
             message):
 
-        if self.banner is not None:
-
-            for methodName in (
-                "showError",
-                "error",
-            ):
-
-                method = getattr(
-                    self.banner,
-                    methodName,
-                    None
-                )
-
-                if not callable(method):
-                    continue
-
-                try:
-                    method(message)
-                    return
-
-                except TypeError:
-                    try:
-                        method(title, message)
-                        return
-                    except TypeError:
-                        pass
-
-        QMessageBox.critical(
-            self,
-            title,
-            message
-        )
+        # An error stays until the next action
+        self.banner.pushMessage(title, message, level=2, duration=0)
 
     # ----------------------------------------------------------
     # Project refresh

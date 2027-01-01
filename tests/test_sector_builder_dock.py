@@ -432,3 +432,52 @@ def test_an_existing_theme_can_be_deleted_whatever_the_language_of_its_status(mo
 
     dialog.btCreateTheme.setEnabled.assert_called_once_with(False)
     dialog.btDeleteTheme.setEnabled.assert_called_once_with(True)
+
+
+# ----------------------------------------------------------
+# Short results, in the banner of the dock
+# ----------------------------------------------------------
+@pytest.fixture
+def banner(module, tmp_path):
+    dock = module.QGISRedSectorBuilderDock.__new__(module.QGISRedSectorBuilderDock)
+    dock.tr = lambda text: text
+    dock.banner = MagicMock()
+    return dock
+
+
+@pytest.mark.parametrize("show,level,stays", [("_showInfo", 0, False), ("_showWarning", 1, False), ("_showError", 2, True)])
+def test_a_short_result_goes_to_the_banner_and_only_an_error_stays(banner, show, level, stays):
+    getattr(banner, show)("Delete sector theme", "Done.")
+
+    title, message = banner.banner.pushMessage.call_args.args
+    options = banner.banner.pushMessage.call_args.kwargs
+    assert (title, message, options["level"]) == ("Delete sector theme", "Done.", level)
+    assert (options["duration"] == 0) is stays
+
+
+def test_an_action_hides_the_message_of_the_previous_one(banner):
+    handler = MagicMock()
+    banner.isLayerOnEdition = lambda: False
+
+    banner._unlessEditing(handler)()
+
+    banner.banner.hide.assert_called_once()
+    handler.assert_called_once()
+
+
+def test_no_action_runs_while_a_layer_is_being_edited(banner):
+    handler = MagicMock()
+    banner.isLayerOnEdition = lambda: True
+
+    banner._unlessEditing(handler)()
+
+    handler.assert_not_called()
+
+
+@pytest.mark.parametrize("result,message", [
+    ("Success^Links|Nodes", "Updated themes: Links, Nodes."),
+    ("Success^No hay otros temas que actualizar desde 'Links'.", "No hay otros temas que actualizar desde 'Links'."),
+    ("Success^", "The operation was completed successfully."),
+])
+def test_the_updated_themes_are_told_in_a_sentence(banner, result, message):
+    assert banner._updatedThemesMessage(result) == message

@@ -4596,13 +4596,6 @@ Continue?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ui/tools/qgisred_sectorbuilder_dock.py" line="1049"/>
-        <source>The theme &quot;%s&quot; will be created or completed using &quot;%s&quot; as the source theme.
-
-Continue?</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <location filename="../ui/tools/qgisred_sectorbuilder_dock.py" line="1090"/>
         <source>The sector theme was generated, but its file path could not be obtained.</source>
         <translation type="unfinished"></translation>
@@ -4724,6 +4717,11 @@ Continue?</source>
     <message>
         <location filename="../ui/tools/qgisred_sectorbuilder_dock.py" line="1"/>
         <source>The element could not be found on the map.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/tools/qgisred_sectorbuilder_dock.py" line="1"/>
+        <source>Updated themes: %s.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

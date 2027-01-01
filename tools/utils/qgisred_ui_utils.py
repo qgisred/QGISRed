@@ -62,6 +62,10 @@ class QGISRedBanner(QFrame):
         self.btClose.setStyleSheet("font-weight: bold; border: none; background: transparent; cursor: pointer;")
         self.btClose.clicked.connect(self.hide)
         self.layout.addWidget(self.btClose)
+        # One timer for the banner: a message must not be hidden by the countdown of the previous one
+        self._hideTimer = QTimer(self)
+        self._hideTimer.setSingleShot(True)
+        self._hideTimer.timeout.connect(self.hide)
 
     def pushMessage(self, title, text, level=0, duration=5):
         """
@@ -79,8 +83,9 @@ class QGISRedBanner(QFrame):
             self.setStyleSheet("background-color: #e2e3e5; color: #383d41; border: 1px solid #d6d8db; border-radius: 4px;")
 
         self.show()
+        self._hideTimer.stop()
         if duration > 0:
-            QTimer.singleShot(duration * 1000, self.hide)
+            self._hideTimer.start(duration * 1000)
 
     @staticmethod
     def inject(dialog, layout):

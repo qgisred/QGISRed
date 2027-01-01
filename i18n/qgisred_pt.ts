@@ -4614,15 +4614,6 @@ Continuar?</translation>
         <translation>O tema de origem e o de destino devem ser diferentes.</translation>
     </message>
     <message>
-        <location filename="../ui/tools/qgisred_sectorbuilder_dock.py" line="1049"/>
-        <source>The theme &quot;%s&quot; will be created or completed using &quot;%s&quot; as the source theme.
-
-Continue?</source>
-        <translation>O tema &quot;%s&quot; será criado ou completado usando &quot;%s&quot; como tema de origem.
-
-Continuar?</translation>
-    </message>
-    <message>
         <location filename="../ui/tools/qgisred_sectorbuilder_dock.py" line="1090"/>
         <source>The sector theme was generated, but its file path could not be obtained.</source>
         <translation>O tema de setores foi gerado, mas não foi possível obter o caminho do seu arquivo.</translation>
@@ -4749,6 +4740,11 @@ Continuar?</translation>
         <location filename="../ui/tools/qgisred_sectorbuilder_dock.py" line="1"/>
         <source>The element could not be found on the map.</source>
         <translation>O elemento não foi encontrado no mapa.</translation>
+    </message>
+    <message>
+        <location filename="../ui/tools/qgisred_sectorbuilder_dock.py" line="1"/>
+        <source>Updated themes: %s.</source>
+        <translation>Temas atualizados: %s.</translation>
     </message>
 </context>
 <context>
