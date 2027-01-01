@@ -169,3 +169,36 @@ def test_only_a_project_saved_by_a_version_before_the_move_is_asked(section, mod
 
     scheduled = [call.args[1] for call in timer.singleShot.call_args_list]
     assert (section.removeObsoleteSectorLayers in scheduled) is asked
+
+
+def _metadata(section, body):
+    path = os.path.join(section.ProjectDirectory, section.NetworkName + "_Metadata.txt")
+    with open(path, "w", encoding="utf-8") as file:
+        file.write('<?xml version="1.0" encoding="utf-16"?>\n<GISRed>%s</GISRed>' % body)
+
+
+def _snapshotWith(section, module, monkeypatch, qgisVersion):
+    project = MagicMock()
+    project.readEntry.return_value = (qgisVersion, True)
+    qgsProject = MagicMock()
+    qgsProject.instance.return_value = project
+    monkeypatch.setattr(module, "QgsProject", qgsProject)
+    monkeypatch.setattr(module, "QGISRedLayerUtils", MagicMock(findGroupByIdentifier=MagicMock(return_value=None)))
+    section._getPluginVersion = lambda: qgisVersion
+    return section._collectOpenSnapshot()
+
+
+def test_the_version_of_the_project_is_the_one_in_its_metadata(section, module, monkeypatch):
+    _metadata(section, "<Title>Net</Title><Version>0.19.4</Version>")
+
+    assert _snapshotWith(section, module, monkeypatch, "0.19.1")["saved_version"] == "0.19.4"
+
+
+def test_without_a_version_in_the_metadata_the_one_of_the_qgis_project_is_used(section, module, monkeypatch):
+    _metadata(section, "<Title>Net</Title>")
+
+    assert _snapshotWith(section, module, monkeypatch, "0.19.1")["saved_version"] == "0.19.1"
+
+
+def test_a_project_without_metadata_or_qgis_version_has_no_version(section, module, monkeypatch):
+    assert _snapshotWith(section, module, monkeypatch, "")["saved_version"] == ""

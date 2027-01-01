@@ -182,6 +182,8 @@ class ProjectManagementSection:
             return
 
         self.readOptions(self.ProjectDirectory, self.NetworkName)
+        # Completing the CRS makes the libraries save the metadata, which stamps the current version
+        metadataVersion = QGISRedProjectUtils.readStoredVersion(self.ProjectDirectory, self.NetworkName)
         self.completeStoredCrs()
 
         identifiers = QGISRedIdentifierUtils(self.ProjectDirectory, self.NetworkName, self.iface)
@@ -191,7 +193,7 @@ class ProjectManagementSection:
 
         # Snapshot which layers lack a QGISRed identifier BEFORE assignLayerIdentifiers
         # runs — this is how we detect old projects where identifiers were never saved.
-        style_snapshot = self._collectOpenSnapshot()
+        style_snapshot = self._collectOpenSnapshot(metadataVersion)
         identifiers.assignLayerIdentifiers()
 
         QGISRedProjectIO().addProjectToGplFile(self.gplFile, self.NetworkName, self.ProjectDirectory)
@@ -847,7 +849,7 @@ class ProjectManagementSection:
         if version:
             QgsProject.instance().writeEntry("QGISRed", "plugin_version", version)
 
-    def _collectOpenSnapshot(self):
+    def _collectOpenSnapshot(self, metadataVersion=None):
         """Collect which layers need style updates BEFORE assignLayerIdentifiers() runs.
 
         Returns a dict with:
@@ -867,8 +869,12 @@ class ProjectManagementSection:
         current_version = self._getPluginVersion()
         has_version = bool(saved_version)
         version_changed = saved_version != current_version
+        # The version of the project is the one in its metadata, which the libraries stamp on every save;
+        # a project they have not saved since then only has the one of its QGIS project file.
+        if metadataVersion is None:
+            metadataVersion = QGISRedProjectUtils.readStoredVersion(self.ProjectDirectory, self.NetworkName)
         snapshot = {"inputs_to_restyle": [], "results_no_id": False, "results_with_id": [],
-                    "saved_version": saved_version}
+                    "saved_version": metadataVersion or saved_version}
 
         if version_changed:
             from ..tools.utils.qgisred_styling_utils import QGISRedStylingUtils

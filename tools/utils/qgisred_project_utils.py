@@ -149,6 +149,18 @@ class QGISRedProjectUtils:
         return re.sub(r"^\s*<\?xml[^>]*\?>", "", text)
 
     @staticmethod
+    def readStoredVersion(projectDirectory, networkName):
+        """The plugin version the libraries stamped in the metadata the last time they saved the project, or ""."""
+        path = os.path.join(projectDirectory, networkName + "_Metadata.txt")
+        try:
+            with open(path, "rb") as f:
+                raw = f.read()
+            node = ElementTree.fromstring(QGISRedProjectUtils._xmlText(raw)).find("Version")
+        except (OSError, ElementTree.ParseError):
+            return ""
+        return (node.text or "").strip() if node is not None else ""
+
+    @staticmethod
     def readStoredCrs(projectDirectory, networkName):
         path = os.path.join(projectDirectory, networkName + "_Metadata.txt")
         try:

@@ -44,6 +44,7 @@ def _snapshot(savedVersion, currentVersion="0.20.0"):
 
     section = object.__new__(ProjectManagementSection)
     section.NetworkName = "Net"
+    section.ProjectDirectory = "C:/no/such/project"
     section._getPluginVersion = lambda: currentVersion
     inputs = MagicMock()
     inputs.findLayers.return_value = [
