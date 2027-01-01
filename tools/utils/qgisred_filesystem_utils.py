@@ -25,7 +25,11 @@ DIR_AUXILIARY_LAYERS  = "Auxiliary Layers"
 DIR_DEMAND_BUILDER     = "DemandBuilder"
 DIR_BACKUPS           = "backups"
 
-PLANNING_DEMAND_SECTORS_SUBDIR = os.path.join(DIR_AUXILIARY_LAYERS, DIR_SECTORS, DIR_DEMAND_SECTORS)
+# Every sectorization has its own folder here: the user's and the demand sectors of the meters
+SECTORIZATIONS_SUBDIR = os.path.join(DIR_AUXILIARY_LAYERS, DIR_SECTORS)
+PLANNING_DEMAND_SECTORS_SUBDIR = os.path.join(SECTORIZATIONS_SUBDIR, DIR_DEMAND_SECTORS)
+# Where the sectorizations were written before they moved to SECTORIZATIONS_SUBDIR
+OBSOLETE_SECTORS_SUBDIR = os.path.join(DIR_AUXILIARY_LAYERS, DIR_DEMAND_SECTORS)
 
 INSTALL_DEFAULTS_FOLDER   = "defaults"
 APP_DATA_MATERIALS_FOLDER = "materials"

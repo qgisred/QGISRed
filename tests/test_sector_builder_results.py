@@ -24,7 +24,7 @@ def test_a_translated_error_is_a_failure(succeeded, result):
     "Success^No se han encontrado incoherencias.",
     "Warning^[Avertissement] (P1): État de frontière 'X' non valide",
     "Success^[Information]: Thème de secteurs 'Invalid' non valide.",
-    "Success^Create^C:/project/Auxiliary Layers/DemandSectors/Zones/Zones_Links.shp",
+    "Success^Create^C:/project/Auxiliary Layers/Sectors/Zones/Zones_Links.shp",
 ])
 def test_a_message_that_is_not_an_error_is_not_a_failure(succeeded, result):
     assert succeeded(result)

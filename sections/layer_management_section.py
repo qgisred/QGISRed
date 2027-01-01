@@ -13,8 +13,8 @@ from ..tools.utils.qgisred_layer_utils import QGISRedLayerUtils
 from ..ui.digitaltwin import demand_sectors_data as ds_data
 from ..tools.utils.qgisred_identifier_utils import QGISRedIdentifierUtils
 from ..tools.utils.qgisred_filesystem_utils import (
-    DIR_ISSUES, DIR_QUERIES, DIR_AUXILIARY_LAYERS, DIR_DEMAND_SECTORS,
-    LAYER_TYPE_CONFIG, PLANNING_DEMAND_SECTORS_SUBDIR, QGISRedFileSystemUtils,
+    DIR_ISSUES, DIR_QUERIES,
+    LAYER_TYPE_CONFIG, PLANNING_DEMAND_SECTORS_SUBDIR, SECTORIZATIONS_SUBDIR, QGISRedFileSystemUtils,
 )
 from ..tools.utils.qgisred_stale_layer_manager import (
     KIND_RESULTS, KIND_THEMATIC, KIND_TREE, KIND_CONNECTIVITY, KIND_DEMAND_SECTORS,
@@ -441,7 +441,7 @@ class LayerManagementSection:
     def getDemandSectorsGroup(self):
         utils = QGISRedLayerUtils(self.ProjectDirectory, self.NetworkName, self.iface)
         return utils.getOrCreateNestedGroup(
-            [self.NetworkName, "Auxiliary Layers", "DemandSectors"]
+            [self.NetworkName, "Auxiliary Layers", "Sectors"]
         )
 
     def getPlanningDemandSectorsGroup(self):
@@ -463,12 +463,11 @@ class LayerManagementSection:
         self._openSectorTheme(
             os.path.join(
                 self.ProjectDirectory,
-                "Auxiliary Layers",
-                "DemandSectors",
+                SECTORIZATIONS_SUBDIR,
                 sectorizationName,
                 f"{sectorizationName}_{themeName}.shp"
             ),
-            os.path.join(DIR_AUXILIARY_LAYERS, DIR_DEMAND_SECTORS, sectorizationName),
+            os.path.join(SECTORIZATIONS_SUBDIR, sectorizationName),
             themeName,
             lambda: self.getDemandSectorizationGroup(sectorizationName)
         )

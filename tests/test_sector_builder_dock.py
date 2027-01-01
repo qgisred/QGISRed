@@ -93,7 +93,7 @@ def dll(module, monkeypatch):
 
 
 def sectorizationFolder(dialog, name):
-    folder = os.path.join(dialog.ProjectDirectory, "Auxiliary Layers", "DemandSectors", name)
+    folder = os.path.join(dialog.ProjectDirectory, "Auxiliary Layers", "Sectors", name)
     os.makedirs(folder)
     return folder
 
@@ -104,7 +104,7 @@ def sectorizationFolder(dialog, name):
 def test_the_sectorizations_are_the_folders_of_the_project_in_alphabetical_order(dialog):
     for name in ("zones", "Alpha", "beta"):
         sectorizationFolder(dialog, name)
-    open(os.path.join(dialog.ProjectDirectory, "Auxiliary Layers", "DemandSectors", "notes.txt"), "w").close()
+    open(os.path.join(dialog.ProjectDirectory, "Auxiliary Layers", "Sectors", "notes.txt"), "w").close()
     dialog._refreshCurrentThemes = MagicMock()
 
     dialog._loadSectorizations()
@@ -481,3 +481,13 @@ def test_no_action_runs_while_a_layer_is_being_edited(banner):
 ])
 def test_the_updated_themes_are_told_in_a_sentence(banner, result, message):
     assert banner._updatedThemesMessage(result) == message
+
+
+def test_the_demand_sectors_of_the_meters_are_not_a_sectorization_of_the_user(dialog):
+    for name in ("Zones", "DemandSectors"):
+        sectorizationFolder(dialog, name)
+    dialog._refreshCurrentThemes = MagicMock()
+
+    dialog._loadSectorizations()
+
+    assert dialog.cbSectorization.texts() == ["Zones"]

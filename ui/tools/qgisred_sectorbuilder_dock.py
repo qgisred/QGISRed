@@ -19,6 +19,7 @@ from qgis.core import (
 from qgis.gui import QgsRubberBand
 from ...compat import WKB_POINT_GEOMETRY
 from ...tools.utils.qgisred_field_utils import QGISRedFieldUtils
+from ...tools.utils.qgisred_filesystem_utils import DIR_DEMAND_SECTORS, SECTORIZATIONS_SUBDIR
 from ...tools.utils.qgisred_layer_utils import QGISRedLayerUtils
 from qgis.PyQt.QtGui import QColor, QIcon, QPainter, QPixmap
 from ...tools.qgisred_dependencies import (
@@ -220,8 +221,7 @@ class QGISRedSectorBuilderDock(
 
         sectorizationsFolder = os.path.join(
             self.ProjectDirectory,
-            "Auxiliary Layers",
-            "DemandSectors"
+            SECTORIZATIONS_SUBDIR
         )
 
         sectorizations = []
@@ -238,6 +238,8 @@ class QGISRedSectorBuilderDock(
                             folderName
                         )
                     )
+                    # The demand sectors of the meters live next to them and are not the user's
+                    and folderName.lower() != DIR_DEMAND_SECTORS.lower()
                 ],
                 key=str.lower
             )
@@ -635,8 +637,7 @@ class QGISRedSectorBuilderDock(
         sectorizationsFolder = os.path.abspath(
             os.path.join(
                 self.ProjectDirectory,
-                "Auxiliary Layers",
-                "DemandSectors"
+                SECTORIZATIONS_SUBDIR
             )
         )
 
@@ -1974,8 +1975,7 @@ class QGISRedSectorBuilderDock(
 
         path = os.path.join(
             self.ProjectDirectory,
-            "Auxiliary Layers",
-            "DemandSectors",
+            SECTORIZATIONS_SUBDIR,
             self._issuesSectorization,
             "%s_%s.shp" % (self._issuesSectorization, self._issuesTheme)
         )
@@ -2309,7 +2309,7 @@ class QGISRedSectorBuilderDock(
             [
                 self.NetworkName,
                 "Auxiliary Layers",
-                "DemandSectors"
+                "Sectors"
             ]
         )
 
