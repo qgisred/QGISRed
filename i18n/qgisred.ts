@@ -4042,7 +4042,7 @@ Do you also want to delete the result files from disk?</source>
     <name>QGISRedCriticalityDock</name>
     <message>
         <location filename="../ui/analysis/qgisred_criticality_dock.py" line="60"/>
-        <source>Criticality analysis</source>
+        <source>QGISRed: Criticality analysis</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

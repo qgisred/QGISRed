@@ -4056,8 +4056,8 @@ Voulez-vous également supprimer les fichiers de résultats du disque ?</transla
     <name>QGISRedCriticalityDock</name>
     <message>
         <location filename="../ui/analysis/qgisred_criticality_dock.py" line="60"/>
-        <source>Criticality analysis</source>
-        <translation>Analyse de criticité</translation>
+        <source>QGISRed: Criticality analysis</source>
+        <translation>QGISRed: Analyse de criticité</translation>
     </message>
     <message>
         <location filename="../ui/analysis/qgisred_criticality_dock.py" line="83"/>

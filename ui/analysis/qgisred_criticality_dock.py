@@ -45,6 +45,7 @@ _BUTTON_STYLE = (
 
 class QGISRedCriticalityDock(QGISRedHighlightOwnerMixin, QDockWidget):
     highlightOwnerKey = "criticality"
+    highlightActiveAccent = "#D32F2F"
 
     # The indicator the map is colored by; empty to show the segments
     mapStyleChanged = pyqtSignal(str)
@@ -57,7 +58,7 @@ class QGISRedCriticalityDock(QGISRedHighlightOwnerMixin, QDockWidget):
     def __init__(self, parent=None):
         super().__init__(parent)
         self.setObjectName("QGISRedCriticalityDock")
-        self.setWindowTitle(self.tr("Criticality analysis"))
+        self.setWindowTitle(self.tr("QGISRed: Criticality analysis"))
         self.rows = []
         self.affected = []
         self.units = {}
@@ -131,6 +132,7 @@ class QGISRedCriticalityDock(QGISRedHighlightOwnerMixin, QDockWidget):
         self._timer.timeout.connect(self.checkOutdated)
         self.visibilityChanged.connect(self._onVisibilityChanged)
         self.watchDockActivation()
+        self.applyHighlightAccent(True)
 
     # -- Construction ------------------------------------------------------
     def _mapRow(self):
