@@ -6,9 +6,9 @@ import pytest
 @pytest.fixture
 def succeeded():
     # Imported here, not at module level: see the same note in test_auto_tree_info.py.
-    from QGISRed.ui.tools.qgisred_sectorbuilder_dialog import QGISRedSectorBuilderDialog
+    from QGISRed.ui.tools.qgisred_sectorbuilder_dock import QGISRedSectorBuilderDock
 
-    return lambda result: QGISRedSectorBuilderDialog._operationSucceeded(None, result)
+    return lambda result: QGISRedSectorBuilderDock._operationSucceeded(None, result)
 
 
 @pytest.mark.parametrize("result", [

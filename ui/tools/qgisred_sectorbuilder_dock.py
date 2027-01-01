@@ -8,18 +8,21 @@ from qgis.PyQt import uic
 from qgis.PyQt.QtCore import Qt
 from qgis.core import QgsProject, QgsVectorLayer
 from ...tools.utils.qgisred_layer_utils import QGISRedLayerUtils
-from qgis.PyQt.QtGui import QColor, QIcon
+from qgis.PyQt.QtGui import QColor
 from ...tools.qgisred_dependencies import (
     QGISRedDependencies as GISRed
 )
 from qgis.PyQt.QtWidgets import (
-    QDialog,
+    QDockWidget,
     QInputDialog,
     QMessageBox,
     QTreeWidgetItem,
     QApplication
 )
 
+from ...tools.utils.qgisred_highlight_manager import (
+    QGISRedHighlightOwnerMixin
+)
 from ...tools.utils.qgisred_ui_utils import (
     QGISRedBanner,
     QGISRedUIUtils,
@@ -29,7 +32,7 @@ from ...tools.utils.qgisred_ui_utils import (
 FORM_CLASS, _ = uic.loadUiType(
     os.path.join(
         os.path.dirname(__file__),
-        "qgisred_sectorbuilder_dialog.ui"
+        "qgisred_sectorbuilder_dock.ui"
     )
 )
 
@@ -44,20 +47,17 @@ _themeOrder = [
 ]
 
 
-class QGISRedSectorBuilderDialog(QDialog, FORM_CLASS):
+class QGISRedSectorBuilderDock(
+        QGISRedHighlightOwnerMixin, QDockWidget, FORM_CLASS):
+
+    highlightOwnerKey = "sectorBuilder"
+    highlightActiveAccent = "#3949AB"
 
     def __init__(self, parent=None):
-        super(QGISRedSectorBuilderDialog, self).__init__(parent)
+        super(QGISRedSectorBuilderDock, self).__init__(parent)
 
         self.setupUi(self)
-
-        self.setWindowIcon(QIcon(":/images/iconDemandSectors.svg"))
-
-        self.setWindowFlags(
-            Qt.WindowType.Window |
-            Qt.WindowType.WindowStaysOnTopHint |
-            Qt.WindowType.WindowCloseButtonHint
-        )
+        self.setObjectName("QGISRedSectorBuilderDock")
 
         self.iface = None
         self.canvas = None
@@ -65,12 +65,16 @@ class QGISRedSectorBuilderDialog(QDialog, FORM_CLASS):
         self.ProjectDirectory = ""
         self.NetworkName = ""
         self.applyThemeStyle = None
+        self.isLayerOnEdition = None
 
         self.banner = QGISRedBanner.inject(self, self.rootLayout)
 
         self._applyStyle()
 
         self._connectSignals()
+
+        self.watchDockActivation()
+        self.applyHighlightAccent(True)
 
     # ----------------------------------------------------------
     # Public API
@@ -81,7 +85,8 @@ class QGISRedSectorBuilderDialog(QDialog, FORM_CLASS):
         iface,
         projectDirectory,
         networkName,
-        applyThemeStyle=None):
+        applyThemeStyle=None,
+        isLayerOnEdition=None):
 
         self.iface = iface
         self.canvas = iface.mapCanvas()
@@ -89,6 +94,8 @@ class QGISRedSectorBuilderDialog(QDialog, FORM_CLASS):
         self.ProjectDirectory = projectDirectory
         self.NetworkName = networkName
         self.applyThemeStyle = applyThemeStyle
+        # The dock stays open while the user works: every action asks again
+        self.isLayerOnEdition = isLayerOnEdition
 
         self._loadSectorizations()
 
@@ -98,14 +105,11 @@ class QGISRedSectorBuilderDialog(QDialog, FORM_CLASS):
 
     def _applyStyle(self):
 
-        self.setStyleSheet(
-            "QDialog { background-color: #f8f9fb; }"
+        # On the contents, not on the dock: the style of the dock itself is its accent
+        self.dockContents.setStyleSheet(
             "QGroupBox { font-weight: bold; }"
             "QComboBox {"
             " background-color: white;"
-            "}"
-            "QPushButton {"
-            " min-width: 110px;"
             "}"
         )
 
@@ -117,6 +121,10 @@ class QGISRedSectorBuilderDialog(QDialog, FORM_CLASS):
             self.cbSourceTheme,
         ):
             QGISRedUIUtils.applyComboStyle(combo)
+
+        header = self.twCurrentThemes.header()
+        header.setStretchLastSection(True)
+        self.twCurrentThemes.setColumnWidth(0, 130)
 
     # ----------------------------------------------------------
     # Loading
@@ -383,37 +391,16 @@ class QGISRedSectorBuilderDialog(QDialog, FORM_CLASS):
 
     def _connectSignals(self):
 
-        self.btCreateSectorization.clicked.connect(
-            self._onCreateSectorization
-        )
-
-        self.btDeleteSectorization.clicked.connect(
-            self._onDeleteSectorization
-        )
-
-        self.btCreateTheme.clicked.connect(
-            self._onCreateTheme
-        )
-
-        self.btDeleteTheme.clicked.connect(
-            self._onDeleteTheme
-        )
-
-        self.btCreateComplete.clicked.connect(
-            self._onCreateComplete
-        )
-
-        self.btCheckTheme.clicked.connect(
-            self._onCheck
-        )
-
-        self.btUpdateThemes.clicked.connect(
-            self._onUpdate
-        )
-
-        self.btClose.clicked.connect(
-            self.close
-        )
+        for button, handler in (
+            (self.btCreateSectorization, self._onCreateSectorization),
+            (self.btDeleteSectorization, self._onDeleteSectorization),
+            (self.btCreateTheme, self._onCreateTheme),
+            (self.btDeleteTheme, self._onDeleteTheme),
+            (self.btCreateComplete, self._onCreateComplete),
+            (self.btCheckTheme, self._onCheck),
+            (self.btUpdateThemes, self._onUpdate),
+        ):
+            button.clicked.connect(self._unlessEditing(handler))
 
         self.cbSectorization.currentIndexChanged.connect(
             self._onSectorizationChanged
@@ -422,6 +409,16 @@ class QGISRedSectorBuilderDialog(QDialog, FORM_CLASS):
         self.twCurrentThemes.itemSelectionChanged.connect(
             self._onThemeSelectionChanged
         )
+
+    def _unlessEditing(self, handler):
+
+        def run(*_):
+            if callable(self.isLayerOnEdition) and self.isLayerOnEdition():
+                return
+
+            handler()
+
+        return run
 
     # ----------------------------------------------------------
     # Sectorization selection

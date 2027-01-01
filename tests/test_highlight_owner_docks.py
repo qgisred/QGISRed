@@ -29,6 +29,7 @@ OWNER_DOCKS = [
     ("QGISRed.ui.queries.qgisred_queriesbyproperties_dock", "QGISRedQueriesByPropertiesDock"),
     ("QGISRed.ui.queries.qgisred_statisticsandgraphs_dock", "QGISRedStatisticsDock"),
     ("QGISRed.ui.edition.qgisred_groupedit_dialog", "QGISRedGroupEditDialog"),
+    ("QGISRed.ui.tools.qgisred_sectorbuilder_dock", "QGISRedSectorBuilderDock"),
 ]
 
 ACTIVATION_DOCKS = [

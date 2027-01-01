@@ -373,6 +373,10 @@ class LifecycleSection:
                 self.iface.mapCanvas().mapToolSet.disconnect(self._onCriticalityMapToolSet)
             self._criticalityPickWatched = False
 
+        if getattr(self, 'sectorBuilderDock', None) is not None:
+            docks_to_clean.append(('sectorBuilderDock', self.sectorBuilderDock))
+            self.sectorBuilderDock = None
+
         if hasattr(self, 'statisticsDock') and self.statisticsDock is not None:
             docks_to_clean.append(('statisticsDock', self.statisticsDock))
             self.statisticsDock = None

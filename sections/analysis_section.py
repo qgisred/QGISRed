@@ -274,6 +274,7 @@ class AnalysisSection:
     def arrangeRightDocks(self):
         """Stack the docks of the right column in their fixed order, from top to bottom."""
         QGISRedUIUtils.arrangeDockOrder(self.iface.mainWindow(), [
+            getattr(self, 'sectorBuilderDock', None),
             getattr(self, 'criticalityDock', None),
             self.ResultDockwidget,
             QGISRedElementExplorerDock._instance,

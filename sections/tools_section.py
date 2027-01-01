@@ -22,9 +22,9 @@ from ..tools.utils.qgisred_auxiliary_layers import deleteTheme
 from ..tools.qgisred_dependencies import QGISRedDependencies as GISRed
 from ..tools.map_tools.qgisred_multilayerSelection import QGISRedMultiLayerSelection
 from ..tools.map_tools.qgisred_selectPoint import QGISRedSelectPointTool, SelectPointType
-from ..compat import LAYER_TYPE_VECTOR
+from ..compat import LAYER_TYPE_VECTOR, sip
 
-from ..ui.tools.qgisred_sectorbuilder_dialog import (QGISRedSectorBuilderDialog)
+from ..ui.tools.qgisred_sectorbuilder_dock import (QGISRedSectorBuilderDock)
 from ..ui.digitaltwin.qgisred_demandsectors_dialog import QGISRedDemandSectorsDialog
 from ..ui.digitaltwin import demand_sectors_data as ds_data
 from ..ui.digitaltwin.demand_sectors_flows import flows_option
@@ -585,20 +585,32 @@ class ToolsSection:
         if self.isLayerOnEdition():
             return
 
-        self.sectorBuilderDialog = (
-            QGISRedSectorBuilderDialog(
-                self.iface.mainWindow()
-            )
-        )
+        dock = self._sectorBuilderDock()
 
-        self.sectorBuilderDialog.config(
+        dock.config(
             self.iface,
             self.ProjectDirectory,
             self.NetworkName,
-            self._applySectorBuilderStyle
+            self._applySectorBuilderStyle,
+            self.isLayerOnEdition
         )
 
-        self.sectorBuilderDialog.exec()
+        dock.show()
+        dock.raise_()
+        self.arrangeRightDocks()
+
+    def _sectorBuilderDock(self):
+        dock = getattr(self, "sectorBuilderDock", None)
+        if dock is not None and not sip.isdeleted(dock):
+            return dock
+        dock = QGISRedSectorBuilderDock(self.iface.mainWindow())
+        self.iface.addDockWidget(Qt.DockWidgetArea.RightDockWidgetArea, dock)
+        manager = getattr(self, "highlightManager", None)
+        if manager is not None:
+            with suppress(Exception):
+                manager.register(dock)
+        self.sectorBuilderDock = dock
+        return dock
 
     """Isolated Segments"""
 

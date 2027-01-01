@@ -61,14 +61,14 @@ class FakeCombo:
 @pytest.fixture
 def module():
     # Imported here, not at module level: see the same note in test_auto_tree_info.py.
-    from QGISRed.ui.tools import qgisred_sectorbuilder_dialog
+    from QGISRed.ui.tools import qgisred_sectorbuilder_dock
 
-    return qgisred_sectorbuilder_dialog
+    return qgisred_sectorbuilder_dock
 
 
 @pytest.fixture
 def dialog(module, tmp_path):
-    dialog = module.QGISRedSectorBuilderDialog.__new__(module.QGISRedSectorBuilderDialog)
+    dialog = module.QGISRedSectorBuilderDock.__new__(module.QGISRedSectorBuilderDock)
     dialog.tr = lambda text: text
     dialog.ProjectDirectory = str(tmp_path)
     dialog.NetworkName = "Network"
