@@ -2047,7 +2047,7 @@ class QGISRedSectorBuilderDock(
             if not current.contains(extent.center()):
                 self.canvas.setCenter(extent.center())
 
-        elif not current.contains(extent) or size < currentSize / 8:
+        elif not current.contains(extent) or size < currentSize / 3:
             extent.scale(2.5)
             self.canvas.setExtent(extent)
 
