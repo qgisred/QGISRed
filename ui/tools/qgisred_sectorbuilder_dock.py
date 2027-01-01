@@ -18,6 +18,7 @@ from qgis.core import (
 )
 from qgis.gui import QgsRubberBand
 from ...compat import WKB_POINT_GEOMETRY
+from ...tools.utils.qgisred_field_utils import QGISRedFieldUtils
 from ...tools.utils.qgisred_layer_utils import QGISRedLayerUtils
 from qgis.PyQt.QtGui import QColor, QIcon, QPainter, QPixmap
 from ...tools.qgisred_dependencies import (
@@ -1899,9 +1900,22 @@ class QGISRedSectorBuilderDock(
 
         geometries = []
 
+        fieldUtils = QGISRedFieldUtils(
+            self.ProjectDirectory,
+            self.NetworkName,
+            self.iface
+        )
+
         for layer in self._networkLayersOf(element):
+
+            # Each kind of element has its own id field: PipeID, TankID...
+            idField = fieldUtils.getIdFieldName(layer)
+
+            if layer.fields().indexFromName(idField) < 0:
+                continue
+
             geometries.extend(
-                self._geometriesOf(layer, idsFilter(("Id",), ids))
+                self._geometriesOf(layer, idsFilter((idField,), ids))
             )
 
         if geometries:
@@ -2026,7 +2040,7 @@ class QGISRedSectorBuilderDock(
                 self.canvas.setCenter(extent.center())
 
         elif not current.contains(extent) or size < currentSize / 8:
-            extent.scale(1.6)
+            extent.scale(2.5)
             self.canvas.setExtent(extent)
 
         self.canvas.refresh()
